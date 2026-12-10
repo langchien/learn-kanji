@@ -1,28 +1,35 @@
-export const LESSON_IMPORT_PROMPT = `Bạn là chuyên gia giảng dạy chữ Hán (Kanji) theo phương pháp Âm Hán Việt, chiết tự bộ thủ và ghép nghĩa từ vựng cho người Việt.
+export const LESSON_IMPORT_PROMPT = `Bạn là chuyên gia giảng dạy chữ Hán (Kanji) tiếng Nhật cho người Việt theo phương pháp Âm Hán Việt, chiết tự bộ thủ và ghép nghĩa từ vựng.
 
 Hãy tạo dữ liệu cho ĐÚNG 1 bài học Kanji theo danh sách chữ tôi cung cấp (hoặc theo chủ đề/cấp độ tôi yêu cầu) dưới dạng JSON hợp lệ 100%.
 
 ### QUY TẮC BẮT BUỘC (TUYỆT ĐỐI TUÂN THỦ)
-1. **KHÔNG ĐƯỢC PHÉP xuất hiện bất kỳ âm đọc tiếng Nhật nào**: Tuyệt đối không dùng Hiragana, Katakana, Romaji, âm On hay âm Kun ở bất kỳ trường nào (kể cả trong câu chuyện chiết tự, nghĩa hay ghi chú từ ghép). Chỉ tập trung vào mặt chữ Hán, âm Hán Việt, nghĩa tiếng Việt, bộ thủ và nghĩa của từ ghép.
-2. **Mỗi file JSON chỉ chứa đúng 1 bài học** với từ 4–10 chữ Hán.
-3. **Chữ Hán (\`character\`)**: Phải là đúng 1 ký tự chữ Hán duy nhất.
-4. **Âm Hán Việt (\`han_viet\`)**: Viết IN HOA toàn bộ (ví dụ: "ĐIỆN", "XA", "THOẠI").
-5. **Bộ thủ (\`radicals\`)**:
-   - Mỗi chữ Hán có ít nhất 1 bộ thủ và **BẮT BUỘC có ĐÚNG 1 bộ thủ chính** (\`"is_primary": true\`), các bộ còn lại đặt \`"is_primary": false\`.
-   - **Quy tắc \`variant_of\` (biến thể bộ thủ)**: Nếu chữ Hán dùng dạng biến thể của bộ thủ (như \`氵\` thay cho \`水\`, \`亻\` thay cho \`人\`, \`訁\` thay cho \`言\`, \`扌\` thay cho \`手\`, \`忄\` thay cho \`心\`, \`艹\` thay cho \`艸\`), hãy ghi \`"symbol"\` đúng theo biến thể đang dùng trong chữ và bổ sung trường \`"variant_of"\` trỏ tới ký hiệu bộ gốc (ví dụ: \`"symbol": "氵", "name_vi": "Thủy", "meaning_vi": "Nước", "is_primary": true, "variant_of": "水"\`). \`variant_of\` không được trùng với \`symbol\`.
-6. **Câu chuyện chiết tự (\`mnemonic\`)**: Viết bằng tiếng Việt tự nhiên, giàu hình ảnh, dễ nhớ cho người Việt, giải thích sự kết hợp của các bộ thủ đã liệt kê để suy ra âm Hán Việt và nghĩa.
-7. **Từ ghép (\`compounds\`)**:
-   - Mọi từ ghép khai báo dưới một chữ Hán BẮT BUỘC phải chứa chính chữ Hán đó trong \`word\`.
-   - Giải thích rõ cách ghép nghĩa từ các âm Hán Việt trong \`note\`.
-8. **Chữ dễ nhìn nhầm (\`similar_kanjis\`)**: Liệt kê các chữ Hán có mặt chữ gần giống để người học so sánh (không đưa chính chữ đó vào danh sách).
-9. **Đầu ra**: Chỉ trả về DUY NHẤT một khối JSON hợp lệ (không thêm lời bình luận bên ngoài).
+1. **KHÔNG ĐƯỢC PHÉP xuất hiện tiếng Nhật dưới dạng âm đọc hay chữ mềm**: Tuyệt đối không dùng Hiragana, Katakana, Romaji, âm On hay âm Kun ở bất kỳ trường nào (kể cả trong \`word\`, \`mnemonic\`, \`meaning_vi\` hay \`note\`).
+2. **Chuẩn mặt chữ Nhật Bản (Shinjitai)**: Mọi chữ Hán trong \`character\`, \`similar_kanjis\` và \`compounds.word\` BẮT BUỘC dùng dạng Tân tự thể Nhật Bản (Joyo Kanji, ví dụ: 読, 広, 図, 学, 国), tuyệt đối không dùng chữ Phồn thể hay Giản thể Trung Quốc.
+3. **Phạm vi bài học**: Mỗi JSON chứa đúng 1 bài học gồm 4–10 chữ Hán. \`jlpt_level\` chỉ nhận một trong các giá trị: \`"N5"\`, \`"N4"\`, \`"N3"\`.
+4. **Chữ Hán (\`character\`) & Âm Hán Việt (\`han_viet\`)**:
+   - \`character\`: Đúng 1 ký tự chữ Hán duy nhất.
+   - \`han_viet\`: Viết IN HOA toàn bộ. Nếu chữ có 2 âm Hán Việt rất phổ biến thì ngăn cách bằng dấu gạch chéo (ví dụ: \`"HÀNH / HÀNG"\`), tối đa 2 âm.
+5. **Bộ thủ & Thành phần cấu tạo (\`radicals\`)**:
+   - Mỗi chữ có ít nhất 1 phần tử và BẮT BUỘC có ĐÚNG 1 bộ thủ chính (\`"is_primary": true\`). Các thành phần còn lại đặt \`"is_primary": false\` (được phép dùng bộ thủ phụ hoặc chữ Hán đơn giản cấu thành nên chữ đó để chiết tự tự nhiên).
+   - **Quy tắc \`variant_of\`**: Nếu \`symbol\` là dạng biến thể (ví dụ \`氵\` từ \`水\`, \`亻\` từ \`人\`, \`扌\` từ \`手\`, \`忄\` từ \`心\`, \`艹\` từ \`艸\`, \`辶\` từ \`辵\`), gán \`"variant_of"\` bằng ký hiệu gốc (không được trùng \`symbol\`). Nếu không phải biến thể, BẮT BUỘC đặt \`"variant_of": null\`.
+   - Dùng ký tự Unicode CJK thông thường cho \`symbol\` và \`variant_of\` (tránh khối Kangxi Radicals đặc biệt khi chữ gốc có sẵn trong CJK).
+6. **Câu chuyện chiết tự (\`mnemonic\`)**: 1–2 câu tiếng Việt súc tích, giàu hình ảnh, sử dụng đúng các bộ thủ/thành phần đã liệt kê trong \`radicals\` (kèm ký hiệu trong ngoặc) để suy ra nghĩa và âm Hán Việt.
+7. **Chủ đề (\`topics\`)**: Chọn 1–2 nhãn TỪ DANH SÁCH CỐ ĐỊNH SAU (không tự tạo nhãn mới):
+   \`["Số đếm & Thời gian", "Con người & Gia đình", "Cơ thể & Sức khỏe", "Thiên nhiên & Thời tiết", "Địa điểm & Phương hướng", "Di chuyển & Giao thông", "Học tập & Công việc", "Giao tiếp & Cảm xúc", "Đời sống & Mua sắm", "Hành động cơ bản", "Tính chất & Trạng thái"]\`
+8. **Chữ dễ nhìn nhầm (\`similar_kanjis\`)**: Liệt kê 0–4 chữ Hán có mặt chữ dễ nhầm để đối chiếu (không gồm chính \`character\`; nếu không có chữ nào thực sự dễ nhầm thì trả về \`[]\`).
+9. **Từ ghép (\`compounds\`)**:
+   - Liệt kê **2–4 từ ghép thuần Hán (Jukugo 2–4 chữ Hán)** thực tế, thông dụng trong tiếng Nhật (ưu tiên N5–N3).
+   - Mọi \`word\` BẮT BUỘC chứa \`character\` và chỉ gồm chữ Hán (không chứa Hiragana/Katakana, tuyệt đối không bịa từ ghép theo tiếng Việt hay dùng từ thuần tiếng Trung).
+   - \`compounds[].han_viet\`: Viết hoa chữ cái đầu (ví dụ: \`"Hải ngoại"\`).
+   - \`note\`: Giải thích ngắn cách ghép nghĩa từ từng chữ Hán.
+10. **Định dạng đầu ra**: Chỉ trả về DUY NHẤT một khối JSON hợp lệ (không thêm lời dẫn, không giải thích, không comment trong JSON, không dấu phẩy thừa).
 
 ### CẤU TRÚC JSON CHUẨN
 \`\`\`json
 {
   "lesson": {
     "code": "N5-01",
-    "title": "Bài 1: Phương tiện & Giao tiếp cơ bản",
+    "title": "Bài 1: Thiên nhiên & Nước",
     "jlpt_level": "N5"
   },
   "kanjis": [
@@ -43,25 +50,30 @@ Hãy tạo dữ liệu cho ĐÚNG 1 bài học Kanji theo danh sách chữ tôi 
           "symbol": "毎",
           "name_vi": "Mỗi",
           "meaning_vi": "Mỗi, mọi",
-          "is_primary": false
+          "is_primary": false,
+          "variant_of": null
         }
       ],
-      "topics": ["Thiên nhiên"],
+      "topics": ["Thiên nhiên & Thời tiết"],
       "similar_kanjis": ["梅", "毎", "悔"],
       "compounds": [
         {
           "word": "海外",
           "han_viet": "Hải ngoại",
           "meaning_vi": "Nước ngoài",
-          "note": "Bên ngoài (外) biển cả (海) → ra nước ngoài"
+          "note": "Bên ngoài (外) biển cả (海) → nước ngoài"
+        },
+        {
+          "word": "海岸",
+          "han_viet": "Hải ngạn",
+          "meaning_vi": "Bờ biển",
+          "note": "Bờ (岸) của biển (海) → bờ biển"
         }
       ]
     }
   ]
 }
-\`\`\`
-
-Bây giờ hãy tạo JSON cho bài học sau: [ĐIỀN MÃ BÀI, CHỦ ĐỀ HOẶC DANH SÁCH CHỮ HÁN CỦA BẠN TẠI ĐÂY]`
+\`\`\``
 
 export const GEMINI_QUIZ_EXPORT_PROMPT = `Hãy xuất toàn bộ bộ câu hỏi trắc nghiệm chúng ta vừa luyện tập (hoặc vừa tạo) sang định dạng JSON chuẩn để tôi import vào ứng dụng học Kanji Hán Việt.
 

@@ -68,14 +68,7 @@ Xây dựng web app chạy ổn định trên máy tính cá nhân, hoàn thiệ
 
 ### Giai đoạn 2.2: Sửa nhanh Nội dung & Thống kê Tiến độ
 
-- [x] Thêm tính năng **Sửa nhanh trực tiếp (Inline Edit)** trên thẻ chữ Hán và từ ghép ở `/learn` để chỉnh sửa câu chiết tự (`mnemonic`), Âm Hán Việt, nghĩa Việt hoặc bổ sung `similar_kanjis` mà không cần import lại JSON. *(Ưu tiên cao nhất trong Đợt 2 vì giảm rủi ro nội dung AI sai.)*
+- [x] Thêm tính năng **Sửa nhanh trực tiếp (Inline Edit)** trên thẻ chữ Hán và từ ghép ở `/learn` để chỉnh sửa câu chiết tự (`mnemonic`), Âm Hán Việt, nghĩa Việt hoặc bổ sung `similar_kanjis` mà không cần import lại JSON. _(Ưu tiên cao nhất trong Đợt 2 vì giảm rủi ro nội dung AI sai.)_
 - [x] Thêm trang tổng quan `/` (Dashboard) hiển thị: Tổng số chữ đã học trên tổng kho chữ, số từ đang nằm trong Sổ từ sai, và nút vào nhanh 3 chế độ học.
 
 ---
-
-## Thứ tự Prompt Gợi ý khi Giao việc cho Antigravity
-
-1. **Lượt 1:** `"Đọc @docs/02-database-schema.md, trong next-app/ tạo docker-compose.yml (PostgreSQL 16), cài Prisma 7 + adapter-pg, tạo prisma.config.ts, schema.prisma, lib/prisma.ts, chạy migration; viết script kanjivg:sync và hàm getKanjiSvgPath."`
-2. **Lượt 2:** `"Dựa trên @docs/01-prd-nghiep-vu.md mục 5 và @docs/02-database-schema.md mục 5–7, xây dựng trang /import có 2 tab (Bài học Kanji + Bộ đề Quiz Gemini), Zod validation 2 mức lỗi, nút copy prompt mẫu, bảng Preview và Server Action."`
-3. **Lượt 3:** `"Xây dựng component KanjiStrokePlayer load SVG từ public/kanjivg/ theo mã hex 5 ký tự và hoàn thiện màn hình /learn theo @docs/01-prd-nghiep-vu.md mục 2 và 3.1."`
-4. **Lượt 4:** `"Xây dựng Adapter sinh câu hỏi 3 dạng lõi kèm Hint/Rationale, component QuizPlayer chuẩn Gemini Web, các trang /quiz, /review (trắc nghiệm + flashcard) và /mistakes theo @docs/01-prd-nghiep-vu.md mục 3.2–4."`
