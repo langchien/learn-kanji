@@ -30,6 +30,13 @@ pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# prisma generated client
+/generated/
+
+# kanjivg svg assets
+/public/kanjivg/
 
 # vercel
 .vercel

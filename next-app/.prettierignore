@@ -6,3 +6,5 @@ coverage/
 pnpm-lock.yaml
 .pnpm-store/
 components/ui/
+generated/
+public/kanjivg/

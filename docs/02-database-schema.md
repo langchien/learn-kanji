@@ -66,7 +66,7 @@ export default defineConfig({
 ### 3.3. File `.env`
 
 ```env
-DATABASE_URL="postgresql://kanji:kanji@localhost:5432/learn_kanji?schema=public"
+DATABASE_URL="postgresql://kanji:kanji@localhost:15432/learn_kanji?schema=public"
 ```
 
 > Khi chạy bằng `docker compose` đầy đủ, service `app` dùng host `db` thay cho `localhost`.

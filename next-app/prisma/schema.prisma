@@ -1,0 +1,203 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MistakeItemType {
+  KANJI
+  COMPOUND
+}
+
+enum MistakeStatus {
+  ACTIVE
+  MASTERED
+}
+
+model Kanji {
+  id            String   @id @default(cuid())
+  character     String   @unique // VD: "電"
+  hanViet       String   @map("han_viet") // VD: "ĐIỆN" (luôn in hoa)
+  meaningVi     String   @map("meaning_vi") // VD: "Điện, tia chớp"
+  mnemonic      String   @db.Text // Câu chuyện chiết tự tiếng Việt
+  jlptLevel     String?  @map("jlpt_level") // VD: "N5", "N4"
+  similarKanjis String[] @default([]) @map("similar_kanjis") // VD: ["雷", "雪", "雲"] - có thể chứa chữ chưa có trong kho
+  isLearned     Boolean  @default(false) @map("is_learned")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  lessons       LessonKanji[]
+  radicals      KanjiRadical[]
+  topics        KanjiTopic[]
+  compounds     CompoundKanji[]
+  mistakes      MistakeBank[]
+  quizQuestions QuizQuestion[]
+
+  @@index([isLearned])
+  @@map("kanjis")
+}
+
+model Compound {
+  id        String   @id @default(cuid())
+  word      String   @unique // VD: "電車"
+  hanViet   String   @map("han_viet") // VD: "Điện xa"
+  meaningVi String   @map("meaning_vi") // VD: "Tàu điện"
+  note      String?  @db.Text // Giải thích ghép nghĩa
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  kanjis        CompoundKanji[]
+  mistakes      MistakeBank[]
+  quizQuestions QuizQuestion[]
+
+  @@map("compounds")
+}
+
+model CompoundKanji {
+  compoundId String @map("compound_id")
+  kanjiId    String @map("kanji_id")
+  position   Int    @default(0) // Vị trí chữ Hán trong từ ghép (0, 1, 2...)
+
+  compound Compound @relation(fields: [compoundId], references: [id], onDelete: Cascade)
+  kanji    Kanji    @relation(fields: [kanjiId], references: [id], onDelete: Cascade)
+
+  @@id([compoundId, kanjiId, position])
+  @@index([kanjiId])
+  @@map("compound_kanjis")
+}
+
+model Lesson {
+  id         String   @id @default(cuid())
+  code       String   @unique // VD: "N5-01"
+  title      String // VD: "Bài 1: Thiên nhiên & Thời gian"
+  jlptLevel  String?  @map("jlpt_level")
+  orderIndex Int      @default(0) @map("order_index") // Tự tính khi import (xem mục 5.4)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  kanjis   LessonKanji[]
+  quizSets QuizSet[]
+
+  @@index([orderIndex])
+  @@map("lessons")
+}
+
+model LessonKanji {
+  lessonId   String @map("lesson_id")
+  kanjiId    String @map("kanji_id")
+  orderIndex Int    @default(0) @map("order_index") // Thứ tự trong mảng kanjis của JSON
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  kanji  Kanji  @relation(fields: [kanjiId], references: [id], onDelete: Cascade)
+
+  @@id([lessonId, kanjiId])
+  @@map("lesson_kanjis")
+}
+
+model Radical {
+  id          String  @id @default(cuid())
+  symbol      String  @unique // VD: "氵" hoặc "雨"
+  nameVi      String  @map("name_vi") // VD: "Thủy" hoặc "Vũ"
+  meaningVi   String  @map("meaning_vi") // VD: "Nước" hoặc "Mưa"
+  variantOfId String? @map("variant_of_id") // Trỏ tới bộ gốc nếu đây là biến thể (VD: 氵 -> 水)
+
+  variantOf Radical?       @relation("RadicalVariants", fields: [variantOfId], references: [id], onDelete: SetNull)
+  variants  Radical[]      @relation("RadicalVariants")
+  kanjis    KanjiRadical[]
+
+  @@index([variantOfId])
+  @@map("radicals")
+}
+
+model KanjiRadical {
+  kanjiId   String  @map("kanji_id")
+  radicalId String  @map("radical_id")
+  isPrimary Boolean @default(false) @map("is_primary") // Bộ thủ chính dùng cho dạng đề Soi bộ thủ (mỗi chữ đúng 1 bộ chính)
+
+  kanji   Kanji   @relation(fields: [kanjiId], references: [id], onDelete: Cascade)
+  radical Radical @relation(fields: [radicalId], references: [id], onDelete: Cascade)
+
+  @@id([kanjiId, radicalId])
+  @@index([radicalId])
+  @@map("kanji_radicals")
+}
+
+model Topic {
+  id   String @id @default(cuid())
+  name String @unique // VD: "Thời gian", "Di chuyển", "Công sở"
+
+  kanjis KanjiTopic[]
+
+  @@map("topics")
+}
+
+model KanjiTopic {
+  kanjiId String @map("kanji_id")
+  topicId String @map("topic_id")
+
+  kanji Kanji @relation(fields: [kanjiId], references: [id], onDelete: Cascade)
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([kanjiId, topicId])
+  @@index([topicId])
+  @@map("kanji_topics")
+}
+
+model MistakeBank {
+  id          String          @id @default(cuid())
+  itemType    MistakeItemType @map("item_type")
+  kanjiId     String?         @unique @map("kanji_id")
+  compoundId  String?         @unique @map("compound_id")
+  wrongCount  Int             @default(1) @map("wrong_count")
+  lastWrongAt DateTime        @default(now()) @map("last_wrong_at")
+  status      MistakeStatus   @default(ACTIVE)
+
+  kanji    Kanji?    @relation(fields: [kanjiId], references: [id], onDelete: Cascade)
+  compound Compound? @relation(fields: [compoundId], references: [id], onDelete: Cascade)
+
+  @@index([status, wrongCount])
+  @@index([status, lastWrongAt])
+  @@map("mistake_bank")
+}
+
+model QuizSet {
+  id          String   @id @default(cuid())
+  title       String
+  description String?  @db.Text
+  lessonId    String?  @map("lesson_id")
+  tags        String[] @default([])
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  lesson    Lesson?        @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  questions QuizQuestion[]
+
+  @@index([lessonId])
+  @@map("quiz_sets")
+}
+
+model QuizQuestion {
+  id                 String   @id @default(cuid())
+  quizSetId          String   @map("quiz_set_id")
+  orderIndex         Int      @default(0) @map("order_index")
+  prompt             String   @db.Text
+  hint               String?  @db.Text
+  options            Json // Mảng 4 phần tử: { label: string, isCorrect: boolean, rationale: string }
+  targetKanjiChar    String?  @map("target_kanji_char")
+  targetCompoundWord String?  @map("target_compound_word")
+  targetKanjiId      String?  @map("target_kanji_id")
+  targetCompoundId   String?  @map("target_compound_id")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  quizSet        QuizSet   @relation(fields: [quizSetId], references: [id], onDelete: Cascade)
+  targetKanji    Kanji?    @relation(fields: [targetKanjiId], references: [id], onDelete: SetNull)
+  targetCompound Compound? @relation(fields: [targetCompoundId], references: [id], onDelete: SetNull)
+
+  @@index([quizSetId, orderIndex])
+  @@index([targetKanjiId])
+  @@index([targetCompoundId])
+  @@map("quiz_questions")
+}

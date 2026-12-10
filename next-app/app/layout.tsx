@@ -1,6 +1,8 @@
+import type { Metadata } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
+import { AppShell } from "@/components/app-shell"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -12,6 +14,15 @@ const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  title: {
+    default: "Kanji Hán Việt — Học chữ Hán qua chiết tự & từ ghép",
+    template: "%s | Kanji Hán Việt",
+  },
+  description:
+    "Ứng dụng học nhận diện mặt chữ Hán, âm Hán Việt, bộ thủ, câu chuyện chiết tự và nghĩa tiếng Việt của từ ghép.",
+}
 
 export default function RootLayout({
   children,
@@ -26,7 +37,9 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <TooltipProvider>{children}</TooltipProvider>
+          <TooltipProvider>
+            <AppShell>{children}</AppShell>
+          </TooltipProvider>
           <Toaster />
         </ThemeProvider>
       </body>

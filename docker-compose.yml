@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: learn_kanji_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kanji
+      POSTGRES_PASSWORD: kanji
+      POSTGRES_DB: learn_kanji
+    ports:
+      - "15432:5432"
+    volumes:
+      - learn_kanji_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kanji -d learn_kanji"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: ./next-app
+      dockerfile: Dockerfile
+    container_name: learn_kanji_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://kanji:kanji@db:5432/learn_kanji?schema=public
+
+volumes:
+  learn_kanji_pgdata:

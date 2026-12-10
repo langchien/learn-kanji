@@ -13,14 +13,14 @@ Xây dựng web app chạy ổn định trên máy tính cá nhân, hoàn thiệ
 ### Giai đoạn 1.1: Hạ tầng & Cơ sở dữ liệu
 
 - [x] Khởi tạo dự án Next.js (App Router, TypeScript, Tailwind CSS, shadcn/ui) tại `next-app/`.
-- [ ] Tạo `docker-compose.yml` gồm:
-  - Service `db`: PostgreSQL 16 + named volume lưu trữ bền vững, mở cổng `5432` (dùng khi phát triển).
+- [x] Tạo `docker-compose.yml` gồm:
+  - Service `db`: PostgreSQL 16 + named volume lưu trữ bền vững, mở cổng `15432:5432` (dùng khi phát triển).
   - Service `app`: build Next.js production (`output: "standalone"`), chạy `prisma migrate deploy` trước khi start, phụ thuộc `db` (dùng khi học thật).
   - Phát triển hằng ngày: `docker compose up db -d` + `pnpm dev`.
-- [ ] Cài Prisma 7 + `@prisma/adapter-pg` + `pg`, tạo `prisma.config.ts`, `prisma/schema.prisma` theo `docs/02-database-schema.md`, `lib/prisma.ts`; thêm `generated/` vào `.gitignore`; chạy migration khởi tạo.
-- [ ] Viết script `pnpm kanjivg:sync` tải bản phát hành KanjiVG (main, bỏ biến thể) và giải nén vào `public/kanjivg/`; thêm `public/kanjivg/` vào `.gitignore`.
-- [ ] Viết hàm tiện ích `getKanjiSvgPath(char: string)` chuyển ký tự sang mã hex 5 chữ số viết thường (kèm unit test nhỏ).
-- [ ] Thêm footer ghi công KanjiVG (CC BY-SA 3.0).
+- [x] Cài Prisma 7 + `@prisma/adapter-pg` + `pg`, tạo `prisma.config.ts`, `prisma/schema.prisma` theo `docs/02-database-schema.md`, `lib/prisma.ts`; thêm `generated/` vào `.gitignore`; chạy migration khởi tạo.
+- [x] Viết script `pnpm kanjivg:sync` tải bản phát hành KanjiVG (main, bỏ biến thể) và giải nén vào `public/kanjivg/`; thêm `public/kanjivg/` vào `.gitignore`.
+- [x] Viết hàm tiện ích `getKanjiSvgPath(char: string)` chuyển ký tự sang mã hex 5 chữ số viết thường (kèm unit test nhỏ).
+- [x] Thêm footer ghi công KanjiVG (CC BY-SA 3.0).
 
 ### Giai đoạn 1.2: Luồng Import Dữ liệu AI (`/import`)
 
