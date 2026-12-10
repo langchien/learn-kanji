@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import {
   BookOpenIcon,
   BookmarkXIcon,
+  CircleHelpIcon,
   ClipboardCheckIcon,
   FileJsonIcon,
   LayoutDashboardIcon,
@@ -77,7 +78,20 @@ export const DATA_NAV_ITEMS: NavItem[] = [
   },
 ]
 
-export const ALL_NAV_ITEMS: NavItem[] = [...PRIMARY_NAV_ITEMS, ...DATA_NAV_ITEMS]
+export const HELP_NAV_ITEMS: NavItem[] = [
+  {
+    href: "/guide",
+    title: "Hướng dẫn sử dụng",
+    description: "Bắt đầu nhanh 4 bước, bảng chế độ học, mẹo dùng và chạy cục bộ",
+    icon: CircleHelpIcon,
+  },
+]
+
+export const ALL_NAV_ITEMS: NavItem[] = [
+  ...PRIMARY_NAV_ITEMS,
+  ...DATA_NAV_ITEMS,
+  ...HELP_NAV_ITEMS,
+]
 
 export function getNavItemByPathname(pathname: string): NavItem {
   const exact = ALL_NAV_ITEMS.find((item) => item.href === pathname)
@@ -156,6 +170,31 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {DATA_NAV_ITEMS.map((item) => {
+                const Icon = item.icon
+                return (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      isActive={isRouteActive(pathname, item.href)}
+                      tooltip={item.title}
+                      render={<Link href={item.href} />}
+                    >
+                      <Icon />
+                      <span>{item.title}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarSeparator />
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Trợ giúp</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {HELP_NAV_ITEMS.map((item) => {
                 const Icon = item.icon
                 return (
                   <SidebarMenuItem key={item.href}>
