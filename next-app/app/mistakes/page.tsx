@@ -1,29 +1,13 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import {
-  BookmarkXIcon,
-  ClipboardCheckIcon,
-  LayoutDashboardIcon,
-} from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty"
+  MistakesClient,
+  type MistakeBankRowItem,
+} from "@/app/mistakes/mistakes-client"
+import { prisma } from "@/lib/prisma"
+import { loadQuizWorkspaceData } from "@/lib/quiz/queries"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Sổ từ sai",
@@ -31,52 +15,72 @@ export const metadata: Metadata = {
     "Quản lý các chữ Hán và từ ghép thường làm sai để luyện tập khắc phục.",
 }
 
-export default function MistakesPage() {
+const dateFormatter = new Intl.DateTimeFormat("vi-VN", {
+  dateStyle: "short",
+  timeStyle: "short",
+  timeZone: "Asia/Ho_Chi_Minh",
+})
+
+export default async function MistakesPage() {
+  const [mistakeRows, workspace] = await Promise.all([
+    prisma.mistakeBank.findMany({
+      where: { status: "ACTIVE" },
+      orderBy: [{ wrongCount: "desc" }, { lastWrongAt: "desc" }],
+      select: {
+        id: true,
+        itemType: true,
+        kanjiId: true,
+        compoundId: true,
+        wrongCount: true,
+        lastWrongAt: true,
+        kanji: {
+          select: {
+            character: true,
+            hanViet: true,
+            meaningVi: true,
+          },
+        },
+        compound: {
+          select: {
+            word: true,
+            hanViet: true,
+            meaningVi: true,
+          },
+        },
+      },
+    }),
+    loadQuizWorkspaceData({ onlyLearned: false, includeQuizSets: false }),
+  ])
+
+  const mappedItems: MistakeBankRowItem[] = mistakeRows
+    .filter((row) => Boolean(row.kanji || row.compound))
+    .map((row) => ({
+      id: row.id,
+      itemType: row.itemType,
+      kanjiId: row.kanjiId,
+      compoundId: row.compoundId,
+      wrongCount: row.wrongCount,
+      lastWrongAtMs: row.lastWrongAt.getTime(),
+      lastWrongAtLabel: dateFormatter.format(row.lastWrongAt),
+      displaySurface:
+        row.itemType === "KANJI" && row.kanji
+          ? row.kanji.character
+          : row.compound?.word ?? "",
+      hanViet:
+        row.itemType === "KANJI" && row.kanji
+          ? row.kanji.hanViet
+          : row.compound?.hanViet ?? "",
+      meaningVi:
+        row.itemType === "KANJI" && row.kanji
+          ? row.kanji.meaningVi
+          : row.compound?.meaningVi ?? "",
+    }))
+
   return (
-    <div className="flex flex-col gap-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Sổ từ sai</CardTitle>
-          <CardDescription>
-            Tự động ghi nhận đối tượng trả lời sai ở lần sai đầu tiên trong
-            phiên Ôn bài hoặc Trắc nghiệm.
-          </CardDescription>
-          <CardAction>
-            <Badge variant="secondary">Giai đoạn 1.4</Badge>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
-          <Empty className="border">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <BookmarkXIcon />
-              </EmptyMedia>
-              <EmptyTitle>Chưa có mục nào trong Sổ từ sai</EmptyTitle>
-              <EmptyDescription>
-                Khi phát sinh câu sai (hoặc bấm Quên ở thẻ Flashcard), chữ Hán
-                hay từ ghép sẽ được lưu tại đây để bạn sắp xếp, chọn tạo bài
-                luyện riêng hoặc đánh dấu đã nắm chắc.
-              </EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
-              <div className="flex flex-wrap justify-center gap-2">
-                <Button render={<Link href="/quiz" />} nativeButton={false}>
-                  <ClipboardCheckIcon data-icon="inline-start" />
-                  Mở Trắc nghiệm
-                </Button>
-                <Button
-                  variant="outline"
-                  render={<Link href="/" />}
-                  nativeButton={false}
-                >
-                  <LayoutDashboardIcon data-icon="inline-start" />
-                  Về Tổng quan
-                </Button>
-              </div>
-            </EmptyContent>
-          </Empty>
-        </CardContent>
-      </Card>
-    </div>
+    <MistakesClient
+      initialItems={mappedItems}
+      allKanjis={workspace.kanjis}
+      allCompounds={workspace.compounds}
+    />
   )
 }

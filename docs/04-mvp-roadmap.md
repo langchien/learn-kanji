@@ -24,36 +24,36 @@ Xây dựng web app chạy ổn định trên máy tính cá nhân, hoàn thiệ
 
 ### Giai đoạn 1.2: Luồng Import Dữ liệu AI (`/import`)
 
-- [ ] **Tab 1 — Import Bài học Kanji:**
+- [x] **Tab 1 — Import Bài học Kanji:**
   - Xây dựng Zod schema khớp 100% với `docs/03-import-contract.json` và bảng đặc tả trường ở `docs/02-database-schema.md` mục 6.
   - Viết bước **chuẩn hoá & kiểm tra nghiệp vụ** trả về 2 mức: cảnh báo vàng (tự sửa) và lỗi đỏ (chặn import), chỉ rõ đường dẫn trường lỗi.
   - Viết **prompt mẫu** cho AI (nhúng cấu trúc JSON, quy tắc bắt buộc, hướng dẫn viết chiết tự tiếng Việt, cách khai báo `variant_of`).
   - Giao diện gồm nút **"Copy Prompt chuẩn cho AI"**, ô nhập JSON, bảng **Preview** (`MỚI` / `CẬP NHẬT`).
   - Server Action thực hiện **1 transaction** Upsert theo đúng thứ tự và quy tắc gộp ở `docs/02-database-schema.md` mục 5, kết thúc bằng bước **Backfill `compound_kanjis`** (và khớp lại `quiz_questions`).
   - Nạp dữ liệu mẫu từ `docs/03-import-contract.json` để kiểm thử toàn bộ luồng; import lại lần 2 để kiểm tra không tạo bản ghi trùng và không mất `is_learned`.
-- [ ] **Tab 2 — Import Bộ đề Quiz (Gemini):**
+- [x] **Tab 2 — Import Bộ đề Quiz (Gemini):**
   - Xây dựng Zod schema khớp `docs/02-database-schema.md` mục 7, kèm cảnh báo vàng nếu phát hiện Hiragana/Katakana, thiếu `hint`, hoặc `target_kanji` / `target_compound` chưa có trong kho.
   - Nút **"Copy Prompt xuất JSON từ Gemini"** để dán vào cuối phiên chat Gemini Web.
   - Preview câu hỏi & trạng thái khớp kho → Server Action lưu `quiz_sets` và `quiz_questions`.
 
 ### Giai đoạn 1.3: Component Chữ Động & Màn hình Học chữ mới (`/learn`)
 
-- [ ] Xây dựng component `<KanjiStrokePlayer/>` đọc file SVG từ `public/kanjivg/`, tạo hiệu ứng chạy nét theo thứ tự từng `<path>` (`stroke-dasharray` / `stroke-dashoffset`), có nút **Phát lại**, **Tạm dừng/Tiếp tục**, chỉnh tốc độ (0.5x/1x/2x), bật/tắt số thứ tự nét; hiển thị chữ tĩnh khi thiếu file SVG.
-- [ ] Xây dựng trang `/learn` với thanh lọc 3 tab: **Bài học** (sắp theo `order_index`), **Bộ thủ** (chỉ bộ gốc, đã gộp biến thể), **Chủ đề**; hiển thị tiến độ đã học / tổng.
-- [ ] Hiển thị đầy đủ thẻ chữ Hán: Animation nét viết, Âm Hán Việt, Nghĩa Việt, Bộ thủ (đánh dấu bộ chính, ghi chú biến thể), Chiết tự, Chữ dễ nhầm (`similar_kanjis`), Danh sách từ ghép và nút chuyển trạng thái **Đã học (`is_learned`)**.
+- [x] Xây dựng component `<KanjiStrokePlayer/>` đọc file SVG từ `public/kanjivg/`, tạo hiệu ứng chạy nét theo thứ tự từng `<path>` (`stroke-dasharray` / `stroke-dashoffset`), có nút **Phát lại**, **Tạm dừng/Tiếp tục**, chỉnh tốc độ (0.5x/1x/2x), bật/tắt số thứ tự nét; hiển thị chữ tĩnh khi thiếu file SVG.
+- [x] Xây dựng trang `/learn` với thanh lọc 3 tab: **Bài học** (sắp theo `order_index`), **Bộ thủ** (chỉ bộ gốc, đã gộp biến thể), **Chủ đề**; hiển thị tiến độ đã học / tổng.
+- [x] Hiển thị đầy đủ thẻ chữ Hán: Animation nét viết, Âm Hán Việt, Nghĩa Việt, Bộ thủ (đánh dấu bộ chính, ghi chú biến thể), Chiết tự, Chữ dễ nhầm (`similar_kanjis`), Danh sách từ ghép và nút chuyển trạng thái **Đã học (`is_learned`)**.
 
 ### Giai đoạn 1.4: Ôn bài (`/review`), Trắc nghiệm (`/quiz`) & Sổ từ sai (`/mistakes`)
 
-- [ ] Xây dựng **bộ sinh câu hỏi & Adapter chuẩn Gemini Web** (`NormalizedQuizQuestion`, thuần TypeScript, có unit test) hỗ trợ **3 dạng đề lõi** tự động sinh `hint` và `rationale` cho cả 4 đáp án A/B/C/D:
+- [x] Xây dựng **bộ sinh câu hỏi & Adapter chuẩn Gemini Web** (`NormalizedQuizQuestion`, thuần TypeScript, có unit test) hỗ trợ **3 dạng đề lõi** tự động sinh `hint` và `rationale` cho cả 4 đáp án A/B/C/D:
   1. `Chữ Hán → Âm Hán Việt + Nghĩa` (đáp án nhiễu chỉ từ chữ trong kho)
   2. `Âm Hán Việt + Nghĩa → Chữ Hán` (đáp án nhiễu: `similar_kanjis` → cùng bộ thủ → cùng bài → toàn kho)
   3. `Từ ghép → Nghĩa tiếng Việt`
   - Kiểm tra điều kiện tối thiểu (≥ 4 chữ / ≥ 4 từ ghép), ẩn dạng đề không đủ dữ liệu.
-- [ ] Xây dựng component `<QuizPlayer/>` dùng chung theo UX Gemini Web: nút Gợi ý (`Hint`) không trừ điểm, chọn xong khóa ở trạng thái Reviewed (tô đỏ sai / tô xanh đúng + mở `rationale` ngay dưới phương án, cho phép bấm xem thêm `rationale` 2 phương án còn lại), nút **"Câu tiếp theo"**, thanh tiến độ `Câu X / N`, tổng kết & nút **"Làm lại các câu vừa sai"** (không cộng dồn `wrong_count`).
-- [ ] Triển khai trang `/quiz` (chọn nguồn: tất cả / bài học / bộ thủ / chủ đề / **Bộ đề Gemini**, số câu, tùy chọn giữ thứ tự gốc hoặc xáo trộn với Bộ đề Gemini).
-- [ ] Triển khai trang `/review` với 2 kiểu: **Trắc nghiệm** (dùng `<QuizPlayer/>`, nguồn: chữ đã học + từ ghép gắn với ít nhất 1 chữ đã học) và **Lật thẻ (Flashcard)** tự chấm Nhớ/Quên.
-- [ ] Tích hợp ghi nhận tự động vào bảng `mistake_bank` ở lần sai đầu tiên trong phiên (hoặc bấm "Quên"), theo bảng ánh xạ ở `docs/01-prd-nghiep-vu.md` mục 4.
-- [ ] Xây dựng trang `/mistakes`: danh sách từ sai (sắp xếp, lọc theo loại), tick chọn nhiều từ để mở phiên luyện tập riêng và nút **Đánh dấu đã nắm chắc (`MASTERED`)** cho từng từ hoặc hàng loạt.
+- [x] Xây dựng component `<QuizPlayer/>` dùng chung theo UX Gemini Web: nút Gợi ý (`Hint`) không trừ điểm, chọn xong khóa ở trạng thái Reviewed (tô đỏ sai / tô xanh đúng + mở `rationale` ngay dưới phương án, cho phép bấm xem thêm `rationale` 2 phương án còn lại), nút **"Câu tiếp theo"**, thanh tiến độ `Câu X / N`, tổng kết & nút **"Làm lại các câu vừa sai"** (không cộng dồn `wrong_count`).
+- [x] Triển khai trang `/quiz` (chọn nguồn: tất cả / bài học / bộ thủ / chủ đề / **Bộ đề Gemini**, số câu, tùy chọn giữ thứ tự gốc hoặc xáo trộn với Bộ đề Gemini).
+- [x] Triển khai trang `/review` với 2 kiểu: **Trắc nghiệm** (dùng `<QuizPlayer/>`, nguồn: chữ đã học + từ ghép gắn với ít nhất 1 chữ đã học) và **Lật thẻ (Flashcard)** tự chấm Nhớ/Quên.
+- [x] Tích hợp ghi nhận tự động vào bảng `mistake_bank` ở lần sai đầu tiên trong phiên (hoặc bấm "Quên"), theo bảng ánh xạ ở `docs/01-prd-nghiep-vu.md` mục 4.
+- [x] Xây dựng trang `/mistakes`: danh sách từ sai (sắp xếp, lọc theo loại), tick chọn nhiều từ để mở phiên luyện tập riêng và nút **Đánh dấu đã nắm chắc (`MASTERED`)** cho từng từ hoặc hàng loạt.
 
 ---
 

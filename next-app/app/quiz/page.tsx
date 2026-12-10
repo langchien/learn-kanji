@@ -1,29 +1,14 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import {
-  ClipboardCheckIcon,
-  FileJsonIcon,
-  LayoutDashboardIcon,
-} from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty"
+  QuizClient,
+  type MistakePreselection,
+  type QuizSourceMode,
+} from "@/app/quiz/quiz-client"
+import { prisma } from "@/lib/prisma"
+import { loadQuizWorkspaceData } from "@/lib/quiz/queries"
+
+export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Trắc nghiệm",
@@ -31,81 +16,115 @@ export const metadata: Metadata = {
     "Luyện trắc nghiệm chữ Hán, từ ghép và Bộ đề Gemini kèm gợi ý và giải thích đáp án.",
 }
 
-export default function QuizPage() {
-  return (
-    <div className="flex flex-col gap-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Kiểm tra &amp; Luyện tập Trắc nghiệm</CardTitle>
-          <CardDescription>
-            Hỗ trợ cả câu hỏi tự sinh từ kho chữ Hán và các Bộ đề Gemini đã
-            import.
-          </CardDescription>
-          <CardAction>
-            <Badge variant="secondary">Giai đoạn 1.4</Badge>
-          </CardAction>
-        </CardHeader>
-        <CardContent>
-          <Empty className="border">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <ClipboardCheckIcon />
-              </EmptyMedia>
-              <EmptyTitle>Cấu hình phiên trắc nghiệm</EmptyTitle>
-              <EmptyDescription>
-                Trình làm bài hỗ trợ Gợi ý (Hint) ẩn mặc định, khóa và đối chiếu
-                tức thì từng phương án A/B/C/D cùng nút làm lại các câu vừa sai
-                ở cuối phiên.
-              </EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
-              <div className="flex flex-wrap justify-center gap-2">
-                <Button render={<Link href="/import" />} nativeButton={false}>
-                  <FileJsonIcon data-icon="inline-start" />
-                  Import kho chữ hoặc Bộ đề Gemini
-                </Button>
-                <Button
-                  variant="outline"
-                  render={<Link href="/" />}
-                  nativeButton={false}
-                >
-                  <LayoutDashboardIcon data-icon="inline-start" />
-                  Về Tổng quan
-                </Button>
-              </div>
-            </EmptyContent>
-          </Empty>
-        </CardContent>
-      </Card>
+function getSingleParam(
+  value: string | string[] | undefined
+): string | undefined {
+  if (Array.isArray(value)) return value[0]
+  return value
+}
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card size="sm">
-          <CardHeader>
-            <CardTitle>Chữ Hán → Hán Việt</CardTitle>
-            <CardDescription>
-              Nhìn mặt chữ Hán và chọn đúng cặp âm Hán Việt + nghĩa tiếng Việt.
-            </CardDescription>
-          </CardHeader>
-        </Card>
-        <Card size="sm">
-          <CardHeader>
-            <CardTitle>Nghĩa → Chữ (Bẫy chữ giống)</CardTitle>
-            <CardDescription>
-              Ưu tiên lấy chữ dễ nhầm và chữ cùng bộ thủ làm phương án nhiễu để
-              rèn nhận diện chính xác.
-            </CardDescription>
-          </CardHeader>
-        </Card>
-        <Card size="sm">
-          <CardHeader>
-            <CardTitle>Từ ghép &amp; Bộ đề Gemini</CardTitle>
-            <CardDescription>
-              Suy luận nghĩa tiếng Việt của từ ghép hoặc làm theo thứ tự gốc /
-              xáo trộn từ Bộ đề Gemini.
-            </CardDescription>
-          </CardHeader>
-        </Card>
-      </div>
-    </div>
+export default async function QuizPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const params = await searchParams
+  const workspace = await loadQuizWorkspaceData({
+    onlyLearned: false,
+    includeQuizSets: true,
+  })
+
+  const rawSource = getSingleParam(params.source)
+  const rawId = getSingleParam(params.id)
+  const rawIds = getSingleParam(params.ids)
+
+  let initialSource: QuizSourceMode = "all"
+  let initialTargetId: string | undefined
+  let initialMistakeSelection: MistakePreselection | null = null
+
+  if (rawSource === "lesson" && rawId) {
+    const matched = workspace.lessons.find(
+      (l) => l.id === rawId || l.code === rawId
+    )
+    if (matched) {
+      initialSource = "lesson"
+      initialTargetId = matched.id
+    }
+  } else if (rawSource === "radical" && rawId) {
+    const baseId = workspace.variantToBaseRadicalMap[rawId] ?? rawId
+    const matched = workspace.radicals.find((r) => r.id === baseId)
+    if (matched) {
+      initialSource = "radical"
+      initialTargetId = matched.id
+    }
+  } else if (rawSource === "topic" && rawId) {
+    const matched = workspace.topics.find(
+      (t) => t.id === rawId || t.name === rawId
+    )
+    if (matched) {
+      initialSource = "topic"
+      initialTargetId = matched.id
+    }
+  } else if (rawSource === "gemini") {
+    initialSource = "gemini"
+    if (rawId) {
+      const matched = workspace.quizSets.find((qs) => qs.id === rawId)
+      if (matched) initialTargetId = matched.id
+    }
+  } else if (rawSource === "mistakes" && rawIds) {
+    const parsedIds = rawIds
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean)
+
+    if (parsedIds.length > 0) {
+      const rows = await prisma.mistakeBank.findMany({
+        where: {
+          id: { in: parsedIds },
+          status: "ACTIVE",
+        },
+        select: {
+          id: true,
+          itemType: true,
+          kanjiId: true,
+          compoundId: true,
+          kanji: {
+            select: { character: true, hanViet: true },
+          },
+          compound: {
+            select: { word: true, hanViet: true },
+          },
+        },
+      })
+
+      if (rows.length > 0) {
+        initialSource = "mistakes"
+        initialMistakeSelection = {
+          mistakeIds: rows.map((r) => r.id),
+          kanjiIds: rows
+            .map((r) => r.kanjiId)
+            .filter((id): id is string => Boolean(id)),
+          compoundIds: rows
+            .map((r) => r.compoundId)
+            .filter((id): id is string => Boolean(id)),
+          labels: rows.map((r) =>
+            r.itemType === "KANJI" && r.kanji
+              ? `${r.kanji.character} (${r.kanji.hanViet})`
+              : r.compound
+                ? `${r.compound.word} (${r.compound.hanViet})`
+                : r.id
+          ),
+        }
+      }
+    }
+  }
+
+  return (
+    <QuizClient
+      workspace={workspace}
+      initialSource={initialSource}
+      initialTargetId={initialTargetId}
+      initialMistakeSelection={initialMistakeSelection}
+    />
   )
 }

@@ -1,29 +1,16 @@
+import { readFile } from "node:fs/promises"
+import path from "node:path"
 import type { Metadata } from "next"
-import Link from "next/link"
-import {
-  BookOpenIcon,
-  FileJsonIcon,
-  LayoutDashboardIcon,
-} from "lucide-react"
 
+import { ImportWorkspace } from "@/app/import/import-workspace"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
   Card,
   CardAction,
-  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty"
 
 export const metadata: Metadata = {
   title: "Import dữ liệu AI",
@@ -31,73 +18,68 @@ export const metadata: Metadata = {
     "Import bài học Kanji và Bộ đề Quiz Gemini bằng JSON kèm kiểm tra Zod hai mức.",
 }
 
-export default function ImportPage() {
+const FALLBACK_SAMPLE_JSON = `{
+  "lesson": {
+    "code": "N5-01",
+    "title": "Bài 1: Phương tiện & Giao tiếp cơ bản",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "電",
+      "han_viet": "ĐIỆN",
+      "meaning_vi": "Điện, tia chớp",
+      "mnemonic": "Mưa (雨) rơi xuống cánh đồng (田) kéo theo tia chớp lóe đuôi dài bên dưới → Điện.",
+      "radicals": [
+        { "symbol": "雨", "name_vi": "Vũ", "meaning_vi": "Mưa", "is_primary": true },
+        { "symbol": "田", "name_vi": "Điền", "meaning_vi": "Ruộng", "is_primary": false }
+      ],
+      "topics": ["Đời sống", "Di chuyển"],
+      "similar_kanjis": ["雷", "雪", "雲"],
+      "compounds": [
+        { "word": "電車", "han_viet": "Điện xa", "meaning_vi": "Tàu điện", "note": "Xe (車) chạy bằng điện (電)" },
+        { "word": "電話", "han_viet": "Điện thoại", "meaning_vi": "Điện thoại", "note": "Lời nói (話) truyền qua đường điện (電)" }
+      ]
+    }
+  ]
+}`
+
+async function loadSampleLessonJson(): Promise<string> {
+  const candidatePaths = [
+    path.resolve(process.cwd(), "..", "docs", "03-import-contract.json"),
+    path.resolve(process.cwd(), "docs", "03-import-contract.json"),
+  ]
+
+  for (const filePath of candidatePaths) {
+    try {
+      return await readFile(filePath, "utf8")
+    } catch {
+      // Try next candidate
+    }
+  }
+
+  return FALLBACK_SAMPLE_JSON
+}
+
+export default async function ImportPage() {
+  const sampleLessonJson = await loadSampleLessonJson()
+
   return (
     <div className="flex flex-col gap-6">
       <Card>
         <CardHeader>
           <CardTitle>Luồng Import Dữ liệu Kết hợp AI</CardTitle>
           <CardDescription>
-            Chuẩn bị sẵn Prompt mẫu để AI xuất JSON đúng hợp đồng dữ liệu cho
-            bài học Kanji và Bộ đề Quiz Gemini.
+            Tạo bài học Kanji hoặc xuất bộ đề trắc nghiệm từ Gemini bằng JSON,
+            kiểm tra Zod hai mức và lưu toàn bộ trong một Transaction.
           </CardDescription>
           <CardAction>
-            <Badge variant="secondary">Giai đoạn 1.2</Badge>
+            <Badge variant="secondary">JSON · Zod · Transaction</Badge>
           </CardAction>
         </CardHeader>
-        <CardContent>
-          <Empty className="border">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <FileJsonIcon />
-              </EmptyMedia>
-              <EmptyTitle>Sẵn sàng tích hợp hai tab Import JSON</EmptyTitle>
-              <EmptyDescription>
-                Ở Giai đoạn 1.2, trang này sẽ có hai tab: Import Bài học Kanji
-                và Import Bộ đề Quiz (Gemini), đi kèm bước kiểm tra Zod, xem
-                trước MỚI / CẬP NHẬT và lưu toàn bộ trong một Transaction.
-              </EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
-              <div className="flex flex-wrap justify-center gap-2">
-                <Button render={<Link href="/learn" />} nativeButton={false}>
-                  <BookOpenIcon data-icon="inline-start" />
-                  Xem màn hình Học chữ mới
-                </Button>
-                <Button
-                  variant="outline"
-                  render={<Link href="/" />}
-                  nativeButton={false}
-                >
-                  <LayoutDashboardIcon data-icon="inline-start" />
-                  Về Tổng quan
-                </Button>
-              </div>
-            </EmptyContent>
-          </Empty>
-        </CardContent>
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card size="sm">
-          <CardHeader>
-            <CardTitle>Tab 1 · Import Bài học Kanji</CardTitle>
-            <CardDescription>
-              Copy Prompt chuẩn cho AI, dán JSON, kiểm tra bộ thủ chính và từ
-              ghép rồi thực thi Upsert kèm Backfill liên kết tự động.
-            </CardDescription>
-          </CardHeader>
-        </Card>
-        <Card size="sm">
-          <CardHeader>
-            <CardTitle>Tab 2 · Import Bộ đề Quiz (Gemini)</CardTitle>
-            <CardDescription>
-              Copy Prompt xuất JSON từ phiên chat Gemini Web, kiểm tra 4 phương
-              án và đánh dấu trạng thái khớp kho chữ hiện có.
-            </CardDescription>
-          </CardHeader>
-        </Card>
-      </div>
+      <ImportWorkspace sampleLessonJson={sampleLessonJson} />
     </div>
   )
 }
