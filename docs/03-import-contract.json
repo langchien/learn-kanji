@@ -1,0 +1,130 @@
+{
+  "lesson": {
+    "code": "N5-01",
+    "title": "Bài 1: Phương tiện & Giao tiếp cơ bản",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "電",
+      "han_viet": "ĐIỆN",
+      "meaning_vi": "Điện, tia chớp",
+      "mnemonic": "Mưa (雨) rơi xuống cánh đồng (田) kéo theo tia chớp lóe đuôi dài bên dưới → Điện.",
+      "radicals": [
+        {
+          "symbol": "雨",
+          "name_vi": "Vũ",
+          "meaning_vi": "Mưa",
+          "is_primary": true
+        },
+        {
+          "symbol": "田",
+          "name_vi": "Điền",
+          "meaning_vi": "Ruộng",
+          "is_primary": false
+        }
+      ],
+      "topics": ["Đời sống", "Di chuyển"],
+      "similar_kanjis": ["雷", "雪", "雲"],
+      "compounds": [
+        {
+          "word": "電車",
+          "han_viet": "Điện xa",
+          "meaning_vi": "Tàu điện",
+          "note": "Xe (車) chạy bằng điện (電)"
+        },
+        {
+          "word": "電話",
+          "han_viet": "Điện thoại",
+          "meaning_vi": "Điện thoại",
+          "note": "Lời nói (話) truyền qua đường điện (電)"
+        }
+      ]
+    },
+    {
+      "character": "車",
+      "han_viet": "XA",
+      "meaning_vi": "Xe cộ",
+      "mnemonic": "Hình ảnh nhìn từ trên xuống của một chiếc xe ngựa cổ với trục bánh xe ở giữa (丨) và thân xe (日).",
+      "radicals": [
+        {
+          "symbol": "車",
+          "name_vi": "Xa",
+          "meaning_vi": "Xe",
+          "is_primary": true
+        }
+      ],
+      "topics": ["Di chuyển"],
+      "similar_kanjis": ["東", "軍", "連"],
+      "compounds": [
+        {
+          "word": "自動車",
+          "han_viet": "Tự động xa",
+          "meaning_vi": "Xe ô tô",
+          "note": "Xe (車) có khả năng tự (自) chuyển động (動)"
+        }
+      ]
+    },
+    {
+      "character": "話",
+      "han_viet": "THOẠI",
+      "meaning_vi": "Nói chuyện, câu chuyện",
+      "mnemonic": "Dùng lời nói (言 - Ngôn) và cái lưỡi (舌 - Thiệt) để trò chuyện → Thoại.",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Ngôn",
+          "meaning_vi": "Lời nói",
+          "is_primary": true
+        },
+        {
+          "symbol": "舌",
+          "name_vi": "Thiệt",
+          "meaning_vi": "Cái lưỡi",
+          "is_primary": false
+        }
+      ],
+      "topics": ["Giao tiếp", "Đời sống"],
+      "similar_kanjis": ["語", "読", "説"],
+      "compounds": [
+        {
+          "word": "会話",
+          "han_viet": "Hội thoại",
+          "meaning_vi": "Cuộc trò chuyện, giao tiếp",
+          "note": "Gặp gỡ (会) và nói chuyện (話) cùng nhau"
+        }
+      ]
+    },
+    {
+      "character": "海",
+      "han_viet": "HẢI",
+      "meaning_vi": "Biển",
+      "mnemonic": "Nơi nước (氵) lúc nào cũng (毎) dâng đầy, cuộn sóng không ngừng → Biển.",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "Nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "毎",
+          "name_vi": "Mỗi",
+          "meaning_vi": "Mỗi, mọi",
+          "is_primary": false
+        }
+      ],
+      "topics": ["Thiên nhiên"],
+      "similar_kanjis": ["梅", "毎", "悔"],
+      "compounds": [
+        {
+          "word": "海外",
+          "han_viet": "Hải ngoại",
+          "meaning_vi": "Nước ngoài",
+          "note": "Bên ngoài (外) biển cả (海) → ra nước ngoài"
+        }
+      ]
+    }
+  ]
+}
