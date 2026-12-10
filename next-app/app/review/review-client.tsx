@@ -59,6 +59,11 @@ import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import {
+  ALL_DB_QUESTION_TYPES,
+  DB_QUESTION_TYPE_OPTIONS,
+} from "@/lib/quiz/constants"
+import {
+  buildQuizEligibilityInput,
   generateDbQuizQuestions,
   getQuizEligibility,
 } from "@/lib/quiz/generator"
@@ -71,29 +76,6 @@ import type {
 type ReviewScope = "all" | "lessons" | "radical" | "topic"
 type ReviewMode = "quiz" | "flashcard"
 type FlashcardFilter = "all" | "kanji" | "compound"
-
-const QUESTION_TYPE_OPTIONS: Array<{
-  id: DbQuizQuestionType
-  title: string
-  description: string
-}> = [
-  {
-    id: "KANJI_TO_HANVIET",
-    title: "Chữ Hán → Âm Hán Việt & Nghĩa",
-    description: "Ôn lại mặt chữ đã học và chọn âm Hán Việt + nghĩa đúng.",
-  },
-  {
-    id: "MEANING_TO_KANJI",
-    title: "Âm Hán Việt & Nghĩa → Chữ Hán",
-    description:
-      "Nhận diện lại đúng chữ Hán đã học giữa các chữ dễ nhìn nhầm.",
-  },
-  {
-    id: "COMPOUND_TO_MEANING",
-    title: "Từ ghép → Nghĩa tiếng Việt",
-    description: "Ôn các từ ghép có chứa ít nhất một chữ Hán đã học.",
-  },
-]
 
 const QUESTION_COUNTS = ["10", "20", "30"] as const
 
@@ -127,7 +109,7 @@ export function ReviewClient({
   const [questionCount, setQuestionCount] = React.useState<string>("10")
   const [selectedTypes, setSelectedTypes] = React.useState<
     DbQuizQuestionType[]
-  >(["KANJI_TO_HANVIET", "MEANING_TO_KANJI", "COMPOUND_TO_MEANING"])
+  >(() => [...ALL_DB_QUESTION_TYPES])
   const [flashcardFilter, setFlashcardFilter] =
     React.useState<FlashcardFilter>("all")
 
@@ -165,11 +147,22 @@ export function ReviewClient({
 
   const eligibility = React.useMemo(
     () =>
-      getQuizEligibility({
-        scopeKanjiCount: scopedData.kanjis.length,
-        scopeCompoundCount: scopedData.compounds.length,
-      }),
-    [scopedData.kanjis.length, scopedData.compounds.length]
+      getQuizEligibility(
+        buildQuizEligibilityInput({
+          scopeKanjis: scopedData.kanjis,
+          scopeCompounds: scopedData.compounds,
+          allKanjis: workspace.kanjis,
+          allCompounds: workspace.compounds,
+          allRadicals: workspace.allRadicals,
+        })
+      ),
+    [
+      scopedData.kanjis,
+      scopedData.compounds,
+      workspace.kanjis,
+      workspace.compounds,
+      workspace.allRadicals,
+    ]
   )
 
   const activeAvailableTypes = React.useMemo(
@@ -238,6 +231,7 @@ export function ReviewClient({
       targetCompounds: scopedData.compounds,
       distractorKanjis: workspace.kanjis,
       distractorCompounds: workspace.compounds,
+      allRadicals: workspace.allRadicals,
       enabledTypes,
       count: requestedCount,
     })
@@ -258,6 +252,7 @@ export function ReviewClient({
     scopedData.compounds,
     workspace.kanjis,
     workspace.compounds,
+    workspace.allRadicals,
     getScopeTitle,
   ])
 
@@ -551,7 +546,10 @@ export function ReviewClient({
             </Field>
 
             {(!eligibility.canGenerateKanjiTypes ||
-              !eligibility.canGenerateCompoundType) && (
+              !eligibility.canGenerateCompoundType ||
+              !eligibility.canGenerateFillBlankType ||
+              !eligibility.canGenerateIdentifyRadicalType ||
+              !eligibility.canGenerateMatchingType) && (
               <Alert>
                 <AlertCircleIcon />
                 <AlertTitle>
@@ -566,8 +564,26 @@ export function ReviewClient({
                   )}
                   {!eligibility.canGenerateCompoundType && (
                     <p>
-                      Dạng trắc nghiệm từ ghép cần tối thiểu 4 từ ghép liên kết
+                      Dạng Từ ghép → Nghĩa cần tối thiểu 4 từ ghép liên kết
                       trong phạm vi (hiện có {scopedData.compounds.length} từ).
+                    </p>
+                  )}
+                  {!eligibility.canGenerateFillBlankType && (
+                    <p>
+                      Dạng Điền chữ khuyết cần tối thiểu 4 từ ghép liên kết có
+                      chữ Hán trong kho và ít nhất 4 chữ Hán đã học.
+                    </p>
+                  )}
+                  {!eligibility.canGenerateIdentifyRadicalType && (
+                    <p>
+                      Dạng Soi bộ thủ cần tối thiểu 4 chữ đã học và ít nhất 4 bộ
+                      thủ gốc khác nhau trong kho.
+                    </p>
+                  )}
+                  {!eligibility.canGenerateMatchingType && (
+                    <p>
+                      Dạng Nối cặp nhanh 4×4 cần tối thiểu 4 chữ đã học hoặc 4 từ
+                      ghép liên kết trong phạm vi.
                     </p>
                   )}
                   <p>
@@ -582,7 +598,7 @@ export function ReviewClient({
               <FieldSet>
                 <FieldLegend variant="label">Dạng câu hỏi ôn tập</FieldLegend>
                 <FieldGroup className="gap-3">
-                  {QUESTION_TYPE_OPTIONS.filter((opt) =>
+                  {DB_QUESTION_TYPE_OPTIONS.filter((opt) =>
                     eligibility.availableTypes.includes(opt.id)
                   ).map((opt) => (
                     <FieldLabel key={opt.id}>

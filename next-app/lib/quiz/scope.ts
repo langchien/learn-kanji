@@ -2,6 +2,7 @@ import type {
   GeminiQuizSetInput,
   QuizCompoundInput,
   QuizKanjiInput,
+  QuizRadicalCatalogItem,
 } from "./types"
 
 export interface ScopedKanjiItem extends QuizKanjiInput {
@@ -47,6 +48,7 @@ export interface QuizWorkspaceData {
   compounds: ScopedCompoundItem[]
   lessons: QuizLessonOption[]
   radicals: QuizRadicalOption[]
+  allRadicals: QuizRadicalCatalogItem[]
   topics: QuizTopicOption[]
   quizSets: QuizSetOption[]
   variantToBaseRadicalMap: Record<string, string>

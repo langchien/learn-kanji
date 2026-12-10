@@ -55,9 +55,14 @@ import { Separator } from "@/components/ui/separator"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import {
   adaptGeminiQuizSet,
+  buildQuizEligibilityInput,
   generateDbQuizQuestions,
   getQuizEligibility,
 } from "@/lib/quiz/generator"
+import {
+  ALL_DB_QUESTION_TYPES,
+  DB_QUESTION_TYPE_OPTIONS,
+} from "@/lib/quiz/constants"
 import { filterQuizScope, type QuizWorkspaceData } from "@/lib/quiz/scope"
 import type {
   DbQuizQuestionType,
@@ -86,32 +91,12 @@ interface QuizClientProps {
   initialMistakeSelection?: MistakePreselection | null
 }
 
-const QUESTION_TYPE_OPTIONS: Array<{
-  id: DbQuizQuestionType
-  title: string
-  description: string
-}> = [
-  {
-    id: "KANJI_TO_HANVIET",
-    title: "Chữ Hán → Âm Hán Việt & Nghĩa",
-    description:
-      "Nhìn mặt chữ Hán và chọn đúng cặp âm Hán Việt cùng nghĩa tiếng Việt.",
-  },
-  {
-    id: "MEANING_TO_KANJI",
-    title: "Âm Hán Việt & Nghĩa → Chữ Hán (Bẫy chữ giống)",
-    description:
-      "Ưu tiên chữ dễ nhìn nhầm (similar_kanjis), cùng bộ thủ và cùng bài học làm phương án nhiễu.",
-  },
-  {
-    id: "COMPOUND_TO_MEANING",
-    title: "Từ ghép → Nghĩa tiếng Việt",
-    description:
-      "Nhận diện nghĩa tiếng Việt của từ ghép kèm gợi ý âm Hán Việt.",
-  },
-]
-
-const QUESTION_COUNTS = ["10", "20", "30"] as const
+const QUESTION_COUNT_OPTIONS = [
+  { value: "10", label: "10 câu" },
+  { value: "20", label: "20 câu" },
+  { value: "30", label: "30 câu" },
+  { value: "endless", label: "Luyện vô hạn" },
+] as const
 
 export function QuizClient({
   workspace,
@@ -147,12 +132,14 @@ export function QuizClient({
   const [questionCount, setQuestionCount] = React.useState<string>("10")
   const [selectedTypes, setSelectedTypes] = React.useState<
     DbQuizQuestionType[]
-  >(["KANJI_TO_HANVIET", "MEANING_TO_KANJI", "COMPOUND_TO_MEANING"])
+  >(() => [...ALL_DB_QUESTION_TYPES])
 
   const [activeSession, setActiveSession] = React.useState<{
     questions: NormalizedQuizQuestion[]
     title: string
     subtitle: string
+    endlessMode: boolean
+    onGenerateMore?: (nextBatchIndex: number) => NormalizedQuizQuestion[]
     sessionKey: number
   } | null>(null)
 
@@ -189,28 +176,27 @@ export function QuizClient({
     selectedTopicId,
   ])
 
-  const eligibility = React.useMemo(() => {
-    if (sourceMode === "mistakes") {
-      return getQuizEligibility({
-        scopeKanjiCount: scopedData.kanjis.length,
-        scopeCompoundCount: scopedData.compounds.length,
-        totalKanjiCount: workspace.kanjis.length,
-        totalCompoundCount: workspace.compounds.length,
-        isMistakeDrill: true,
-      })
-    }
-
-    return getQuizEligibility({
-      scopeKanjiCount: scopedData.kanjis.length,
-      scopeCompoundCount: scopedData.compounds.length,
-    })
-  }, [
-    sourceMode,
-    scopedData.kanjis.length,
-    scopedData.compounds.length,
-    workspace.kanjis.length,
-    workspace.compounds.length,
-  ])
+  const eligibility = React.useMemo(
+    () =>
+      getQuizEligibility(
+        buildQuizEligibilityInput({
+          scopeKanjis: scopedData.kanjis,
+          scopeCompounds: scopedData.compounds,
+          allKanjis: workspace.kanjis,
+          allCompounds: workspace.compounds,
+          allRadicals: workspace.allRadicals,
+          isMistakeDrill: sourceMode === "mistakes",
+        })
+      ),
+    [
+      sourceMode,
+      scopedData.kanjis,
+      scopedData.compounds,
+      workspace.kanjis,
+      workspace.compounds,
+      workspace.allRadicals,
+    ]
+  )
 
   const activeAvailableTypes = React.useMemo(
     () =>
@@ -254,6 +240,7 @@ export function QuizClient({
           geminiOrderMode === "shuffle"
             ? `Bộ đề Gemini (${questions.length} câu · Xáo trộn ngẫu nhiên)`
             : `Bộ đề Gemini (${questions.length} câu · Giữ nguyên thứ tự gốc)`,
+        endlessMode: false,
       }
     }
 
@@ -264,15 +251,24 @@ export function QuizClient({
 
     if (enabledTypes.length === 0) return null
 
-    const requestedCount = Number.parseInt(questionCount, 10) || 10
-    const questions = generateDbQuizQuestions({
-      targetKanjis: scopedData.kanjis,
-      targetCompounds: scopedData.compounds,
-      distractorKanjis: workspace.kanjis,
-      distractorCompounds: workspace.compounds,
-      enabledTypes,
-      count: requestedCount,
-    })
+    const isEndless = questionCount === "endless"
+    const requestedCount = isEndless
+      ? 10
+      : Number.parseInt(questionCount, 10) || 10
+
+    const makeBatch = (batchIndex: number) =>
+      generateDbQuizQuestions({
+        targetKanjis: scopedData.kanjis,
+        targetCompounds: scopedData.compounds,
+        distractorKanjis: workspace.kanjis,
+        distractorCompounds: workspace.compounds,
+        allRadicals: workspace.allRadicals,
+        enabledTypes,
+        count: requestedCount,
+        idPrefix: `b${batchIndex}-`,
+      })
+
+    const questions = makeBatch(0)
 
     let scopeLabel = "Toàn bộ kho chữ"
     if (sourceMode === "lesson" && selectedLesson) {
@@ -288,7 +284,11 @@ export function QuizClient({
     return {
       questions,
       title: `Trắc nghiệm · ${scopeLabel}`,
-      subtitle: `${questions.length} câu hỏi · Tự động ghi nhận lần sai đầu tiên vào Sổ từ sai`,
+      subtitle: isEndless
+        ? "Chế độ Luyện vô hạn · Tự động ghi nhận lần sai đầu tiên vào Sổ từ sai"
+        : `${questions.length} câu hỏi · Tự động ghi nhận lần sai đầu tiên vào Sổ từ sai`,
+      endlessMode: isEndless,
+      onGenerateMore: isEndless ? makeBatch : undefined,
     }
   }, [
     sourceMode,
@@ -301,6 +301,7 @@ export function QuizClient({
     scopedData.compounds,
     workspace.kanjis,
     workspace.compounds,
+    workspace.allRadicals,
     selectedLesson,
     selectedRadical,
     selectedTopic,
@@ -322,6 +323,8 @@ export function QuizClient({
         questions={activeSession.questions}
         title={activeSession.title}
         subtitle={activeSession.subtitle}
+        endlessMode={activeSession.endlessMode}
+        onGenerateMore={activeSession.onGenerateMore}
         onRestartNewQuiz={handleStartQuiz}
         restartNewQuizLabel="Tạo đề mới cùng cấu hình"
         onExit={() => setActiveSession(null)}
@@ -670,17 +673,21 @@ export function QuizClient({
                     if (next) setQuestionCount(next)
                   }}
                   variant="outline"
+                  className="flex-wrap"
                 >
-                  {QUESTION_COUNTS.map((cnt) => (
-                    <ToggleGroupItem key={cnt} value={cnt}>
-                      {cnt} câu
+                  {QUESTION_COUNT_OPTIONS.map((opt) => (
+                    <ToggleGroupItem key={opt.value} value={opt.value}>
+                      {opt.label}
                     </ToggleGroupItem>
                   ))}
                 </ToggleGroup>
               </Field>
 
               {(!eligibility.canGenerateKanjiTypes ||
-                !eligibility.canGenerateCompoundType) && (
+                !eligibility.canGenerateCompoundType ||
+                !eligibility.canGenerateFillBlankType ||
+                !eligibility.canGenerateIdentifyRadicalType ||
+                !eligibility.canGenerateMatchingType) && (
                 <Alert>
                   <AlertCircleIcon />
                   <AlertTitle>Một số dạng đề đang tạm ẩn</AlertTitle>
@@ -698,13 +705,32 @@ export function QuizClient({
                     )}
                     {!eligibility.canGenerateCompoundType && (
                       <p>
-                        Dạng câu hỏi Từ ghép → Nghĩa yêu cầu tối thiểu 4 từ ghép
-                        hợp lệ (hiện có {scopedData.compounds.length} từ trong
-                        phạm vi
+                        Dạng Từ ghép → Nghĩa yêu cầu tối thiểu 4 từ ghép hợp lệ
+                        (hiện có {scopedData.compounds.length} từ trong phạm vi
                         {sourceMode === "mistakes"
                           ? ` / ${workspace.compounds.length} từ toàn kho`
                           : ""}
-                        ). Hãy mở rộng phạm vi hoặc import thêm dữ liệu.
+                        ).
+                      </p>
+                    )}
+                    {!eligibility.canGenerateFillBlankType && (
+                      <p>
+                        Dạng Điền chữ khuyết cần tối thiểu{" "}
+                        {sourceMode === "mistakes" ? "1" : "4"} từ ghép có chữ
+                        Hán đã liên kết trong kho và ít nhất 4 chữ Hán toàn kho.
+                      </p>
+                    )}
+                    {!eligibility.canGenerateIdentifyRadicalType && (
+                      <p>
+                        Dạng Soi bộ thủ cần tối thiểu{" "}
+                        {sourceMode === "mistakes" ? "1" : "4"} chữ Hán có bộ
+                        thủ chính và ít nhất 4 bộ thủ gốc khác nhau trong kho.
+                      </p>
+                    )}
+                    {!eligibility.canGenerateMatchingType && (
+                      <p>
+                        Dạng Nối cặp nhanh 4×4 cần tối thiểu 4 chữ Hán hoặc 4 từ
+                        ghép trong phạm vi đã chọn.
                       </p>
                     )}
                   </AlertDescription>
@@ -717,7 +743,7 @@ export function QuizClient({
                     Chọn dạng câu hỏi muốn luyện
                   </FieldLegend>
                   <FieldGroup className="gap-3">
-                    {QUESTION_TYPE_OPTIONS.filter((opt) =>
+                    {DB_QUESTION_TYPE_OPTIONS.filter((opt) =>
                       eligibility.availableTypes.includes(opt.id)
                     ).map((opt) => {
                       const isChecked = selectedTypes.includes(opt.id)

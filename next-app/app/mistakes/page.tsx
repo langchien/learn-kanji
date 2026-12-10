@@ -81,6 +81,7 @@ export default async function MistakesPage() {
       initialItems={mappedItems}
       allKanjis={workspace.kanjis}
       allCompounds={workspace.compounds}
+      allRadicals={workspace.allRadicals}
     />
   )
 }

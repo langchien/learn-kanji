@@ -54,11 +54,15 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { markMistakesMastered } from "@/lib/mistakes/actions"
 import {
+  buildQuizEligibilityInput,
   generateDbQuizQuestions,
   getQuizEligibility,
 } from "@/lib/quiz/generator"
 import type { ScopedCompoundItem, ScopedKanjiItem } from "@/lib/quiz/scope"
-import type { NormalizedQuizQuestion } from "@/lib/quiz/types"
+import type {
+  NormalizedQuizQuestion,
+  QuizRadicalCatalogItem,
+} from "@/lib/quiz/types"
 
 export interface MistakeBankRowItem {
   id: string
@@ -80,12 +84,14 @@ interface MistakesClientProps {
   initialItems: MistakeBankRowItem[]
   allKanjis: ScopedKanjiItem[]
   allCompounds: ScopedCompoundItem[]
+  allRadicals?: QuizRadicalCatalogItem[]
 }
 
 export function MistakesClient({
   initialItems,
   allKanjis,
   allCompounds,
+  allRadicals,
 }: MistakesClientProps) {
   const router = useRouter()
   const [removedIds, setRemovedIds] = React.useState<Set<string>>(
@@ -221,13 +227,16 @@ export function MistakesClient({
       selectedCompoundIdSet.has(c.id)
     )
 
-    const eligibility = getQuizEligibility({
-      scopeKanjiCount: targetKanjis.length,
-      scopeCompoundCount: targetCompounds.length,
-      totalKanjiCount: allKanjis.length,
-      totalCompoundCount: allCompounds.length,
-      isMistakeDrill: true,
-    })
+    const eligibility = getQuizEligibility(
+      buildQuizEligibilityInput({
+        scopeKanjis: targetKanjis,
+        scopeCompounds: targetCompounds,
+        allKanjis,
+        allCompounds,
+        allRadicals,
+        isMistakeDrill: true,
+      })
+    )
 
     if (eligibility.availableTypes.length === 0) {
       return {
@@ -238,7 +247,7 @@ export function MistakesClient({
     }
 
     const desiredCount = Math.max(
-      targetKanjis.length * 2 + targetCompounds.length,
+      targetKanjis.length * 3 + targetCompounds.length * 2,
       10
     )
 
@@ -247,6 +256,7 @@ export function MistakesClient({
       targetCompounds,
       distractorKanjis: allKanjis,
       distractorCompounds: allCompounds,
+      allRadicals,
       enabledTypes: eligibility.availableTypes,
       count: desiredCount,
     })
@@ -256,7 +266,7 @@ export function MistakesClient({
       eligibility,
       selectedCount: selectedRows.length,
     }
-  }, [activeSelectedIds, items, allKanjis, allCompounds])
+  }, [activeSelectedIds, items, allKanjis, allCompounds, allRadicals])
 
   const handleStartDrill = () => {
     const built = buildDrillQuestions()

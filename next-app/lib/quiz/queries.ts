@@ -9,6 +9,73 @@ import type {
   ScopedCompoundItem,
   ScopedKanjiItem,
 } from "./scope"
+import type { QuizKanjiInput, QuizRadicalCatalogItem } from "./types"
+
+const kanjiQuizSelect = {
+  id: true,
+  character: true,
+  hanViet: true,
+  meaningVi: true,
+  mnemonic: true,
+  similarKanjis: true,
+  lessons: {
+    select: { lessonId: true },
+  },
+  radicals: {
+    select: {
+      isPrimary: true,
+      radical: {
+        select: {
+          id: true,
+          symbol: true,
+          nameVi: true,
+          meaningVi: true,
+          variantOfId: true,
+        },
+      },
+    },
+  },
+} as const
+
+interface RawKanjiSelection {
+  id: string
+  character: string
+  hanViet: string
+  meaningVi: string
+  mnemonic: string
+  similarKanjis: string[]
+  lessons: Array<{ lessonId: string }>
+  radicals: Array<{
+    isPrimary: boolean
+    radical: {
+      id: string
+      symbol: string
+      nameVi: string
+      meaningVi: string
+      variantOfId: string | null
+    }
+  }>
+}
+
+function mapKanjiToInput(k: RawKanjiSelection): QuizKanjiInput {
+  return {
+    id: k.id,
+    character: k.character,
+    hanViet: k.hanViet,
+    meaningVi: k.meaningVi,
+    mnemonic: k.mnemonic,
+    similarKanjis: k.similarKanjis,
+    lessonIds: k.lessons.map((l) => l.lessonId),
+    radicals: k.radicals.map((kr) => ({
+      radicalId: kr.radical.id,
+      symbol: kr.radical.symbol,
+      nameVi: kr.radical.nameVi,
+      meaningVi: kr.radical.meaningVi,
+      isPrimary: kr.isPrimary,
+      baseRadicalId: kr.radical.variantOfId ?? kr.radical.id,
+    })),
+  }
+}
 
 export async function loadQuizWorkspaceData(options?: {
   onlyLearned?: boolean
@@ -49,32 +116,10 @@ export async function loadQuizWorkspaceData(options?: {
         where: onlyLearned ? { isLearned: true } : undefined,
         orderBy: { createdAt: "asc" },
         select: {
-          id: true,
-          character: true,
-          hanViet: true,
-          meaningVi: true,
-          mnemonic: true,
-          similarKanjis: true,
+          ...kanjiQuizSelect,
           isLearned: true,
-          lessons: {
-            select: { lessonId: true },
-          },
           topics: {
             select: { topicId: true },
-          },
-          radicals: {
-            select: {
-              isPrimary: true,
-              radical: {
-                select: {
-                  id: true,
-                  symbol: true,
-                  nameVi: true,
-                  meaningVi: true,
-                  variantOfId: true,
-                },
-              },
-            },
           },
         },
       }),
@@ -98,7 +143,14 @@ export async function loadQuizWorkspaceData(options?: {
           meaningVi: true,
           note: true,
           kanjis: {
-            select: { kanjiId: true },
+            orderBy: { position: "asc" },
+            select: {
+              position: true,
+              kanjiId: true,
+              kanji: {
+                select: kanjiQuizSelect,
+              },
+            },
           },
         },
       }),
@@ -137,29 +189,22 @@ export async function loadQuizWorkspaceData(options?: {
     variantToBaseRadicalMap[rad.id] = rad.variantOfId ?? rad.id
   }
 
-  const mappedKanjis: ScopedKanjiItem[] = kanjis.map((k) => {
-    const mappedRadicals = k.radicals.map((kr) => ({
-      radicalId: kr.radical.id,
-      symbol: kr.radical.symbol,
-      nameVi: kr.radical.nameVi,
-      meaningVi: kr.radical.meaningVi,
-      isPrimary: kr.isPrimary,
-      baseRadicalId: kr.radical.variantOfId ?? kr.radical.id,
-    }))
+  const allRadicals: QuizRadicalCatalogItem[] = radicals.map((r) => ({
+    id: r.id,
+    symbol: r.symbol,
+    nameVi: r.nameVi,
+    meaningVi: r.meaningVi,
+    baseRadicalId: r.variantOfId ?? r.id,
+  }))
 
+  const mappedKanjis: ScopedKanjiItem[] = kanjis.map((k) => {
+    const baseInput = mapKanjiToInput(k)
     return {
-      id: k.id,
-      character: k.character,
-      hanViet: k.hanViet,
-      meaningVi: k.meaningVi,
-      mnemonic: k.mnemonic,
-      similarKanjis: k.similarKanjis,
+      ...baseInput,
       isLearned: k.isLearned,
-      lessonIds: k.lessons.map((l) => l.lessonId),
       topicIds: k.topics.map((t) => t.topicId),
-      radicals: mappedRadicals,
       baseRadicalIds: Array.from(
-        new Set(mappedRadicals.map((r) => r.baseRadicalId))
+        new Set(baseInput.radicals.map((r) => r.baseRadicalId))
       ),
     }
   })
@@ -171,6 +216,10 @@ export async function loadQuizWorkspaceData(options?: {
     meaningVi: c.meaningVi,
     note: c.note,
     kanjiIds: Array.from(new Set(c.kanjis.map((ck) => ck.kanjiId))),
+    kanjiLinks: c.kanjis.map((ck) => ({
+      position: ck.position,
+      kanji: mapKanjiToInput(ck.kanji),
+    })),
   }))
 
   const lessonCounts = new Map<string, number>()
@@ -228,6 +277,7 @@ export async function loadQuizWorkspaceData(options?: {
     compounds: mappedCompounds,
     lessons: lessonOptions,
     radicals: radicalOptions,
+    allRadicals,
     topics: topicOptions,
     quizSets: quizSetOptions,
     variantToBaseRadicalMap,

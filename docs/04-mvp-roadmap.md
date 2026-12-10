@@ -61,15 +61,15 @@ Xây dựng web app chạy ổn định trên máy tính cá nhân, hoàn thiệ
 
 ### Giai đoạn 2.1: Mở rộng 3 dạng đề nâng cao & Endless Drill
 
-- [ ] Bổ sung dạng đề **4. Điền chữ khuyết vào từ ghép** (dựa trên bảng `compound_kanjis`).
-- [ ] Bổ sung dạng đề **5. Soi bộ thủ** (dựa trên `kanji_radicals` có `is_primary = true`).
-- [ ] Bổ sung dạng đề **6. Nối cặp nhanh (Matching)** 4×4 trên một màn hình.
-- [ ] Thêm chế độ **Luyện vô hạn (Endless Drill)** vào `/quiz` cho phép làm liên tục không giới hạn số câu đến khi tự bấm dừng.
+- [x] Bổ sung dạng đề **4. Điền chữ khuyết vào từ ghép** (dựa trên bảng `compound_kanjis`).
+- [x] Bổ sung dạng đề **5. Soi bộ thủ** (dựa trên `kanji_radicals` có `is_primary = true`).
+- [x] Bổ sung dạng đề **6. Nối cặp nhanh (Matching)** 4×4 trên một màn hình.
+- [x] Thêm chế độ **Luyện vô hạn (Endless Drill)** vào `/quiz` cho phép làm liên tục không giới hạn số câu đến khi tự bấm dừng.
 
 ### Giai đoạn 2.2: Sửa nhanh Nội dung & Thống kê Tiến độ
 
-- [ ] Thêm tính năng **Sửa nhanh trực tiếp (Inline Edit)** trên thẻ chữ Hán và từ ghép ở `/learn` để chỉnh sửa câu chiết tự (`mnemonic`), Âm Hán Việt, nghĩa Việt hoặc bổ sung `similar_kanjis` mà không cần import lại JSON. *(Ưu tiên cao nhất trong Đợt 2 vì giảm rủi ro nội dung AI sai.)*
-- [ ] Thêm trang tổng quan `/` (Dashboard) hiển thị: Tổng số chữ đã học trên tổng kho chữ, số từ đang nằm trong Sổ từ sai, và nút vào nhanh 3 chế độ học.
+- [x] Thêm tính năng **Sửa nhanh trực tiếp (Inline Edit)** trên thẻ chữ Hán và từ ghép ở `/learn` để chỉnh sửa câu chiết tự (`mnemonic`), Âm Hán Việt, nghĩa Việt hoặc bổ sung `similar_kanjis` mà không cần import lại JSON. *(Ưu tiên cao nhất trong Đợt 2 vì giảm rủi ro nội dung AI sai.)*
+- [x] Thêm trang tổng quan `/` (Dashboard) hiển thị: Tổng số chữ đã học trên tổng kho chữ, số từ đang nằm trong Sổ từ sai, và nút vào nhanh 3 chế độ học.
 
 ---
 

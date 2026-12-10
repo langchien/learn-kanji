@@ -10,6 +10,7 @@ import {
   CircleIcon,
   ClipboardCheckIcon,
   LayersIcon,
+  PencilIcon,
   ShapesIcon,
   TagIcon,
 } from 'lucide-react'
@@ -31,10 +32,16 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { Spinner } from '@/components/ui/spinner'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import type { LearnPageData, LearnTabKey } from '@/lib/learn/types'
+import type {
+  LearnCompoundItem,
+  LearnKanjiDetail,
+  LearnPageData,
+  LearnTabKey,
+} from '@/lib/learn/types'
 import { cn } from '@/lib/utils'
 
-import { toggleKanjiLearned } from './actions'
+import { type UpdatedKanjiInlineData, toggleKanjiLearned } from './actions'
+import { CompoundInlineEditDialog, KanjiInlineEditDialog } from './inline-edit-dialogs'
 
 export interface LearnWorkspaceProps {
   data: LearnPageData
@@ -108,6 +115,59 @@ export function LearnWorkspace({
   const [selectedKanjiId, setSelectedKanjiId] = React.useState<string>(initial.kanjiId)
 
   const [learnedOverrides, setLearnedOverrides] = React.useState<Record<string, boolean>>({})
+  const [kanjiOverrides, setKanjiOverrides] = React.useState<
+    Record<string, UpdatedKanjiInlineData>
+  >({})
+  const [compoundOverrides, setCompoundOverrides] = React.useState<
+    Record<string, LearnCompoundItem>
+  >({})
+  const [isKanjiEditOpen, setIsKanjiEditOpen] = React.useState(false)
+  const [kanjiEditSession, setKanjiEditSession] = React.useState(0)
+  const [compoundEditState, setCompoundEditState] = React.useState<{
+    compound: LearnCompoundItem | null
+    open: boolean
+    session: number
+  }>({
+    compound: null,
+    open: false,
+    session: 0,
+  })
+
+  const getEffectiveKanji = React.useCallback(
+    (kanjiId: string): LearnKanjiDetail | undefined => {
+      const base = data.kanjisById[kanjiId]
+      if (!base) return undefined
+
+      const kanjiOverride = kanjiOverrides[kanjiId]
+      const rawSimilar = kanjiOverride ? kanjiOverride.similarKanjis : base.similarKanjis
+      const similarKanjis = rawSimilar.map((sim) => {
+        if (!sim.id) return sim
+        const targetOverride = kanjiOverrides[sim.id]
+        if (!targetOverride) return sim
+        return {
+          ...sim,
+          hanViet: targetOverride.hanViet,
+          meaningVi: targetOverride.meaningVi,
+        }
+      })
+
+      const compounds = base.compounds.map((cmp) => compoundOverrides[cmp.id] ?? cmp)
+
+      return {
+        ...base,
+        ...(kanjiOverride
+          ? {
+              hanViet: kanjiOverride.hanViet,
+              meaningVi: kanjiOverride.meaningVi,
+              mnemonic: kanjiOverride.mnemonic,
+            }
+          : {}),
+        similarKanjis,
+        compounds,
+      }
+    },
+    [data.kanjisById, kanjiOverrides, compoundOverrides]
+  )
 
   const isKanjiLearned = React.useCallback(
     (kanjiId: string) => learnedOverrides[kanjiId] ?? data.kanjisById[kanjiId]?.isLearned ?? false,
@@ -151,7 +211,7 @@ export function LearnWorkspace({
     ? selectedKanjiId
     : (activeKanjiIds[0] ?? '')
 
-  const selectedKanji = resolvedKanjiId ? data.kanjisById[resolvedKanjiId] : undefined
+  const selectedKanji = resolvedKanjiId ? getEffectiveKanji(resolvedKanjiId) : undefined
 
   const isSelectedKanjiLearned = selectedKanji ? isKanjiLearned(selectedKanji.id) : false
 
@@ -431,7 +491,7 @@ export function LearnWorkspace({
 
             <div className="grid grid-cols-4 gap-2">
               {activeKanjiIds.map((kanjiId) => {
-                const k = data.kanjisById[kanjiId]
+                const k = getEffectiveKanji(kanjiId)
                 if (!k) return null
                 const isActive = resolvedKanjiId === k.id
                 const isLearned = isKanjiLearned(k.id)
@@ -476,18 +536,33 @@ export function LearnWorkspace({
               <KanjiStrokePlayer character={selectedKanji.character} />
 
               <div className="flex flex-col gap-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant={isSelectedKanjiLearned ? 'default' : 'outline'}>
-                    {isSelectedKanjiLearned ? 'Đã học' : 'Chưa học'}
-                  </Badge>
-                  {selectedKanji.jlptLevel && (
-                    <Badge variant="secondary">{selectedKanji.jlptLevel}</Badge>
-                  )}
-                  {selectedKanji.lessons.map((lesson) => (
-                    <Badge key={lesson.id} variant="outline">
-                      {lesson.code}
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant={isSelectedKanjiLearned ? 'default' : 'outline'}>
+                      {isSelectedKanjiLearned ? 'Đã học' : 'Chưa học'}
                     </Badge>
-                  ))}
+                    {selectedKanji.jlptLevel && (
+                      <Badge variant="secondary">{selectedKanji.jlptLevel}</Badge>
+                    )}
+                    {selectedKanji.lessons.map((lesson) => (
+                      <Badge key={lesson.id} variant="outline">
+                        {lesson.code}
+                      </Badge>
+                    ))}
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setKanjiEditSession((prev) => prev + 1)
+                      setIsKanjiEditOpen(true)
+                    }}
+                  >
+                    <PencilIcon data-icon="inline-start" />
+                    Sửa nhanh
+                  </Button>
                 </div>
 
                 <div className="flex items-center gap-4">
@@ -695,9 +770,28 @@ export function LearnWorkspace({
                       key={compound.id}
                       className="flex flex-col gap-1.5 rounded-2xl border bg-muted/30 p-3.5"
                     >
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-xl font-semibold tracking-wide">{compound.word}</span>
-                        <Badge variant="secondary">{compound.hanViet}</Badge>
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <span className="text-xl font-semibold tracking-wide">
+                            {compound.word}
+                          </span>
+                          <Badge variant="secondary">{compound.hanViet}</Badge>
+                        </div>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="xs"
+                          onClick={() =>
+                            setCompoundEditState((prev) => ({
+                              compound,
+                              open: true,
+                              session: prev.session + 1,
+                            }))
+                          }
+                        >
+                          <PencilIcon data-icon="inline-start" />
+                          Sửa
+                        </Button>
                       </div>
                       <span className="text-sm font-medium text-foreground">
                         {compound.meaningVi}
@@ -720,6 +814,41 @@ export function LearnWorkspace({
             Chọn một chữ Hán ở cột bên trái để xem chi tiết nét viết và chiết tự.
           </CardContent>
         </Card>
+      )}
+
+      {selectedKanji && (
+        <KanjiInlineEditDialog
+          key={`kanji-edit-${selectedKanji.id}-${kanjiEditSession}`}
+          kanji={selectedKanji}
+          open={isKanjiEditOpen}
+          onOpenChange={setIsKanjiEditOpen}
+          onSaved={(updated) => {
+            setKanjiOverrides((prev) => ({
+              ...prev,
+              [updated.id]: updated,
+            }))
+          }}
+        />
+      )}
+
+      {compoundEditState.compound && (
+        <CompoundInlineEditDialog
+          key={`compound-edit-${compoundEditState.compound.id}-${compoundEditState.session}`}
+          compound={compoundEditState.compound}
+          open={compoundEditState.open}
+          onOpenChange={(nextOpen) => {
+            setCompoundEditState((prev) => ({
+              ...prev,
+              open: nextOpen,
+            }))
+          }}
+          onSaved={(updated) => {
+            setCompoundOverrides((prev) => ({
+              ...prev,
+              [updated.id]: updated,
+            }))
+          }}
+        />
       )}
     </div>
   )
