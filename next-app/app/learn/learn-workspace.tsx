@@ -12,6 +12,7 @@ import {
   ClipboardCheckIcon,
   LayersIcon,
   PencilIcon,
+  PrinterIcon,
   RotateCcwIcon,
   ShapesIcon,
   TagIcon,
@@ -440,6 +441,9 @@ export function LearnWorkspace({
   const quizHref = activeGroup
     ? `/quiz?source=${activeTab}&id=${encodeURIComponent(activeGroup.id)}`
     : '/quiz'
+  const printHref = activeGroup
+    ? `/learn/print?tab=${activeTab}&group=${encodeURIComponent(activeGroup.id)}`
+    : '/learn/print'
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start">
@@ -626,6 +630,19 @@ export function LearnWorkspace({
               </Button>
             )}
 
+            {activeGroup && activeKanjiIds.length > 0 && (
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full"
+                render={<Link href={printHref} />}
+                nativeButton={false}
+              >
+                <PrinterIcon data-icon="inline-start" />
+                {activeTab === 'lesson' ? 'In PDF cả bài' : 'In PDF nhóm này'}
+              </Button>
+            )}
+
             <div className="grid grid-cols-4 gap-2">
               {activeKanjiIds.map((kanjiId) => {
                 const k = getEffectiveKanji(kanjiId)
@@ -750,6 +767,13 @@ export function LearnWorkspace({
                     <ClipboardCheckIcon data-icon="inline-start" />
                     Luyện trắc nghiệm nhóm này
                   </Button>
+
+                  {activeGroup && activeKanjiIds.length > 0 && (
+                    <Button variant="outline" render={<Link href={printHref} />} nativeButton={false}>
+                      <PrinterIcon data-icon="inline-start" />
+                      {activeTab === 'lesson' ? 'In PDF bài này' : 'In PDF nhóm này'}
+                    </Button>
+                  )}
                 </div>
               </div>
             </CardContent>

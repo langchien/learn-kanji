@@ -16,6 +16,11 @@ import {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+
+  if (pathname?.startsWith("/learn/print")) {
+    return <>{children}</>
+  }
+
   const activeNav = getNavItemByPathname(pathname)
 
   return (
