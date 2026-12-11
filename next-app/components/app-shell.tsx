@@ -21,7 +21,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset className="min-h-svh">
+      <SidebarInset className="min-h-svh bg-dot-grid">
         <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-3 bg-background/95 px-4 backdrop-blur-sm">
           <SidebarTrigger />
           <Separator orientation="vertical" className="my-auto h-4" />
