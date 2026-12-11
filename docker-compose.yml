@@ -27,7 +27,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "3000:3000"
+      - "13000:3000"
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://kanji:kanji@db:5432/learn_kanji?schema=public

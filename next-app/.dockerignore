@@ -5,7 +5,7 @@ node_modules
 .env.*
 !.env.example
 generated
-public/kanjivg
+# public/kanjivg
 npm-debug.log*
 pnpm-debug.log*
 *.tsbuildinfo

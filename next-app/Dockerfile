@@ -22,9 +22,11 @@ FROM node:24-alpine AS runner
 RUN apk add --no-cache libc6-compat
 
 # Install Prisma 7 CLI & dotenv at root /node_modules so prisma.config.ts resolves them
-# without colliding with Next.js standalone /app/node_modules
-WORKDIR /
-RUN npm install --no-save --no-package-lock prisma@7 dotenv
+# without colliding with Next.js standalone /app/node_modules (npm 11 fails in WORKDIR /)
+RUN mkdir -p /tmp/prisma-cli \
+  && npm install --prefix /tmp/prisma-cli --no-save --no-package-lock prisma@7 dotenv \
+  && mv /tmp/prisma-cli/node_modules /node_modules \
+  && rm -rf /tmp/prisma-cli
 
 WORKDIR /app
 
