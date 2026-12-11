@@ -86,6 +86,8 @@ const CORE_LEARNING_MODES = [
 
 export default async function HomePage() {
   const data = await getDashboardData()
+  const flashcardDueTotal =
+    data.flashcardStats.dueCount + data.flashcardStats.newCount
 
   return (
     <div className="flex flex-col gap-6">
@@ -183,6 +185,17 @@ export default async function HomePage() {
               </span>
             </div>
 
+            <div className="flex flex-wrap gap-2">
+              <Badge variant={flashcardDueTotal > 0 ? 'default' : 'secondary'}>
+                Flashcard: {flashcardDueTotal} thẻ đến hạn
+              </Badge>
+              {data.flashcardStats.newCount > 0 ? (
+                <Badge variant="outline">
+                  {data.flashcardStats.dueCount} tới lịch · {data.flashcardStats.newCount} thẻ mới
+                </Badge>
+              ) : null}
+            </div>
+
             <p className="text-xs text-muted-foreground">
               Từ ghép được tự động mở khóa để ôn ngay khi liên kết với ít nhất 1 chữ Hán đã học.
             </p>
@@ -212,6 +225,15 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant={flashcardDueTotal > 0 ? 'default' : 'outline'}
+              size="sm"
+              render={<Link href="/flashcards" />}
+              nativeButton={false}
+            >
+              <LayersIcon data-icon="inline-start" />
+              Flashcard: {flashcardDueTotal} thẻ đến hạn
+            </Button>
             <Button
               variant="outline"
               size="sm"

@@ -1,21 +1,34 @@
-import type { Metadata } from "next"
+import type { Metadata } from 'next'
 
-import { ReviewClient } from "@/app/review/review-client"
-import { loadQuizWorkspaceData } from "@/lib/quiz/queries"
+import { ReviewClient } from '@/app/review/review-client'
+import { getFlashcardDeck } from '@/lib/flashcard/queries'
+import type { FlashcardSrsState } from '@/lib/flashcard/types'
+import { loadQuizWorkspaceData } from '@/lib/quiz/queries'
 
-export const dynamic = "force-dynamic"
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Ôn bài",
-  description:
-    "Ôn tập các chữ Hán đã học và từ ghép liên kết bằng trắc nghiệm hoặc lật thẻ.",
+  title: 'Ôn bài',
+  description: 'Ôn tập các chữ Hán đã học và từ ghép liên kết bằng trắc nghiệm hoặc lật thẻ SRS.',
 }
 
 export default async function ReviewPage() {
-  const workspace = await loadQuizWorkspaceData({
-    onlyLearned: true,
-    includeQuizSets: false,
-  })
+  const [workspace, allCards] = await Promise.all([
+    loadQuizWorkspaceData({
+      onlyLearned: true,
+      includeQuizSets: false,
+    }),
+    getFlashcardDeck({
+      mode: 'all',
+    }),
+  ])
 
-  return <ReviewClient workspace={workspace} />
+  const initialSrsByKey: Record<string, FlashcardSrsState> = {}
+  for (const card of allCards) {
+    if (card.srs) {
+      initialSrsByKey[card.key] = card.srs
+    }
+  }
+
+  return <ReviewClient workspace={workspace} initialSrsByKey={initialSrsByKey} />
 }

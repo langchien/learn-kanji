@@ -9,6 +9,7 @@ import {
   CircleHelpIcon,
   ClipboardCheckIcon,
   FileJsonIcon,
+  LayersIcon,
   LayoutDashboardIcon,
   RotateCcwIcon,
 } from "lucide-react"
@@ -54,6 +55,12 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
     title: "Ôn bài",
     description: "Ôn tập chữ đã học bằng trắc nghiệm hoặc lật thẻ",
     icon: RotateCcwIcon,
+  },
+  {
+    href: "/flashcards",
+    title: "Flashcard",
+    description: "Lật thẻ lặp lại ngắt quãng (SRS) với phím tắt đầy đủ",
+    icon: LayersIcon,
   },
   {
     href: "/quiz",

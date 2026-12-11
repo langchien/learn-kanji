@@ -4,11 +4,12 @@
 
 Cơ sở dữ liệu được thiết kế theo mô hình quan hệ chuẩn hóa để đáp ứng đồng thời:
 
-- **Một người dùng duy nhất:** Không có bảng `users`; trạng thái học (`is_learned`, `mistake_bank`) là trạng thái chung của ứng dụng.
+- **Một người dùng duy nhất:** Không có bảng `users`; trạng thái học (`is_learned`, `mistake_bank`, `flashcard_srs`) là trạng thái chung của ứng dụng.
 - **Gom nhóm 2 chiều (N-N):** Một chữ Hán (`kanjis`) liên kết nhiều-nhiều với Bài học (`lessons`), Bộ thủ (`radicals`), Chủ đề (`topics`) và Từ ghép (`compounds`).
 - **Biến thể bộ thủ:** Bảng `radicals` có quan hệ tự tham chiếu (`variant_of_id`) để gộp biến thể (`氵`) vào bộ gốc (`水`) khi lọc.
 - **Upsert an toàn khi Import:** Dùng các khóa tự nhiên (`character`, `word`, `lesson.code`, `radical.symbol`, `topic.name`) làm `unique` key để việc import lại dữ liệu từ AI không tạo bản ghi trùng lặp.
 - **Sổ từ sai độc lập:** Bảng `mistake_bank` lưu tách biệt trạng thái sai của từng chữ Hán hoặc từ ghép.
+- **Lặp lại ngắt quãng Flashcard (SRS):** Bảng `flashcard_srs` lưu trạng thái ôn tập theo thuật toán SM-2 (`ease`, `interval_days`, `repetitions`, `lapses`, `due_at`) cho từng chữ Hán hoặc từ ghép (tối đa 1 bản ghi mỗi mục).
 - **Bộ đề Quiz (Gemini):** Bảng `quiz_sets` và `quiz_questions` lưu các bộ trắc nghiệm import từ Gemini Web, có liên kết mềm (`target_kanji_id` / `target_compound_id`) tới kho chữ để đồng bộ vào `mistake_bank` khi trả lời sai.
 - **Không lưu lịch sử làm bài** ở MVP (không có bảng `quiz_sessions`).
 
@@ -29,6 +30,8 @@ erDiagram
     COMPOUNDS ||--o{ COMPOUND_KANJIS : "gồm chữ"
     KANJIS ||--o| MISTAKE_BANK : "ghi nhận sai"
     COMPOUNDS ||--o| MISTAKE_BANK : "ghi nhận sai"
+    KANJIS ||--o| FLASHCARD_SRS : "lịch ôn SRS"
+    COMPOUNDS ||--o| FLASHCARD_SRS : "lịch ôn SRS"
     LESSONS ||--o{ QUIZ_SETS : "gắn bộ đề"
     QUIZ_SETS ||--o{ QUIZ_QUESTIONS : "gồm câu"
     KANJIS ||--o{ QUIZ_QUESTIONS : "mục tiêu"
@@ -130,6 +133,7 @@ model Kanji {
   compounds     CompoundKanji[]
   mistakes      MistakeBank[]
   quizQuestions QuizQuestion[]
+  flashcardSrs  FlashcardSrs?
 
   @@index([isLearned])
   @@map("kanjis")
@@ -147,6 +151,7 @@ model Compound {
   kanjis        CompoundKanji[]
   mistakes      MistakeBank[]
   quizQuestions QuizQuestion[]
+  flashcardSrs  FlashcardSrs?
 
   @@map("compounds")
 }
@@ -296,6 +301,28 @@ model QuizQuestion {
   @@index([targetCompoundId])
   @@map("quiz_questions")
 }
+
+// Trạng thái lặp lại ngắt quãng (SM-2) của Flashcard. Mỗi chữ/từ ghép tối đa 1 dòng.
+model FlashcardSrs {
+  id             String          @id @default(cuid())
+  itemType       MistakeItemType @map("item_type")
+  kanjiId        String?         @unique @map("kanji_id")
+  compoundId     String?         @unique @map("compound_id")
+  ease           Float           @default(2.5)
+  intervalDays   Float           @default(0) @map("interval_days")
+  repetitions    Int             @default(0)
+  lapses         Int             @default(0)
+  dueAt          DateTime        @default(now()) @map("due_at")
+  lastReviewedAt DateTime?       @map("last_reviewed_at")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+
+  kanji    Kanji?    @relation(fields: [kanjiId], references: [id], onDelete: Cascade)
+  compound Compound? @relation(fields: [compoundId], references: [id], onDelete: Cascade)
+
+  @@index([itemType, dueAt])
+  @@map("flashcard_srs")
+}
 ```
 
 ---
@@ -325,7 +352,7 @@ Toàn bộ import chạy trong **1 transaction** (`prisma.$transaction(async (tx
 | `lessons.title`, `jlpt_level` | Ghi đè |
 | `lesson_kanjis`, `kanji_topics`, `kanji_radicals`, `compound_kanjis` | Chỉ thêm liên kết mới, **không xóa** liên kết cũ |
 | `kanji_radicals.is_primary` | Bộ thủ có `is_primary = true` trong file mới trở thành bộ chính; các liên kết bộ thủ khác của chữ đó được đặt `is_primary = false` |
-| `mistake_bank` | Không bị ảnh hưởng bởi import |
+| `mistake_bank`, `flashcard_srs` | Không bị ảnh hưởng bởi import |
 
 ### 5.3. Liên kết và Backfill `compound_kanjis`
 
@@ -350,6 +377,13 @@ Toàn bộ import chạy trong **1 transaction** (`prisma.$transaction(async (tx
 - Sai câu hỏi liên quan đến chữ Hán (`KANJI`): tìm theo `kanjiId`; nếu đã có thì cập nhật `wrongCount = wrongCount + 1`, `lastWrongAt = now()`, `status = ACTIVE`; nếu chưa có thì tạo mới với `wrongCount = 1`.
 - Sai câu hỏi liên quan đến từ ghép (`COMPOUND`): xử lý tương tự theo `compoundId`.
 - Ánh xạ dạng câu hỏi → đối tượng ghi nhận xem tại `docs/01-prd-nghiep-vu.md` mục 4.
+
+### 5.7. Logic Upsert & Hoàn tác cho `flashcard_srs`
+
+- Ràng buộc ở tầng ứng dụng (giống `mistake_bank`): mỗi bản ghi có **đúng một** trong hai `kanji_id` / `compound_id` khác null, khớp với `item_type` (`KANJI` hoặc `COMPOUND`). Mục chưa có bản ghi trong `flashcard_srs` được xem là **thẻ mới**.
+- Khi chấm thẻ (`gradeFlashcard`): đọc bản ghi hiện tại (nếu có) để chụp `FlashcardGradeSnapshot`, tính trạng thái mới qua `scheduleNext`, rồi `upsert` theo `kanjiId` hoặc `compoundId`. Nếu mức chấm là `AGAIN` (Quên), gọi thêm logic `mistake_bank` ở mục 5.6.
+- Khi hoàn tác (`undoFlashcardGrade`): nếu `snapshot.previous = null` (trước đó là thẻ mới) thì xóa bản ghi vừa tạo; ngược lại cập nhật các trường `ease`, `interval_days`, `repetitions`, `lapses`, `due_at`, `last_reviewed_at` về giá trị cũ (không can thiệp `mistake_bank`).
+- Công thức SM-2 và luồng chi tiết xem tại `docs/05-flashcard.md`.
 
 ---
 

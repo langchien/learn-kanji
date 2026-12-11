@@ -35,6 +35,7 @@ model Kanji {
   compounds     CompoundKanji[]
   mistakes      MistakeBank[]
   quizQuestions QuizQuestion[]
+  flashcardSrs  FlashcardSrs?
 
   @@index([isLearned])
   @@map("kanjis")
@@ -52,6 +53,7 @@ model Compound {
   kanjis        CompoundKanji[]
   mistakes      MistakeBank[]
   quizQuestions QuizQuestion[]
+  flashcardSrs  FlashcardSrs?
 
   @@map("compounds")
 }
@@ -200,4 +202,26 @@ model QuizQuestion {
   @@index([targetKanjiId])
   @@index([targetCompoundId])
   @@map("quiz_questions")
+}
+
+// Trạng thái lặp lại ngắt quãng (SM-2) của Flashcard. Mỗi chữ/từ ghép tối đa 1 dòng.
+model FlashcardSrs {
+  id             String          @id @default(cuid())
+  itemType       MistakeItemType @map("item_type")
+  kanjiId        String?         @unique @map("kanji_id")
+  compoundId     String?         @unique @map("compound_id")
+  ease           Float           @default(2.5)
+  intervalDays   Float           @default(0) @map("interval_days")
+  repetitions    Int             @default(0)
+  lapses         Int             @default(0)
+  dueAt          DateTime        @default(now()) @map("due_at")
+  lastReviewedAt DateTime?       @map("last_reviewed_at")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+
+  kanji    Kanji?    @relation(fields: [kanjiId], references: [id], onDelete: Cascade)
+  compound Compound? @relation(fields: [compoundId], references: [id], onDelete: Cascade)
+
+  @@index([itemType, dueAt])
+  @@map("flashcard_srs")
 }

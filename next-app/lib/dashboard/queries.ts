@@ -1,3 +1,4 @@
+import { getFlashcardStats } from '@/lib/flashcard/queries'
 import { prisma } from '@/lib/prisma'
 
 import {
@@ -31,6 +32,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     totalRadicals,
     totalTopics,
     quizSetsCount,
+    flashcardStats,
   ] = await Promise.all([
     prisma.kanji.count(),
     prisma.kanji.count({ where: { isLearned: true } }),
@@ -96,6 +98,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     prisma.radical.count({ where: { variantOfId: null } }),
     prisma.topic.count(),
     prisma.quizSet.count(),
+    getFlashcardStats(),
   ])
 
   const kanjiSummary = summarizeKanjiProgress(totalKanjis, learnedKanjis)
@@ -123,5 +126,6 @@ export async function getDashboardData(): Promise<DashboardData> {
     totalRadicals,
     totalTopics,
     quizSetsCount,
+    flashcardStats,
   }
 }

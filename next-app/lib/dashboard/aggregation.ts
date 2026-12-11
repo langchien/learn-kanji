@@ -1,3 +1,5 @@
+import type { FlashcardStats } from '../flashcard/types'
+
 export interface DashboardLessonProgress {
   id: string
   code: string
@@ -40,6 +42,7 @@ export interface DashboardData extends DashboardKanjiSummary, DashboardMistakeSu
   totalRadicals: number
   totalTopics: number
   quizSetsCount: number
+  flashcardStats: FlashcardStats
 }
 
 export interface RawLessonProgressInput {

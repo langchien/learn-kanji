@@ -71,4 +71,13 @@ Xây dựng web app chạy ổn định trên máy tính cá nhân, hoàn thiệ
 - [x] Thêm tính năng **Sửa nhanh trực tiếp (Inline Edit)** trên thẻ chữ Hán và từ ghép ở `/learn` để chỉnh sửa câu chiết tự (`mnemonic`), Âm Hán Việt, nghĩa Việt hoặc bổ sung `similar_kanjis` mà không cần import lại JSON. _(Ưu tiên cao nhất trong Đợt 2 vì giảm rủi ro nội dung AI sai.)_
 - [x] Thêm trang tổng quan `/` (Dashboard) hiển thị: Tổng số chữ đã học trên tổng kho chữ, số từ đang nằm trong Sổ từ sai, và nút vào nhanh 3 chế độ học.
 
+### Giai đoạn 2.3: Flashcard 4 mức & Lặp lại Ngắt quãng (SRS SM-2)
+
+> Đặc tả chi tiết xem tại `docs/05-flashcard.md`.
+
+- [x] Bổ sung bảng `flashcard_srs` (model `FlashcardSrs`) lưu trạng thái SM-2 (`ease`, `interval_days`, `repetitions`, `lapses`, `due_at`, `last_reviewed_at`) cho từng chữ Hán hoặc từ ghép + migration Prisma.
+- [x] Xây dựng bộ tính lịch ôn SM-2 thuần TypeScript (`lib/flashcard/srs.ts` — `scheduleNext`, `previewIntervals`, `formatInterval`, `isDue`) kèm unit test (`srs.test.ts`), Server Actions (`gradeFlashcard` đồng bộ `AGAIN` vào `mistake_bank`, `undoFlashcardGrade`) và truy vấn (`getFlashcardDeck` chế độ `due` / `all`, `getFlashcardStats`).
+- [x] Nâng cấp `<FlashcardPlayer/>` dùng chung (`components/flashcard/flashcard-player.tsx` + `use-flashcard-shortcuts.ts` + `flashcard-shortcuts-dialog.tsx`): tự chấm 4 mức **Quên / Khó / Được / Dễ** kèm khoảng ôn dự kiến, thẻ Quên (và tuỳ chọn Khó) quay lại cuối phiên, hoàn tác (`Z`/`Ctrl+Z`), xem lại thẻ đã chấm (`←`/`→`), dialog bảng phím tắt (`?`), màn tổng kết theo 4 mức; đảm bảo tương đương 100% chuột & bàn phím, hỗ trợ `aria-live` và `prefers-reduced-motion`; tích hợp vào `/review`.
+- [x] Xây dựng trang `/flashcards` (chế độ **Đến hạn (SRS)** / **Tất cả**, chọn phạm vi, số thẻ tối đa `10 / 20 / 50 / Không giới hạn`, điều hướng bàn phím `D` / `A` / `Enter`, trạng thái rỗng), thêm mục **Flashcard** trên thanh điều hướng và nút/badge vào nhanh **"Flashcard: N thẻ đến hạn"** trên Dashboard `/`.
+
 ---

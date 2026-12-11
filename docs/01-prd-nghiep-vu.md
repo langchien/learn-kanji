@@ -6,9 +6,9 @@
 - **Phạm vi loại trừ (Non-goals ở bản MVP):**
   - Không hiển thị, không bắt buộc học hay kiểm tra âm đọc tiếng Nhật (Hiragana, Katakana, On-yomi, Kun-yomi) để tránh quá tải thông tin ở giai đoạn làm quen mặt chữ.
   - Không có đăng nhập / nhiều người dùng.
-  - Không lưu lịch sử phiên luyện tập hay điểm số (chỉ hiển thị kết quả cuối phiên).
-  - Không áp dụng thuật toán lặp lại ngắt quãng (SRS).
-- **Người dùng:** **Một người học duy nhất**, chạy cục bộ trên máy cá nhân. Toàn bộ trạng thái học (`is_learned`, Sổ từ sai) là trạng thái chung của cả ứng dụng.
+  - Không lưu lịch sử từng phiên luyện tập hay điểm số (chỉ hiển thị kết quả cuối phiên).
+  - Không ép lịch lặp lại ngắt quãng (SRS) lên chế độ Trắc nghiệm (`/quiz` và Trắc nghiệm ở `/review`); riêng **Lật thẻ (Flashcard)** đã được bổ sung lịch ôn SRS kiểu SM-2 ở Đợt 2 (xem `docs/05-flashcard.md`).
+- **Người dùng:** **Một người học duy nhất**, chạy cục bộ trên máy cá nhân. Toàn bộ trạng thái học (`is_learned`, Sổ từ sai, lịch SRS Flashcard) là trạng thái chung của cả ứng dụng.
 - **Môi trường sử dụng:** Ưu tiên giao diện máy tính (Desktop-first), chạy cục bộ (local):
   - **Khi phát triển:** Chỉ chạy PostgreSQL trong Docker; Next.js chạy trực tiếp trên máy bằng `pnpm dev` (tránh hot reload chậm khi bind mount trên Windows).
   - **Khi sử dụng học thật:** `docker compose up` chạy đầy đủ 2 service `app` (Next.js build production, `output: "standalone"`) + `db` (PostgreSQL 16).
@@ -45,17 +45,17 @@
   - **Danh sách Từ ghép (`compounds`):** Hiển thị tất cả từ ghép có chứa chữ này (lấy từ bảng liên kết `compound_kanjis`), gồm từ ghép (VD: `電車`), phiên âm Hán Việt (`Điện xa`), nghĩa tiếng Việt (`Tàu điện`) và ghi chú giải nghĩa ghép từ.
 - **Hành động:** Nút đánh dấu **"Đã học" / "Chưa học"** (`is_learned`), nút chuyển nhanh **"Luyện trắc nghiệm bài này"**.
 
-### 3.2. Chế độ 2: Ôn bài (`/review`)
+### 3.2. Chế độ 2: Ôn bài (`/review`) & Flashcard SRS (`/flashcards`)
 
 - **Nguồn dữ liệu:**
   - Chữ Hán: Chỉ lấy các chữ có `is_learned = true`.
   - Từ ghép: Một từ ghép được đưa vào ôn khi nó liên kết với **ít nhất 1 chữ Hán đã học** (giống cách hiển thị dưới thẻ chữ ở `/learn`).
 - **Phạm vi ôn:** Toàn bộ chữ đã học, theo một/nhiều Bài học, hoặc theo Bộ thủ/Chủ đề.
-- **2 kiểu ôn:**
+- **2 kiểu ôn ở `/review` (ôn tự do, xáo trộn ngẫu nhiên, không khóa theo ngày đến hạn):**
   1. **Trắc nghiệm:** Dùng chung bộ sinh câu hỏi với `/quiz` (mục 3.3), nhưng nguồn dữ liệu bị khóa theo quy tắc ở trên.
-  2. **Lật thẻ (Flashcard):** Hiển thị mặt trước là chữ Hán (hoặc từ ghép) → người học tự nhớ → bấm **Lật thẻ** để xem Âm Hán Việt, Nghĩa, Chiết tự (hoặc phiên âm Hán Việt và nghĩa của từ ghép) → tự chấm **"Nhớ"** / **"Quên"**.
-- Xáo trộn ngẫu nhiên thứ tự, không áp đặt thuật toán SRS làm gián đoạn luồng ôn tự do.
-- Cuối phiên hiển thị tổng kết: số câu đúng/sai (hoặc Nhớ/Quên) và danh sách các mục làm sai.
+  2. **Lật thẻ (Flashcard):** Dùng component chung `<FlashcardPlayer/>` — hiển thị mặt trước là chữ Hán (hoặc từ ghép) → người học tự nhớ → lật thẻ để xem Âm Hán Việt, Nghĩa, Bộ thủ, Chiết tự (hoặc phiên âm Hán Việt, nghĩa và ghi chú của từ ghép) → tự chấm **4 mức Quên (`AGAIN`) / Khó (`HARD`) / Được (`GOOD`) / Dễ (`EASY`)** kèm nhãn khoảng ôn kế tiếp. Mỗi lượt chấm đều cập nhật lịch SRS của thẻ; thẻ chấm **Quên** quay lại cuối hàng đợi trong phiên. Hỗ trợ tương đương 100% giữa chuột và bàn phím (`Space`/`Enter` lật, `1`–`4` chấm, `←`/`→` xem lại, `Z` hoàn tác, `?` bảng phím).
+- **Trang riêng `/flashcards` (ôn theo lịch SRS SM-2):** Cho phép ôn mặc định các **thẻ đến hạn + thẻ mới** (chưa từng ôn) trong phạm vi đã học, hoặc chuyển sang chế độ **Tất cả**, kèm giới hạn số thẻ mỗi phiên. Đặc tả chi tiết giải thuật SM-2, API và bảng phím tắt xem tại `docs/05-flashcard.md`.
+- Cuối phiên hiển thị tổng kết: số câu đúng/sai (với Trắc nghiệm) hoặc phân bố 4 mức Quên/Khó/Được/Dễ (với Flashcard), danh sách các mục làm sai/Quên và nút ôn lại.
 
 ### 3.3. Chế độ 3: Kiểm tra & Luyện tập (`/quiz`)
 
@@ -84,7 +84,7 @@
 ## 4. Cơ chế Sổ từ sai (`/mistakes`)
 
 - **Nguyên tắc tách biệt:** Hoạt động độc lập ở nền, không làm thay đổi thứ tự hay logic của chế độ Ôn bài (`/review`).
-- **Tự động ghi nhận:** Khi người dùng trả lời sai bất kỳ câu hỏi nào ở `/review` hoặc `/quiz`, **hoặc bấm "Quên" ở chế độ Lật thẻ**, hệ thống tự động `Upsert` đối tượng bị sai vào bảng `mistake_bank` với `status = 'ACTIVE'`, tăng `wrong_count + 1` và cập nhật `last_wrong_at`. Nếu mục đó đang ở trạng thái `MASTERED` thì được chuyển lại về `ACTIVE`.
+- **Tự động ghi nhận:** Khi người dùng trả lời sai bất kỳ câu hỏi nào ở `/review` hoặc `/quiz`, **hoặc chấm "Quên" (`AGAIN`) ở Flashcard (`/review` hoặc `/flashcards`)**, hệ thống tự động `Upsert` đối tượng bị sai vào bảng `mistake_bank` với `status = 'ACTIVE'`, tăng `wrong_count + 1` và cập nhật `last_wrong_at`. Nếu mục đó đang ở trạng thái `MASTERED` thì được chuyển lại về `ACTIVE`.
 - **Ánh xạ đối tượng bị ghi nhận theo dạng câu hỏi:**
 
   | Dạng câu hỏi | Đối tượng ghi vào Sổ từ sai |
@@ -92,7 +92,7 @@
   | 1. Chữ → Hán Việt, 2. Nghĩa → Chữ, 5. Soi bộ thủ | Chữ Hán của câu hỏi (`KANJI`) |
   | 3. Ghép chữ đoán nghĩa, 4. Điền chữ khuyết | Từ ghép của câu hỏi (`COMPOUND`) |
   | 6. Nối cặp | Mục ở cột trái bị nối sai (`KANJI` hoặc `COMPOUND`) |
-  | Lật thẻ — bấm "Quên" | Chữ Hán hoặc từ ghép của thẻ |
+  | Lật thẻ (Flashcard) — chấm "Quên" (`AGAIN`) | Chữ Hán hoặc từ ghép của thẻ |
   | Câu hỏi trong Bộ đề Gemini | `KANJI` hoặc `COMPOUND` nếu `target_kanji` / `target_compound` khớp với mục đã có trong kho (nếu chưa có trong kho thì không ghi nhận) |
 
 - **Lưu ý lần sai lặp lại:** Sổ từ sai chỉ ghi nhận ở **lần sai đầu tiên** của câu hỏi trong phiên; bấm **"Làm lại các câu vừa sai"** ở màn tổng kết nếu sai tiếp trong cùng phiên sẽ không cộng dồn `wrong_count`.
@@ -139,7 +139,7 @@ Trang `/import` gồm 2 tab: **Import Bài học Kanji** (mục 5.1) và **Impor
      | Trường văn bản: `han_viet`, `meaning_vi`, `mnemonic`, `note`, `jlpt_level`, tiêu đề bài | **Ghi đè** bằng giá trị mới |
      | Danh sách: bộ thủ, chủ đề, `similar_kanjis`, bài học chứa chữ, từ ghép | **Gộp thêm**, không xóa liên kết cũ |
      | Bộ thủ chính (`is_primary`) | Lấy theo file mới (bộ thủ chính cũ bị bỏ đánh dấu chính) |
-     | Trạng thái học `is_learned`, Sổ từ sai | **Luôn giữ nguyên** |
+     | Trạng thái học `is_learned`, Sổ từ sai, lịch SRS Flashcard | **Luôn giữ nguyên** |
 
 ### 5.2. Import Bộ đề Quiz (Gemini)
 
