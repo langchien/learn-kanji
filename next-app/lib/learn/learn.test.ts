@@ -13,6 +13,9 @@ const { parseSimilarKanjisInput, validateCompoundInlineEdit, validateKanjiInline
   (await import(
     new URL('./inline-edit-schema.ts', import.meta.url).href
   )) as typeof import('./inline-edit-schema')
+const { dedupeNonEmptyKanjiIds, getBulkLearnedActionState } = (await import(
+  new URL('./bulk-learned.ts', import.meta.url).href
+)) as typeof import('./bulk-learned')
 
 test('extractSvgRootMarkup strips XML declaration and DOCTYPE DTD block from KanjiVG SVG', () => {
   const svgPath = path.resolve(process.cwd(), 'public', 'kanjivg', '096fb.svg')
@@ -282,4 +285,55 @@ test('validateCompoundInlineEdit rejects empty required fields and Japanese Kana
     assert.ok(kanaResult.fieldErrors.hanViet?.includes('Hiragana/Katakana'))
     assert.ok(kanaResult.fieldErrors.note?.includes('Hiragana/Katakana'))
   }
+})
+
+test('dedupeNonEmptyKanjiIds trims, removes empty values, and deduplicates preserving order', () => {
+  assert.deepEqual(dedupeNonEmptyKanjiIds([' k1 ', '', 'k2', 'k1', '   ', 'k3', ' k2 ']), [
+    'k1',
+    'k2',
+    'k3',
+  ])
+})
+
+test('getBulkLearnedActionState marks remaining unlearned kanjis when group is incomplete', () => {
+  const learnedMap: Record<string, boolean> = {
+    k1: true,
+    k2: false,
+    k3: true,
+    k4: false,
+  }
+
+  const state = getBulkLearnedActionState(['k1', 'k2', 'k3', 'k4'], (id) => Boolean(learnedMap[id]))
+
+  assert.equal(state.totalCount, 4)
+  assert.equal(state.learnedCount, 2)
+  assert.equal(state.isAllLearned, false)
+  assert.equal(state.nextLearned, true)
+  assert.deepEqual(state.changedKanjiIds, ['k2', 'k4'])
+})
+
+test('getBulkLearnedActionState switches to unmark all when group is 100% learned', () => {
+  const learnedMap: Record<string, boolean> = {
+    k1: true,
+    k2: true,
+    k3: true,
+  }
+
+  const state = getBulkLearnedActionState(['k1', 'k2', 'k3'], (id) => Boolean(learnedMap[id]))
+
+  assert.equal(state.totalCount, 3)
+  assert.equal(state.learnedCount, 3)
+  assert.equal(state.isAllLearned, true)
+  assert.equal(state.nextLearned, false)
+  assert.deepEqual(state.changedKanjiIds, ['k1', 'k2', 'k3'])
+})
+
+test('getBulkLearnedActionState handles empty group safely', () => {
+  const state = getBulkLearnedActionState([], () => false)
+
+  assert.equal(state.totalCount, 0)
+  assert.equal(state.learnedCount, 0)
+  assert.equal(state.isAllLearned, false)
+  assert.equal(state.nextLearned, true)
+  assert.deepEqual(state.changedKanjiIds, [])
 })

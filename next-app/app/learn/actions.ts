@@ -12,6 +12,7 @@ import {
   validateKanjiInlineEdit,
 } from '@/lib/learn/inline-edit-schema'
 import type { LearnCompoundItem, LearnSimilarKanjiItem } from '@/lib/learn/types'
+import { dedupeNonEmptyKanjiIds } from '@/lib/learn/bulk-learned'
 import { prisma } from '@/lib/prisma'
 
 const toggleKanjiLearnedSchema = z.object({
@@ -19,10 +20,25 @@ const toggleKanjiLearnedSchema = z.object({
   isLearned: z.boolean(),
 })
 
+const setKanjiGroupLearnedSchema = z.object({
+  kanjiIds: z
+    .array(z.string().trim().min(1, 'Mã chữ Hán không hợp lệ'))
+    .min(1, 'Danh sách chữ Hán cần cập nhật đang trống.'),
+  isLearned: z.boolean(),
+})
+
 export interface ToggleKanjiLearnedResult {
   ok: boolean
   kanjiId?: string
   isLearned?: boolean
+  error?: string
+}
+
+export interface SetKanjiGroupLearnedResult {
+  ok: boolean
+  kanjiIds?: string[]
+  isLearned?: boolean
+  updatedCount?: number
   error?: string
 }
 
@@ -76,9 +92,7 @@ export async function toggleKanjiLearned(
       select: { id: true, isLearned: true },
     })
 
-    revalidatePath('/learn')
-    revalidatePath('/review')
-    revalidatePath('/')
+    revalidateLearnRelatedPaths()
 
     return {
       ok: true,
@@ -89,6 +103,55 @@ export async function toggleKanjiLearned(
     return {
       ok: false,
       error: 'Không thể cập nhật trạng thái đã học trong cơ sở dữ liệu.',
+    }
+  }
+}
+
+export async function setKanjiGroupLearned(
+  kanjiIds: string[],
+  isLearned: boolean
+): Promise<SetKanjiGroupLearnedResult> {
+  const parsed = setKanjiGroupLearnedSchema.safeParse({ kanjiIds, isLearned })
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: 'Danh sách chữ Hán cập nhật hàng loạt không hợp lệ.',
+    }
+  }
+
+  const uniqueIds = dedupeNonEmptyKanjiIds(parsed.data.kanjiIds)
+  if (uniqueIds.length === 0) {
+    return {
+      ok: false,
+      error: 'Danh sách chữ Hán cần cập nhật đang trống.',
+    }
+  }
+
+  try {
+    const result = await prisma.kanji.updateMany({
+      where: { id: { in: uniqueIds } },
+      data: { isLearned: parsed.data.isLearned },
+    })
+
+    if (result.count === 0) {
+      return {
+        ok: false,
+        error: 'Không tìm thấy chữ Hán phù hợp để cập nhật trạng thái học.',
+      }
+    }
+
+    revalidateLearnRelatedPaths()
+
+    return {
+      ok: true,
+      kanjiIds: uniqueIds,
+      isLearned: parsed.data.isLearned,
+      updatedCount: result.count,
+    }
+  } catch {
+    return {
+      ok: false,
+      error: 'Không thể cập nhật trạng thái đã học hàng loạt trong cơ sở dữ liệu.',
     }
   }
 }

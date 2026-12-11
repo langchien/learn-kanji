@@ -6,11 +6,13 @@ import { useRouter } from 'next/navigation'
 import {
   ArrowRightIcon,
   BookOpenIcon,
+  CheckCheckIcon,
   CheckCircle2Icon,
   CircleIcon,
   ClipboardCheckIcon,
   LayersIcon,
   PencilIcon,
+  RotateCcwIcon,
   ShapesIcon,
   TagIcon,
 } from 'lucide-react'
@@ -32,6 +34,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { Spinner } from '@/components/ui/spinner'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { getBulkLearnedActionState } from '@/lib/learn/bulk-learned'
 import type {
   LearnCompoundItem,
   LearnKanjiDetail,
@@ -40,7 +43,11 @@ import type {
 } from '@/lib/learn/types'
 import { cn } from '@/lib/utils'
 
-import { type UpdatedKanjiInlineData, toggleKanjiLearned } from './actions'
+import {
+  type UpdatedKanjiInlineData,
+  setKanjiGroupLearned,
+  toggleKanjiLearned,
+} from './actions'
 import { CompoundInlineEditDialog, KanjiInlineEditDialog } from './inline-edit-dialogs'
 
 export interface LearnWorkspaceProps {
@@ -100,6 +107,7 @@ export function LearnWorkspace({
 }: LearnWorkspaceProps) {
   const router = useRouter()
   const [isPending, startTransition] = React.useTransition()
+  const [pendingAction, setPendingAction] = React.useState<'single' | 'bulk' | null>(null)
 
   const initial = React.useMemo(
     () => resolveInitialSelection(data, initialTab, initialGroupId, initialKanjiId),
@@ -304,21 +312,124 @@ export function LearnWorkspace({
     const kanjiChar = selectedKanji.character
 
     setLearnedOverrides((prev) => ({ ...prev, [kanjiId]: nextLearned }))
+    setPendingAction('single')
 
     startTransition(async () => {
-      const result = await toggleKanjiLearned(kanjiId, nextLearned)
-      if (!result.ok) {
-        setLearnedOverrides((prev) => ({ ...prev, [kanjiId]: !nextLearned }))
-        toast.error(result.error ?? 'Cập nhật thất bại.')
-        return
-      }
+      try {
+        const result = await toggleKanjiLearned(kanjiId, nextLearned)
+        if (!result.ok) {
+          setLearnedOverrides((prev) => ({ ...prev, [kanjiId]: !nextLearned }))
+          toast.error(result.error ?? 'Cập nhật thất bại.')
+          return
+        }
 
-      toast.success(
-        nextLearned
-          ? `Đã đánh dấu "${kanjiChar}" là đã học.`
-          : `Đã chuyển "${kanjiChar}" về trạng thái chưa học.`
-      )
-      router.refresh()
+        toast.success(
+          nextLearned
+            ? `Đã đánh dấu "${kanjiChar}" là đã học.`
+            : `Đã chuyển "${kanjiChar}" về trạng thái chưa học.`
+        )
+        router.refresh()
+      } finally {
+        setPendingAction(null)
+      }
+    })
+  }
+
+  const bulkLearnedState = React.useMemo(
+    () => getBulkLearnedActionState(activeKanjiIds, isKanjiLearned),
+    [activeKanjiIds, isKanjiLearned]
+  )
+
+  const activeGroupLabel = React.useMemo(() => {
+    if (!activeGroup) return 'nhóm này'
+    if (activeTab === 'lesson' && 'code' in activeGroup) {
+      return `bài ${activeGroup.code}`
+    }
+    if (activeTab === 'radical' && 'symbol' in activeGroup) {
+      return `nhóm bộ ${activeGroup.symbol}`
+    }
+    if ('name' in activeGroup) {
+      return `chủ đề "${activeGroup.name}"`
+    }
+    return 'nhóm này'
+  }, [activeGroup, activeTab])
+
+  const applyBulkLearnedUpdate = (
+    targetIds: string[],
+    targetLearned: boolean,
+    options: { groupLabel: string; isUndo?: boolean }
+  ) => {
+    if (targetIds.length === 0) return
+
+    const previousSnapshot: Record<string, boolean | undefined> = {}
+    for (const id of targetIds) {
+      previousSnapshot[id] = learnedOverrides[id]
+    }
+
+    setLearnedOverrides((prev) => {
+      const next = { ...prev }
+      for (const id of targetIds) {
+        next[id] = targetLearned
+      }
+      return next
+    })
+    setPendingAction('bulk')
+
+    startTransition(async () => {
+      try {
+        const result = await setKanjiGroupLearned(targetIds, targetLearned)
+        if (!result.ok) {
+          setLearnedOverrides((prev) => {
+            const next = { ...prev }
+            for (const id of targetIds) {
+              const prevValue = previousSnapshot[id]
+              if (prevValue === undefined) {
+                delete next[id]
+              } else {
+                next[id] = prevValue
+              }
+            }
+            return next
+          })
+          toast.error(result.error ?? 'Cập nhật hàng loạt thất bại.')
+          return
+        }
+
+        router.refresh()
+
+        if (options.isUndo) {
+          toast.success(
+            `Đã hoàn tác trạng thái học cho ${targetIds.length} chữ trong ${options.groupLabel}.`
+          )
+          return
+        }
+
+        const successMessage = targetLearned
+          ? `Đã đánh dấu đã học ${targetIds.length} chữ trong ${options.groupLabel}.`
+          : `Đã bỏ đánh dấu đã học ${targetIds.length} chữ trong ${options.groupLabel}.`
+
+        toast.success(successMessage, {
+          action: {
+            label: 'Hoàn tác',
+            onClick: () =>
+              applyBulkLearnedUpdate(targetIds, !targetLearned, {
+                groupLabel: options.groupLabel,
+                isUndo: true,
+              }),
+          },
+        })
+      } finally {
+        setPendingAction(null)
+      }
+    })
+  }
+
+  const handleToggleGroupLearned = () => {
+    const { changedKanjiIds, nextLearned } = bulkLearnedState
+    if (changedKanjiIds.length === 0) return
+
+    applyBulkLearnedUpdate(changedKanjiIds, nextLearned, {
+      groupLabel: activeGroupLabel,
     })
   }
 
@@ -489,6 +600,32 @@ export function LearnWorkspace({
               </Badge>
             </div>
 
+            {activeKanjiIds.length > 0 && (
+              <Button
+                type="button"
+                size="sm"
+                variant={bulkLearnedState.isAllLearned ? 'secondary' : 'outline'}
+                className="w-full"
+                disabled={isPending}
+                onClick={handleToggleGroupLearned}
+              >
+                {isPending && pendingAction === 'bulk' ? (
+                  <Spinner data-icon="inline-start" />
+                ) : bulkLearnedState.isAllLearned ? (
+                  <RotateCcwIcon data-icon="inline-start" />
+                ) : (
+                  <CheckCheckIcon data-icon="inline-start" />
+                )}
+                {bulkLearnedState.isAllLearned
+                  ? activeTab === 'lesson'
+                    ? 'Bỏ đánh dấu cả bài'
+                    : 'Bỏ đánh dấu cả nhóm'
+                  : activeTab === 'lesson'
+                    ? 'Đánh dấu đã học cả bài'
+                    : 'Đánh dấu đã học cả nhóm'}
+              </Button>
+            )}
+
             <div className="grid grid-cols-4 gap-2">
               {activeKanjiIds.map((kanjiId) => {
                 const k = getEffectiveKanji(kanjiId)
@@ -599,7 +736,7 @@ export function LearnWorkspace({
                     disabled={isPending}
                     onClick={handleToggleLearned}
                   >
-                    {isPending ? (
+                    {isPending && pendingAction === 'single' ? (
                       <Spinner data-icon="inline-start" />
                     ) : isSelectedKanjiLearned ? (
                       <CheckCircle2Icon data-icon="inline-start" />
