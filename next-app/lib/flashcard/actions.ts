@@ -1,11 +1,11 @@
-"use server"
+'use server'
 
-import { revalidatePath } from "next/cache"
+import { revalidatePath } from 'next/cache'
 
-import { recordMistake } from "@/lib/mistakes/actions"
-import { prisma } from "@/lib/prisma"
+import { recordMistake } from '@/lib/mistakes/actions'
+import { prisma } from '@/lib/prisma'
 
-import { scheduleNext } from "./srs"
+import { scheduleNext } from './srs'
 import {
   FLASHCARD_GRADES,
   type FlashcardGrade,
@@ -15,17 +15,14 @@ import {
   type GradeFlashcardInput,
   type GradeFlashcardResult,
   type UndoFlashcardGradeResult,
-} from "./types"
+} from './types'
 
 function isValidItemType(value: unknown): value is FlashcardItemType {
-  return value === "KANJI" || value === "COMPOUND"
+  return value === 'KANJI' || value === 'COMPOUND'
 }
 
 function isValidGrade(value: unknown): value is FlashcardGrade {
-  return (
-    typeof value === "string" &&
-    (FLASHCARD_GRADES as readonly string[]).includes(value)
-  )
+  return typeof value === 'string' && (FLASHCARD_GRADES as readonly string[]).includes(value)
 }
 
 function rowToSrsState(row: {
@@ -42,9 +39,7 @@ function rowToSrsState(row: {
     repetitions: row.repetitions,
     lapses: row.lapses,
     dueAt: row.dueAt.toISOString(),
-    lastReviewedAt: row.lastReviewedAt
-      ? row.lastReviewedAt.toISOString()
-      : null,
+    lastReviewedAt: row.lastReviewedAt ? row.lastReviewedAt.toISOString() : null,
   }
 }
 
@@ -55,37 +50,33 @@ function stateToDbFields(state: FlashcardSrsState) {
     repetitions: state.repetitions,
     lapses: state.lapses,
     dueAt: new Date(state.dueAt),
-    lastReviewedAt: state.lastReviewedAt
-      ? new Date(state.lastReviewedAt)
-      : null,
+    lastReviewedAt: state.lastReviewedAt ? new Date(state.lastReviewedAt) : null,
   }
 }
 
-export async function gradeFlashcard(
-  input: GradeFlashcardInput
-): Promise<GradeFlashcardResult> {
+export async function gradeFlashcard(input: GradeFlashcardInput): Promise<GradeFlashcardResult> {
   if (!isValidItemType(input?.itemType)) {
-    return { ok: false, error: "Loại thẻ không hợp lệ." }
+    return { ok: false, error: 'Loại thẻ không hợp lệ.' }
   }
-  const itemId = typeof input.itemId === "string" ? input.itemId.trim() : ""
+  const itemId = typeof input.itemId === 'string' ? input.itemId.trim() : ''
   if (!itemId) {
-    return { ok: false, error: "Thiếu mã định danh thẻ." }
+    return { ok: false, error: 'Thiếu mã định danh thẻ.' }
   }
   if (!isValidGrade(input.grade)) {
-    return { ok: false, error: "Mức tự chấm không hợp lệ." }
+    return { ok: false, error: 'Mức tự chấm không hợp lệ.' }
   }
 
   const now = new Date()
 
   try {
     const { state, snapshot } = await prisma.$transaction(async (tx) => {
-      if (input.itemType === "KANJI") {
+      if (input.itemType === 'KANJI') {
         const exists = await tx.kanji.findUnique({
           where: { id: itemId },
           select: { id: true },
         })
         if (!exists) {
-          throw new Error("NOT_FOUND")
+          throw new Error('NOT_FOUND')
         }
 
         const existing = await tx.flashcardSrs.findUnique({
@@ -98,12 +89,12 @@ export async function gradeFlashcard(
         const saved = await tx.flashcardSrs.upsert({
           where: { kanjiId: itemId },
           create: {
-            itemType: "KANJI",
+            itemType: 'KANJI',
             kanjiId: itemId,
             ...data,
           },
           update: {
-            itemType: "KANJI",
+            itemType: 'KANJI',
             ...data,
           },
         })
@@ -111,7 +102,7 @@ export async function gradeFlashcard(
         return {
           state: rowToSrsState(saved),
           snapshot: {
-            itemType: "KANJI" as const,
+            itemType: 'KANJI' as const,
             itemId,
             previous,
           },
@@ -123,7 +114,7 @@ export async function gradeFlashcard(
         select: { id: true },
       })
       if (!exists) {
-        throw new Error("NOT_FOUND")
+        throw new Error('NOT_FOUND')
       }
 
       const existing = await tx.flashcardSrs.findUnique({
@@ -136,12 +127,12 @@ export async function gradeFlashcard(
       const saved = await tx.flashcardSrs.upsert({
         where: { compoundId: itemId },
         create: {
-          itemType: "COMPOUND",
+          itemType: 'COMPOUND',
           compoundId: itemId,
           ...data,
         },
         update: {
-          itemType: "COMPOUND",
+          itemType: 'COMPOUND',
           ...data,
         },
       })
@@ -149,32 +140,32 @@ export async function gradeFlashcard(
       return {
         state: rowToSrsState(saved),
         snapshot: {
-          itemType: "COMPOUND" as const,
+          itemType: 'COMPOUND' as const,
           itemId,
           previous,
         },
       }
     })
 
-    if (input.grade === "AGAIN") {
+    if (input.grade === 'AGAIN') {
       await recordMistake(
-        input.itemType === "KANJI"
-          ? { itemType: "KANJI", kanjiId: itemId }
-          : { itemType: "COMPOUND", compoundId: itemId }
+        input.itemType === 'KANJI'
+          ? { itemType: 'KANJI', kanjiId: itemId }
+          : { itemType: 'COMPOUND', compoundId: itemId }
       )
     }
 
-    revalidatePath("/flashcards")
-    revalidatePath("/")
+    revalidatePath('/flashcards')
+    revalidatePath('/')
 
     return { ok: true, state, snapshot }
   } catch (err) {
-    if (err instanceof Error && err.message === "NOT_FOUND") {
-      return { ok: false, error: "Không tìm thấy thẻ cần chấm." }
+    if (err instanceof Error && err.message === 'NOT_FOUND') {
+      return { ok: false, error: 'Không tìm thấy thẻ cần chấm.' }
     }
     return {
       ok: false,
-      error: "Không thể lưu kết quả chấm thẻ. Vui lòng thử lại.",
+      error: 'Không thể lưu kết quả chấm thẻ. Vui lòng thử lại.',
     }
   }
 }
@@ -183,33 +174,32 @@ export async function undoFlashcardGrade(
   snapshot: FlashcardGradeSnapshot
 ): Promise<UndoFlashcardGradeResult> {
   if (!isValidItemType(snapshot?.itemType)) {
-    return { ok: false, error: "Loại thẻ hoàn tác không hợp lệ." }
+    return { ok: false, error: 'Loại thẻ hoàn tác không hợp lệ.' }
   }
-  const itemId =
-    typeof snapshot.itemId === "string" ? snapshot.itemId.trim() : ""
+  const itemId = typeof snapshot.itemId === 'string' ? snapshot.itemId.trim() : ''
   if (!itemId) {
-    return { ok: false, error: "Thiếu mã định danh thẻ cần hoàn tác." }
+    return { ok: false, error: 'Thiếu mã định danh thẻ cần hoàn tác.' }
   }
 
   try {
     if (snapshot.previous === null) {
-      if (snapshot.itemType === "KANJI") {
+      if (snapshot.itemType === 'KANJI') {
         await prisma.flashcardSrs.deleteMany({ where: { kanjiId: itemId } })
       } else {
         await prisma.flashcardSrs.deleteMany({ where: { compoundId: itemId } })
       }
     } else {
       const data = stateToDbFields(snapshot.previous)
-      if (snapshot.itemType === "KANJI") {
+      if (snapshot.itemType === 'KANJI') {
         await prisma.flashcardSrs.upsert({
           where: { kanjiId: itemId },
           create: {
-            itemType: "KANJI",
+            itemType: 'KANJI',
             kanjiId: itemId,
             ...data,
           },
           update: {
-            itemType: "KANJI",
+            itemType: 'KANJI',
             ...data,
           },
         })
@@ -217,26 +207,26 @@ export async function undoFlashcardGrade(
         await prisma.flashcardSrs.upsert({
           where: { compoundId: itemId },
           create: {
-            itemType: "COMPOUND",
+            itemType: 'COMPOUND',
             compoundId: itemId,
             ...data,
           },
           update: {
-            itemType: "COMPOUND",
+            itemType: 'COMPOUND',
             ...data,
           },
         })
       }
     }
 
-    revalidatePath("/flashcards")
-    revalidatePath("/")
+    revalidatePath('/flashcards')
+    revalidatePath('/')
 
     return { ok: true }
   } catch {
     return {
       ok: false,
-      error: "Không thể hoàn tác lần chấm vừa rồi. Vui lòng thử lại.",
+      error: 'Không thể hoàn tác lần chấm vừa rồi. Vui lòng thử lại.',
     }
   }
 }

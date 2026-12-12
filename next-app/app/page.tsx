@@ -86,8 +86,7 @@ const CORE_LEARNING_MODES = [
 
 export default async function HomePage() {
   const data = await getDashboardData()
-  const flashcardDueTotal =
-    data.flashcardStats.dueCount + data.flashcardStats.newCount
+  const flashcardDueTotal = data.flashcardStats.dueCount + data.flashcardStats.newCount
 
   return (
     <div className="flex flex-col gap-6">

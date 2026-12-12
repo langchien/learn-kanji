@@ -1,4 +1,4 @@
-import type { FlashcardGrade, FlashcardSrsState } from "./types"
+import type { FlashcardGrade, FlashcardSrsState } from './types'
 
 /**
  * Lặp lại ngắt quãng kiểu SM-2 (biến thể gần Anki), thuần TS để test được.
@@ -42,16 +42,13 @@ interface NextCore {
   lapses: number
 }
 
-function computeNext(
-  prev: FlashcardSrsState | null,
-  grade: FlashcardGrade
-): NextCore {
+function computeNext(prev: FlashcardSrsState | null, grade: FlashcardGrade): NextCore {
   const ease = prev?.ease ?? DEFAULT_EASE
   const repetitions = prev?.repetitions ?? 0
   const lapses = prev?.lapses ?? 0
   const interval = prev?.intervalDays ?? 0
 
-  if (grade === "AGAIN") {
+  if (grade === 'AGAIN') {
     return {
       ease: clampEase(ease - 0.2),
       intervalDays: AGAIN_INTERVAL_DAYS,
@@ -62,18 +59,16 @@ function computeNext(
 
   if (repetitions === 0) {
     const intervalDays =
-      grade === "HARD"
+      grade === 'HARD'
         ? NEW_HARD_INTERVAL_DAYS
-        : grade === "GOOD"
+        : grade === 'GOOD'
           ? NEW_GOOD_INTERVAL_DAYS
           : NEW_EASY_INTERVAL_DAYS
     return {
-      ease: clampEase(
-        grade === "HARD" ? ease - 0.15 : grade === "EASY" ? ease + 0.15 : ease
-      ),
+      ease: clampEase(grade === 'HARD' ? ease - 0.15 : grade === 'EASY' ? ease + 0.15 : ease),
       intervalDays,
       // HARD với thẻ mới vẫn xem như chưa thuộc hẳn
-      repetitions: grade === "HARD" ? 0 : 1,
+      repetitions: grade === 'HARD' ? 0 : 1,
       lapses,
     }
   }
@@ -84,7 +79,7 @@ function computeNext(
     base + 1
   )
 
-  if (grade === "HARD") {
+  if (grade === 'HARD') {
     return {
       ease: clampEase(ease - 0.15),
       intervalDays: clampInterval(Math.max(base * 1.2, base + 1)),
@@ -93,7 +88,7 @@ function computeNext(
     }
   }
 
-  if (grade === "GOOD") {
+  if (grade === 'GOOD') {
     return {
       ease: clampEase(ease),
       intervalDays: clampInterval(goodInterval),
@@ -104,9 +99,7 @@ function computeNext(
 
   return {
     ease: clampEase(ease + 0.15),
-    intervalDays: clampInterval(
-      Math.max(goodInterval * 1.3, Math.round(goodInterval) + 1)
-    ),
+    intervalDays: clampInterval(Math.max(goodInterval * 1.3, Math.round(goodInterval) + 1)),
     repetitions: repetitions + 1,
     lapses,
   }
@@ -128,14 +121,14 @@ export function scheduleNext(
 /** Nhãn tiếng Việt ngắn cho một khoảng thời gian tính bằng ngày. */
 export function formatInterval(days: number): string {
   const minutes = Math.round(days * 24 * 60)
-  if (minutes <= 10) return "<10 phút"
+  if (minutes <= 10) return '<10 phút'
   if (minutes < 60) return `${minutes} phút`
   const hours = minutes / 60
   if (hours < 24) return `${Math.round(hours)} giờ`
   if (days < 30) return `${Math.round(days)} ngày`
   if (days < 365) return `${Math.round(days / 30)} tháng`
   const years = Math.round((days / 365) * 10) / 10
-  return `${String(years).replace(".", ",")} năm`
+  return `${String(years).replace('.', ',')} năm`
 }
 
 export function previewIntervals(
@@ -144,10 +137,10 @@ export function previewIntervals(
 ): Record<FlashcardGrade, string> {
   void _now
   return {
-    AGAIN: formatInterval(computeNext(prev, "AGAIN").intervalDays),
-    HARD: formatInterval(computeNext(prev, "HARD").intervalDays),
-    GOOD: formatInterval(computeNext(prev, "GOOD").intervalDays),
-    EASY: formatInterval(computeNext(prev, "EASY").intervalDays),
+    AGAIN: formatInterval(computeNext(prev, 'AGAIN').intervalDays),
+    HARD: formatInterval(computeNext(prev, 'HARD').intervalDays),
+    GOOD: formatInterval(computeNext(prev, 'GOOD').intervalDays),
+    EASY: formatInterval(computeNext(prev, 'EASY').intervalDays),
   }
 }
 

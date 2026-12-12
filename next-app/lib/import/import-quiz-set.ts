@@ -1,17 +1,14 @@
-import { prisma } from "@/lib/prisma"
-import type {
-  QuizSetImportData,
-  QuizValidationIssue,
-} from "./quiz-set-schema"
+import { prisma } from '@/lib/prisma'
+import type { QuizSetImportData, QuizValidationIssue } from './quiz-set-schema'
 
-export type QuizQuestionMatchStatus = "Đã khớp kho" | "Chưa có trong kho"
+export type QuizQuestionMatchStatus = 'Đã khớp kho' | 'Chưa có trong kho'
 
 export type QuizQuestionPreview = {
   index: number
   prompt: string
   hint: string | null
   targetLabel: string | null
-  targetType: "KANJI" | "COMPOUND" | null
+  targetType: 'KANJI' | 'COMPOUND' | null
   matchStatus: QuizQuestionMatchStatus
 }
 
@@ -42,9 +39,7 @@ export type QuizSetImportResult = {
 /**
  * Check lesson_code existence and match target_kanji / target_compound against the DB.
  */
-export async function previewQuizSetImport(
-  data: QuizSetImportData
-): Promise<QuizSetImportPreview> {
+export async function previewQuizSetImport(data: QuizSetImportData): Promise<QuizSetImportPreview> {
   const dbErrors: QuizValidationIssue[] = []
   const dbWarnings: QuizValidationIssue[] = []
 
@@ -86,7 +81,7 @@ export async function previewQuizSetImport(
 
   if (data.lesson_code && !lesson) {
     dbErrors.push({
-      path: "lesson_code",
+      path: 'lesson_code',
       message: `Mã bài học "${data.lesson_code}" chưa tồn tại trong cơ sở dữ liệu.`,
     })
   }
@@ -109,8 +104,8 @@ export async function previewQuizSetImport(
         prompt: q.prompt,
         hint: q.hint,
         targetLabel: q.target_kanji,
-        targetType: "KANJI",
-        matchStatus: matched ? "Đã khớp kho" : "Chưa có trong kho",
+        targetType: 'KANJI',
+        matchStatus: matched ? 'Đã khớp kho' : 'Chưa có trong kho',
       }
     }
 
@@ -127,8 +122,8 @@ export async function previewQuizSetImport(
         prompt: q.prompt,
         hint: q.hint,
         targetLabel: q.target_compound,
-        targetType: "COMPOUND",
-        matchStatus: matched ? "Đã khớp kho" : "Chưa có trong kho",
+        targetType: 'COMPOUND',
+        matchStatus: matched ? 'Đã khớp kho' : 'Chưa có trong kho',
       }
     }
 
@@ -138,13 +133,11 @@ export async function previewQuizSetImport(
       hint: q.hint,
       targetLabel: null,
       targetType: null,
-      matchStatus: "Chưa có trong kho",
+      matchStatus: 'Chưa có trong kho',
     }
   })
 
-  const matchedCount = questions.filter(
-    (q) => q.matchStatus === "Đã khớp kho"
-  ).length
+  const matchedCount = questions.filter((q) => q.matchStatus === 'Đã khớp kho').length
 
   return {
     title: data.title,
@@ -166,9 +159,7 @@ export async function previewQuizSetImport(
 /**
  * Persist a validated Gemini Quiz Set and its questions inside a Prisma transaction.
  */
-export async function executeQuizSetImport(
-  data: QuizSetImportData
-): Promise<QuizSetImportResult> {
+export async function executeQuizSetImport(data: QuizSetImportData): Promise<QuizSetImportResult> {
   return prisma.$transaction(
     async (tx) => {
       let lessonId: string | null = null
@@ -178,9 +169,7 @@ export async function executeQuizSetImport(
           select: { id: true },
         })
         if (!lesson) {
-          throw new Error(
-            `Mã bài học "${data.lesson_code}" chưa tồn tại trong cơ sở dữ liệu.`
-          )
+          throw new Error(`Mã bài học "${data.lesson_code}" chưa tồn tại trong cơ sở dữ liệu.`)
         }
         lessonId = lesson.id
       }
@@ -215,18 +204,12 @@ export async function executeQuizSetImport(
           : Promise.resolve([]),
       ])
 
-      const kanjiIdByChar = new Map(
-        matchedKanjis.map((k) => [k.character, k.id])
-      )
-      const compoundIdByWord = new Map(
-        matchedCompounds.map((c) => [c.word, c.id])
-      )
+      const kanjiIdByChar = new Map(matchedKanjis.map((k) => [k.character, k.id]))
+      const compoundIdByWord = new Map(matchedCompounds.map((c) => [c.word, c.id]))
 
       let matchedCount = 0
       const questionRecords = data.questions.map((q, idx) => {
-        const targetKanjiId = q.target_kanji
-          ? (kanjiIdByChar.get(q.target_kanji) ?? null)
-          : null
+        const targetKanjiId = q.target_kanji ? (kanjiIdByChar.get(q.target_kanji) ?? null) : null
         const targetCompoundId = q.target_compound
           ? (compoundIdByWord.get(q.target_compound) ?? null)
           : null

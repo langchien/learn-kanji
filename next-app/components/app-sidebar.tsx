@@ -1,8 +1,8 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import * as React from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import {
   BookOpenIcon,
   BookmarkXIcon,
@@ -12,9 +12,9 @@ import {
   LayersIcon,
   LayoutDashboardIcon,
   RotateCcwIcon,
-} from "lucide-react"
+} from 'lucide-react'
 
-import { Kbd } from "@/components/ui/kbd"
+import { Kbd } from '@/components/ui/kbd'
 import {
   Sidebar,
   SidebarContent,
@@ -28,7 +28,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
   SidebarSeparator,
-} from "@/components/ui/sidebar"
+} from '@/components/ui/sidebar'
 
 export type NavItem = {
   href: string
@@ -39,66 +39,62 @@ export type NavItem = {
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   {
-    href: "/",
-    title: "Tổng quan",
-    description: "Bảng điều khiển học Kanji Hán Việt",
+    href: '/',
+    title: 'Tổng quan',
+    description: 'Bảng điều khiển học Kanji Hán Việt',
     icon: LayoutDashboardIcon,
   },
   {
-    href: "/learn",
-    title: "Học chữ mới",
-    description: "Nét viết KanjiVG, bộ thủ và câu chuyện chiết tự",
+    href: '/learn',
+    title: 'Học chữ mới',
+    description: 'Nét viết KanjiVG, bộ thủ và câu chuyện chiết tự',
     icon: BookOpenIcon,
   },
   {
-    href: "/review",
-    title: "Ôn bài",
-    description: "Ôn tập chữ đã học bằng trắc nghiệm hoặc lật thẻ",
+    href: '/review',
+    title: 'Ôn bài',
+    description: 'Ôn tập chữ đã học bằng trắc nghiệm hoặc lật thẻ',
     icon: RotateCcwIcon,
   },
   {
-    href: "/flashcards",
-    title: "Flashcard",
-    description: "Lật thẻ lặp lại ngắt quãng (SRS) với phím tắt đầy đủ",
+    href: '/flashcards',
+    title: 'Flashcard',
+    description: 'Lật thẻ lặp lại ngắt quãng (SRS) với phím tắt đầy đủ',
     icon: LayersIcon,
   },
   {
-    href: "/quiz",
-    title: "Trắc nghiệm",
-    description: "Luyện tập theo kho chữ hoặc Bộ đề Gemini",
+    href: '/quiz',
+    title: 'Trắc nghiệm',
+    description: 'Luyện tập theo kho chữ hoặc Bộ đề Gemini',
     icon: ClipboardCheckIcon,
   },
   {
-    href: "/mistakes",
-    title: "Sổ từ sai",
-    description: "Theo dõi các chữ và từ ghép thường nhầm",
+    href: '/mistakes',
+    title: 'Sổ từ sai',
+    description: 'Theo dõi các chữ và từ ghép thường nhầm',
     icon: BookmarkXIcon,
   },
 ]
 
 export const DATA_NAV_ITEMS: NavItem[] = [
   {
-    href: "/import",
-    title: "Import dữ liệu AI",
-    description: "Nhập bài học Kanji và Bộ đề Quiz JSON",
+    href: '/import',
+    title: 'Import dữ liệu AI',
+    description: 'Nhập bài học Kanji và Bộ đề Quiz JSON',
     icon: FileJsonIcon,
   },
 ]
 
 export const HELP_NAV_ITEMS: NavItem[] = [
   {
-    href: "/guide",
-    title: "Hướng dẫn sử dụng",
-    description: "Bắt đầu nhanh 4 bước, bảng chế độ học, mẹo dùng và chạy cục bộ",
+    href: '/guide',
+    title: 'Hướng dẫn sử dụng',
+    description: 'Bắt đầu nhanh 4 bước, bảng chế độ học, mẹo dùng và chạy cục bộ',
     icon: CircleHelpIcon,
   },
 ]
 
-export const ALL_NAV_ITEMS: NavItem[] = [
-  ...PRIMARY_NAV_ITEMS,
-  ...DATA_NAV_ITEMS,
-  ...HELP_NAV_ITEMS,
-]
+export const ALL_NAV_ITEMS: NavItem[] = [...PRIMARY_NAV_ITEMS, ...DATA_NAV_ITEMS, ...HELP_NAV_ITEMS]
 
 export function getNavItemByPathname(pathname: string): NavItem {
   const exact = ALL_NAV_ITEMS.find((item) => item.href === pathname)
@@ -107,14 +103,14 @@ export function getNavItemByPathname(pathname: string): NavItem {
   }
 
   const nested = ALL_NAV_ITEMS.find(
-    (item) => item.href !== "/" && pathname.startsWith(`${item.href}/`)
+    (item) => item.href !== '/' && pathname.startsWith(`${item.href}/`)
   )
   return nested ?? PRIMARY_NAV_ITEMS[0]
 }
 
 function isRouteActive(pathname: string, href: string) {
-  if (href === "/") {
-    return pathname === "/"
+  if (href === '/') {
+    return pathname === '/'
   }
   return pathname === href || pathname.startsWith(`${href}/`)
 }
@@ -127,11 +123,7 @@ export function AppSidebar() {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              size="lg"
-              tooltip="Kanji Hán Việt"
-              render={<Link href="/" />}
-            >
+            <SidebarMenuButton size="lg" tooltip="Kanji Hán Việt" render={<Link href="/" />}>
               <div className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-primary-foreground">
                 漢
               </div>

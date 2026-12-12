@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod'
 
 export type QuizValidationIssue = {
   path: string
@@ -38,34 +38,32 @@ const HAN_CHAR_REGEX = /\p{Script=Han}/u
 const KANA_REGEX = /[\u3040-\u309f\u30a0-\u30ff]/
 
 const nonEmptyString = (label: string) =>
-  z
-    .string({ error: `${label} phải là chuỗi ký tự.` })
-    .refine((value) => value.trim().length > 0, {
-      message: `${label} không được để trống.`,
-    })
+  z.string({ error: `${label} phải là chuỗi ký tự.` }).refine((value) => value.trim().length > 0, {
+    message: `${label} không được để trống.`,
+  })
 
 const rawOptionSchema = z.object({
-  label: nonEmptyString("Nội dung phương án (label)"),
-  isCorrect: z.boolean({ error: "isCorrect phải là boolean (true/false)." }),
-  rationale: nonEmptyString("Giải thích phương án (rationale)"),
+  label: nonEmptyString('Nội dung phương án (label)'),
+  isCorrect: z.boolean({ error: 'isCorrect phải là boolean (true/false).' }),
+  rationale: nonEmptyString('Giải thích phương án (rationale)'),
 })
 
 const rawQuestionSchema = z
   .object({
-    prompt: nonEmptyString("Nội dung câu hỏi (prompt)"),
+    prompt: nonEmptyString('Nội dung câu hỏi (prompt)'),
     hint: z.string().nullish(),
     target_kanji: z.string().nullish(),
     target_compound: z.string().nullish(),
     options: z
-      .array(rawOptionSchema, { error: "options phải là mảng 4 phương án." })
-      .length(4, "Mỗi câu hỏi phải có đúng 4 phương án lựa chọn."),
+      .array(rawOptionSchema, { error: 'options phải là mảng 4 phương án.' })
+      .length(4, 'Mỗi câu hỏi phải có đúng 4 phương án lựa chọn.'),
   })
   .superRefine((q, ctx) => {
-    const targetKanji = q.target_kanji?.trim() ?? ""
+    const targetKanji = q.target_kanji?.trim() ?? ''
     if (targetKanji.length > 0 && !isSingleHanCharacter(targetKanji)) {
       ctx.addIssue({
-        code: "custom",
-        path: ["target_kanji"],
+        code: 'custom',
+        path: ['target_kanji'],
         message: `target_kanji "${targetKanji}" phải là đúng 1 ký tự chữ Hán.`,
       })
     }
@@ -80,18 +78,17 @@ const rawQuestionSchema = z
 
       if (correctIndices.length === 0) {
         ctx.addIssue({
-          code: "custom",
-          path: ["options"],
-          message:
-            "Câu hỏi chưa có phương án đúng nào (cần đúng 1 phương án isCorrect = true).",
+          code: 'custom',
+          path: ['options'],
+          message: 'Câu hỏi chưa có phương án đúng nào (cần đúng 1 phương án isCorrect = true).',
         })
       } else if (correctIndices.length > 1) {
         for (const extraIdx of correctIndices.slice(1)) {
           ctx.addIssue({
-            code: "custom",
-            path: ["options", extraIdx, "isCorrect"],
+            code: 'custom',
+            path: ['options', extraIdx, 'isCorrect'],
             message:
-              "Câu hỏi có nhiều hơn 1 phương án đúng. Chỉ được phép có đúng 1 phương án isCorrect = true.",
+              'Câu hỏi có nhiều hơn 1 phương án đúng. Chỉ được phép có đúng 1 phương án isCorrect = true.',
           })
         }
       }
@@ -99,22 +96,22 @@ const rawQuestionSchema = z
   })
 
 const rawQuizSetSchema = z.object({
-  title: nonEmptyString("Tiêu đề bộ đề (title)"),
+  title: nonEmptyString('Tiêu đề bộ đề (title)'),
   description: z.string().nullish(),
   lesson_code: z.string().nullish(),
   tags: z.array(z.string()).optional().default([]),
   questions: z
-    .array(rawQuestionSchema, { error: "questions phải là mảng câu hỏi." })
-    .min(1, "Bộ đề phải có ít nhất 1 câu hỏi."),
+    .array(rawQuestionSchema, { error: 'questions phải là mảng câu hỏi.' })
+    .min(1, 'Bộ đề phải có ít nhất 1 câu hỏi.'),
 })
 
 function formatZodPath(path: readonly PropertyKey[]): string {
-  if (path.length === 0) return "root"
+  if (path.length === 0) return 'root'
   return path.reduce<string>((acc, seg) => {
-    if (typeof seg === "number") return `${acc}[${seg}]`
+    if (typeof seg === 'number') return `${acc}[${seg}]`
     const key = String(seg)
     return acc ? `${acc}.${key}` : key
-  }, "")
+  }, '')
 }
 
 function isSingleHanCharacter(value: string): boolean {
@@ -122,16 +119,12 @@ function isSingleHanCharacter(value: string): boolean {
   return chars.length === 1 && HAN_CHAR_REGEX.test(chars[0])
 }
 
-function trimWithWarning(
-  value: string,
-  path: string,
-  warnings: QuizValidationIssue[]
-): string {
+function trimWithWarning(value: string, path: string, warnings: QuizValidationIssue[]): string {
   const trimmed = value.trim()
   if (trimmed !== value) {
     warnings.push({
       path,
-      message: "Đã tự động cắt khoảng trắng thừa ở đầu/cuối chuỗi.",
+      message: 'Đã tự động cắt khoảng trắng thừa ở đầu/cuối chuỗi.',
     })
   }
   return trimmed
@@ -156,7 +149,7 @@ function warnIfKanaPresent(
     warnings.push({
       path,
       message:
-        "Phát hiện ký tự Hiragana/Katakana. Vui lòng kiểm tra lại quy tắc không hiển thị âm đọc tiếng Nhật.",
+        'Phát hiện ký tự Hiragana/Katakana. Vui lòng kiểm tra lại quy tắc không hiển thị âm đọc tiếng Nhật.',
     })
   }
 }
@@ -164,12 +157,10 @@ function warnIfKanaPresent(
 /**
  * Parse (if string) and run 2-tier Zod + domain validation on a Gemini Quiz Set JSON payload.
  */
-export function validateQuizSetImport(
-  input: string | unknown
-): QuizSetValidationResult {
+export function validateQuizSetImport(input: string | unknown): QuizSetValidationResult {
   let raw: unknown = input
 
-  if (typeof input === "string") {
+  if (typeof input === 'string') {
     if (input.trim().length === 0) {
       return {
         ok: false,
@@ -177,8 +168,8 @@ export function validateQuizSetImport(
         warnings: [],
         errors: [
           {
-            path: "json",
-            message: "Vui lòng dán dữ liệu JSON bộ đề trước khi kiểm tra.",
+            path: 'json',
+            message: 'Vui lòng dán dữ liệu JSON bộ đề trước khi kiểm tra.',
           },
         ],
       }
@@ -187,15 +178,14 @@ export function validateQuizSetImport(
     try {
       raw = JSON.parse(input)
     } catch (error) {
-      const detail =
-        error instanceof Error ? error.message : "Cú pháp JSON không hợp lệ."
+      const detail = error instanceof Error ? error.message : 'Cú pháp JSON không hợp lệ.'
       return {
         ok: false,
         data: null,
         warnings: [],
         errors: [
           {
-            path: "json",
+            path: 'json',
             message: `JSON không hợp lệ: ${detail}`,
           },
         ],
@@ -220,17 +210,9 @@ export function validateQuizSetImport(
   const errors: QuizValidationIssue[] = []
   const doc = parsed.data
 
-  const title = trimWithWarning(doc.title, "title", warnings)
-  const description = trimOptionalWithWarning(
-    doc.description,
-    "description",
-    warnings
-  )
-  const lessonCode = trimOptionalWithWarning(
-    doc.lesson_code,
-    "lesson_code",
-    warnings
-  )
+  const title = trimWithWarning(doc.title, 'title', warnings)
+  const description = trimOptionalWithWarning(doc.description, 'description', warnings)
+  const lessonCode = trimOptionalWithWarning(doc.lesson_code, 'lesson_code', warnings)
 
   const seenTags = new Set<string>()
   const normalizedTags: string[] = []
@@ -240,7 +222,7 @@ export function validateQuizSetImport(
     if (!trimmed) {
       warnings.push({
         path: tagPath,
-        message: "Đã bỏ qua thẻ (tag) rỗng.",
+        message: 'Đã bỏ qua thẻ (tag) rỗng.',
       })
       return
     }
@@ -255,95 +237,85 @@ export function validateQuizSetImport(
     normalizedTags.push(trimmed)
   })
 
-  const normalizedQuestions: QuizQuestionInput[] = doc.questions.map(
-    (q, qIdx) => {
-      const qPath = `questions[${qIdx}]`
-      const prompt = trimWithWarning(q.prompt, `${qPath}.prompt`, warnings)
-      warnIfKanaPresent(prompt, `${qPath}.prompt`, warnings)
+  const normalizedQuestions: QuizQuestionInput[] = doc.questions.map((q, qIdx) => {
+    const qPath = `questions[${qIdx}]`
+    const prompt = trimWithWarning(q.prompt, `${qPath}.prompt`, warnings)
+    warnIfKanaPresent(prompt, `${qPath}.prompt`, warnings)
 
-      const hint = trimOptionalWithWarning(q.hint, `${qPath}.hint`, warnings)
-      if (!hint) {
-        warnings.push({
-          path: `${qPath}.hint`,
-          message: "Câu hỏi chưa có gợi ý (hint).",
-        })
-      } else {
-        warnIfKanaPresent(hint, `${qPath}.hint`, warnings)
-      }
+    const hint = trimOptionalWithWarning(q.hint, `${qPath}.hint`, warnings)
+    if (!hint) {
+      warnings.push({
+        path: `${qPath}.hint`,
+        message: 'Câu hỏi chưa có gợi ý (hint).',
+      })
+    } else {
+      warnIfKanaPresent(hint, `${qPath}.hint`, warnings)
+    }
 
-      const targetKanji = trimOptionalWithWarning(
-        q.target_kanji,
-        `${qPath}.target_kanji`,
-        warnings
-      )
-      if (targetKanji && !isSingleHanCharacter(targetKanji)) {
-        errors.push({
-          path: `${qPath}.target_kanji`,
-          message: `target_kanji "${targetKanji}" phải là đúng 1 ký tự chữ Hán.`,
-        })
-      }
+    const targetKanji = trimOptionalWithWarning(q.target_kanji, `${qPath}.target_kanji`, warnings)
+    if (targetKanji && !isSingleHanCharacter(targetKanji)) {
+      errors.push({
+        path: `${qPath}.target_kanji`,
+        message: `target_kanji "${targetKanji}" phải là đúng 1 ký tự chữ Hán.`,
+      })
+    }
 
-      const targetCompound = trimOptionalWithWarning(
-        q.target_compound,
-        `${qPath}.target_compound`,
-        warnings
-      )
+    const targetCompound = trimOptionalWithWarning(
+      q.target_compound,
+      `${qPath}.target_compound`,
+      warnings
+    )
 
-      if (targetKanji && targetCompound) {
-        warnings.push({
-          path: `${qPath}.target_compound`,
-          message:
-            "Đang đặt đồng thời cả target_kanji và target_compound. Nên chỉ chọn 1 mục tiêu chính để liên kết Sổ từ sai rõ ràng hơn.",
-        })
-      }
+    if (targetKanji && targetCompound) {
+      warnings.push({
+        path: `${qPath}.target_compound`,
+        message:
+          'Đang đặt đồng thời cả target_kanji và target_compound. Nên chỉ chọn 1 mục tiêu chính để liên kết Sổ từ sai rõ ràng hơn.',
+      })
+    }
 
-      const correctIndices: number[] = []
-      const normalizedOptions = q.options.map((opt, oIdx) => {
-        const oPath = `${qPath}.options[${oIdx}]`
-        const label = trimWithWarning(opt.label, `${oPath}.label`, warnings)
-        const rationale = trimWithWarning(
-          opt.rationale,
-          `${oPath}.rationale`,
-          warnings
-        )
+    const correctIndices: number[] = []
+    const normalizedOptions = q.options.map((opt, oIdx) => {
+      const oPath = `${qPath}.options[${oIdx}]`
+      const label = trimWithWarning(opt.label, `${oPath}.label`, warnings)
+      const rationale = trimWithWarning(opt.rationale, `${oPath}.rationale`, warnings)
 
-        warnIfKanaPresent(label, `${oPath}.label`, warnings)
-        warnIfKanaPresent(rationale, `${oPath}.rationale`, warnings)
+      warnIfKanaPresent(label, `${oPath}.label`, warnings)
+      warnIfKanaPresent(rationale, `${oPath}.rationale`, warnings)
 
-        if (opt.isCorrect) {
-          correctIndices.push(oIdx)
-        }
-
-        return {
-          label,
-          isCorrect: opt.isCorrect,
-          rationale,
-        }
-      }) as [QuizOptionInput, QuizOptionInput, QuizOptionInput, QuizOptionInput]
-
-      if (correctIndices.length === 0) {
-        errors.push({
-          path: `${qPath}.options`,
-          message: `Câu ${qIdx + 1} chưa có phương án đúng nào (cần đúng 1 phương án isCorrect = true).`,
-        })
-      } else if (correctIndices.length > 1) {
-        for (const extraIdx of correctIndices.slice(1)) {
-          errors.push({
-            path: `${qPath}.options[${extraIdx}].isCorrect`,
-            message: `Câu ${qIdx + 1} có nhiều hơn 1 phương án đúng. Chỉ được phép có đúng 1 phương án isCorrect = true.`,
-          })
-        }
+      if (opt.isCorrect) {
+        correctIndices.push(oIdx)
       }
 
       return {
-        prompt,
-        hint,
-        target_kanji: targetKanji,
-        target_compound: targetCompound,
-        options: normalizedOptions,
+        label,
+        isCorrect: opt.isCorrect,
+        rationale,
+      }
+    }) as [QuizOptionInput, QuizOptionInput, QuizOptionInput, QuizOptionInput]
+
+    if (correctIndices.length === 0) {
+      errors.push({
+        path: `${qPath}.options`,
+        message: `Câu ${qIdx + 1} chưa có phương án đúng nào (cần đúng 1 phương án isCorrect = true).`,
+      })
+    } else if (correctIndices.length > 1) {
+      for (const extraIdx of correctIndices.slice(1)) {
+        errors.push({
+          path: `${qPath}.options[${extraIdx}].isCorrect`,
+          message: `Câu ${qIdx + 1} có nhiều hơn 1 phương án đúng. Chỉ được phép có đúng 1 phương án isCorrect = true.`,
+        })
       }
     }
-  )
+
+    return {
+      prompt,
+      hint,
+      target_kanji: targetKanji,
+      target_compound: targetCompound,
+      options: normalizedOptions,
+    }
+  })
 
   if (errors.length > 0) {
     return {

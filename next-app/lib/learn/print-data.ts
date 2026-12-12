@@ -1,11 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
-import type {
-  KanjiVgStrokeNumber,
-  KanjiVgStrokePath,
-  ParsedKanjiVgSvg,
-} from './kanjivg-svg'
+import type { KanjiVgStrokeNumber, KanjiVgStrokePath, ParsedKanjiVgSvg } from './kanjivg-svg'
 import type {
   LearnKanjiDetail,
   LearnLessonGroup,
@@ -108,9 +104,7 @@ function formatRadicalPrintGroup(
   kanjis: LearnKanjiDetail[]
 ): ResolvedPrintGroup {
   const countLabel = `${kanjis.length} chữ Hán`
-  const variantSymbols = radical.variants
-    .map((variant) => variant.symbol.trim())
-    .filter(Boolean)
+  const variantSymbols = radical.variants.map((variant) => variant.symbol.trim()).filter(Boolean)
   const groupSubtitle =
     variantSymbols.length > 0
       ? `Biến thể: ${variantSymbols.join(', ')} · ${countLabel}`
@@ -173,9 +167,7 @@ function resolveTabGroup(
       .filter((entry) => entry.kanjis.length > 0)
     if (nonEmpty.length === 0) return null
 
-    const matched = targetId
-      ? nonEmpty.find((entry) => entry.group.id === targetId)
-      : undefined
+    const matched = targetId ? nonEmpty.find((entry) => entry.group.id === targetId) : undefined
     const chosen = matched ?? nonEmpty[0]
     return formatLessonPrintGroup(chosen.group, chosen.kanjis)
   }
@@ -189,9 +181,7 @@ function resolveTabGroup(
       .filter((entry) => entry.kanjis.length > 0)
     if (nonEmpty.length === 0) return null
 
-    const matched = targetId
-      ? nonEmpty.find((entry) => entry.group.id === targetId)
-      : undefined
+    const matched = targetId ? nonEmpty.find((entry) => entry.group.id === targetId) : undefined
     const chosen = matched ?? nonEmpty[0]
     return formatRadicalPrintGroup(chosen.group, chosen.kanjis)
   }
@@ -204,9 +194,7 @@ function resolveTabGroup(
     .filter((entry) => entry.kanjis.length > 0)
   if (nonEmpty.length === 0) return null
 
-  const matched = targetId
-    ? nonEmpty.find((entry) => entry.group.id === targetId)
-    : undefined
+  const matched = targetId ? nonEmpty.find((entry) => entry.group.id === targetId) : undefined
   const chosen = matched ?? nonEmpty[0]
   return formatTopicPrintGroup(chosen.group, chosen.kanjis)
 }

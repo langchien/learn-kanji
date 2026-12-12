@@ -1,14 +1,14 @@
-export type QuizSource = "DB_GENERATED" | "GEMINI_IMPORTED"
+export type QuizSource = 'DB_GENERATED' | 'GEMINI_IMPORTED'
 
 export type DbQuizQuestionType =
-  | "KANJI_TO_HANVIET"
-  | "MEANING_TO_KANJI"
-  | "COMPOUND_TO_MEANING"
-  | "FILL_BLANK_COMPOUND"
-  | "IDENTIFY_RADICAL"
-  | "MATCHING_PAIRS"
+  | 'KANJI_TO_HANVIET'
+  | 'MEANING_TO_KANJI'
+  | 'COMPOUND_TO_MEANING'
+  | 'FILL_BLANK_COMPOUND'
+  | 'IDENTIFY_RADICAL'
+  | 'MATCHING_PAIRS'
 
-export type QuizQuestionType = DbQuizQuestionType | "GEMINI_CUSTOM"
+export type QuizQuestionType = DbQuizQuestionType | 'GEMINI_CUSTOM'
 
 export interface QuizOption {
   id: string
@@ -22,7 +22,7 @@ export interface MatchingPairItem {
   leftLabel: string
   rightLabel: string
   rationale: string
-  itemType: "KANJI" | "COMPOUND"
+  itemType: 'KANJI' | 'COMPOUND'
   targetKanjiId?: string
   targetCompoundId?: string
 }
@@ -39,12 +39,7 @@ export interface NormalizedQuizQuestion {
   prompt: string
   hint?: string
   options: [QuizOption, QuizOption, QuizOption, QuizOption]
-  matchingPairs?: [
-    MatchingPairItem,
-    MatchingPairItem,
-    MatchingPairItem,
-    MatchingPairItem,
-  ]
+  matchingPairs?: [MatchingPairItem, MatchingPairItem, MatchingPairItem, MatchingPairItem]
   matchingRightChoices?: [
     MatchingRightChoice,
     MatchingRightChoice,

@@ -129,7 +129,7 @@ function KanjiSinglePage({ kanji, index, total, resolved, svgData }: KanjiSingle
       </header>
 
       {/* b. Thông tin chính & sơ đồ nét KanjiVG tĩnh */}
-      <section className="mb-4 grid grid-cols-[152px_minmax(0,1fr)] items-start gap-5 break-inside-avoid">
+      <section className="mb-4 grid break-inside-avoid grid-cols-[152px_minmax(0,1fr)] items-start gap-5">
         <KanjiStrokeDiagram character={kanji.character} svgData={svgData} />
 
         <div className="flex min-w-0 flex-col gap-3">
@@ -163,9 +163,7 @@ function KanjiSinglePage({ kanji, index, total, resolved, svgData }: KanjiSingle
             <div className="text-xs text-zinc-600">
               <span className="font-medium text-zinc-700">Thuộc bài học: </span>
               {kanji.lessons
-                .map((lesson) =>
-                  lesson.code ? `${lesson.code} (${lesson.title})` : lesson.title
-                )
+                .map((lesson) => (lesson.code ? `${lesson.code} (${lesson.title})` : lesson.title))
                 .join(' · ')}
             </div>
           )}
@@ -285,9 +283,7 @@ function KanjiSinglePage({ kanji, index, total, resolved, svgData }: KanjiSingle
       {/* e. Từ ghép chứa chữ Hán */}
       <section>
         <div className="mb-2 flex break-after-avoid items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-zinc-950">
-            Từ ghép chứa chữ {kanji.character}
-          </h2>
+          <h2 className="text-sm font-bold text-zinc-950">Từ ghép chứa chữ {kanji.character}</h2>
           <span className="rounded-full border border-zinc-300 bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-800 tabular-nums">
             {kanji.compounds.length} từ ghép
           </span>

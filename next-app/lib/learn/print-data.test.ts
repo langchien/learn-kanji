@@ -10,7 +10,12 @@ const { loadKanjiStrokeMap, parseKanjiVgSvgMarkup, resolvePrintGroup } = (await 
   new URL('./print-data.ts', import.meta.url).href
 )) as typeof import('./print-data')
 
-function makeKanji(id: string, character: string, hanViet: string, meaningVi: string): LearnKanjiDetail {
+function makeKanji(
+  id: string,
+  character: string,
+  hanViet: string,
+  meaningVi: string
+): LearnKanjiDetail {
   return {
     id,
     character,
@@ -264,10 +269,7 @@ describe('parseKanjiVgSvgMarkup', () => {
   it('returns null for malformed markup or SVGs without stroke paths', () => {
     assert.equal(parseKanjiVgSvgMarkup(''), null)
     assert.equal(parseKanjiVgSvgMarkup('<div>not svg</div>'), null)
-    assert.equal(
-      parseKanjiVgSvgMarkup('<svg><g id="kvg:StrokePaths_00001"></g></svg>'),
-      null
-    )
+    assert.equal(parseKanjiVgSvgMarkup('<svg><g id="kvg:StrokePaths_00001"></g></svg>'), null)
     assert.equal(
       parseKanjiVgSvgMarkup('<svg><g id="kvg:StrokePaths_00001"><path id="s1"/></g></svg>'),
       null

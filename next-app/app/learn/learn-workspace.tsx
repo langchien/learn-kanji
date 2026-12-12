@@ -44,11 +44,7 @@ import type {
 } from '@/lib/learn/types'
 import { cn } from '@/lib/utils'
 
-import {
-  type UpdatedKanjiInlineData,
-  setKanjiGroupLearned,
-  toggleKanjiLearned,
-} from './actions'
+import { type UpdatedKanjiInlineData, setKanjiGroupLearned, toggleKanjiLearned } from './actions'
 import { CompoundInlineEditDialog, KanjiInlineEditDialog } from './inline-edit-dialogs'
 
 export interface LearnWorkspaceProps {
@@ -769,7 +765,11 @@ export function LearnWorkspace({
                   </Button>
 
                   {activeGroup && activeKanjiIds.length > 0 && (
-                    <Button variant="outline" render={<Link href={printHref} />} nativeButton={false}>
+                    <Button
+                      variant="outline"
+                      render={<Link href={printHref} />}
+                      nativeButton={false}
+                    >
                       <PrinterIcon data-icon="inline-start" />
                       {activeTab === 'lesson' ? 'In PDF bài này' : 'In PDF nhóm này'}
                     </Button>

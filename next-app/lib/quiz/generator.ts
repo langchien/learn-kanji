@@ -13,7 +13,7 @@ import type {
   QuizKanjiInput,
   QuizOption,
   QuizRadicalCatalogItem,
-} from "./types"
+} from './types'
 
 function shuffleArray<T>(items: readonly T[], rng: () => number): T[] {
   const result = [...items]
@@ -27,7 +27,7 @@ function shuffleArray<T>(items: readonly T[], rng: () => number): T[] {
 }
 
 function escapeRegex(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
 function maskHanVietInMnemonic(mnemonic: string, hanViet: string): string {
@@ -39,9 +39,9 @@ function maskHanVietInMnemonic(mnemonic: string, hanViet: string): string {
 
   const pattern = new RegExp(
     `(?<![\\p{L}\\p{N}])${escapeRegex(trimmedHanViet)}(?![\\p{L}\\p{N}])`,
-    "giu"
+    'giu'
   )
-  return trimmedMnemonic.replace(pattern, "[ ? ]")
+  return trimmedMnemonic.replace(pattern, '[ ? ]')
 }
 
 function getPrimaryRadical(kanji: QuizKanjiInput) {
@@ -80,9 +80,7 @@ function collectRadicalPool(
   return Array.from(byId.values())
 }
 
-function getValidCompoundLinks(
-  compound: QuizCompoundInput
-): QuizCompoundKanjiLink[] {
+function getValidCompoundLinks(compound: QuizCompoundInput): QuizCompoundKanjiLink[] {
   const links = compound.kanjiLinks ?? []
   if (links.length === 0) return []
   const wordChars = Array.from(compound.word)
@@ -118,9 +116,7 @@ function selectKanjiDistractorChars(
 
   // Priority 2: same radical group (including variants via baseRadicalId)
   if (distractorChars.length < 3) {
-    const targetBaseRadicalIds = new Set(
-      target.radicals.map((r) => r.baseRadicalId)
-    )
+    const targetBaseRadicalIds = new Set(target.radicals.map((r) => r.baseRadicalId))
     const sameRadicalPool = shuffleArray(
       distractorPool.filter(
         (k) =>
@@ -199,21 +195,17 @@ export function buildQuizEligibilityInput(params: {
     scopeFillBlankCompoundCount: params.scopeCompounds.filter(
       (c) => getValidCompoundLinks(c).length > 0
     ).length,
-    scopeIdentifyRadicalKanjiCount: params.scopeKanjis.filter(
-      (k) => getPrimaryRadical(k) !== null
-    ).length,
+    scopeIdentifyRadicalKanjiCount: params.scopeKanjis.filter((k) => getPrimaryRadical(k) !== null)
+      .length,
     distinctBaseRadicalCount: distinctBaseRadicals.size,
   }
 }
 
-export function getQuizEligibility(
-  input: QuizEligibilityInput
-): QuizEligibility {
+export function getQuizEligibility(input: QuizEligibilityInput): QuizEligibility {
   const totalKanjis = input.totalKanjiCount ?? input.scopeKanjiCount
   const totalCompounds = input.totalCompoundCount ?? input.scopeCompoundCount
   const scopeFillBlankCount = input.scopeFillBlankCompoundCount ?? 0
-  const scopeIdentifyRadicalCount =
-    input.scopeIdentifyRadicalKanjiCount ?? input.scopeKanjiCount
+  const scopeIdentifyRadicalCount = input.scopeIdentifyRadicalKanjiCount ?? input.scopeKanjiCount
   const distinctBaseRadicalCount = input.distinctBaseRadicalCount ?? 0
 
   const canGenerateKanjiTypes = input.isMistakeDrill
@@ -227,8 +219,7 @@ export function getQuizEligibility(
   const canGenerateFillBlankType =
     (input.isMistakeDrill
       ? scopeFillBlankCount >= 1
-      : input.scopeCompoundCount >= 4 && scopeFillBlankCount >= 1) &&
-    totalKanjis >= 4
+      : input.scopeCompoundCount >= 4 && scopeFillBlankCount >= 1) && totalKanjis >= 4
 
   const canGenerateIdentifyRadicalType =
     (input.isMistakeDrill
@@ -236,24 +227,23 @@ export function getQuizEligibility(
       : input.scopeKanjiCount >= 4 && scopeIdentifyRadicalCount >= 1) &&
     distinctBaseRadicalCount >= 4
 
-  const canGenerateMatchingType =
-    input.scopeKanjiCount >= 4 || input.scopeCompoundCount >= 4
+  const canGenerateMatchingType = input.scopeKanjiCount >= 4 || input.scopeCompoundCount >= 4
 
   const availableTypes: DbQuizQuestionType[] = []
   if (canGenerateKanjiTypes) {
-    availableTypes.push("KANJI_TO_HANVIET", "MEANING_TO_KANJI")
+    availableTypes.push('KANJI_TO_HANVIET', 'MEANING_TO_KANJI')
   }
   if (canGenerateCompoundType) {
-    availableTypes.push("COMPOUND_TO_MEANING")
+    availableTypes.push('COMPOUND_TO_MEANING')
   }
   if (canGenerateFillBlankType) {
-    availableTypes.push("FILL_BLANK_COMPOUND")
+    availableTypes.push('FILL_BLANK_COMPOUND')
   }
   if (canGenerateIdentifyRadicalType) {
-    availableTypes.push("IDENTIFY_RADICAL")
+    availableTypes.push('IDENTIFY_RADICAL')
   }
   if (canGenerateMatchingType) {
-    availableTypes.push("MATCHING_PAIRS")
+    availableTypes.push('MATCHING_PAIRS')
   }
 
   return {
@@ -272,13 +262,11 @@ export function buildKanjiToHanVietQuestion(
   target: QuizKanjiInput,
   distractorPool: readonly QuizKanjiInput[],
   rng: () => number = Math.random,
-  suffix = "0"
+  suffix = '0'
 ): NormalizedQuizQuestion | null {
   const targetLabel = `${target.hanViet} — ${target.meaningVi}`
   const candidates = shuffleArray(
-    distractorPool.filter(
-      (k) => k.id !== target.id && k.character !== target.character
-    ),
+    distractorPool.filter((k) => k.id !== target.id && k.character !== target.character),
     rng
   )
 
@@ -313,22 +301,21 @@ export function buildKanjiToHanVietQuestion(
     ? primary.symbol === target.character
       ? `Bộ thủ chính: ${primary.nameVi} (${primary.meaningVi}).`
       : `Bộ thủ chính: ${primary.symbol} (${primary.nameVi} — ${primary.meaningVi}).`
-    : ""
-  const hintParts = [
-    radicalClue,
-    maskedMnemonic ? `Chiết tự: ${maskedMnemonic}` : "",
-  ].filter(Boolean)
+    : ''
+  const hintParts = [radicalClue, maskedMnemonic ? `Chiết tự: ${maskedMnemonic}` : ''].filter(
+    Boolean
+  )
 
   const questionId = `db-k2hv-${target.id}-${suffix}`
   const rawOptions: QuizOption[] = [
     {
-      id: "",
+      id: '',
       label: targetLabel,
       isCorrect: true,
       rationale: `Đúng! Chữ「${target.character}」có âm Hán Việt là ${target.hanViet}, nghĩa là "${target.meaningVi}". Chiết tự: ${target.mnemonic}`,
     },
     ...picked.map((d) => ({
-      id: "",
+      id: '',
       label: `${d.hanViet} — ${d.meaningVi}`,
       isCorrect: false,
       rationale: `Sai. "${d.hanViet} — ${d.meaningVi}" là của chữ「${d.character}」, không phải chữ「${target.character}」.`,
@@ -337,10 +324,10 @@ export function buildKanjiToHanVietQuestion(
 
   return {
     id: questionId,
-    source: "DB_GENERATED",
-    questionType: "KANJI_TO_HANVIET",
+    source: 'DB_GENERATED',
+    questionType: 'KANJI_TO_HANVIET',
     prompt: `Chữ Hán「${target.character}」có âm Hán Việt và nghĩa là gì?`,
-    hint: hintParts.join(" "),
+    hint: hintParts.join(' '),
     options: toFourOptions(questionId, rawOptions, rng, true),
     targetKanjiId: target.id,
   }
@@ -351,13 +338,9 @@ export function buildMeaningToKanjiQuestion(
   distractorPool: readonly QuizKanjiInput[],
   kanjiByChar: ReadonlyMap<string, QuizKanjiInput>,
   rng: () => number = Math.random,
-  suffix = "0"
+  suffix = '0'
 ): NormalizedQuizQuestion | null {
-  const distractorChars = selectKanjiDistractorChars(
-    target,
-    distractorPool,
-    rng
-  )
+  const distractorChars = selectKanjiDistractorChars(target, distractorPool, rng)
 
   if (distractorChars.length < 3) {
     return null
@@ -373,7 +356,7 @@ export function buildMeaningToKanjiQuestion(
   const questionId = `db-m2k-${target.id}-${suffix}`
   const rawOptions: QuizOption[] = [
     {
-      id: "",
+      id: '',
       label: target.character,
       isCorrect: true,
       rationale: `Đúng! Chữ「${target.character}」có âm Hán Việt là ${target.hanViet}, nghĩa là "${target.meaningVi}". Chiết tự: ${target.mnemonic}`,
@@ -381,7 +364,7 @@ export function buildMeaningToKanjiQuestion(
     ...distractorChars.map((ch) => {
       const dbKanji = kanjiByChar.get(ch)
       return {
-        id: "",
+        id: '',
         label: ch,
         isCorrect: false,
         rationale: dbKanji
@@ -393,8 +376,8 @@ export function buildMeaningToKanjiQuestion(
 
   return {
     id: questionId,
-    source: "DB_GENERATED",
-    questionType: "MEANING_TO_KANJI",
+    source: 'DB_GENERATED',
+    questionType: 'MEANING_TO_KANJI',
     prompt: `Chữ Hán nào mang âm Hán Việt "${target.hanViet}" với nghĩa "${target.meaningVi}"?`,
     hint,
     options: toFourOptions(questionId, rawOptions, rng, true),
@@ -406,7 +389,7 @@ export function buildCompoundToMeaningQuestion(
   target: QuizCompoundInput,
   distractorPool: readonly QuizCompoundInput[],
   rng: () => number = Math.random,
-  suffix = "0"
+  suffix = '0'
 ): NormalizedQuizQuestion | null {
   const candidates = shuffleArray(
     distractorPool.filter((c) => c.id !== target.id && c.word !== target.word),
@@ -438,17 +421,17 @@ export function buildCompoundToMeaningQuestion(
   }
 
   const questionId = `db-c2m-${target.id}-${suffix}`
-  const noteText = target.note ? ` Giải thích: ${target.note}` : ""
+  const noteText = target.note ? ` Giải thích: ${target.note}` : ''
 
   const rawOptions: QuizOption[] = [
     {
-      id: "",
+      id: '',
       label: target.meaningVi,
       isCorrect: true,
       rationale: `Đúng!「${target.word}」(${target.hanViet}) có nghĩa là "${target.meaningVi}".${noteText}`,
     },
     ...picked.map((d) => ({
-      id: "",
+      id: '',
       label: d.meaningVi,
       isCorrect: false,
       rationale: `Sai. "${d.meaningVi}" là nghĩa của từ ghép「${d.word}」(${d.hanViet}).`,
@@ -457,8 +440,8 @@ export function buildCompoundToMeaningQuestion(
 
   return {
     id: questionId,
-    source: "DB_GENERATED",
-    questionType: "COMPOUND_TO_MEANING",
+    source: 'DB_GENERATED',
+    questionType: 'COMPOUND_TO_MEANING',
     prompt: `Từ ghép「${target.word}」có nghĩa tiếng Việt là gì?`,
     hint: `Âm Hán Việt của từ ghép: "${target.hanViet}".`,
     options: toFourOptions(questionId, rawOptions, rng, true),
@@ -471,7 +454,7 @@ export function buildFillBlankCompoundQuestion(
   distractorKanjiPool: readonly QuizKanjiInput[],
   kanjiByChar: ReadonlyMap<string, QuizKanjiInput>,
   rng: () => number = Math.random,
-  suffix = "0"
+  suffix = '0'
 ): NormalizedQuizQuestion | null {
   const validLinks = getValidCompoundLinks(target)
   if (validLinks.length === 0) {
@@ -480,11 +463,7 @@ export function buildFillBlankCompoundQuestion(
 
   const chosenLink = validLinks[Math.floor(rng() * validLinks.length)]
   const missingKanji = chosenLink.kanji
-  const distractorChars = selectKanjiDistractorChars(
-    missingKanji,
-    distractorKanjiPool,
-    rng
-  )
+  const distractorChars = selectKanjiDistractorChars(missingKanji, distractorKanjiPool, rng)
 
   if (distractorChars.length < 3) {
     return null
@@ -492,9 +471,9 @@ export function buildFillBlankCompoundQuestion(
 
   const wordChars = Array.from(target.word)
   const maskedWord = wordChars
-    .map((ch, idx) => (idx === chosenLink.position ? " [ ? ] " : ch))
-    .join("")
-    .replace(/\s+/g, " ")
+    .map((ch, idx) => (idx === chosenLink.position ? ' [ ? ] ' : ch))
+    .join('')
+    .replace(/\s+/g, ' ')
     .trim()
 
   const primary = getPrimaryRadical(missingKanji)
@@ -502,28 +481,25 @@ export function buildFillBlankCompoundQuestion(
     ? primary.symbol === missingKanji.character
       ? `Chữ cần điền là bộ thủ chính độc lập mang tên "${primary.nameVi}" (${primary.meaningVi}).`
       : `Bộ thủ chính của chữ cần điền là ${primary.symbol} (${primary.nameVi} — ${primary.meaningVi}).`
-    : ""
-  const maskedHanViet = maskHanVietInMnemonic(
-    target.hanViet,
-    missingKanji.hanViet
-  )
+    : ''
+  const maskedHanViet = maskHanVietInMnemonic(target.hanViet, missingKanji.hanViet)
   const noteClue =
     target.note && !target.note.includes(missingKanji.character)
       ? `Gợi ý nghĩa: ${target.note}`
-      : ""
+      : ''
 
   const hintParts = [
     radicalClue,
-    maskedHanViet ? `Âm Hán Việt từ ghép: "${maskedHanViet}".` : "",
+    maskedHanViet ? `Âm Hán Việt từ ghép: "${maskedHanViet}".` : '',
     noteClue,
   ].filter(Boolean)
 
   const questionId = `db-fbc-${target.id}-${chosenLink.position}-${suffix}`
-  const noteText = target.note ? ` Giải thích: ${target.note}` : ""
+  const noteText = target.note ? ` Giải thích: ${target.note}` : ''
 
   const rawOptions: QuizOption[] = [
     {
-      id: "",
+      id: '',
       label: missingKanji.character,
       isCorrect: true,
       rationale: `Đúng! Chữ「${missingKanji.character}」(${missingKanji.hanViet}) hoàn thành từ ghép「${target.word}」(${target.hanViet} — "${target.meaningVi}").${noteText}`,
@@ -531,7 +507,7 @@ export function buildFillBlankCompoundQuestion(
     ...distractorChars.map((ch) => {
       const dbKanji = kanjiByChar.get(ch)
       return {
-        id: "",
+        id: '',
         label: ch,
         isCorrect: false,
         rationale: dbKanji
@@ -543,10 +519,10 @@ export function buildFillBlankCompoundQuestion(
 
   return {
     id: questionId,
-    source: "DB_GENERATED",
-    questionType: "FILL_BLANK_COMPOUND",
+    source: 'DB_GENERATED',
+    questionType: 'FILL_BLANK_COMPOUND',
     prompt: `Điền chữ Hán còn thiếu vào từ ghép: "${target.meaningVi}" = ${maskedWord}`,
-    hint: hintParts.join(" "),
+    hint: hintParts.join(' '),
     options: toFourOptions(questionId, rawOptions, rng, true),
     targetCompoundId: target.id,
   }
@@ -556,7 +532,7 @@ export function buildIdentifyRadicalQuestion(
   target: QuizKanjiInput,
   allRadicals: readonly QuizRadicalCatalogItem[],
   rng: () => number = Math.random,
-  suffix = "0"
+  suffix = '0'
 ): NormalizedQuizQuestion | null {
   const primary = getPrimaryRadical(target)
   if (!primary) {
@@ -582,13 +558,13 @@ export function buildIdentifyRadicalQuestion(
   const questionId = `db-rad-${target.id}-${suffix}`
   const rawOptions: QuizOption[] = [
     {
-      id: "",
+      id: '',
       label: formatRadicalOptionLabel(primary),
       isCorrect: true,
       rationale: `Đúng! Bộ ${primary.nameVi} (${primary.symbol} — ${primary.meaningVi}) là bộ thủ chính cấu thành nên chữ「${target.character}」(${target.hanViet}). Chiết tự: ${target.mnemonic}`,
     },
     ...distractors.map((d) => ({
-      id: "",
+      id: '',
       label: formatRadicalOptionLabel(d),
       isCorrect: false,
       rationale: `Sai. Bộ ${d.nameVi} (${d.symbol} — ${d.meaningVi}) không phải là bộ thủ chính của chữ「${target.character}」.`,
@@ -597,8 +573,8 @@ export function buildIdentifyRadicalQuestion(
 
   return {
     id: questionId,
-    source: "DB_GENERATED",
-    questionType: "IDENTIFY_RADICAL",
+    source: 'DB_GENERATED',
+    questionType: 'IDENTIFY_RADICAL',
     prompt: `Bộ thủ chính cấu thành nên chữ Hán「${target.character}」là bộ nào?`,
     hint: `Chữ「${target.character}」(${target.hanViet} — "${target.meaningVi}"). Chiết tự: ${target.mnemonic}`,
     options: toFourOptions(questionId, rawOptions, rng, true),
@@ -649,16 +625,16 @@ function pickDistinctMatchingItems<T extends { id: string }>(
 
 export function buildMatchingPairsQuestion(
   items:
-    | { kind: "KANJI"; kanjis: readonly QuizKanjiInput[] }
-    | { kind: "COMPOUND"; compounds: readonly QuizCompoundInput[] },
+    | { kind: 'KANJI'; kanjis: readonly QuizKanjiInput[] }
+    | { kind: 'COMPOUND'; compounds: readonly QuizCompoundInput[] },
   rng: () => number = Math.random,
-  suffix = "0"
+  suffix = '0'
 ): NormalizedQuizQuestion | null {
   let pairs: MatchingPairItem[] = []
-  let prompt = ""
-  let hint = ""
+  let prompt = ''
+  let hint = ''
 
-  if (items.kind === "KANJI") {
+  if (items.kind === 'KANJI') {
     const picked = pickDistinctMatchingItems(
       items.kanjis,
       (k) => k.character,
@@ -674,7 +650,7 @@ export function buildMatchingPairsQuestion(
       leftLabel: k.character,
       rightLabel: `${k.hanViet} — ${k.meaningVi}`,
       rationale: `「${k.character}」(${k.hanViet} — "${k.meaningVi}"). Chiết tự: ${k.mnemonic}`,
-      itemType: "KANJI",
+      itemType: 'KANJI',
       targetKanjiId: k.id,
     }))
 
@@ -686,12 +662,11 @@ export function buildMatchingPairsQuestion(
           .map((r) => `${r.symbol} (${r.nameVi})`)
       )
     )
-    prompt =
-      "Nối 4 chữ Hán ở cột trái với đúng âm Hán Việt và nghĩa tiếng Việt ở cột phải."
+    prompt = 'Nối 4 chữ Hán ở cột trái với đúng âm Hán Việt và nghĩa tiếng Việt ở cột phải.'
     hint =
       radicalSummaries.length > 0
-        ? `Các bộ thủ chính xuất hiện trong 4 chữ: ${radicalSummaries.join(", ")}.`
-        : "Quan sát bộ thủ cấu tạo của từng chữ Hán để liên hệ âm Hán Việt và nghĩa tương ứng."
+        ? `Các bộ thủ chính xuất hiện trong 4 chữ: ${radicalSummaries.join(', ')}.`
+        : 'Quan sát bộ thủ cấu tạo của từng chữ Hán để liên hệ âm Hán Việt và nghĩa tương ứng.'
   } else {
     const picked = pickDistinctMatchingItems(
       items.compounds,
@@ -704,13 +679,13 @@ export function buildMatchingPairsQuestion(
     }
 
     pairs = picked.map((c) => {
-      const noteText = c.note ? ` Giải thích: ${c.note}` : ""
+      const noteText = c.note ? ` Giải thích: ${c.note}` : ''
       return {
         pairId: c.id,
         leftLabel: c.word,
         rightLabel: `${c.hanViet} — ${c.meaningVi}`,
         rationale: `「${c.word}」(${c.hanViet}) có nghĩa là "${c.meaningVi}".${noteText}`,
-        itemType: "COMPOUND",
+        itemType: 'COMPOUND',
         targetCompoundId: c.id,
       }
     })
@@ -726,12 +701,11 @@ export function buildMatchingPairsQuestion(
       )
     ).slice(0, 5)
 
-    prompt =
-      "Nối 4 từ ghép ở cột trái với đúng âm Hán Việt và nghĩa tiếng Việt ở cột phải."
+    prompt = 'Nối 4 từ ghép ở cột trái với đúng âm Hán Việt và nghĩa tiếng Việt ở cột phải.'
     hint =
       linkedRadicals.length > 0
-        ? `Chiết tự gợi nhớ: bộ thủ xuất hiện gồm ${linkedRadicals.join(", ")}. Ghép âm Hán Việt từng chữ để suy ra nghĩa.`
-        : "Tách từng chữ Hán trong từ ghép để liên hệ âm Hán Việt và nghĩa tiếng Việt tương ứng."
+        ? `Chiết tự gợi nhớ: bộ thủ xuất hiện gồm ${linkedRadicals.join(', ')}. Ghép âm Hán Việt từng chữ để suy ra nghĩa.`
+        : 'Tách từng chữ Hán trong từ ghép để liên hệ âm Hán Việt và nghĩa tiếng Việt tương ứng.'
   }
 
   const leftOrder = shuffleArray(pairs, rng)
@@ -744,12 +718,7 @@ export function buildMatchingPairsQuestion(
     rightChoices.length === 4 &&
     rightChoices.every((choice, idx) => choice.pairId === leftOrder[idx].pairId)
   ) {
-    rightChoices = [
-      rightChoices[1],
-      rightChoices[2],
-      rightChoices[3],
-      rightChoices[0],
-    ]
+    rightChoices = [rightChoices[1], rightChoices[2], rightChoices[3], rightChoices[0]]
   }
 
   const questionId = `db-match-${items.kind.toLowerCase()}-${suffix}`
@@ -762,8 +731,8 @@ export function buildMatchingPairsQuestion(
 
   return {
     id: questionId,
-    source: "DB_GENERATED",
-    questionType: "MATCHING_PAIRS",
+    source: 'DB_GENERATED',
+    questionType: 'MATCHING_PAIRS',
     prompt,
     hint,
     options: compatibleOptions,
@@ -782,14 +751,11 @@ export function buildMatchingPairsQuestion(
   }
 }
 
-export function generateDbQuizQuestions(
-  params: GenerateQuizParams
-): NormalizedQuizQuestion[] {
+export function generateDbQuizQuestions(params: GenerateQuizParams): NormalizedQuizQuestion[] {
   const rng = params.rng ?? Math.random
-  const idPrefix = params.idPrefix ?? ""
+  const idPrefix = params.idPrefix ?? ''
   const kanjiDistractors = params.distractorKanjis ?? params.targetKanjis
-  const compoundDistractors =
-    params.distractorCompounds ?? params.targetCompounds
+  const compoundDistractors = params.distractorCompounds ?? params.targetCompounds
   const radicalPool = collectRadicalPool(params.allRadicals, kanjiDistractors)
 
   if (params.count <= 0 || params.enabledTypes.length === 0) {
@@ -807,20 +773,15 @@ export function generateDbQuizQuestions(
   const perTypeBuckets: NormalizedQuizQuestion[][] = []
 
   for (const type of params.enabledTypes) {
-    if (type === "KANJI_TO_HANVIET") {
+    if (type === 'KANJI_TO_HANVIET') {
       const shuffledTargets = shuffleArray(params.targetKanjis, rng)
       const bucket: NormalizedQuizQuestion[] = []
       shuffledTargets.forEach((kanji, idx) => {
-        const q = buildKanjiToHanVietQuestion(
-          kanji,
-          kanjiDistractors,
-          rng,
-          `${idPrefix}${idx}`
-        )
+        const q = buildKanjiToHanVietQuestion(kanji, kanjiDistractors, rng, `${idPrefix}${idx}`)
         if (q) bucket.push(q)
       })
       if (bucket.length > 0) perTypeBuckets.push(bucket)
-    } else if (type === "MEANING_TO_KANJI") {
+    } else if (type === 'MEANING_TO_KANJI') {
       const shuffledTargets = shuffleArray(params.targetKanjis, rng)
       const bucket: NormalizedQuizQuestion[] = []
       shuffledTargets.forEach((kanji, idx) => {
@@ -834,7 +795,7 @@ export function generateDbQuizQuestions(
         if (q) bucket.push(q)
       })
       if (bucket.length > 0) perTypeBuckets.push(bucket)
-    } else if (type === "COMPOUND_TO_MEANING") {
+    } else if (type === 'COMPOUND_TO_MEANING') {
       const shuffledTargets = shuffleArray(params.targetCompounds, rng)
       const bucket: NormalizedQuizQuestion[] = []
       shuffledTargets.forEach((compound, idx) => {
@@ -847,7 +808,7 @@ export function generateDbQuizQuestions(
         if (q) bucket.push(q)
       })
       if (bucket.length > 0) perTypeBuckets.push(bucket)
-    } else if (type === "FILL_BLANK_COMPOUND") {
+    } else if (type === 'FILL_BLANK_COMPOUND') {
       const shuffledTargets = shuffleArray(params.targetCompounds, rng)
       const bucket: NormalizedQuizQuestion[] = []
       shuffledTargets.forEach((compound, idx) => {
@@ -861,35 +822,23 @@ export function generateDbQuizQuestions(
         if (q) bucket.push(q)
       })
       if (bucket.length > 0) perTypeBuckets.push(bucket)
-    } else if (type === "IDENTIFY_RADICAL") {
+    } else if (type === 'IDENTIFY_RADICAL') {
       const shuffledTargets = shuffleArray(params.targetKanjis, rng)
       const bucket: NormalizedQuizQuestion[] = []
       shuffledTargets.forEach((kanji, idx) => {
-        const q = buildIdentifyRadicalQuestion(
-          kanji,
-          radicalPool,
-          rng,
-          `${idPrefix}${idx}`
-        )
+        const q = buildIdentifyRadicalQuestion(kanji, radicalPool, rng, `${idPrefix}${idx}`)
         if (q) bucket.push(q)
       })
       if (bucket.length > 0) perTypeBuckets.push(bucket)
-    } else if (type === "MATCHING_PAIRS") {
+    } else if (type === 'MATCHING_PAIRS') {
       const canKanjiMatch = params.targetKanjis.length >= 4
       const canCompoundMatch = params.targetCompounds.length >= 4
       if (canKanjiMatch || canCompoundMatch) {
         const bucket: NormalizedQuizQuestion[] = []
-        const desiredBucketSize = Math.max(
-          1,
-          Math.ceil(params.count / params.enabledTypes.length)
-        )
+        const desiredBucketSize = Math.max(1, Math.ceil(params.count / params.enabledTypes.length))
 
-        let kanjiQueue = canKanjiMatch
-          ? shuffleArray(params.targetKanjis, rng)
-          : []
-        let compoundQueue = canCompoundMatch
-          ? shuffleArray(params.targetCompounds, rng)
-          : []
+        let kanjiQueue = canKanjiMatch ? shuffleArray(params.targetKanjis, rng) : []
+        let compoundQueue = canCompoundMatch ? shuffleArray(params.targetCompounds, rng) : []
         let preferKanji = canKanjiMatch
         let idx = 0
 
@@ -902,7 +851,7 @@ export function generateDbQuizQuestions(
             }
             const slice = kanjiQueue.splice(0, 4)
             generated = buildMatchingPairsQuestion(
-              { kind: "KANJI", kanjis: slice },
+              { kind: 'KANJI', kanjis: slice },
               rng,
               `${idPrefix}${idx}`
             )
@@ -913,7 +862,7 @@ export function generateDbQuizQuestions(
             }
             const slice = compoundQueue.splice(0, 4)
             generated = buildMatchingPairsQuestion(
-              { kind: "COMPOUND", compounds: slice },
+              { kind: 'COMPOUND', compounds: slice },
               rng,
               `${idPrefix}${idx}`
             )
@@ -973,14 +922,14 @@ function parseGeminiOptions(
     const obj = (item ?? {}) as RawGeminiOption
     return {
       id: `${questionId}-opt-${idx}`,
-      label: typeof obj.label === "string" ? obj.label : String(obj.label ?? ""),
+      label: typeof obj.label === 'string' ? obj.label : String(obj.label ?? ''),
       isCorrect: Boolean(obj.isCorrect),
       rationale:
-        typeof obj.rationale === "string" && obj.rationale.trim().length > 0
+        typeof obj.rationale === 'string' && obj.rationale.trim().length > 0
           ? obj.rationale.trim()
           : Boolean(obj.isCorrect)
-            ? "Đây là đáp án đúng theo bộ đề đã import."
-            : "Đây là phương án nhiễu trong bộ đề đã import.",
+            ? 'Đây là đáp án đúng theo bộ đề đã import.'
+            : 'Đây là phương án nhiễu trong bộ đề đã import.',
     }
   })
 
@@ -996,12 +945,8 @@ export function adaptGeminiQuizSet(
   options: AdaptGeminiQuizOptions = {}
 ): NormalizedQuizQuestion[] {
   const rng = options.rng ?? Math.random
-  const sortedRows = [...quizSet.questions].sort(
-    (a, b) => a.orderIndex - b.orderIndex
-  )
-  const orderedRows = options.shuffleQuestions
-    ? shuffleArray(sortedRows, rng)
-    : sortedRows
+  const sortedRows = [...quizSet.questions].sort((a, b) => a.orderIndex - b.orderIndex)
+  const orderedRows = options.shuffleQuestions ? shuffleArray(sortedRows, rng) : sortedRows
 
   const adapted: NormalizedQuizQuestion[] = []
 
@@ -1024,14 +969,14 @@ export function adaptGeminiQuizSet(
       } else if (row.targetCompoundWord) {
         unlinkedLabel = `Từ ghép「${row.targetCompoundWord}」chưa có trong kho`
       } else {
-        unlinkedLabel = "Câu hỏi Gemini chưa liên kết kho chữ"
+        unlinkedLabel = 'Câu hỏi Gemini chưa liên kết kho chữ'
       }
     }
 
     adapted.push({
       id: row.id,
-      source: "GEMINI_IMPORTED",
-      questionType: "GEMINI_CUSTOM",
+      source: 'GEMINI_IMPORTED',
+      questionType: 'GEMINI_CUSTOM',
       prompt: row.prompt,
       hint: row.hint?.trim() ? row.hint.trim() : undefined,
       options: normalizedOptions,

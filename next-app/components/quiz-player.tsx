@@ -1,7 +1,7 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import Link from "next/link"
+import * as React from 'react'
+import Link from 'next/link'
 import {
   ArrowRightIcon,
   BookmarkXIcon,
@@ -14,13 +14,13 @@ import {
   RotateCcwIcon,
   SparklesIcon,
   XCircleIcon,
-} from "lucide-react"
-import { toast } from "sonner"
+} from 'lucide-react'
+import { toast } from 'sonner'
 
-import { MatchingQuestionCard } from "@/components/matching-question-card"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { MatchingQuestionCard } from '@/components/matching-question-card'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardAction,
@@ -29,12 +29,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+} from '@/components/ui/card'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
   Empty,
   EmptyContent,
@@ -42,32 +38,28 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty"
-import {
-  Progress,
-  ProgressLabel,
-  ProgressValue,
-} from "@/components/ui/progress"
-import { Separator } from "@/components/ui/separator"
-import { recordMistake } from "@/lib/mistakes/actions"
+} from '@/components/ui/empty'
+import { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress'
+import { Separator } from '@/components/ui/separator'
+import { recordMistake } from '@/lib/mistakes/actions'
 import type {
   MatchingPairItem,
   NormalizedQuizQuestion,
   QuizOption,
   QuizQuestionType,
-} from "@/lib/quiz/types"
-import { cn } from "@/lib/utils"
+} from '@/lib/quiz/types'
+import { cn } from '@/lib/utils'
 
-const OPTION_LETTERS = ["A", "B", "C", "D"] as const
+const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const
 
 const QUESTION_TYPE_LABELS: Record<QuizQuestionType, string> = {
-  KANJI_TO_HANVIET: "Chữ Hán → Hán Việt",
-  MEANING_TO_KANJI: "Nghĩa → Chữ Hán",
-  COMPOUND_TO_MEANING: "Từ ghép → Nghĩa",
-  FILL_BLANK_COMPOUND: "Điền chữ khuyết",
-  IDENTIFY_RADICAL: "Soi bộ thủ",
-  MATCHING_PAIRS: "Nối cặp nhanh 4×4",
-  GEMINI_CUSTOM: "Bộ đề Gemini",
+  KANJI_TO_HANVIET: 'Chữ Hán → Hán Việt',
+  MEANING_TO_KANJI: 'Nghĩa → Chữ Hán',
+  COMPOUND_TO_MEANING: 'Từ ghép → Nghĩa',
+  FILL_BLANK_COMPOUND: 'Điền chữ khuyết',
+  IDENTIFY_RADICAL: 'Soi bộ thủ',
+  MATCHING_PAIRS: 'Nối cặp nhanh 4×4',
+  GEMINI_CUSTOM: 'Bộ đề Gemini',
 }
 
 interface AnswerRecord {
@@ -94,9 +86,7 @@ function isQuestionLinkedToDb(question: NormalizedQuizQuestion): boolean {
     return true
   }
   if (question.matchingPairs && question.matchingPairs.length > 0) {
-    return question.matchingPairs.some(
-      (p) => Boolean(p.targetKanjiId || p.targetCompoundId)
-    )
+    return question.matchingPairs.some((p) => Boolean(p.targetKanjiId || p.targetCompoundId))
   }
   return false
 }
@@ -108,24 +98,18 @@ export function QuizPlayer({
   endlessMode = false,
   onGenerateMore,
   onRestartNewQuiz,
-  restartNewQuizLabel = "Tạo phiên luyện tập mới",
+  restartNewQuizLabel = 'Tạo phiên luyện tập mới',
   onExit,
-  exitLabel = "Quay lại cấu hình",
+  exitLabel = 'Quay lại cấu hình',
 }: QuizPlayerProps) {
-  const [prevQuestions, setPrevQuestions] =
-    React.useState<NormalizedQuizQuestion[]>(questions)
-  const [activeQuestions, setActiveQuestions] =
-    React.useState<NormalizedQuizQuestion[]>(questions)
+  const [prevQuestions, setPrevQuestions] = React.useState<NormalizedQuizQuestion[]>(questions)
+  const [activeQuestions, setActiveQuestions] = React.useState<NormalizedQuizQuestion[]>(questions)
   const [isRetryRound, setIsRetryRound] = React.useState(false)
   const [currentIndex, setCurrentIndex] = React.useState(0)
-  const [selectedOptionId, setSelectedOptionId] = React.useState<string | null>(
-    null
-  )
+  const [selectedOptionId, setSelectedOptionId] = React.useState<string | null>(null)
   const [matchingCompleted, setMatchingCompleted] = React.useState(false)
   const [hintOpen, setHintOpen] = React.useState(false)
-  const [inspectedOptionIds, setInspectedOptionIds] = React.useState<
-    Set<string>
-  >(() => new Set())
+  const [inspectedOptionIds, setInspectedOptionIds] = React.useState<Set<string>>(() => new Set())
   const [answers, setAnswers] = React.useState<AnswerRecord[]>([])
   const [isFinished, setIsFinished] = React.useState(false)
   const [nextBatchIndex, setNextBatchIndex] = React.useState(1)
@@ -197,11 +181,9 @@ export function QuizPlayer({
   const totalCount = activeQuestions.length
   const currentQuestion = activeQuestions[currentIndex]
   const isMatchingQuestion =
-    currentQuestion.questionType === "MATCHING_PAIRS" &&
+    currentQuestion.questionType === 'MATCHING_PAIRS' &&
     Boolean(currentQuestion.matchingPairs?.length)
-  const isReviewed = isMatchingQuestion
-    ? matchingCompleted
-    : selectedOptionId !== null
+  const isReviewed = isMatchingQuestion ? matchingCompleted : selectedOptionId !== null
 
   const syncMistakeBank = async (question: NormalizedQuizQuestion) => {
     if (isRetryRound) return
@@ -211,11 +193,11 @@ export function QuizPlayer({
       recordedMistakeKeysRef.current.add(question.id)
       try {
         await recordMistake({
-          itemType: "KANJI",
+          itemType: 'KANJI',
           kanjiId: question.targetKanjiId,
         })
       } catch {
-        toast.error("Không thể cập nhật Sổ từ sai cho chữ Hán này.")
+        toast.error('Không thể cập nhật Sổ từ sai cho chữ Hán này.')
       }
       return
     }
@@ -224,45 +206,42 @@ export function QuizPlayer({
       recordedMistakeKeysRef.current.add(question.id)
       try {
         await recordMistake({
-          itemType: "COMPOUND",
+          itemType: 'COMPOUND',
           compoundId: question.targetCompoundId,
         })
       } catch {
-        toast.error("Không thể cập nhật Sổ từ sai cho từ ghép này.")
+        toast.error('Không thể cập nhật Sổ từ sai cho từ ghép này.')
       }
     }
   }
 
-  const syncMatchingItemMistake = async (
-    questionId: string,
-    pair: MatchingPairItem
-  ) => {
+  const syncMatchingItemMistake = async (questionId: string, pair: MatchingPairItem) => {
     if (isRetryRound) return
     const key = `${questionId}::${pair.pairId}`
     if (recordedMistakeKeysRef.current.has(key)) return
 
-    if (pair.itemType === "KANJI" && pair.targetKanjiId) {
+    if (pair.itemType === 'KANJI' && pair.targetKanjiId) {
       recordedMistakeKeysRef.current.add(key)
       try {
         await recordMistake({
-          itemType: "KANJI",
+          itemType: 'KANJI',
           kanjiId: pair.targetKanjiId,
         })
       } catch {
-        toast.error("Không thể cập nhật Sổ từ sai cho chữ Hán này.")
+        toast.error('Không thể cập nhật Sổ từ sai cho chữ Hán này.')
       }
       return
     }
 
-    if (pair.itemType === "COMPOUND" && pair.targetCompoundId) {
+    if (pair.itemType === 'COMPOUND' && pair.targetCompoundId) {
       recordedMistakeKeysRef.current.add(key)
       try {
         await recordMistake({
-          itemType: "COMPOUND",
+          itemType: 'COMPOUND',
           compoundId: pair.targetCompoundId,
         })
       } catch {
-        toast.error("Không thể cập nhật Sổ từ sai cho từ ghép này.")
+        toast.error('Không thể cập nhật Sổ từ sai cho từ ghép này.')
       }
     }
   }
@@ -274,7 +253,7 @@ export function QuizPlayer({
       ...prev,
       {
         question: currentQuestion,
-        selectedOptionId: "matching",
+        selectedOptionId: 'matching',
         isCorrect: mismatchedPairIds.length === 0,
         mismatchedPairIds,
       },
@@ -300,8 +279,7 @@ export function QuizPlayer({
     }
 
     // While Reviewed: clicking either of the other 2 options toggles their rationale open/closed
-    const isMainFeedbackOption =
-      option.isCorrect || option.id === selectedOptionId
+    const isMainFeedbackOption = option.isCorrect || option.id === selectedOptionId
     if (isMainFeedbackOption) {
       return
     }
@@ -344,9 +322,7 @@ export function QuizPlayer({
   }
 
   const handleRetryMissed = () => {
-    const missedQuestions = answers
-      .filter((item) => !item.isCorrect)
-      .map((item) => item.question)
+    const missedQuestions = answers.filter((item) => !item.isCorrect).map((item) => item.question)
 
     if (missedQuestions.length === 0) return
 
@@ -366,11 +342,8 @@ export function QuizPlayer({
     const correctCount = answers.filter((a) => a.isCorrect).length
     const missedAnswers = answers.filter((a) => !a.isCorrect)
     const wrongCount = missedAnswers.length
-    const accuracy =
-      answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0
-    const hasUnlinkedMistakes = missedAnswers.some(
-      (a) => !isQuestionLinkedToDb(a.question)
-    )
+    const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0
+    const hasUnlinkedMistakes = missedAnswers.some((a) => !isQuestionLinkedToDb(a.question))
 
     return (
       <div className="flex flex-col gap-6">
@@ -379,51 +352,37 @@ export function QuizPlayer({
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="secondary">Tổng kết phiên làm bài</Badge>
               {isRetryRound && (
-                <Badge variant="outline">
-                  Lượt làm lại câu sai · Không cộng dồn Sổ từ sai
-                </Badge>
+                <Badge variant="outline">Lượt làm lại câu sai · Không cộng dồn Sổ từ sai</Badge>
               )}
             </div>
-            <CardTitle className="text-xl">
-              {title ?? "Kết quả luyện tập"}
-            </CardTitle>
+            <CardTitle className="text-xl">{title ?? 'Kết quả luyện tập'}</CardTitle>
             {subtitle && <CardDescription>{subtitle}</CardDescription>}
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <div className="grid gap-4 md:grid-cols-3">
               <div className="flex flex-col gap-1 rounded-2xl border bg-muted/40 p-4">
-                <span className="text-xs font-medium text-muted-foreground">
-                  Tỷ lệ chính xác
-                </span>
-                <span className="text-2xl font-semibold tabular-nums">
-                  {accuracy}%
-                </span>
+                <span className="text-xs font-medium text-muted-foreground">Tỷ lệ chính xác</span>
+                <span className="text-2xl font-semibold tabular-nums">{accuracy}%</span>
                 <span className="text-xs text-muted-foreground">
                   Trên tổng {answeredCount} câu hỏi
                 </span>
               </div>
               <div className="flex flex-col gap-1 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-                <span className="text-xs font-medium text-muted-foreground">
-                  Số câu đúng
-                </span>
+                <span className="text-xs font-medium text-muted-foreground">Số câu đúng</span>
                 <span className="text-2xl font-semibold text-emerald-600 tabular-nums dark:text-emerald-400">
                   {correctCount}
                 </span>
-                <span className="text-xs text-muted-foreground">
-                  Nhận diện chính xác
-                </span>
+                <span className="text-xs text-muted-foreground">Nhận diện chính xác</span>
               </div>
               <div className="flex flex-col gap-1 rounded-2xl border border-destructive/30 bg-destructive/10 p-4">
-                <span className="text-xs font-medium text-muted-foreground">
-                  Số câu sai
-                </span>
+                <span className="text-xs font-medium text-muted-foreground">Số câu sai</span>
                 <span className="text-2xl font-semibold text-destructive tabular-nums">
                   {wrongCount}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   {isRetryRound
-                    ? "Không cộng dồn trong lượt làm lại"
-                    : "Đã đồng bộ vào Sổ từ sai (nếu có trong kho)"}
+                    ? 'Không cộng dồn trong lượt làm lại'
+                    : 'Đã đồng bộ vào Sổ từ sai (nếu có trong kho)'}
                 </span>
               </div>
             </div>
@@ -433,9 +392,9 @@ export function QuizPlayer({
                 <SparklesIcon />
                 <AlertTitle>Có câu hỏi Gemini chưa liên kết kho</AlertTitle>
                 <AlertDescription>
-                  Một số câu sai thuộc Bộ đề Gemini chưa gắn với chữ Hán hoặc từ
-                  ghép đã import trong kho, nên hệ thống chỉ hiển thị để bạn ôn
-                  tại đây mà không thêm vào Sổ từ sai.
+                  Một số câu sai thuộc Bộ đề Gemini chưa gắn với chữ Hán hoặc từ ghép đã import
+                  trong kho, nên hệ thống chỉ hiển thị để bạn ôn tại đây mà không thêm vào Sổ từ
+                  sai.
                 </AlertDescription>
               </Alert>
             )}
@@ -457,11 +416,7 @@ export function QuizPlayer({
                 {exitLabel}
               </Button>
             )}
-            <Button
-              variant="outline"
-              render={<Link href="/mistakes" />}
-              nativeButton={false}
-            >
+            <Button variant="outline" render={<Link href="/mistakes" />} nativeButton={false}>
               <BookmarkXIcon data-icon="inline-start" />
               Xem Sổ từ sai
             </Button>
@@ -478,13 +433,11 @@ export function QuizPlayer({
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               {missedAnswers.map((item, idx) => {
-                const chosen = item.question.options.find(
-                  (o) => o.id === item.selectedOptionId
-                )
+                const chosen = item.question.options.find((o) => o.id === item.selectedOptionId)
                 const correct = item.question.options.find((o) => o.isCorrect)
                 const isLinked = isQuestionLinkedToDb(item.question)
                 const isMatchingMissed =
-                  item.question.questionType === "MATCHING_PAIRS" &&
+                  item.question.questionType === 'MATCHING_PAIRS' &&
                   Boolean(item.question.matchingPairs?.length)
                 const mismatchedSet = new Set(item.mismatchedPairIds ?? [])
 
@@ -500,19 +453,17 @@ export function QuizPlayer({
                       {isLinked ? (
                         <Badge variant="secondary">
                           {isRetryRound
-                            ? "Mục trong kho (không cộng dồn)"
-                            : "Đã ghi nhận Sổ từ sai"}
+                            ? 'Mục trong kho (không cộng dồn)'
+                            : 'Đã ghi nhận Sổ từ sai'}
                         </Badge>
                       ) : (
                         <Badge variant="outline">
                           {item.question.unlinkedLabel ??
-                            "Chưa liên kết kho — không thêm vào Sổ từ sai"}
+                            'Chưa liên kết kho — không thêm vào Sổ từ sai'}
                         </Badge>
                       )}
                     </div>
-                    <p className="text-base font-medium">
-                      {item.question.prompt}
-                    </p>
+                    <p className="text-base font-medium">{item.question.prompt}</p>
                     {isMatchingMissed && item.question.matchingPairs ? (
                       <div className="grid gap-2.5 md:grid-cols-2">
                         {item.question.matchingPairs.map((pair) => {
@@ -521,22 +472,22 @@ export function QuizPlayer({
                             <div
                               key={pair.pairId}
                               className={cn(
-                                "flex flex-col gap-1 rounded-xl border p-3 text-sm",
+                                'flex flex-col gap-1 rounded-xl border p-3 text-sm',
                                 wasWrong
-                                  ? "border-destructive/30 bg-destructive/10"
-                                  : "border-emerald-500/30 bg-emerald-500/10"
+                                  ? 'border-destructive/30 bg-destructive/10'
+                                  : 'border-emerald-500/30 bg-emerald-500/10'
                               )}
                             >
                               <span
                                 className={cn(
-                                  "text-xs font-semibold",
+                                  'text-xs font-semibold',
                                   wasWrong
-                                    ? "text-destructive"
-                                    : "text-emerald-700 dark:text-emerald-400"
+                                    ? 'text-destructive'
+                                    : 'text-emerald-700 dark:text-emerald-400'
                                 )}
                               >
                                 {pair.leftLabel} → {pair.rightLabel}
-                                {wasWrong ? " (nối nhầm)" : ""}
+                                {wasWrong ? ' (nối nhầm)' : ''}
                               </span>
                               <span className="text-xs text-muted-foreground">
                                 {pair.rationale}
@@ -549,7 +500,7 @@ export function QuizPlayer({
                       <div className="grid gap-3 md:grid-cols-2">
                         <div className="flex flex-col gap-1 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm">
                           <span className="text-xs font-semibold text-destructive">
-                            Bạn đã chọn: {chosen?.label ?? "—"}
+                            Bạn đã chọn: {chosen?.label ?? '—'}
                           </span>
                           {chosen?.rationale && (
                             <span className="text-xs text-muted-foreground">
@@ -559,7 +510,7 @@ export function QuizPlayer({
                         </div>
                         <div className="flex flex-col gap-1 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm">
                           <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                            Đáp án đúng: {correct?.label ?? "—"}
+                            Đáp án đúng: {correct?.label ?? '—'}
                           </span>
                           {correct?.rationale && (
                             <span className="text-xs text-muted-foreground">
@@ -578,17 +529,14 @@ export function QuizPlayer({
           <Alert>
             <CheckCircle2Icon />
             <AlertTitle>Xuất sắc! Bạn đã trả lời đúng toàn bộ</AlertTitle>
-            <AlertDescription>
-              Không có câu nào bị sai trong phiên làm bài này.
-            </AlertDescription>
+            <AlertDescription>Không có câu nào bị sai trong phiên làm bài này.</AlertDescription>
           </Alert>
         )}
       </div>
     )
   }
 
-  const progressValue =
-    ((currentIndex + (isReviewed ? 1 : 0)) / totalCount) * 100
+  const progressValue = ((currentIndex + (isReviewed ? 1 : 0)) / totalCount) * 100
   const endlessCorrectCount = answers.filter((a) => a.isCorrect).length
 
   return (
@@ -596,9 +544,7 @@ export function QuizPlayer({
       <Card>
         <CardHeader>
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">
-              {QUESTION_TYPE_LABELS[currentQuestion.questionType]}
-            </Badge>
+            <Badge variant="secondary">{QUESTION_TYPE_LABELS[currentQuestion.questionType]}</Badge>
             {isEndlessActive && (
               <Badge variant="outline">
                 <InfinityIcon data-icon="inline-start" />
@@ -606,25 +552,18 @@ export function QuizPlayer({
               </Badge>
             )}
             {isRetryRound && (
-              <Badge variant="outline">
-                Làm lại câu sai · Không cộng dồn Sổ từ sai
-              </Badge>
+              <Badge variant="outline">Làm lại câu sai · Không cộng dồn Sổ từ sai</Badge>
             )}
             {currentQuestion.unlinkedLabel && (
               <Badge variant="outline">{currentQuestion.unlinkedLabel}</Badge>
             )}
           </div>
-          <CardTitle>{title ?? "Phiên luyện tập Trắc nghiệm"}</CardTitle>
+          <CardTitle>{title ?? 'Phiên luyện tập Trắc nghiệm'}</CardTitle>
           {subtitle && <CardDescription>{subtitle}</CardDescription>}
           {(isEndlessActive || onExit) && (
             <CardAction>
               {isEndlessActive ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={handleStopEndless}
-                >
+                <Button type="button" variant="outline" size="sm" onClick={handleStopEndless}>
                   <FlagIcon data-icon="inline-start" />
                   Dừng &amp; Xem tổng kết
                 </Button>
@@ -642,9 +581,7 @@ export function QuizPlayer({
         <CardContent className="flex flex-col gap-5">
           {isEndlessActive ? (
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-              <span className="font-medium">
-                Câu {currentIndex + 1} · Luyện vô hạn
-              </span>
+              <span className="font-medium">Câu {currentIndex + 1} · Luyện vô hạn</span>
               <span className="text-xs text-muted-foreground tabular-nums">
                 Đã hoàn thành {answers.length} câu · Đúng {endlessCorrectCount}
               </span>
@@ -654,30 +591,24 @@ export function QuizPlayer({
               <ProgressLabel>
                 Câu {currentIndex + 1} / {totalCount}
               </ProgressLabel>
-              <ProgressValue>
-                {() => `${Math.round(progressValue)}%`}
-              </ProgressValue>
+              <ProgressValue>{() => `${Math.round(progressValue)}%`}</ProgressValue>
             </Progress>
           )}
 
           <Separator />
 
           <div className="flex flex-col gap-3">
-            <p className="text-lg font-semibold leading-relaxed">
-              {currentQuestion.prompt}
-            </p>
+            <p className="text-lg leading-relaxed font-semibold">{currentQuestion.prompt}</p>
 
             {currentQuestion.hint && (
               <Collapsible open={hintOpen} onOpenChange={setHintOpen}>
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center gap-2">
                     <CollapsibleTrigger
-                      render={
-                        <Button type="button" variant="outline" size="sm" />
-                      }
+                      render={<Button type="button" variant="outline" size="sm" />}
                     >
                       <LightbulbIcon data-icon="inline-start" />
-                      {hintOpen ? "Ẩn gợi ý" : "Xem gợi ý"}
+                      {hintOpen ? 'Ẩn gợi ý' : 'Xem gợi ý'}
                     </CollapsibleTrigger>
                     <span className="text-xs text-muted-foreground">
                       Không trừ điểm khi mở gợi ý
@@ -697,7 +628,7 @@ export function QuizPlayer({
 
           {isMatchingQuestion ? (
             <MatchingQuestionCard
-              key={`${currentQuestion.id}-${isRetryRound ? "retry" : "main"}-${currentIndex}`}
+              key={`${currentQuestion.id}-${isRetryRound ? 'retry' : 'main'}-${currentIndex}`}
               question={currentQuestion}
               isReviewed={isReviewed}
               onMismatchItem={(pair) => {
@@ -711,10 +642,8 @@ export function QuizPlayer({
                 const letter = OPTION_LETTERS[idx] ?? String(idx + 1)
                 const isSelected = selectedOptionId === option.id
                 const showAsCorrect = isReviewed && option.isCorrect
-                const showAsWrong =
-                  isReviewed && isSelected && !option.isCorrect
-                const isOtherRemaining =
-                  isReviewed && !option.isCorrect && !isSelected
+                const showAsWrong = isReviewed && isSelected && !option.isCorrect
+                const isOtherRemaining = isReviewed && !option.isCorrect && !isSelected
                 const isRationaleVisible =
                   showAsCorrect ||
                   showAsWrong ||
@@ -727,51 +656,37 @@ export function QuizPlayer({
                       variant="outline"
                       onClick={() => handleOptionClick(option)}
                       className={cn(
-                        "h-auto w-full justify-between gap-3 rounded-2xl px-4 py-3 text-left whitespace-normal transition-colors",
+                        'h-auto w-full justify-between gap-3 rounded-2xl px-4 py-3 text-left whitespace-normal transition-colors',
                         showAsCorrect &&
-                          "border-emerald-500 bg-emerald-500/10 text-foreground hover:bg-emerald-500/15",
+                          'border-emerald-500 bg-emerald-500/10 text-foreground hover:bg-emerald-500/15',
                         showAsWrong &&
-                          "border-destructive bg-destructive/10 text-destructive hover:bg-destructive/15",
+                          'border-destructive bg-destructive/10 text-destructive hover:bg-destructive/15',
                         isOtherRemaining &&
-                          "border-border/80 bg-muted/30 text-muted-foreground hover:bg-muted/60"
+                          'border-border/80 bg-muted/30 text-muted-foreground hover:bg-muted/60'
                       )}
                     >
                       <span className="flex items-start gap-3">
                         <span
                           className={cn(
-                            "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold",
-                            showAsCorrect &&
-                              "border-emerald-500 bg-emerald-500 text-white",
-                            showAsWrong &&
-                              "border-destructive bg-destructive text-white"
+                            'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold',
+                            showAsCorrect && 'border-emerald-500 bg-emerald-500 text-white',
+                            showAsWrong && 'border-destructive bg-destructive text-white'
                           )}
                         >
                           {letter}
                         </span>
-                        <span className="text-sm font-medium leading-snug">
-                          {option.label}
-                        </span>
+                        <span className="text-sm leading-snug font-medium">{option.label}</span>
                       </span>
 
                       <span className="flex shrink-0 items-center gap-1.5 text-xs">
                         {showAsCorrect && (
                           <CheckCircle2Icon className="text-emerald-600 dark:text-emerald-400" />
                         )}
-                        {showAsWrong && (
-                          <XCircleIcon className="text-destructive" />
-                        )}
+                        {showAsWrong && <XCircleIcon className="text-destructive" />}
                         {isOtherRemaining && (
                           <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                            <span>
-                              {isRationaleVisible
-                                ? "Ẩn giải thích"
-                                : "Giải thích"}
-                            </span>
-                            {isRationaleVisible ? (
-                              <ChevronUpIcon />
-                            ) : (
-                              <ChevronDownIcon />
-                            )}
+                            <span>{isRationaleVisible ? 'Ẩn giải thích' : 'Giải thích'}</span>
+                            {isRationaleVisible ? <ChevronUpIcon /> : <ChevronDownIcon />}
                           </span>
                         )}
                       </span>
@@ -780,13 +695,11 @@ export function QuizPlayer({
                     {isRationaleVisible && (
                       <div
                         className={cn(
-                          "ml-4 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed",
+                          'ml-4 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed',
                           showAsCorrect &&
-                            "border-emerald-500/40 bg-emerald-500/10 text-foreground",
-                          showAsWrong &&
-                            "border-destructive/40 bg-destructive/10 text-foreground",
-                          isOtherRemaining &&
-                            "border-border bg-muted/40 text-muted-foreground"
+                            'border-emerald-500/40 bg-emerald-500/10 text-foreground',
+                          showAsWrong && 'border-destructive/40 bg-destructive/10 text-foreground',
+                          isOtherRemaining && 'border-border bg-muted/40 text-muted-foreground'
                         )}
                       >
                         {option.rationale}
@@ -804,17 +717,13 @@ export function QuizPlayer({
             <span className="text-xs text-muted-foreground">
               {isReviewed
                 ? isMatchingQuestion
-                  ? "Đã nối đủ 4 cặp. Bạn có thể xem giải thích chi tiết trước khi chuyển câu."
-                  : "Bấm vào 2 phương án còn lại nếu muốn xem thêm giải thích đối chiếu."
-                : "Hoàn thành câu hiện tại hoặc bấm dừng bất cứ lúc nào để xem tổng kết."}
+                  ? 'Đã nối đủ 4 cặp. Bạn có thể xem giải thích chi tiết trước khi chuyển câu.'
+                  : 'Bấm vào 2 phương án còn lại nếu muốn xem thêm giải thích đối chiếu.'
+                : 'Hoàn thành câu hiện tại hoặc bấm dừng bất cứ lúc nào để xem tổng kết.'}
             </span>
             <div className="flex flex-wrap items-center gap-2">
               {isEndlessActive && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={handleStopEndless}
-                >
+                <Button type="button" variant="outline" onClick={handleStopEndless}>
                   <FlagIcon data-icon="inline-start" />
                   Dừng &amp; Xem tổng kết
                 </Button>
@@ -822,8 +731,8 @@ export function QuizPlayer({
               {isReviewed && (
                 <Button type="button" onClick={handleNext}>
                   {!isEndlessActive && currentIndex + 1 >= totalCount
-                    ? "Xem tổng kết"
-                    : "Câu tiếp theo"}
+                    ? 'Xem tổng kết'
+                    : 'Câu tiếp theo'}
                   <ArrowRightIcon data-icon="inline-end" />
                 </Button>
               )}

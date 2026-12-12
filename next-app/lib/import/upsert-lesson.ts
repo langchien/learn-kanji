@@ -1,12 +1,8 @@
-import { prisma } from "@/lib/prisma"
-import { computeLessonOrderIndex } from "./lesson-order"
-import type {
-  LessonCompoundInput,
-  LessonImportData,
-  LessonRadicalInput,
-} from "./lesson-schema"
+import { prisma } from '@/lib/prisma'
+import { computeLessonOrderIndex } from './lesson-order'
+import type { LessonCompoundInput, LessonImportData, LessonRadicalInput } from './lesson-schema'
 
-export type ImportStatusBadge = "MỚI" | "CẬP NHẬT"
+export type ImportStatusBadge = 'MỚI' | 'CẬP NHẬT'
 
 export type LessonPreviewKanji = {
   character: string
@@ -87,31 +83,27 @@ function collectUniqueCompounds(data: LessonImportData): CompoundEntry[] {
 /**
  * Inspect the database to build a MỚI / CẬP NHẬT preview for a validated lesson payload.
  */
-export async function previewLessonImport(
-  data: LessonImportData
-): Promise<LessonImportPreview> {
+export async function previewLessonImport(data: LessonImportData): Promise<LessonImportPreview> {
   const kanjiChars = data.kanjis.map((k) => k.character)
   const uniqueCompounds = collectUniqueCompounds(data)
   const compoundWords = uniqueCompounds.map((c) => c.word)
 
-  const [existingLesson, existingKanjis, existingCompounds] = await Promise.all(
-    [
-      prisma.lesson.findUnique({
-        where: { code: data.lesson.code },
-        select: { id: true },
-      }),
-      prisma.kanji.findMany({
-        where: { character: { in: kanjiChars } },
-        select: { character: true },
-      }),
-      compoundWords.length > 0
-        ? prisma.compound.findMany({
-            where: { word: { in: compoundWords } },
-            select: { word: true },
-          })
-        : Promise.resolve([]),
-    ]
-  )
+  const [existingLesson, existingKanjis, existingCompounds] = await Promise.all([
+    prisma.lesson.findUnique({
+      where: { code: data.lesson.code },
+      select: { id: true },
+    }),
+    prisma.kanji.findMany({
+      where: { character: { in: kanjiChars } },
+      select: { character: true },
+    }),
+    compoundWords.length > 0
+      ? prisma.compound.findMany({
+          where: { word: { in: compoundWords } },
+          select: { word: true },
+        })
+      : Promise.resolve([]),
+  ])
 
   const existingKanjiSet = new Set(existingKanjis.map((k) => k.character))
   const existingCompoundSet = new Set(existingCompounds.map((c) => c.word))
@@ -122,13 +114,11 @@ export async function previewLessonImport(
       character: k.character,
       hanViet: k.han_viet,
       meaningVi: k.meaning_vi,
-      primaryRadical: primary
-        ? `${primary.symbol} (${primary.name_vi})`
-        : "—",
+      primaryRadical: primary ? `${primary.symbol} (${primary.name_vi})` : '—',
       radicalCount: k.radicals.length,
       compoundCount: k.compounds.length,
       topics: k.topics,
-      status: existingKanjiSet.has(k.character) ? "CẬP NHẬT" : "MỚI",
+      status: existingKanjiSet.has(k.character) ? 'CẬP NHẬT' : 'MỚI',
     }
   })
 
@@ -137,22 +127,19 @@ export async function previewLessonImport(
     hanViet: c.han_viet,
     meaningVi: c.meaning_vi,
     parentKanjis: c.parentKanjis,
-    status: existingCompoundSet.has(c.word) ? "CẬP NHẬT" : "MỚI",
+    status: existingCompoundSet.has(c.word) ? 'CẬP NHẬT' : 'MỚI',
   }))
 
-  const newKanjis = kanjis.filter((k) => k.status === "MỚI").length
-  const newCompounds = compounds.filter((c) => c.status === "MỚI").length
+  const newKanjis = kanjis.filter((k) => k.status === 'MỚI').length
+  const newCompounds = compounds.filter((c) => c.status === 'MỚI').length
 
   return {
     lesson: {
       code: data.lesson.code,
       title: data.lesson.title,
       jlptLevel: data.lesson.jlpt_level,
-      orderIndex: computeLessonOrderIndex(
-        data.lesson.code,
-        data.lesson.jlpt_level
-      ),
-      status: existingLesson ? "CẬP NHẬT" : "MỚI",
+      orderIndex: computeLessonOrderIndex(data.lesson.code, data.lesson.jlpt_level),
+      status: existingLesson ? 'CẬP NHẬT' : 'MỚI',
     },
     kanjis,
     compounds,
@@ -169,16 +156,11 @@ export async function previewLessonImport(
  * Import an entire validated Kanji lesson inside a single Prisma transaction
  * with merge rules and CompoundKanji / QuizQuestion backfill.
  */
-export async function executeLessonImport(
-  data: LessonImportData
-): Promise<LessonImportResult> {
+export async function executeLessonImport(data: LessonImportData): Promise<LessonImportResult> {
   return prisma.$transaction(
     async (tx) => {
       // (a) Upsert Lesson by code
-      const orderIndex = computeLessonOrderIndex(
-        data.lesson.code,
-        data.lesson.jlpt_level
-      )
+      const orderIndex = computeLessonOrderIndex(data.lesson.code, data.lesson.jlpt_level)
       const existingLesson = await tx.lesson.findUnique({
         where: { code: data.lesson.code },
         select: { id: true },
@@ -287,9 +269,7 @@ export async function executeLessonImport(
       }
 
       // (c) Upsert Topics by name
-      const uniqueTopics = Array.from(
-        new Set(data.kanjis.flatMap((k) => k.topics))
-      )
+      const uniqueTopics = Array.from(new Set(data.kanjis.flatMap((k) => k.topics)))
       const topicIdByName = new Map<string, string>()
       for (const name of uniqueTopics) {
         const topic = await tx.topic.upsert({
@@ -307,9 +287,7 @@ export async function executeLessonImport(
         where: { character: { in: importedChars } },
         select: { id: true, character: true, similarKanjis: true },
       })
-      const existingKanjiByChar = new Map(
-        existingKanjis.map((k) => [k.character, k])
-      )
+      const existingKanjiByChar = new Map(existingKanjis.map((k) => [k.character, k]))
 
       const kanjiIdByChar = new Map<string, string>()
       let kanjisCreated = 0
@@ -421,9 +399,7 @@ export async function executeLessonImport(
               select: { word: true },
             })
           : []
-      const existingCompoundWords = new Set(
-        existingCompounds.map((c) => c.word)
-      )
+      const existingCompoundWords = new Set(existingCompounds.map((c) => c.word))
 
       const allCompoundChars = Array.from(
         new Set(uniqueCompounds.flatMap((c) => Array.from(c.word)))
@@ -435,9 +411,7 @@ export async function executeLessonImport(
               select: { id: true, character: true },
             })
           : []
-      const knownKanjiIdByChar = new Map(
-        knownKanjisForCompounds.map((k) => [k.character, k.id])
-      )
+      const knownKanjiIdByChar = new Map(knownKanjisForCompounds.map((k) => [k.character, k.id]))
 
       const compoundIdByWord = new Map<string, string>()
       let compoundsCreated = 0
@@ -481,9 +455,7 @@ export async function executeLessonImport(
               : null
           })
           .filter(
-            (
-              item
-            ): item is { compoundId: string; kanjiId: string; position: number } =>
+            (item): item is { compoundId: string; kanjiId: string; position: number } =>
               item !== null
           )
 
@@ -562,7 +534,7 @@ export async function executeLessonImport(
       return {
         lessonCode: lesson.code,
         lessonTitle: lesson.title,
-        lessonStatus: existingLesson ? "CẬP NHẬT" : "MỚI",
+        lessonStatus: existingLesson ? 'CẬP NHẬT' : 'MỚI',
         kanjisCreated,
         kanjisUpdated,
         compoundsCreated,

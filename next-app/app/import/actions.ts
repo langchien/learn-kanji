@@ -1,27 +1,21 @@
-"use server"
+'use server'
 
-import { revalidatePath } from "next/cache"
+import { revalidatePath } from 'next/cache'
 
 import {
   executeQuizSetImport,
   previewQuizSetImport,
   type QuizSetImportPreview,
   type QuizSetImportResult,
-} from "@/lib/import/import-quiz-set"
-import {
-  validateLessonImport,
-  type ValidationIssue,
-} from "@/lib/import/lesson-schema"
-import {
-  validateQuizSetImport,
-  type QuizValidationIssue,
-} from "@/lib/import/quiz-set-schema"
+} from '@/lib/import/import-quiz-set'
+import { validateLessonImport, type ValidationIssue } from '@/lib/import/lesson-schema'
+import { validateQuizSetImport, type QuizValidationIssue } from '@/lib/import/quiz-set-schema'
 import {
   executeLessonImport,
   previewLessonImport,
   type LessonImportPreview,
   type LessonImportResult,
-} from "@/lib/import/upsert-lesson"
+} from '@/lib/import/upsert-lesson'
 
 export type LessonPreviewActionState = {
   ok: boolean
@@ -52,11 +46,11 @@ export type QuizImportActionState = {
 }
 
 function revalidateAppRoutes() {
-  revalidatePath("/learn")
-  revalidatePath("/review")
-  revalidatePath("/quiz")
-  revalidatePath("/import")
-  revalidatePath("/")
+  revalidatePath('/learn')
+  revalidatePath('/review')
+  revalidatePath('/quiz')
+  revalidatePath('/import')
+  revalidatePath('/')
 }
 
 export async function previewLessonImportAction(
@@ -82,21 +76,17 @@ export async function previewLessonImportAction(
     }
   } catch (error) {
     const message =
-      error instanceof Error
-        ? error.message
-        : "Không thể kết nối cơ sở dữ liệu để xem trước."
+      error instanceof Error ? error.message : 'Không thể kết nối cơ sở dữ liệu để xem trước.'
     return {
       ok: false,
-      errors: [{ path: "database", message }],
+      errors: [{ path: 'database', message }],
       warnings: validation.warnings,
       preview: null,
     }
   }
 }
 
-export async function confirmLessonImportAction(
-  rawJson: string
-): Promise<LessonImportActionState> {
+export async function confirmLessonImportAction(rawJson: string): Promise<LessonImportActionState> {
   const validation = validateLessonImport(rawJson)
   if (!validation.ok || !validation.data) {
     return {
@@ -118,21 +108,17 @@ export async function confirmLessonImportAction(
     }
   } catch (error) {
     const message =
-      error instanceof Error
-        ? error.message
-        : "Lỗi khi thực thi Transaction import bài học."
+      error instanceof Error ? error.message : 'Lỗi khi thực thi Transaction import bài học.'
     return {
       ok: false,
-      errors: [{ path: "database", message }],
+      errors: [{ path: 'database', message }],
       warnings: validation.warnings,
       result: null,
     }
   }
 }
 
-export async function previewQuizSetImportAction(
-  rawJson: string
-): Promise<QuizPreviewActionState> {
+export async function previewQuizSetImportAction(rawJson: string): Promise<QuizPreviewActionState> {
   const validation = validateQuizSetImport(rawJson)
   if (!validation.ok || !validation.data) {
     return {
@@ -158,19 +144,17 @@ export async function previewQuizSetImportAction(
     const message =
       error instanceof Error
         ? error.message
-        : "Không thể kiểm tra dữ liệu bộ đề trên cơ sở dữ liệu."
+        : 'Không thể kiểm tra dữ liệu bộ đề trên cơ sở dữ liệu.'
     return {
       ok: false,
-      errors: [{ path: "database", message }],
+      errors: [{ path: 'database', message }],
       warnings: validation.warnings,
       preview: null,
     }
   }
 }
 
-export async function confirmQuizSetImportAction(
-  rawJson: string
-): Promise<QuizImportActionState> {
+export async function confirmQuizSetImportAction(rawJson: string): Promise<QuizImportActionState> {
   const validation = validateQuizSetImport(rawJson)
   if (!validation.ok || !validation.data) {
     return {
@@ -202,12 +186,10 @@ export async function confirmQuizSetImportAction(
     }
   } catch (error) {
     const message =
-      error instanceof Error
-        ? error.message
-        : "Lỗi khi lưu bộ đề quiz vào cơ sở dữ liệu."
+      error instanceof Error ? error.message : 'Lỗi khi lưu bộ đề quiz vào cơ sở dữ liệu.'
     return {
       ok: false,
-      errors: [{ path: "database", message }],
+      errors: [{ path: 'database', message }],
       warnings: validation.warnings,
       result: null,
     }

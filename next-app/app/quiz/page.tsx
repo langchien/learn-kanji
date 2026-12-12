@@ -1,24 +1,17 @@
-import type { Metadata } from "next"
+import type { Metadata } from 'next'
 
-import {
-  QuizClient,
-  type MistakePreselection,
-  type QuizSourceMode,
-} from "@/app/quiz/quiz-client"
-import { prisma } from "@/lib/prisma"
-import { loadQuizWorkspaceData } from "@/lib/quiz/queries"
+import { QuizClient, type MistakePreselection, type QuizSourceMode } from '@/app/quiz/quiz-client'
+import { prisma } from '@/lib/prisma'
+import { loadQuizWorkspaceData } from '@/lib/quiz/queries'
 
-export const dynamic = "force-dynamic"
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: "Trắc nghiệm",
-  description:
-    "Luyện trắc nghiệm chữ Hán, từ ghép và Bộ đề Gemini kèm gợi ý và giải thích đáp án.",
+  title: 'Trắc nghiệm',
+  description: 'Luyện trắc nghiệm chữ Hán, từ ghép và Bộ đề Gemini kèm gợi ý và giải thích đáp án.',
 }
 
-function getSingleParam(
-  value: string | string[] | undefined
-): string | undefined {
+function getSingleParam(value: string | string[] | undefined): string | undefined {
   if (Array.isArray(value)) return value[0]
   return value
 }
@@ -38,42 +31,38 @@ export default async function QuizPage({
   const rawId = getSingleParam(params.id)
   const rawIds = getSingleParam(params.ids)
 
-  let initialSource: QuizSourceMode = "all"
+  let initialSource: QuizSourceMode = 'all'
   let initialTargetId: string | undefined
   let initialMistakeSelection: MistakePreselection | null = null
 
-  if (rawSource === "lesson" && rawId) {
-    const matched = workspace.lessons.find(
-      (l) => l.id === rawId || l.code === rawId
-    )
+  if (rawSource === 'lesson' && rawId) {
+    const matched = workspace.lessons.find((l) => l.id === rawId || l.code === rawId)
     if (matched) {
-      initialSource = "lesson"
+      initialSource = 'lesson'
       initialTargetId = matched.id
     }
-  } else if (rawSource === "radical" && rawId) {
+  } else if (rawSource === 'radical' && rawId) {
     const baseId = workspace.variantToBaseRadicalMap[rawId] ?? rawId
     const matched = workspace.radicals.find((r) => r.id === baseId)
     if (matched) {
-      initialSource = "radical"
+      initialSource = 'radical'
       initialTargetId = matched.id
     }
-  } else if (rawSource === "topic" && rawId) {
-    const matched = workspace.topics.find(
-      (t) => t.id === rawId || t.name === rawId
-    )
+  } else if (rawSource === 'topic' && rawId) {
+    const matched = workspace.topics.find((t) => t.id === rawId || t.name === rawId)
     if (matched) {
-      initialSource = "topic"
+      initialSource = 'topic'
       initialTargetId = matched.id
     }
-  } else if (rawSource === "gemini") {
-    initialSource = "gemini"
+  } else if (rawSource === 'gemini') {
+    initialSource = 'gemini'
     if (rawId) {
       const matched = workspace.quizSets.find((qs) => qs.id === rawId)
       if (matched) initialTargetId = matched.id
     }
-  } else if (rawSource === "mistakes" && rawIds) {
+  } else if (rawSource === 'mistakes' && rawIds) {
     const parsedIds = rawIds
-      .split(",")
+      .split(',')
       .map((item) => item.trim())
       .filter(Boolean)
 
@@ -81,7 +70,7 @@ export default async function QuizPage({
       const rows = await prisma.mistakeBank.findMany({
         where: {
           id: { in: parsedIds },
-          status: "ACTIVE",
+          status: 'ACTIVE',
         },
         select: {
           id: true,
@@ -98,17 +87,13 @@ export default async function QuizPage({
       })
 
       if (rows.length > 0) {
-        initialSource = "mistakes"
+        initialSource = 'mistakes'
         initialMistakeSelection = {
           mistakeIds: rows.map((r) => r.id),
-          kanjiIds: rows
-            .map((r) => r.kanjiId)
-            .filter((id): id is string => Boolean(id)),
-          compoundIds: rows
-            .map((r) => r.compoundId)
-            .filter((id): id is string => Boolean(id)),
+          kanjiIds: rows.map((r) => r.kanjiId).filter((id): id is string => Boolean(id)),
+          compoundIds: rows.map((r) => r.compoundId).filter((id): id is string => Boolean(id)),
           labels: rows.map((r) =>
-            r.itemType === "KANJI" && r.kanji
+            r.itemType === 'KANJI' && r.kanji
               ? `${r.kanji.character} (${r.kanji.hanViet})`
               : r.compound
                 ? `${r.compound.word} (${r.compound.hanViet})`

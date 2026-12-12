@@ -1,21 +1,14 @@
-import { readFile } from "node:fs/promises"
-import path from "node:path"
-import type { Metadata } from "next"
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import type { Metadata } from 'next'
 
-import { ImportWorkspace } from "@/app/import/import-workspace"
-import { Badge } from "@/components/ui/badge"
-import {
-  Card,
-  CardAction,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { ImportWorkspace } from '@/app/import/import-workspace'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 export const metadata: Metadata = {
-  title: "Import dữ liệu AI",
-  description:
-    "Import bài học Kanji và Bộ đề Quiz Gemini bằng JSON kèm kiểm tra Zod hai mức.",
+  title: 'Import dữ liệu AI',
+  description: 'Import bài học Kanji và Bộ đề Quiz Gemini bằng JSON kèm kiểm tra Zod hai mức.',
 }
 
 const FALLBACK_SAMPLE_JSON = `{
@@ -46,13 +39,13 @@ const FALLBACK_SAMPLE_JSON = `{
 
 async function loadSampleLessonJson(): Promise<string> {
   const candidatePaths = [
-    path.resolve(process.cwd(), "..", "docs", "03-import-contract.json"),
-    path.resolve(process.cwd(), "docs", "03-import-contract.json"),
+    path.resolve(process.cwd(), '..', 'docs', '03-import-contract.json'),
+    path.resolve(process.cwd(), 'docs', '03-import-contract.json'),
   ]
 
   for (const filePath of candidatePaths) {
     try {
-      return await readFile(filePath, "utf8")
+      return await readFile(filePath, 'utf8')
     } catch {
       // Try next candidate
     }
@@ -70,8 +63,8 @@ export default async function ImportPage() {
         <CardHeader>
           <CardTitle>Luồng Import Dữ liệu Kết hợp AI</CardTitle>
           <CardDescription>
-            Tạo bài học Kanji hoặc xuất bộ đề trắc nghiệm từ Gemini bằng JSON,
-            kiểm tra Zod hai mức và lưu toàn bộ trong một Transaction.
+            Tạo bài học Kanji hoặc xuất bộ đề trắc nghiệm từ Gemini bằng JSON, kiểm tra Zod hai mức
+            và lưu toàn bộ trong một Transaction.
           </CardDescription>
           <CardAction>
             <Badge variant="secondary">JSON · Zod · Transaction</Badge>

@@ -1,8 +1,8 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
+import * as React from 'react'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import {
   AlertCircleIcon,
   BookmarkXIcon,
@@ -10,13 +10,13 @@ import {
   CheckIcon,
   ClipboardCheckIcon,
   PlayIcon,
-} from "lucide-react"
-import { toast } from "sonner"
+} from 'lucide-react'
+import { toast } from 'sonner'
 
-import { QuizPlayer } from "@/components/quiz-player"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { QuizPlayer } from '@/components/quiz-player'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardAction,
@@ -24,8 +24,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { Checkbox } from "@/components/ui/checkbox"
+} from '@/components/ui/card'
+import { Checkbox } from '@/components/ui/checkbox'
 import {
   Empty,
   EmptyContent,
@@ -33,7 +33,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty"
+} from '@/components/ui/empty'
 import {
   Select,
   SelectContent,
@@ -41,8 +41,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Spinner } from "@/components/ui/spinner"
+} from '@/components/ui/select'
+import { Spinner } from '@/components/ui/spinner'
 import {
   Table,
   TableBody,
@@ -50,23 +50,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { markMistakesMastered } from "@/lib/mistakes/actions"
+} from '@/components/ui/table'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { markMistakesMastered } from '@/lib/mistakes/actions'
 import {
   buildQuizEligibilityInput,
   generateDbQuizQuestions,
   getQuizEligibility,
-} from "@/lib/quiz/generator"
-import type { ScopedCompoundItem, ScopedKanjiItem } from "@/lib/quiz/scope"
-import type {
-  NormalizedQuizQuestion,
-  QuizRadicalCatalogItem,
-} from "@/lib/quiz/types"
+} from '@/lib/quiz/generator'
+import type { ScopedCompoundItem, ScopedKanjiItem } from '@/lib/quiz/scope'
+import type { NormalizedQuizQuestion, QuizRadicalCatalogItem } from '@/lib/quiz/types'
 
 export interface MistakeBankRowItem {
   id: string
-  itemType: "KANJI" | "COMPOUND"
+  itemType: 'KANJI' | 'COMPOUND'
   kanjiId: string | null
   compoundId: string | null
   wrongCount: number
@@ -77,8 +74,8 @@ export interface MistakeBankRowItem {
   meaningVi: string
 }
 
-type TypeFilter = "ALL" | "KANJI" | "COMPOUND"
-type SortMode = "MOST_WRONG" | "RECENT"
+type TypeFilter = 'ALL' | 'KANJI' | 'COMPOUND'
+type SortMode = 'MOST_WRONG' | 'RECENT'
 
 interface MistakesClientProps {
   initialItems: MistakeBankRowItem[]
@@ -94,15 +91,11 @@ export function MistakesClient({
   allRadicals,
 }: MistakesClientProps) {
   const router = useRouter()
-  const [removedIds, setRemovedIds] = React.useState<Set<string>>(
-    () => new Set()
-  )
-  const [typeFilter, setTypeFilter] = React.useState<TypeFilter>("ALL")
-  const [sortMode, setSortMode] = React.useState<SortMode>("MOST_WRONG")
+  const [removedIds, setRemovedIds] = React.useState<Set<string>>(() => new Set())
+  const [typeFilter, setTypeFilter] = React.useState<TypeFilter>('ALL')
+  const [sortMode, setSortMode] = React.useState<SortMode>('MOST_WRONG')
   const [selectedIds, setSelectedIds] = React.useState<string[]>([])
-  const [pendingIds, setPendingIds] = React.useState<Set<string>>(
-    () => new Set()
-  )
+  const [pendingIds, setPendingIds] = React.useState<Set<string>>(() => new Set())
   const [isBulkPending, setIsBulkPending] = React.useState(false)
 
   const [drillSession, setDrillSession] = React.useState<{
@@ -124,11 +117,11 @@ export function MistakesClient({
 
   const filteredAndSorted = React.useMemo(() => {
     const filtered = items.filter((item) =>
-      typeFilter === "ALL" ? true : item.itemType === typeFilter
+      typeFilter === 'ALL' ? true : item.itemType === typeFilter
     )
 
     return [...filtered].sort((a, b) => {
-      if (sortMode === "MOST_WRONG") {
+      if (sortMode === 'MOST_WRONG') {
         if (b.wrongCount !== a.wrongCount) {
           return b.wrongCount - a.wrongCount
         }
@@ -147,8 +140,7 @@ export function MistakesClient({
   )
 
   const allVisibleSelected =
-    visibleIds.length > 0 &&
-    visibleIds.every((id) => activeSelectedIds.includes(id))
+    visibleIds.length > 0 && visibleIds.every((id) => activeSelectedIds.includes(id))
 
   const toggleSelectAllVisible = (checked: boolean) => {
     if (checked) {
@@ -174,10 +166,10 @@ export function MistakesClient({
       await markMistakesMastered([id])
       setRemovedIds((prev) => new Set(prev).add(id))
       setSelectedIds((prev) => prev.filter((item) => item !== id))
-      toast.success("Đã đánh dấu nắm chắc và ẩn khỏi Sổ từ sai.")
+      toast.success('Đã đánh dấu nắm chắc và ẩn khỏi Sổ từ sai.')
       router.refresh()
     } catch {
-      toast.error("Không thể cập nhật trạng thái mục này.")
+      toast.error('Không thể cập nhật trạng thái mục này.')
     } finally {
       setPendingIds((prev) => {
         const next = new Set(prev)
@@ -202,7 +194,7 @@ export function MistakesClient({
       toast.success(`Đã đánh dấu nắm chắc ${targetIds.length} mục.`)
       router.refresh()
     } catch {
-      toast.error("Không thể cập nhật hàng loạt Sổ từ sai.")
+      toast.error('Không thể cập nhật hàng loạt Sổ từ sai.')
     } finally {
       setIsBulkPending(false)
     }
@@ -212,20 +204,14 @@ export function MistakesClient({
     const selectedSet = new Set(activeSelectedIds)
     const selectedRows = items.filter((item) => selectedSet.has(item.id))
     const selectedKanjiIdSet = new Set(
-      selectedRows
-        .map((r) => r.kanjiId)
-        .filter((id): id is string => Boolean(id))
+      selectedRows.map((r) => r.kanjiId).filter((id): id is string => Boolean(id))
     )
     const selectedCompoundIdSet = new Set(
-      selectedRows
-        .map((r) => r.compoundId)
-        .filter((id): id is string => Boolean(id))
+      selectedRows.map((r) => r.compoundId).filter((id): id is string => Boolean(id))
     )
 
     const targetKanjis = allKanjis.filter((k) => selectedKanjiIdSet.has(k.id))
-    const targetCompounds = allCompounds.filter((c) =>
-      selectedCompoundIdSet.has(c.id)
-    )
+    const targetCompounds = allCompounds.filter((c) => selectedCompoundIdSet.has(c.id))
 
     const eligibility = getQuizEligibility(
       buildQuizEligibilityInput({
@@ -246,10 +232,7 @@ export function MistakesClient({
       }
     }
 
-    const desiredCount = Math.max(
-      targetKanjis.length * 3 + targetCompounds.length * 2,
-      10
-    )
+    const desiredCount = Math.max(targetKanjis.length * 3 + targetCompounds.length * 2, 10)
 
     const questions = generateDbQuizQuestions({
       targetKanjis,
@@ -272,14 +255,14 @@ export function MistakesClient({
     const built = buildDrillQuestions()
     if (built.questions.length === 0) {
       toast.error(
-        "Chưa đủ dữ liệu nền (tối thiểu 4 chữ Hán hoặc 4 từ ghép trong kho) để tạo phương án nhiễu."
+        'Chưa đủ dữ liệu nền (tối thiểu 4 chữ Hán hoặc 4 từ ghép trong kho) để tạo phương án nhiễu.'
       )
       return
     }
 
     setDrillSession({
       questions: built.questions,
-      title: "Luyện tập khắc phục Sổ từ sai",
+      title: 'Luyện tập khắc phục Sổ từ sai',
       subtitle: `Tập trung vào ${built.selectedCount} mục đã chọn (${built.questions.length} câu hỏi)`,
       sessionKey: Date.now(),
     })
@@ -303,10 +286,8 @@ export function MistakesClient({
     )
   }
 
-  const kanjiMistakeCount = items.filter((i) => i.itemType === "KANJI").length
-  const compoundMistakeCount = items.filter(
-    (i) => i.itemType === "COMPOUND"
-  ).length
+  const kanjiMistakeCount = items.filter((i) => i.itemType === 'KANJI').length
+  const compoundMistakeCount = items.filter((i) => i.itemType === 'COMPOUND').length
 
   return (
     <div className="flex flex-col gap-6">
@@ -314,8 +295,8 @@ export function MistakesClient({
         <CardHeader>
           <CardTitle>Sổ từ sai</CardTitle>
           <CardDescription>
-            Tự động ghi nhận chữ Hán và từ ghép bị trả lời sai ở lần sai đầu
-            tiên trong Trắc nghiệm hoặc khi bấm Quên ở Lật thẻ.
+            Tự động ghi nhận chữ Hán và từ ghép bị trả lời sai ở lần sai đầu tiên trong Trắc nghiệm
+            hoặc khi bấm Quên ở Lật thẻ.
           </CardDescription>
           <CardAction>
             <div className="flex flex-wrap items-center gap-2">
@@ -333,9 +314,8 @@ export function MistakesClient({
                 </EmptyMedia>
                 <EmptyTitle>Sổ từ sai đang sạch sẽ</EmptyTitle>
                 <EmptyDescription>
-                  Hiện chưa có chữ Hán hay từ ghép nào ở trạng thái cần khắc
-                  phục. Khi bạn làm sai câu hỏi hoặc bấm Quên ở Lật thẻ, mục đó
-                  sẽ xuất hiện tại đây.
+                  Hiện chưa có chữ Hán hay từ ghép nào ở trạng thái cần khắc phục. Khi bạn làm sai
+                  câu hỏi hoặc bấm Quên ở Lật thẻ, mục đó sẽ xuất hiện tại đây.
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
@@ -344,11 +324,7 @@ export function MistakesClient({
                     <ClipboardCheckIcon data-icon="inline-start" />
                     Mở Trắc nghiệm
                   </Button>
-                  <Button
-                    variant="outline"
-                    render={<Link href="/review" />}
-                    nativeButton={false}
-                  >
+                  <Button variant="outline" render={<Link href="/review" />} nativeButton={false}>
                     Mở Ôn bài
                   </Button>
                 </div>
@@ -366,12 +342,8 @@ export function MistakesClient({
                   variant="outline"
                   className="flex-wrap"
                 >
-                  <ToggleGroupItem value="ALL">
-                    Tất cả ({items.length})
-                  </ToggleGroupItem>
-                  <ToggleGroupItem value="KANJI">
-                    Chữ đơn ({kanjiMistakeCount})
-                  </ToggleGroupItem>
+                  <ToggleGroupItem value="ALL">Tất cả ({items.length})</ToggleGroupItem>
+                  <ToggleGroupItem value="KANJI">Chữ đơn ({kanjiMistakeCount})</ToggleGroupItem>
                   <ToggleGroupItem value="COMPOUND">
                     Từ ghép ({compoundMistakeCount})
                   </ToggleGroupItem>
@@ -380,7 +352,7 @@ export function MistakesClient({
                 <Select
                   value={sortMode}
                   onValueChange={(val) => {
-                    if (val === "MOST_WRONG" || val === "RECENT") {
+                    if (val === 'MOST_WRONG' || val === 'RECENT') {
                       setSortMode(val)
                     }
                   }}
@@ -388,17 +360,15 @@ export function MistakesClient({
                   <SelectTrigger className="w-56">
                     <SelectValue>
                       {() =>
-                        sortMode === "MOST_WRONG"
-                          ? "Sắp xếp: Sai nhiều nhất"
-                          : "Sắp xếp: Mới sai gần nhất"
+                        sortMode === 'MOST_WRONG'
+                          ? 'Sắp xếp: Sai nhiều nhất'
+                          : 'Sắp xếp: Mới sai gần nhất'
                       }
                     </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="MOST_WRONG">
-                        Sai nhiều nhất
-                      </SelectItem>
+                      <SelectItem value="MOST_WRONG">Sai nhiều nhất</SelectItem>
                       <SelectItem value="RECENT">Mới sai gần nhất</SelectItem>
                     </SelectGroup>
                   </SelectContent>
@@ -409,9 +379,7 @@ export function MistakesClient({
                 <div className="flex items-center gap-3">
                   <Checkbox
                     checked={allVisibleSelected}
-                    onCheckedChange={(checked) =>
-                      toggleSelectAllVisible(Boolean(checked))
-                    }
+                    onCheckedChange={(checked) => toggleSelectAllVisible(Boolean(checked))}
                   />
                   <span className="text-sm font-medium">
                     Chọn tất cả ({activeSelectedIds.length} mục đã chọn)
@@ -442,19 +410,16 @@ export function MistakesClient({
                 </div>
               </div>
 
-              {activeSelectedIds.length > 0 &&
-                allKanjis.length < 4 &&
-                allCompounds.length < 4 && (
-                  <Alert>
-                    <AlertCircleIcon />
-                    <AlertTitle>Chưa đủ dữ liệu tạo phương án nhiễu</AlertTitle>
-                    <AlertDescription>
-                      Kho hiện có {allKanjis.length} chữ Hán và{" "}
-                      {allCompounds.length} từ ghép. Cần tối thiểu 4 chữ Hán
-                      hoặc 4 từ ghép trong kho để sinh 4 lựa chọn A/B/C/D.
-                    </AlertDescription>
-                  </Alert>
-                )}
+              {activeSelectedIds.length > 0 && allKanjis.length < 4 && allCompounds.length < 4 && (
+                <Alert>
+                  <AlertCircleIcon />
+                  <AlertTitle>Chưa đủ dữ liệu tạo phương án nhiễu</AlertTitle>
+                  <AlertDescription>
+                    Kho hiện có {allKanjis.length} chữ Hán và {allCompounds.length} từ ghép. Cần tối
+                    thiểu 4 chữ Hán hoặc 4 từ ghép trong kho để sinh 4 lựa chọn A/B/C/D.
+                  </AlertDescription>
+                </Alert>
+              )}
 
               {filteredAndSorted.length === 0 ? (
                 <Empty className="border">
@@ -472,9 +437,7 @@ export function MistakesClient({
                       <TableHead className="w-10">
                         <Checkbox
                           checked={allVisibleSelected}
-                          onCheckedChange={(checked) =>
-                            toggleSelectAllVisible(Boolean(checked))
-                          }
+                          onCheckedChange={(checked) => toggleSelectAllVisible(Boolean(checked))}
                         />
                       </TableHead>
                       <TableHead>Mặt chữ</TableHead>
@@ -491,48 +454,29 @@ export function MistakesClient({
                       const isRowPending = pendingIds.has(row.id)
 
                       return (
-                        <TableRow
-                          key={row.id}
-                          data-state={isChecked ? "selected" : undefined}
-                        >
+                        <TableRow key={row.id} data-state={isChecked ? 'selected' : undefined}>
                           <TableCell>
                             <Checkbox
                               checked={isChecked}
-                              onCheckedChange={(checked) =>
-                                toggleRow(row.id, Boolean(checked))
-                              }
+                              onCheckedChange={(checked) => toggleRow(row.id, Boolean(checked))}
                             />
                           </TableCell>
                           <TableCell className="text-2xl font-semibold">
                             {row.displaySurface}
                           </TableCell>
                           <TableCell>
-                            <Badge
-                              variant={
-                                row.itemType === "KANJI"
-                                  ? "secondary"
-                                  : "outline"
-                              }
-                            >
-                              {row.itemType === "KANJI"
-                                ? "Chữ đơn"
-                                : "Từ ghép"}
+                            <Badge variant={row.itemType === 'KANJI' ? 'secondary' : 'outline'}>
+                              {row.itemType === 'KANJI' ? 'Chữ đơn' : 'Từ ghép'}
                             </Badge>
                           </TableCell>
                           <TableCell className="whitespace-normal">
                             <div className="flex flex-col gap-0.5">
-                              <span className="font-semibold">
-                                {row.hanViet}
-                              </span>
-                              <span className="text-xs text-muted-foreground">
-                                {row.meaningVi}
-                              </span>
+                              <span className="font-semibold">{row.hanViet}</span>
+                              <span className="text-xs text-muted-foreground">{row.meaningVi}</span>
                             </div>
                           </TableCell>
                           <TableCell>
-                            <Badge variant="destructive">
-                              {row.wrongCount} lần
-                            </Badge>
+                            <Badge variant="destructive">{row.wrongCount} lần</Badge>
                           </TableCell>
                           <TableCell className="text-xs text-muted-foreground">
                             {row.lastWrongAtLabel}

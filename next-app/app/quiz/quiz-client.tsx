@@ -1,7 +1,7 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import Link from "next/link"
+import * as React from 'react'
+import Link from 'next/link'
 import {
   AlertCircleIcon,
   ClipboardCheckIcon,
@@ -9,12 +9,12 @@ import {
   PlayIcon,
   ShuffleIcon,
   SparklesIcon,
-} from "lucide-react"
+} from 'lucide-react'
 
-import { QuizPlayer } from "@/components/quiz-player"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { QuizPlayer } from '@/components/quiz-player'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardAction,
@@ -23,8 +23,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { Checkbox } from "@/components/ui/checkbox"
+} from '@/components/ui/card'
+import { Checkbox } from '@/components/ui/checkbox'
 import {
   Empty,
   EmptyContent,
@@ -32,7 +32,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty"
+} from '@/components/ui/empty'
 import {
   Field,
   FieldContent,
@@ -42,7 +42,7 @@ import {
   FieldLegend,
   FieldSet,
   FieldTitle,
-} from "@/components/ui/field"
+} from '@/components/ui/field'
 import {
   Select,
   SelectContent,
@@ -50,32 +50,20 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Separator } from "@/components/ui/separator"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+} from '@/components/ui/select'
+import { Separator } from '@/components/ui/separator'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import {
   adaptGeminiQuizSet,
   buildQuizEligibilityInput,
   generateDbQuizQuestions,
   getQuizEligibility,
-} from "@/lib/quiz/generator"
-import {
-  ALL_DB_QUESTION_TYPES,
-  DB_QUESTION_TYPE_OPTIONS,
-} from "@/lib/quiz/constants"
-import { filterQuizScope, type QuizWorkspaceData } from "@/lib/quiz/scope"
-import type {
-  DbQuizQuestionType,
-  NormalizedQuizQuestion,
-} from "@/lib/quiz/types"
+} from '@/lib/quiz/generator'
+import { ALL_DB_QUESTION_TYPES, DB_QUESTION_TYPE_OPTIONS } from '@/lib/quiz/constants'
+import { filterQuizScope, type QuizWorkspaceData } from '@/lib/quiz/scope'
+import type { DbQuizQuestionType, NormalizedQuizQuestion } from '@/lib/quiz/types'
 
-export type QuizSourceMode =
-  | "all"
-  | "lesson"
-  | "radical"
-  | "topic"
-  | "gemini"
-  | "mistakes"
+export type QuizSourceMode = 'all' | 'lesson' | 'radical' | 'topic' | 'gemini' | 'mistakes'
 
 export interface MistakePreselection {
   mistakeIds: string[]
@@ -92,10 +80,10 @@ interface QuizClientProps {
 }
 
 const QUESTION_COUNT_OPTIONS = [
-  { value: "10", label: "10 câu" },
-  { value: "20", label: "20 câu" },
-  { value: "30", label: "30 câu" },
-  { value: "endless", label: "Luyện vô hạn" },
+  { value: '10', label: '10 câu' },
+  { value: '20', label: '20 câu' },
+  { value: '30', label: '30 câu' },
+  { value: 'endless', label: 'Luyện vô hạn' },
 ] as const
 
 export function QuizClient({
@@ -104,35 +92,28 @@ export function QuizClient({
   initialTargetId,
   initialMistakeSelection,
 }: QuizClientProps) {
-  const [sourceMode, setSourceMode] =
-    React.useState<QuizSourceMode>(initialSource)
+  const [sourceMode, setSourceMode] = React.useState<QuizSourceMode>(initialSource)
   const [selectedLessonId, setSelectedLessonId] = React.useState<string>(() => {
-    if (initialSource === "lesson" && initialTargetId) return initialTargetId
-    return workspace.lessons[0]?.id ?? ""
+    if (initialSource === 'lesson' && initialTargetId) return initialTargetId
+    return workspace.lessons[0]?.id ?? ''
   })
-  const [selectedRadicalId, setSelectedRadicalId] = React.useState<string>(
-    () => {
-      if (initialSource === "radical" && initialTargetId) return initialTargetId
-      return workspace.radicals[0]?.id ?? ""
-    }
-  )
+  const [selectedRadicalId, setSelectedRadicalId] = React.useState<string>(() => {
+    if (initialSource === 'radical' && initialTargetId) return initialTargetId
+    return workspace.radicals[0]?.id ?? ''
+  })
   const [selectedTopicId, setSelectedTopicId] = React.useState<string>(() => {
-    if (initialSource === "topic" && initialTargetId) return initialTargetId
-    return workspace.topics[0]?.id ?? ""
+    if (initialSource === 'topic' && initialTargetId) return initialTargetId
+    return workspace.topics[0]?.id ?? ''
   })
-  const [selectedQuizSetId, setSelectedQuizSetId] = React.useState<string>(
-    () => {
-      if (initialSource === "gemini" && initialTargetId) return initialTargetId
-      return workspace.quizSets[0]?.id ?? ""
-    }
-  )
-  const [geminiOrderMode, setGeminiOrderMode] = React.useState<
-    "keep" | "shuffle"
-  >("keep")
-  const [questionCount, setQuestionCount] = React.useState<string>("10")
-  const [selectedTypes, setSelectedTypes] = React.useState<
-    DbQuizQuestionType[]
-  >(() => [...ALL_DB_QUESTION_TYPES])
+  const [selectedQuizSetId, setSelectedQuizSetId] = React.useState<string>(() => {
+    if (initialSource === 'gemini' && initialTargetId) return initialTargetId
+    return workspace.quizSets[0]?.id ?? ''
+  })
+  const [geminiOrderMode, setGeminiOrderMode] = React.useState<'keep' | 'shuffle'>('keep')
+  const [questionCount, setQuestionCount] = React.useState<string>('10')
+  const [selectedTypes, setSelectedTypes] = React.useState<DbQuizQuestionType[]>(() => [
+    ...ALL_DB_QUESTION_TYPES,
+  ])
 
   const [activeSession, setActiveSession] = React.useState<{
     questions: NormalizedQuizQuestion[]
@@ -144,7 +125,7 @@ export function QuizClient({
   } | null>(null)
 
   const scopedData = React.useMemo(() => {
-    if (sourceMode === "mistakes") {
+    if (sourceMode === 'mistakes') {
       if (!initialMistakeSelection) {
         return { kanjis: [], compounds: [] }
       }
@@ -156,7 +137,7 @@ export function QuizClient({
       }
     }
 
-    if (sourceMode === "gemini") {
+    if (sourceMode === 'gemini') {
       return { kanjis: [], compounds: [] }
     }
 
@@ -185,7 +166,7 @@ export function QuizClient({
           allKanjis: workspace.kanjis,
           allCompounds: workspace.compounds,
           allRadicals: workspace.allRadicals,
-          isMistakeDrill: sourceMode === "mistakes",
+          isMistakeDrill: sourceMode === 'mistakes',
         })
       ),
     [
@@ -199,8 +180,7 @@ export function QuizClient({
   )
 
   const activeAvailableTypes = React.useMemo(
-    () =>
-      selectedTypes.filter((t) => eligibility.availableTypes.includes(t)),
+    () => selectedTypes.filter((t) => eligibility.availableTypes.includes(t)),
     [selectedTypes, eligibility.availableTypes]
   )
 
@@ -209,12 +189,8 @@ export function QuizClient({
     [workspace.quizSets, selectedQuizSetId]
   )
 
-  const selectedLesson = workspace.lessons.find(
-    (l) => l.id === selectedLessonId
-  )
-  const selectedRadical = workspace.radicals.find(
-    (r) => r.id === selectedRadicalId
-  )
+  const selectedLesson = workspace.lessons.find((l) => l.id === selectedLessonId)
+  const selectedRadical = workspace.radicals.find((r) => r.id === selectedRadicalId)
   const selectedTopic = workspace.topics.find((t) => t.id === selectedTopicId)
 
   const toggleQuestionType = (type: DbQuizQuestionType, checked: boolean) => {
@@ -227,17 +203,17 @@ export function QuizClient({
   }
 
   const buildSession = React.useCallback(() => {
-    if (sourceMode === "gemini") {
+    if (sourceMode === 'gemini') {
       if (!selectedQuizSet) return null
       const questions = adaptGeminiQuizSet(selectedQuizSet, {
-        shuffleQuestions: geminiOrderMode === "shuffle",
+        shuffleQuestions: geminiOrderMode === 'shuffle',
         shuffleOptions: false,
       })
       return {
         questions,
         title: selectedQuizSet.title,
         subtitle:
-          geminiOrderMode === "shuffle"
+          geminiOrderMode === 'shuffle'
             ? `Bộ đề Gemini (${questions.length} câu · Xáo trộn ngẫu nhiên)`
             : `Bộ đề Gemini (${questions.length} câu · Giữ nguyên thứ tự gốc)`,
         endlessMode: false,
@@ -245,16 +221,12 @@ export function QuizClient({
     }
 
     const enabledTypes =
-      activeAvailableTypes.length > 0
-        ? activeAvailableTypes
-        : eligibility.availableTypes
+      activeAvailableTypes.length > 0 ? activeAvailableTypes : eligibility.availableTypes
 
     if (enabledTypes.length === 0) return null
 
-    const isEndless = questionCount === "endless"
-    const requestedCount = isEndless
-      ? 10
-      : Number.parseInt(questionCount, 10) || 10
+    const isEndless = questionCount === 'endless'
+    const requestedCount = isEndless ? 10 : Number.parseInt(questionCount, 10) || 10
 
     const makeBatch = (batchIndex: number) =>
       generateDbQuizQuestions({
@@ -270,22 +242,22 @@ export function QuizClient({
 
     const questions = makeBatch(0)
 
-    let scopeLabel = "Toàn bộ kho chữ"
-    if (sourceMode === "lesson" && selectedLesson) {
+    let scopeLabel = 'Toàn bộ kho chữ'
+    if (sourceMode === 'lesson' && selectedLesson) {
       scopeLabel = `${selectedLesson.code} · ${selectedLesson.title}`
-    } else if (sourceMode === "radical" && selectedRadical) {
+    } else if (sourceMode === 'radical' && selectedRadical) {
       scopeLabel = `Bộ ${selectedRadical.symbol} (${selectedRadical.nameVi})`
-    } else if (sourceMode === "topic" && selectedTopic) {
+    } else if (sourceMode === 'topic' && selectedTopic) {
       scopeLabel = `Chủ đề: ${selectedTopic.name}`
-    } else if (sourceMode === "mistakes") {
-      scopeLabel = "Luyện tập từ Sổ từ sai"
+    } else if (sourceMode === 'mistakes') {
+      scopeLabel = 'Luyện tập từ Sổ từ sai'
     }
 
     return {
       questions,
       title: `Trắc nghiệm · ${scopeLabel}`,
       subtitle: isEndless
-        ? "Chế độ Luyện vô hạn · Tự động ghi nhận lần sai đầu tiên vào Sổ từ sai"
+        ? 'Chế độ Luyện vô hạn · Tự động ghi nhận lần sai đầu tiên vào Sổ từ sai'
         : `${questions.length} câu hỏi · Tự động ghi nhận lần sai đầu tiên vào Sổ từ sai`,
       endlessMode: isEndless,
       onGenerateMore: isEndless ? makeBatch : undefined,
@@ -333,8 +305,7 @@ export function QuizClient({
     )
   }
 
-  const isDbEmpty =
-    workspace.kanjis.length === 0 && workspace.quizSets.length === 0
+  const isDbEmpty = workspace.kanjis.length === 0 && workspace.quizSets.length === 0
 
   if (isDbEmpty) {
     return (
@@ -353,8 +324,7 @@ export function QuizClient({
               </EmptyMedia>
               <EmptyTitle>Kho dữ liệu đang trống</EmptyTitle>
               <EmptyDescription>
-                Hãy import ít nhất 4 chữ Hán hoặc một Bộ đề Gemini để bắt đầu
-                luyện tập trắc nghiệm.
+                Hãy import ít nhất 4 chữ Hán hoặc một Bộ đề Gemini để bắt đầu luyện tập trắc nghiệm.
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
@@ -370,7 +340,7 @@ export function QuizClient({
   }
 
   const canStart =
-    sourceMode === "gemini"
+    sourceMode === 'gemini'
       ? Boolean(selectedQuizSet && selectedQuizSet.questions.length > 0)
       : activeAvailableTypes.length > 0
 
@@ -380,13 +350,11 @@ export function QuizClient({
         <CardHeader>
           <CardTitle>Cấu hình phiên Trắc nghiệm</CardTitle>
           <CardDescription>
-            Chọn nguồn câu hỏi từ kho chữ hoặc Bộ đề Gemini, số lượng câu và các
-            dạng đề muốn luyện.
+            Chọn nguồn câu hỏi từ kho chữ hoặc Bộ đề Gemini, số lượng câu và các dạng đề muốn luyện.
           </CardDescription>
           <CardAction>
             <Badge variant="outline">
-              Kho hiện có: {workspace.kanjis.length} chữ ·{" "}
-              {workspace.compounds.length} từ ghép
+              Kho hiện có: {workspace.kanjis.length} chữ · {workspace.compounds.length} từ ghép
             </Badge>
           </CardAction>
         </CardHeader>
@@ -417,7 +385,7 @@ export function QuizClient({
               </ToggleGroup>
             </Field>
 
-            {sourceMode === "lesson" && (
+            {sourceMode === 'lesson' && (
               <Field>
                 <FieldLabel>Chọn bài học</FieldLabel>
                 {workspace.lessons.length > 0 ? (
@@ -432,7 +400,7 @@ export function QuizClient({
                         {() =>
                           selectedLesson
                             ? `${selectedLesson.code} — ${selectedLesson.title} (${selectedLesson.kanjiCount} chữ)`
-                            : "Chọn bài học..."
+                            : 'Chọn bài học...'
                         }
                       </SelectValue>
                     </SelectTrigger>
@@ -440,22 +408,19 @@ export function QuizClient({
                       <SelectGroup>
                         {workspace.lessons.map((lesson) => (
                           <SelectItem key={lesson.id} value={lesson.id}>
-                            {lesson.code} — {lesson.title} ({lesson.kanjiCount}{" "}
-                            chữ)
+                            {lesson.code} — {lesson.title} ({lesson.kanjiCount} chữ)
                           </SelectItem>
                         ))}
                       </SelectGroup>
                     </SelectContent>
                   </Select>
                 ) : (
-                  <FieldDescription>
-                    Chưa có bài học nào được import.
-                  </FieldDescription>
+                  <FieldDescription>Chưa có bài học nào được import.</FieldDescription>
                 )}
               </Field>
             )}
 
-            {sourceMode === "radical" && (
+            {sourceMode === 'radical' && (
               <Field>
                 <FieldLabel>Chọn bộ thủ (đã gộp biến thể về bộ gốc)</FieldLabel>
                 {workspace.radicals.length > 0 ? (
@@ -470,7 +435,7 @@ export function QuizClient({
                         {() =>
                           selectedRadical
                             ? `${selectedRadical.symbol} · Bộ ${selectedRadical.nameVi} (${selectedRadical.meaningVi}) — ${selectedRadical.kanjiCount} chữ`
-                            : "Chọn bộ thủ..."
+                            : 'Chọn bộ thủ...'
                         }
                       </SelectValue>
                     </SelectTrigger>
@@ -478,8 +443,7 @@ export function QuizClient({
                       <SelectGroup>
                         {workspace.radicals.map((rad) => (
                           <SelectItem key={rad.id} value={rad.id}>
-                            {rad.symbol} · Bộ {rad.nameVi} ({rad.meaningVi}) —{" "}
-                            {rad.kanjiCount} chữ
+                            {rad.symbol} · Bộ {rad.nameVi} ({rad.meaningVi}) — {rad.kanjiCount} chữ
                           </SelectItem>
                         ))}
                       </SelectGroup>
@@ -491,7 +455,7 @@ export function QuizClient({
               </Field>
             )}
 
-            {sourceMode === "topic" && (
+            {sourceMode === 'topic' && (
               <Field>
                 <FieldLabel>Chọn chủ đề</FieldLabel>
                 {workspace.topics.length > 0 ? (
@@ -506,7 +470,7 @@ export function QuizClient({
                         {() =>
                           selectedTopic
                             ? `${selectedTopic.name} (${selectedTopic.kanjiCount} chữ)`
-                            : "Chọn chủ đề..."
+                            : 'Chọn chủ đề...'
                         }
                       </SelectValue>
                     </SelectTrigger>
@@ -526,22 +490,21 @@ export function QuizClient({
               </Field>
             )}
 
-            {sourceMode === "mistakes" && initialMistakeSelection && (
+            {sourceMode === 'mistakes' && initialMistakeSelection && (
               <Alert>
                 <AlertCircleIcon />
                 <AlertTitle>
-                  Luyện tập từ {initialMistakeSelection.mistakeIds.length} mục
-                  đã chọn trong Sổ từ sai
+                  Luyện tập từ {initialMistakeSelection.mistakeIds.length} mục đã chọn trong Sổ từ
+                  sai
                 </AlertTitle>
                 <AlertDescription>
-                  Các mục đang chọn: {initialMistakeSelection.labels.join(", ")}
-                  . Khi số mục chọn ít hơn 4, hệ thống tự dùng toàn kho làm
-                  phương án nhiễu.
+                  Các mục đang chọn: {initialMistakeSelection.labels.join(', ')}. Khi số mục chọn ít
+                  hơn 4, hệ thống tự dùng toàn kho làm phương án nhiễu.
                 </AlertDescription>
               </Alert>
             )}
 
-            {sourceMode === "gemini" && (
+            {sourceMode === 'gemini' && (
               <div className="flex flex-col gap-4">
                 {workspace.quizSets.length > 0 ? (
                   <>
@@ -558,7 +521,7 @@ export function QuizClient({
                             {() =>
                               selectedQuizSet
                                 ? `${selectedQuizSet.title} (${selectedQuizSet.questions.length} câu)`
-                                : "Chọn Bộ đề Gemini..."
+                                : 'Chọn Bộ đề Gemini...'
                             }
                           </SelectValue>
                         </SelectTrigger>
@@ -581,9 +544,7 @@ export function QuizClient({
                             {selectedQuizSet.questions.length} câu hỏi
                           </Badge>
                           {selectedQuizSet.lessonCode && (
-                            <Badge variant="outline">
-                              Bài {selectedQuizSet.lessonCode}
-                            </Badge>
+                            <Badge variant="outline">Bài {selectedQuizSet.lessonCode}</Badge>
                           )}
                           {selectedQuizSet.tags.map((tag) => (
                             <Badge key={tag} variant="outline">
@@ -604,17 +565,12 @@ export function QuizClient({
                       <ToggleGroup
                         value={[geminiOrderMode]}
                         onValueChange={(values) => {
-                          const next = values[0] as
-                            | "keep"
-                            | "shuffle"
-                            | undefined
+                          const next = values[0] as 'keep' | 'shuffle' | undefined
                           if (next) setGeminiOrderMode(next)
                         }}
                         variant="outline"
                       >
-                        <ToggleGroupItem value="keep">
-                          Giữ nguyên thứ tự gốc
-                        </ToggleGroupItem>
+                        <ToggleGroupItem value="keep">Giữ nguyên thứ tự gốc</ToggleGroupItem>
                         <ToggleGroupItem value="shuffle">
                           <ShuffleIcon data-icon="inline-start" />
                           Xáo trộn ngẫu nhiên
@@ -630,8 +586,8 @@ export function QuizClient({
                       </EmptyMedia>
                       <EmptyTitle>Chưa có Bộ đề Gemini nào</EmptyTitle>
                       <EmptyDescription>
-                        Bạn có thể import Bộ đề Quiz từ Gemini Web tại trang
-                        Import để làm bài trực tiếp tại đây.
+                        Bạn có thể import Bộ đề Quiz từ Gemini Web tại trang Import để làm bài trực
+                        tiếp tại đây.
                       </EmptyDescription>
                     </EmptyHeader>
                     <EmptyContent>
@@ -650,18 +606,14 @@ export function QuizClient({
             )}
           </FieldGroup>
 
-          {sourceMode !== "gemini" && (
+          {sourceMode !== 'gemini' && (
             <>
               <Separator />
 
               <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <span>Phạm vi hiện tại có:</span>
-                <Badge variant="secondary">
-                  {scopedData.kanjis.length} chữ Hán
-                </Badge>
-                <Badge variant="secondary">
-                  {scopedData.compounds.length} từ ghép
-                </Badge>
+                <Badge variant="secondary">{scopedData.kanjis.length} chữ Hán</Badge>
+                <Badge variant="secondary">{scopedData.compounds.length} từ ghép</Badge>
               </div>
 
               <Field>
@@ -694,43 +646,40 @@ export function QuizClient({
                   <AlertDescription>
                     {!eligibility.canGenerateKanjiTypes && (
                       <p>
-                        Dạng câu hỏi chữ Hán (Chữ → Hán Việt, Nghĩa → Chữ) yêu
-                        cầu tối thiểu 4 chữ Hán hợp lệ (hiện có{" "}
-                        {scopedData.kanjis.length} chữ trong phạm vi
-                        {sourceMode === "mistakes"
+                        Dạng câu hỏi chữ Hán (Chữ → Hán Việt, Nghĩa → Chữ) yêu cầu tối thiểu 4 chữ
+                        Hán hợp lệ (hiện có {scopedData.kanjis.length} chữ trong phạm vi
+                        {sourceMode === 'mistakes'
                           ? ` / ${workspace.kanjis.length} chữ toàn kho`
-                          : ""}
+                          : ''}
                         ).
                       </p>
                     )}
                     {!eligibility.canGenerateCompoundType && (
                       <p>
-                        Dạng Từ ghép → Nghĩa yêu cầu tối thiểu 4 từ ghép hợp lệ
-                        (hiện có {scopedData.compounds.length} từ trong phạm vi
-                        {sourceMode === "mistakes"
+                        Dạng Từ ghép → Nghĩa yêu cầu tối thiểu 4 từ ghép hợp lệ (hiện có{' '}
+                        {scopedData.compounds.length} từ trong phạm vi
+                        {sourceMode === 'mistakes'
                           ? ` / ${workspace.compounds.length} từ toàn kho`
-                          : ""}
+                          : ''}
                         ).
                       </p>
                     )}
                     {!eligibility.canGenerateFillBlankType && (
                       <p>
-                        Dạng Điền chữ khuyết cần tối thiểu{" "}
-                        {sourceMode === "mistakes" ? "1" : "4"} từ ghép có chữ
-                        Hán đã liên kết trong kho và ít nhất 4 chữ Hán toàn kho.
+                        Dạng Điền chữ khuyết cần tối thiểu {sourceMode === 'mistakes' ? '1' : '4'}{' '}
+                        từ ghép có chữ Hán đã liên kết trong kho và ít nhất 4 chữ Hán toàn kho.
                       </p>
                     )}
                     {!eligibility.canGenerateIdentifyRadicalType && (
                       <p>
-                        Dạng Soi bộ thủ cần tối thiểu{" "}
-                        {sourceMode === "mistakes" ? "1" : "4"} chữ Hán có bộ
-                        thủ chính và ít nhất 4 bộ thủ gốc khác nhau trong kho.
+                        Dạng Soi bộ thủ cần tối thiểu {sourceMode === 'mistakes' ? '1' : '4'} chữ
+                        Hán có bộ thủ chính và ít nhất 4 bộ thủ gốc khác nhau trong kho.
                       </p>
                     )}
                     {!eligibility.canGenerateMatchingType && (
                       <p>
-                        Dạng Nối cặp nhanh 4×4 cần tối thiểu 4 chữ Hán hoặc 4 từ
-                        ghép trong phạm vi đã chọn.
+                        Dạng Nối cặp nhanh 4×4 cần tối thiểu 4 chữ Hán hoặc 4 từ ghép trong phạm vi
+                        đã chọn.
                       </p>
                     )}
                   </AlertDescription>
@@ -739,9 +688,7 @@ export function QuizClient({
 
               {eligibility.availableTypes.length > 0 && (
                 <FieldSet>
-                  <FieldLegend variant="label">
-                    Chọn dạng câu hỏi muốn luyện
-                  </FieldLegend>
+                  <FieldLegend variant="label">Chọn dạng câu hỏi muốn luyện</FieldLegend>
                   <FieldGroup className="gap-3">
                     {DB_QUESTION_TYPE_OPTIONS.filter((opt) =>
                       eligibility.availableTypes.includes(opt.id)
@@ -758,9 +705,7 @@ export function QuizClient({
                             />
                             <FieldContent>
                               <FieldTitle>{opt.title}</FieldTitle>
-                              <FieldDescription>
-                                {opt.description}
-                              </FieldDescription>
+                              <FieldDescription>{opt.description}</FieldDescription>
                             </FieldContent>
                           </Field>
                         </FieldLabel>
@@ -775,15 +720,11 @@ export function QuizClient({
 
         <CardFooter className="flex flex-wrap items-center justify-between gap-3 border-t">
           <span className="text-xs text-muted-foreground">
-            {sourceMode === "gemini"
-              ? "Mỗi câu sai có liên kết kho sẽ tự động ghi vào Sổ từ sai."
-              : "Gợi ý (Hint) ẩn mặc định và không trừ điểm khi mở xem."}
+            {sourceMode === 'gemini'
+              ? 'Mỗi câu sai có liên kết kho sẽ tự động ghi vào Sổ từ sai.'
+              : 'Gợi ý (Hint) ẩn mặc định và không trừ điểm khi mở xem.'}
           </span>
-          <Button
-            type="button"
-            disabled={!canStart}
-            onClick={handleStartQuiz}
-          >
+          <Button type="button" disabled={!canStart} onClick={handleStartQuiz}>
             <PlayIcon data-icon="inline-start" />
             Bắt đầu làm bài
           </Button>

@@ -93,7 +93,9 @@ export function PrintControls({
             <PrinterIcon data-icon="inline-start" />
             In / Lưu thành PDF
           </Button>
-          <span className="text-[11px] text-zinc-500">Chọn &quot;Lưu dưới dạng PDF&quot; · Khổ A4</span>
+          <span className="text-[11px] text-zinc-500">
+            Chọn &quot;Lưu dưới dạng PDF&quot; · Khổ A4
+          </span>
         </div>
       </div>
     </header>

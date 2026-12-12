@@ -3,7 +3,7 @@ import type {
   QuizCompoundInput,
   QuizKanjiInput,
   QuizRadicalCatalogItem,
-} from "./types"
+} from './types'
 
 export interface ScopedKanjiItem extends QuizKanjiInput {
   isLearned: boolean
@@ -55,7 +55,7 @@ export interface QuizWorkspaceData {
 }
 
 export interface ScopeFilterParams {
-  source: "all" | "lesson" | "lessons" | "radical" | "topic"
+  source: 'all' | 'lesson' | 'lessons' | 'radical' | 'topic'
   lessonId?: string
   lessonIds?: string[]
   radicalId?: string
@@ -69,32 +69,30 @@ export function filterQuizScope(
 ): { kanjis: ScopedKanjiItem[]; compounds: ScopedCompoundItem[] } {
   let filteredKanjis: ScopedKanjiItem[] = []
 
-  if (params.source === "all") {
+  if (params.source === 'all') {
     filteredKanjis = [...kanjis]
-  } else if (params.source === "lesson") {
+  } else if (params.source === 'lesson') {
     const targetLessonId = params.lessonId
     filteredKanjis = targetLessonId
       ? kanjis.filter((k) => k.lessonIds.includes(targetLessonId))
       : []
-  } else if (params.source === "lessons") {
+  } else if (params.source === 'lessons') {
     const selectedSet = new Set(params.lessonIds ?? [])
     filteredKanjis =
       selectedSet.size > 0
         ? kanjis.filter((k) => k.lessonIds.some((id) => selectedSet.has(id)))
         : []
-  } else if (params.source === "radical") {
+  } else if (params.source === 'radical') {
     const targetRadicalId = params.radicalId
     filteredKanjis = targetRadicalId
       ? kanjis.filter((k) => k.baseRadicalIds.includes(targetRadicalId))
       : []
-  } else if (params.source === "topic") {
+  } else if (params.source === 'topic') {
     const targetTopicId = params.topicId
-    filteredKanjis = targetTopicId
-      ? kanjis.filter((k) => k.topicIds.includes(targetTopicId))
-      : []
+    filteredKanjis = targetTopicId ? kanjis.filter((k) => k.topicIds.includes(targetTopicId)) : []
   }
 
-  if (params.source === "all") {
+  if (params.source === 'all') {
     return {
       kanjis: filteredKanjis,
       compounds: [...compounds],

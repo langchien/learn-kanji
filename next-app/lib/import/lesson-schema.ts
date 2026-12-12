@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod'
 
 export type ValidationIssue = {
   path: string
@@ -35,7 +35,7 @@ export type LessonImportData = {
   lesson: {
     code: string
     title: string
-    jlpt_level: "N5" | "N4" | "N3" | "N2" | "N1" | null
+    jlpt_level: 'N5' | 'N4' | 'N3' | 'N2' | 'N1' | null
   }
   kanjis: LessonKanjiInput[]
 }
@@ -47,39 +47,37 @@ export type LessonValidationResult = {
   errors: ValidationIssue[]
 }
 
-const JLPT_LEVELS = ["N5", "N4", "N3", "N2", "N1"] as const
+const JLPT_LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'] as const
 const HAN_CHAR_REGEX = /\p{Script=Han}/u
 
 const nonEmptyString = (label: string) =>
-  z
-    .string({ error: `${label} phải là chuỗi ký tự.` })
-    .refine((value) => value.trim().length > 0, {
-      message: `${label} không được để trống.`,
-    })
+  z.string({ error: `${label} phải là chuỗi ký tự.` }).refine((value) => value.trim().length > 0, {
+    message: `${label} không được để trống.`,
+  })
 
 const rawRadicalSchema = z.object({
-  symbol: nonEmptyString("Ký hiệu bộ thủ"),
-  name_vi: nonEmptyString("Tên bộ thủ"),
-  meaning_vi: nonEmptyString("Nghĩa bộ thủ"),
-  is_primary: z.boolean({ error: "is_primary phải là boolean (true/false)." }),
+  symbol: nonEmptyString('Ký hiệu bộ thủ'),
+  name_vi: nonEmptyString('Tên bộ thủ'),
+  meaning_vi: nonEmptyString('Nghĩa bộ thủ'),
+  is_primary: z.boolean({ error: 'is_primary phải là boolean (true/false).' }),
   variant_of: z.string().nullish(),
 })
 
 const rawCompoundSchema = z.object({
-  word: nonEmptyString("Từ ghép"),
-  han_viet: nonEmptyString("Âm Hán Việt của từ ghép"),
-  meaning_vi: nonEmptyString("Nghĩa tiếng Việt của từ ghép"),
+  word: nonEmptyString('Từ ghép'),
+  han_viet: nonEmptyString('Âm Hán Việt của từ ghép'),
+  meaning_vi: nonEmptyString('Nghĩa tiếng Việt của từ ghép'),
   note: z.string().nullish(),
 })
 
 const rawKanjiSchema = z.object({
-  character: nonEmptyString("Chữ Hán"),
-  han_viet: nonEmptyString("Âm Hán Việt"),
-  meaning_vi: nonEmptyString("Nghĩa tiếng Việt"),
-  mnemonic: nonEmptyString("Câu chuyện chiết tự"),
+  character: nonEmptyString('Chữ Hán'),
+  han_viet: nonEmptyString('Âm Hán Việt'),
+  meaning_vi: nonEmptyString('Nghĩa tiếng Việt'),
+  mnemonic: nonEmptyString('Câu chuyện chiết tự'),
   radicals: z
-    .array(rawRadicalSchema, { error: "radicals phải là mảng." })
-    .min(1, "Mỗi chữ Hán phải có ít nhất 1 bộ thủ."),
+    .array(rawRadicalSchema, { error: 'radicals phải là mảng.' })
+    .min(1, 'Mỗi chữ Hán phải có ít nhất 1 bộ thủ.'),
   topics: z.array(z.string()).optional().default([]),
   similar_kanjis: z.array(z.string()).optional().default([]),
   compounds: z.array(rawCompoundSchema).optional().default([]),
@@ -88,35 +86,35 @@ const rawKanjiSchema = z.object({
 const rawLessonImportSchema = z.object({
   lesson: z.object(
     {
-      code: nonEmptyString("Mã bài học"),
-      title: nonEmptyString("Tiêu đề bài học"),
+      code: nonEmptyString('Mã bài học'),
+      title: nonEmptyString('Tiêu đề bài học'),
       jlpt_level: z
         .string()
         .nullish()
         .refine(
           (val) => {
-            if (val == null || val.trim() === "") return true
+            if (val == null || val.trim() === '') return true
             return (JLPT_LEVELS as readonly string[]).includes(val.trim())
           },
           {
-            message: "jlpt_level phải là một trong N5, N4, N3, N2, N1.",
+            message: 'jlpt_level phải là một trong N5, N4, N3, N2, N1.',
           }
         ),
     },
-    { error: "Thiếu đối tượng lesson." }
+    { error: 'Thiếu đối tượng lesson.' }
   ),
   kanjis: z
-    .array(rawKanjiSchema, { error: "kanjis phải là mảng." })
-    .min(1, "Bài học phải có ít nhất 1 chữ Hán."),
+    .array(rawKanjiSchema, { error: 'kanjis phải là mảng.' })
+    .min(1, 'Bài học phải có ít nhất 1 chữ Hán.'),
 })
 
 function formatZodPath(path: readonly PropertyKey[]): string {
-  if (path.length === 0) return "root"
+  if (path.length === 0) return 'root'
   return path.reduce<string>((acc, seg) => {
-    if (typeof seg === "number") return `${acc}[${seg}]`
+    if (typeof seg === 'number') return `${acc}[${seg}]`
     const key = String(seg)
     return acc ? `${acc}.${key}` : key
-  }, "")
+  }, '')
 }
 
 function isSingleHanCharacter(value: string): boolean {
@@ -124,16 +122,12 @@ function isSingleHanCharacter(value: string): boolean {
   return chars.length === 1 && HAN_CHAR_REGEX.test(chars[0])
 }
 
-function trimWithWarning(
-  value: string,
-  path: string,
-  warnings: ValidationIssue[]
-): string {
+function trimWithWarning(value: string, path: string, warnings: ValidationIssue[]): string {
   const trimmed = value.trim()
   if (trimmed !== value) {
     warnings.push({
       path,
-      message: "Đã tự động cắt khoảng trắng thừa ở đầu/cuối chuỗi.",
+      message: 'Đã tự động cắt khoảng trắng thừa ở đầu/cuối chuỗi.',
     })
   }
   return trimmed
@@ -152,12 +146,10 @@ function trimOptionalWithWarning(
 /**
  * Parse (if string) and run 2-tier Zod + domain validation on a Kanji lesson JSON payload.
  */
-export function validateLessonImport(
-  input: string | unknown
-): LessonValidationResult {
+export function validateLessonImport(input: string | unknown): LessonValidationResult {
   let raw: unknown = input
 
-  if (typeof input === "string") {
+  if (typeof input === 'string') {
     if (input.trim().length === 0) {
       return {
         ok: false,
@@ -165,8 +157,8 @@ export function validateLessonImport(
         warnings: [],
         errors: [
           {
-            path: "json",
-            message: "Vui lòng dán dữ liệu JSON trước khi kiểm tra.",
+            path: 'json',
+            message: 'Vui lòng dán dữ liệu JSON trước khi kiểm tra.',
           },
         ],
       }
@@ -175,15 +167,14 @@ export function validateLessonImport(
     try {
       raw = JSON.parse(input)
     } catch (error) {
-      const detail =
-        error instanceof Error ? error.message : "Cú pháp JSON không hợp lệ."
+      const detail = error instanceof Error ? error.message : 'Cú pháp JSON không hợp lệ.'
       return {
         ok: false,
         data: null,
         warnings: [],
         errors: [
           {
-            path: "json",
+            path: 'json',
             message: `JSON không hợp lệ: ${detail}`,
           },
         ],
@@ -208,20 +199,12 @@ export function validateLessonImport(
   const errors: ValidationIssue[] = []
   const doc = parsed.data
 
-  const lessonCode = trimWithWarning(doc.lesson.code, "lesson.code", warnings)
-  const lessonTitle = trimWithWarning(
-    doc.lesson.title,
-    "lesson.title",
-    warnings
-  )
-  const rawJlpt = trimOptionalWithWarning(
-    doc.lesson.jlpt_level,
-    "lesson.jlpt_level",
-    warnings
-  )
+  const lessonCode = trimWithWarning(doc.lesson.code, 'lesson.code', warnings)
+  const lessonTitle = trimWithWarning(doc.lesson.title, 'lesson.title', warnings)
+  const rawJlpt = trimOptionalWithWarning(doc.lesson.jlpt_level, 'lesson.jlpt_level', warnings)
   const jlptLevel =
     rawJlpt && (JLPT_LEVELS as readonly string[]).includes(rawJlpt)
-      ? (rawJlpt as "N5" | "N4" | "N3" | "N2" | "N1")
+      ? (rawJlpt as 'N5' | 'N4' | 'N3' | 'N2' | 'N1')
       : null
 
   const seenKanjiChars = new Set<string>()
@@ -229,11 +212,7 @@ export function validateLessonImport(
 
   doc.kanjis.forEach((kanji, kIdx) => {
     const basePath = `kanjis[${kIdx}]`
-    const character = trimWithWarning(
-      kanji.character,
-      `${basePath}.character`,
-      warnings
-    )
+    const character = trimWithWarning(kanji.character, `${basePath}.character`, warnings)
 
     if (!isSingleHanCharacter(character)) {
       errors.push({
@@ -242,11 +221,7 @@ export function validateLessonImport(
       })
     }
 
-    const rawHanViet = trimWithWarning(
-      kanji.han_viet,
-      `${basePath}.han_viet`,
-      warnings
-    )
+    const rawHanViet = trimWithWarning(kanji.han_viet, `${basePath}.han_viet`, warnings)
     const hanViet = rawHanViet.toUpperCase()
     if (hanViet !== rawHanViet) {
       warnings.push({
@@ -255,62 +230,40 @@ export function validateLessonImport(
       })
     }
 
-    const meaningVi = trimWithWarning(
-      kanji.meaning_vi,
-      `${basePath}.meaning_vi`,
-      warnings
-    )
-    const mnemonic = trimWithWarning(
-      kanji.mnemonic,
-      `${basePath}.mnemonic`,
-      warnings
-    )
+    const meaningVi = trimWithWarning(kanji.meaning_vi, `${basePath}.meaning_vi`, warnings)
+    const mnemonic = trimWithWarning(kanji.mnemonic, `${basePath}.mnemonic`, warnings)
 
     const primaryIndices: number[] = []
-    const normalizedRadicals: LessonRadicalInput[] = kanji.radicals.map(
-      (radical, rIdx) => {
-        const radPath = `${basePath}.radicals[${rIdx}]`
-        const symbol = trimWithWarning(
-          radical.symbol,
-          `${radPath}.symbol`,
-          warnings
-        )
-        const nameVi = trimWithWarning(
-          radical.name_vi,
-          `${radPath}.name_vi`,
-          warnings
-        )
-        const radMeaningVi = trimWithWarning(
-          radical.meaning_vi,
-          `${radPath}.meaning_vi`,
-          warnings
-        )
-        const variantOf = trimOptionalWithWarning(
-          radical.variant_of,
-          `${radPath}.variant_of`,
-          warnings
-        )
+    const normalizedRadicals: LessonRadicalInput[] = kanji.radicals.map((radical, rIdx) => {
+      const radPath = `${basePath}.radicals[${rIdx}]`
+      const symbol = trimWithWarning(radical.symbol, `${radPath}.symbol`, warnings)
+      const nameVi = trimWithWarning(radical.name_vi, `${radPath}.name_vi`, warnings)
+      const radMeaningVi = trimWithWarning(radical.meaning_vi, `${radPath}.meaning_vi`, warnings)
+      const variantOf = trimOptionalWithWarning(
+        radical.variant_of,
+        `${radPath}.variant_of`,
+        warnings
+      )
 
-        if (radical.is_primary) {
-          primaryIndices.push(rIdx)
-        }
-
-        if (variantOf && variantOf === symbol) {
-          errors.push({
-            path: `${radPath}.variant_of`,
-            message: `Bộ thủ "${symbol}" không thể khai báo variant_of trỏ tới chính nó.`,
-          })
-        }
-
-        return {
-          symbol,
-          name_vi: nameVi,
-          meaning_vi: radMeaningVi,
-          is_primary: radical.is_primary,
-          variant_of: variantOf,
-        }
+      if (radical.is_primary) {
+        primaryIndices.push(rIdx)
       }
-    )
+
+      if (variantOf && variantOf === symbol) {
+        errors.push({
+          path: `${radPath}.variant_of`,
+          message: `Bộ thủ "${symbol}" không thể khai báo variant_of trỏ tới chính nó.`,
+        })
+      }
+
+      return {
+        symbol,
+        name_vi: nameVi,
+        meaning_vi: radMeaningVi,
+        is_primary: radical.is_primary,
+        variant_of: variantOf,
+      }
+    })
 
     if (primaryIndices.length === 0) {
       errors.push({
@@ -334,7 +287,7 @@ export function validateLessonImport(
       if (!trimmed) {
         warnings.push({
           path: topicPath,
-          message: "Đã bỏ qua chủ đề rỗng.",
+          message: 'Đã bỏ qua chủ đề rỗng.',
         })
         return
       }
@@ -357,7 +310,7 @@ export function validateLessonImport(
       if (!trimmed) {
         warnings.push({
           path: simPath,
-          message: "Đã bỏ qua phần tử rỗng trong similar_kanjis.",
+          message: 'Đã bỏ qua phần tử rỗng trong similar_kanjis.',
         })
         return
       }
@@ -379,45 +332,27 @@ export function validateLessonImport(
       normalizedSimilar.push(trimmed)
     })
 
-    const normalizedCompounds: LessonCompoundInput[] = kanji.compounds.map(
-      (compound, cIdx) => {
-        const compPath = `${basePath}.compounds[${cIdx}]`
-        const word = trimWithWarning(
-          compound.word,
-          `${compPath}.word`,
-          warnings
-        )
-        const compHanViet = trimWithWarning(
-          compound.han_viet,
-          `${compPath}.han_viet`,
-          warnings
-        )
-        const compMeaningVi = trimWithWarning(
-          compound.meaning_vi,
-          `${compPath}.meaning_vi`,
-          warnings
-        )
-        const note = trimOptionalWithWarning(
-          compound.note,
-          `${compPath}.note`,
-          warnings
-        )
+    const normalizedCompounds: LessonCompoundInput[] = kanji.compounds.map((compound, cIdx) => {
+      const compPath = `${basePath}.compounds[${cIdx}]`
+      const word = trimWithWarning(compound.word, `${compPath}.word`, warnings)
+      const compHanViet = trimWithWarning(compound.han_viet, `${compPath}.han_viet`, warnings)
+      const compMeaningVi = trimWithWarning(compound.meaning_vi, `${compPath}.meaning_vi`, warnings)
+      const note = trimOptionalWithWarning(compound.note, `${compPath}.note`, warnings)
 
-        if (character.length > 0 && !word.includes(character)) {
-          errors.push({
-            path: `${compPath}.word`,
-            message: `Từ ghép "${word}" không chứa chữ Hán cha "${character}".`,
-          })
-        }
-
-        return {
-          word,
-          han_viet: compHanViet,
-          meaning_vi: compMeaningVi,
-          note,
-        }
+      if (character.length > 0 && !word.includes(character)) {
+        errors.push({
+          path: `${compPath}.word`,
+          message: `Từ ghép "${word}" không chứa chữ Hán cha "${character}".`,
+        })
       }
-    )
+
+      return {
+        word,
+        han_viet: compHanViet,
+        meaning_vi: compMeaningVi,
+        note,
+      }
+    })
 
     if (seenKanjiChars.has(character)) {
       warnings.push({

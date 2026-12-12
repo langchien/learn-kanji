@@ -1,23 +1,19 @@
-import type {
-  ScopedCompoundItem,
-  ScopedKanjiItem,
-  ScopeFilterParams,
-} from "@/lib/quiz/scope"
+import type { ScopedCompoundItem, ScopedKanjiItem, ScopeFilterParams } from '@/lib/quiz/scope'
 
-export type FlashcardGrade = "AGAIN" | "HARD" | "GOOD" | "EASY"
+export type FlashcardGrade = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY'
 
 export const FLASHCARD_GRADES: readonly FlashcardGrade[] = [
-  "AGAIN",
-  "HARD",
-  "GOOD",
-  "EASY",
+  'AGAIN',
+  'HARD',
+  'GOOD',
+  'EASY',
 ] as const
 
-export type FlashcardItemType = "KANJI" | "COMPOUND"
+export type FlashcardItemType = 'KANJI' | 'COMPOUND'
 
-export type FlashcardDeckMode = "due" | "all"
+export type FlashcardDeckMode = 'due' | 'all'
 
-export type FlashcardItemFilter = "all" | "kanji" | "compound"
+export type FlashcardItemFilter = 'all' | 'kanji' | 'compound'
 
 /** Trạng thái SRS (SM-2) của một thẻ. Các mốc thời gian là ISO string. */
 export interface FlashcardSrsState {
@@ -40,13 +36,13 @@ export interface FlashcardGradeSnapshot {
 export type FlashcardItem =
   | {
       key: string
-      itemType: "KANJI"
+      itemType: 'KANJI'
       kanji: ScopedKanjiItem
       srs?: FlashcardSrsState | null
     }
   | {
       key: string
-      itemType: "COMPOUND"
+      itemType: 'COMPOUND'
       compound: ScopedCompoundItem
       srs?: FlashcardSrsState | null
     }

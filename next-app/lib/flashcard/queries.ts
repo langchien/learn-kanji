@@ -1,8 +1,8 @@
-import { prisma } from "@/lib/prisma"
-import { loadQuizWorkspaceData } from "@/lib/quiz/queries"
-import { filterQuizScope, type ScopeFilterParams } from "@/lib/quiz/scope"
+import { prisma } from '@/lib/prisma'
+import { loadQuizWorkspaceData } from '@/lib/quiz/queries'
+import { filterQuizScope, type ScopeFilterParams } from '@/lib/quiz/scope'
 
-import { isDue } from "./srs"
+import { isDue } from './srs'
 import type {
   FlashcardDeckMode,
   FlashcardItem,
@@ -10,14 +10,9 @@ import type {
   FlashcardSrsState,
   FlashcardStats,
   GetFlashcardDeckParams,
-} from "./types"
+} from './types'
 
-export type {
-  FlashcardDeckMode,
-  FlashcardItemFilter,
-  FlashcardStats,
-  GetFlashcardDeckParams,
-}
+export type { FlashcardDeckMode, FlashcardItemFilter, FlashcardStats, GetFlashcardDeckParams }
 
 function mapRowToSrsState(row: {
   ease: number
@@ -33,9 +28,7 @@ function mapRowToSrsState(row: {
     repetitions: row.repetitions,
     lapses: row.lapses,
     dueAt: row.dueAt.toISOString(),
-    lastReviewedAt: row.lastReviewedAt
-      ? row.lastReviewedAt.toISOString()
-      : null,
+    lastReviewedAt: row.lastReviewedAt ? row.lastReviewedAt.toISOString() : null,
   }
 }
 
@@ -57,11 +50,9 @@ function shuffleItems<T>(items: readonly T[]): T[] {
  * - `mode = "due"`: thẻ đến hạn (ưu tiên quá hạn lâu nhất trước) + thẻ mới chưa từng ôn.
  * - `mode = "all"`: toàn bộ thẻ trong phạm vi, xáo trộn ngẫu nhiên.
  */
-export async function getFlashcardDeck(
-  params: GetFlashcardDeckParams
-): Promise<FlashcardItem[]> {
-  const scope: ScopeFilterParams = params.scope ?? { source: "all" }
-  const filter: FlashcardItemFilter = params.filter ?? "all"
+export async function getFlashcardDeck(params: GetFlashcardDeckParams): Promise<FlashcardItem[]> {
+  const scope: ScopeFilterParams = params.scope ?? { source: 'all' }
+  const filter: FlashcardItemFilter = params.filter ?? 'all'
   const now = new Date()
 
   const workspace = await loadQuizWorkspaceData({
@@ -70,16 +61,14 @@ export async function getFlashcardDeck(
   })
 
   const scoped = filterQuizScope(workspace.kanjis, workspace.compounds, scope)
-  const kanjis = filter === "compound" ? [] : scoped.kanjis
-  const compounds = filter === "kanji" ? [] : scoped.compounds
+  const kanjis = filter === 'compound' ? [] : scoped.kanjis
+  const compounds = filter === 'kanji' ? [] : scoped.compounds
 
   if (kanjis.length === 0 && compounds.length === 0) {
     return []
   }
 
-  const orClauses: Array<
-    { kanjiId: { in: string[] } } | { compoundId: { in: string[] } }
-  > = []
+  const orClauses: Array<{ kanjiId: { in: string[] } } | { compoundId: { in: string[] } }> = []
   if (kanjis.length > 0) {
     orClauses.push({ kanjiId: { in: kanjis.map((k) => k.id) } })
   }
@@ -106,7 +95,7 @@ export async function getFlashcardDeck(
   for (const kanji of kanjis) {
     cards.push({
       key: `kanji-${kanji.id}`,
-      itemType: "KANJI",
+      itemType: 'KANJI',
       kanji,
       srs: kanjiSrsMap.get(kanji.id) ?? null,
     })
@@ -114,14 +103,14 @@ export async function getFlashcardDeck(
   for (const compound of compounds) {
     cards.push({
       key: `compound-${compound.id}`,
-      itemType: "COMPOUND",
+      itemType: 'COMPOUND',
       compound,
       srs: compoundSrsMap.get(compound.id) ?? null,
     })
   }
 
   let ordered: FlashcardItem[]
-  if (params.mode === "due") {
+  if (params.mode === 'due') {
     const dueReviewed: FlashcardItem[] = []
     const brandNew: FlashcardItem[] = []
 
@@ -133,10 +122,7 @@ export async function getFlashcardDeck(
       }
     }
 
-    dueReviewed.sort(
-      (a, b) =>
-        new Date(a.srs!.dueAt).getTime() - new Date(b.srs!.dueAt).getTime()
-    )
+    dueReviewed.sort((a, b) => new Date(a.srs!.dueAt).getTime() - new Date(b.srs!.dueAt).getTime())
 
     ordered = [...dueReviewed, ...brandNew]
   } else {
@@ -144,7 +130,7 @@ export async function getFlashcardDeck(
   }
 
   const limit = params.limit
-  if (typeof limit === "number" && Number.isFinite(limit) && limit > 0) {
+  if (typeof limit === 'number' && Number.isFinite(limit) && limit > 0) {
     return ordered.slice(0, Math.floor(limit))
   }
 
@@ -163,9 +149,9 @@ export async function getFlashcardStats(): Promise<FlashcardStats> {
 
   const eligibleSrsWhere = {
     OR: [
-      { itemType: "KANJI" as const, kanji: { isLearned: true } },
+      { itemType: 'KANJI' as const, kanji: { isLearned: true } },
       {
-        itemType: "COMPOUND" as const,
+        itemType: 'COMPOUND' as const,
         compound: {
           kanjis: {
             some: {
@@ -179,27 +165,26 @@ export async function getFlashcardStats(): Promise<FlashcardStats> {
     ],
   }
 
-  const [learnedKanjis, reviewableCompounds, reviewedCount, dueCount] =
-    await Promise.all([
-      prisma.kanji.count({ where: { isLearned: true } }),
-      prisma.compound.count({
-        where: {
-          kanjis: {
-            some: {
-              kanji: {
-                isLearned: true,
-              },
+  const [learnedKanjis, reviewableCompounds, reviewedCount, dueCount] = await Promise.all([
+    prisma.kanji.count({ where: { isLearned: true } }),
+    prisma.compound.count({
+      where: {
+        kanjis: {
+          some: {
+            kanji: {
+              isLearned: true,
             },
           },
         },
-      }),
-      prisma.flashcardSrs.count({ where: eligibleSrsWhere }),
-      prisma.flashcardSrs.count({
-        where: {
-          AND: [eligibleSrsWhere, { dueAt: { lte: now } }],
-        },
-      }),
-    ])
+      },
+    }),
+    prisma.flashcardSrs.count({ where: eligibleSrsWhere }),
+    prisma.flashcardSrs.count({
+      where: {
+        AND: [eligibleSrsWhere, { dueAt: { lte: now } }],
+      },
+    }),
+  ])
 
   const learnedTotal = learnedKanjis + reviewableCompounds
   const newCount = Math.max(0, learnedTotal - reviewedCount)
