@@ -1,0 +1,909 @@
+{
+  "lesson": {
+    "code": "N5-05",
+    "title": "Bài 5: Hành động & Giao tiếp hàng ngày",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "見",
+      "han_viet": "KIẾN",
+      "meaning_vi": "nhìn, thấy, xem",
+      "mnemonic": "Đôi mắt (目) đặt trên đôi chân người đi lại (儿) để đi khắp nơi quan sát, nhìn thấy mọi vật — đó là KIẾN.",
+      "radicals": [
+        {
+          "symbol": "見",
+          "name_vi": "Bộ Kiến",
+          "meaning_vi": "nhìn thấy",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "目",
+          "name_vi": "Bộ Mục",
+          "meaning_vi": "mắt",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "儿",
+          "name_vi": "Bộ Nhi",
+          "meaning_vi": "chân người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "貝",
+        "目",
+        "児"
+      ],
+      "compounds": [
+        {
+          "word": "意見",
+          "han_viet": "Ý kiến",
+          "meaning_vi": "ý kiến, quan điểm",
+          "note": "意 (ý nghĩ) + 見 (cách nhìn) = góc nhìn, ý kiến cá nhân."
+        },
+        {
+          "word": "見学",
+          "han_viet": "Kiến học",
+          "meaning_vi": "tham quan học tập",
+          "note": "見 (xem tận mắt) + 学 (học) = đi tham quan để học hỏi thực tế."
+        },
+        {
+          "word": "見本",
+          "han_viet": "Kiến bản",
+          "meaning_vi": "hàng mẫu, bản mẫu",
+          "note": "見 (xem) + 本 (bản gốc) = mẫu vật dùng để xem trước."
+        },
+        {
+          "word": "花見",
+          "han_viet": "Hoa kiến",
+          "meaning_vi": "ngắm hoa (anh đào)",
+          "note": "花 (hoa) + 見 (ngắm nhìn) = hoạt động ngắm hoa."
+        }
+      ]
+    },
+    {
+      "character": "行",
+      "han_viet": "HÀNH / HÀNG",
+      "meaning_vi": "đi, thi hành; hàng lối",
+      "mnemonic": "Bước chân trái (彳) nối tiếp bên đường đối diện (亍) tạo thành ngã tư đường lớn để người đi lại và tiến hành công việc — âm HÀNH / HÀNG.",
+      "radicals": [
+        {
+          "symbol": "行",
+          "name_vi": "Bộ Hành",
+          "meaning_vi": "đi, bước đi",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "彳",
+          "name_vi": "Bộ Xích",
+          "meaning_vi": "bước chân trái, con đường",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "亍",
+          "name_vi": "Bộ Xúc",
+          "meaning_vi": "bước chân phải",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "待",
+        "後",
+        "術"
+      ],
+      "compounds": [
+        {
+          "word": "旅行",
+          "han_viet": "Lữ hành",
+          "meaning_vi": "du lịch",
+          "note": "旅 (chuyến đi xa) + 行 (đi lại) = đi du lịch."
+        },
+        {
+          "word": "銀行",
+          "han_viet": "Ngân hàng",
+          "meaning_vi": "ngân hàng",
+          "note": "銀 (bạc, tiền) + 行 (cửa hàng, cơ sở giao dịch) = ngân hàng."
+        },
+        {
+          "word": "行動",
+          "han_viet": "Hành động",
+          "meaning_vi": "hành động, cử chỉ",
+          "note": "行 (đi, làm) + 動 (chuyển động) = hành động."
+        },
+        {
+          "word": "行事",
+          "han_viet": "Hành sự",
+          "meaning_vi": "sự kiện, nghi lễ thường niên",
+          "note": "行 (tiến hành) + 事 (việc) = sự kiện được tổ chức."
+        }
+      ]
+    },
+    {
+      "character": "米",
+      "han_viet": "MỄ",
+      "meaning_vi": "gạo; nước Mỹ",
+      "mnemonic": "Cây lúa với bông hạt tỏa đều bốn phía quanh thân chéo ở giữa (米) gợi hình hạt gạo quý giá — âm MỄ.",
+      "radicals": [
+        {
+          "symbol": "米",
+          "name_vi": "Bộ Mễ",
+          "meaning_vi": "gạo",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "来",
+        "木",
+        "末"
+      ],
+      "compounds": [
+        {
+          "word": "米国",
+          "han_viet": "Mễ quốc",
+          "meaning_vi": "nước Mỹ, Hoa Kỳ",
+          "note": "米 (phiên âm Mỹ) + 国 (nước) = nước Mỹ."
+        },
+        {
+          "word": "新米",
+          "han_viet": "Tân mễ",
+          "meaning_vi": "gạo mới; người mới vào nghề",
+          "note": "新 (mới) + 米 (gạo) = gạo vụ mới thu hoạch."
+        },
+        {
+          "word": "欧米",
+          "han_viet": "Âu Mễ",
+          "meaning_vi": "Âu Mỹ",
+          "note": "欧 (châu Âu) + 米 (châu Mỹ) = các nước Âu Mỹ."
+        },
+        {
+          "word": "南米",
+          "han_viet": "Nam Mễ",
+          "meaning_vi": "Nam Mỹ",
+          "note": "南 (phía nam) + 米 (châu Mỹ) = khu vực Nam Mỹ."
+        }
+      ]
+    },
+    {
+      "character": "来",
+      "han_viet": "LAI",
+      "meaning_vi": "đến, tới; sắp tới",
+      "mnemonic": "Một nét ngang (一) phủ trên hạt gạo (米) hay cây lúa (木) báo hiệu mùa thu hoạch sắp đến gần — đó là LAI.",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Bộ Mộc",
+          "meaning_vi": "cây",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "米",
+          "name_vi": "Bộ Mễ",
+          "meaning_vi": "gạo, lúa",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Bộ Nhất",
+          "meaning_vi": "một, nét ngang trên cùng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "米",
+        "未",
+        "末"
+      ],
+      "compounds": [
+        {
+          "word": "来年",
+          "han_viet": "Lai niên",
+          "meaning_vi": "năm sau",
+          "note": "来 (sắp tới) + 年 (năm) = năm kế tiếp."
+        },
+        {
+          "word": "来週",
+          "han_viet": "Lai chu",
+          "meaning_vi": "tuần sau",
+          "note": "来 (sắp tới) + 週 (tuần) = tuần kế tiếp."
+        },
+        {
+          "word": "将来",
+          "han_viet": "Tương lai",
+          "meaning_vi": "tương lai",
+          "note": "将 (sẽ) + 来 (đến) = thời gian sắp đến, tương lai."
+        },
+        {
+          "word": "来月",
+          "han_viet": "Lai nguyệt",
+          "meaning_vi": "tháng sau",
+          "note": "来 (sắp tới) + 月 (tháng) = tháng kế tiếp."
+        }
+      ]
+    },
+    {
+      "character": "良",
+      "han_viet": "LƯƠNG",
+      "meaning_vi": "tốt, lương thiện, lành",
+      "mnemonic": "Một chấm nhỏ (丶) đặt trên đỉnh bộ Cấn (艮) vững chắc như chén cơm đầy đặn, biểu thị điều tốt lành, lương thiện — âm LƯƠNG.",
+      "radicals": [
+        {
+          "symbol": "艮",
+          "name_vi": "Bộ Cấn",
+          "meaning_vi": "dừng lại, bền vững",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丶",
+          "name_vi": "Bộ Chủ",
+          "meaning_vi": "chấm nhỏ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "食",
+        "長",
+        "娘"
+      ],
+      "compounds": [
+        {
+          "word": "良心",
+          "han_viet": "Lương tâm",
+          "meaning_vi": "lương tâm",
+          "note": "良 (tốt lành) + 心 (tấm lòng) = tấm lòng ngay thẳng, lương tâm."
+        },
+        {
+          "word": "不良",
+          "han_viet": "Bất lương",
+          "meaning_vi": "xấu, hư hỏng, kém chất lượng",
+          "note": "不 (không) + 良 (tốt) = không tốt, hư hỏng."
+        },
+        {
+          "word": "良好",
+          "han_viet": "Lương hảo",
+          "meaning_vi": "tốt đẹp, thuận lợi",
+          "note": "良 (tốt) + 好 (đẹp, hay) = trạng thái rất tốt."
+        }
+      ]
+    },
+    {
+      "character": "食",
+      "han_viet": "THỰC",
+      "meaning_vi": "ăn, thức ăn, bữa ăn",
+      "mnemonic": "Dưới mái nhà hình người che chở (人) có món ngon tốt lành (良) dọn sẵn để cùng ăn — đó là THỰC.",
+      "radicals": [
+        {
+          "symbol": "食",
+          "name_vi": "Bộ Thực",
+          "meaning_vi": "ăn uống",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "人",
+          "name_vi": "Bộ Nhân",
+          "meaning_vi": "người, mái che",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "良",
+          "name_vi": "Chữ Lương",
+          "meaning_vi": "tốt lành",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "良",
+        "飲",
+        "飯"
+      ],
+      "compounds": [
+        {
+          "word": "食事",
+          "han_viet": "Thực sự",
+          "meaning_vi": "bữa ăn, việc ăn uống",
+          "note": "食 (ăn) + 事 (việc) = bữa ăn."
+        },
+        {
+          "word": "食堂",
+          "han_viet": "Thực đường",
+          "meaning_vi": "nhà ăn, căng-tin",
+          "note": "食 (ăn) + 堂 (gian nhà rộng) = phòng ăn chung."
+        },
+        {
+          "word": "朝食",
+          "han_viet": "Triêu thực",
+          "meaning_vi": "bữa sáng",
+          "note": "朝 (buổi sáng) + 食 (ăn) = bữa ăn sáng."
+        },
+        {
+          "word": "昼食",
+          "han_viet": "Trú thực",
+          "meaning_vi": "bữa trưa",
+          "note": "昼 (buổi trưa) + 食 (ăn) = bữa ăn trưa."
+        }
+      ]
+    },
+    {
+      "character": "飲",
+      "han_viet": "ẨM",
+      "meaning_vi": "uống, thức uống",
+      "mnemonic": "Bên trái là thức ăn uống (食), bên phải là người há miệng thèm khát (欠) đang ngửa cổ uống nước — đó là ẨM.",
+      "radicals": [
+        {
+          "symbol": "食",
+          "name_vi": "Bộ Thực",
+          "meaning_vi": "ăn uống",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "欠",
+          "name_vi": "Bộ Khiếm",
+          "meaning_vi": "há miệng, thiếu khát",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "飯",
+        "館",
+        "食"
+      ],
+      "compounds": [
+        {
+          "word": "飲食店",
+          "han_viet": "Ẩm thực điếm",
+          "meaning_vi": "quán ăn, nhà hàng",
+          "note": "飲 (uống) + 食 (ăn) + 店 (cửa tiệm) = quán ăn uống."
+        },
+        {
+          "word": "飲料水",
+          "han_viet": "Ẩm liệu thủy",
+          "meaning_vi": "nước uống",
+          "note": "飲 (uống) + 料 (nguyên liệu) + 水 (nước) = nước dùng để uống."
+        },
+        {
+          "word": "飲酒",
+          "han_viet": "Ẩm tửu",
+          "meaning_vi": "uống rượu",
+          "note": "飲 (uống) + 酒 (rượu) = hành động uống rượu."
+        }
+      ]
+    },
+    {
+      "character": "会",
+      "han_viet": "HỘI",
+      "meaning_vi": "gặp gỡ, hội họp, tụ hội",
+      "mnemonic": "Dưới mái nhà che chung (人) có hai nét ngang (二) và hình tụ họp (厶) như mọi người quây quần gặp gỡ — đó là HỘI.",
+      "radicals": [
+        {
+          "symbol": "人",
+          "name_vi": "Bộ Nhân",
+          "meaning_vi": "người, mái che",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "二",
+          "name_vi": "Bộ Nhị",
+          "meaning_vi": "hai",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "厶",
+          "name_vi": "Bộ Tư",
+          "meaning_vi": "riêng tư, tụ lại",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "合",
+        "今",
+        "全"
+      ],
+      "compounds": [
+        {
+          "word": "会社",
+          "han_viet": "Hội xã",
+          "meaning_vi": "công ty",
+          "note": "会 (hội tụ) + 社 (tổ chức, xã hội) = công ty."
+        },
+        {
+          "word": "会話",
+          "han_viet": "Hội thoại",
+          "meaning_vi": "hội thoại, trò chuyện",
+          "note": "会 (gặp gỡ) + 話 (nói chuyện) = cuộc trò chuyện."
+        },
+        {
+          "word": "会議",
+          "han_viet": "Hội nghị",
+          "meaning_vi": "cuộc họp, hội nghị",
+          "note": "会 (tụ họp) + 議 (bàn bạc) = cuộc họp bàn."
+        },
+        {
+          "word": "会場",
+          "han_viet": "Hội trường",
+          "meaning_vi": "hội trường, địa điểm tổ chức",
+          "note": "会 (buổi họp, sự kiện) + 場 (nơi chốn) = địa điểm tổ chức."
+        }
+      ]
+    },
+    {
+      "character": "耳",
+      "han_viet": "NHĨ",
+      "meaning_vi": "cái tai",
+      "mnemonic": "Nét khung và các vạch bên trong mô phỏng trực tiếp hình vành tai người đang lắng nghe (耳) — đó là NHĨ.",
+      "radicals": [
+        {
+          "symbol": "耳",
+          "name_vi": "Bộ Nhĩ",
+          "meaning_vi": "cái tai",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "目",
+        "取",
+        "聞"
+      ],
+      "compounds": [
+        {
+          "word": "耳鼻科",
+          "han_viet": "Nhĩ tị khoa",
+          "meaning_vi": "khoa tai mũi họng",
+          "note": "耳 (tai) + 鼻 (mũi) + 科 (chuyên khoa) = khoa tai mũi họng."
+        },
+        {
+          "word": "初耳",
+          "han_viet": "Sơ nhĩ",
+          "meaning_vi": "lần đầu nghe thấy",
+          "note": "初 (lần đầu) + 耳 (tai nghe) = chuyện mới nghe lần đầu."
+        },
+        {
+          "word": "中耳炎",
+          "han_viet": "Trung nhĩ viêm",
+          "meaning_vi": "viêm tai giữa",
+          "note": "中 (giữa) + 耳 (tai) + 炎 (viêm) = bệnh viêm tai giữa."
+        }
+      ]
+    },
+    {
+      "character": "聞",
+      "han_viet": "VĂN / VẤN",
+      "meaning_vi": "nghe, lắng nghe, hỏi thăm",
+      "mnemonic": "Áp tai (耳) vào khe cánh cổng (門) để lắng nghe tin tức bên trong — đó là VĂN (nghe).",
+      "radicals": [
+        {
+          "symbol": "耳",
+          "name_vi": "Bộ Nhĩ",
+          "meaning_vi": "cái tai",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "門",
+          "name_vi": "Bộ Môn",
+          "meaning_vi": "cổng, cửa lớn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "間",
+        "問",
+        "開"
+      ],
+      "compounds": [
+        {
+          "word": "新聞",
+          "han_viet": "Tân văn",
+          "meaning_vi": "báo chí, tờ báo",
+          "note": "新 (mới) + 聞 (nghe, tin tức) = tin mới, tờ báo."
+        },
+        {
+          "word": "新聞社",
+          "han_viet": "Tân văn xã",
+          "meaning_vi": "tòa soạn báo",
+          "note": "新聞 (báo) + 社 (công ty, cơ quan) = tòa soạn báo."
+        },
+        {
+          "word": "見聞",
+          "han_viet": "Kiến văn",
+          "meaning_vi": "sự hiểu biết, điều tai nghe mắt thấy",
+          "note": "見 (mắt thấy) + 聞 (tai nghe) = vốn hiểu biết thực tế."
+        }
+      ]
+    },
+    {
+      "character": "言",
+      "han_viet": "NGÔN",
+      "meaning_vi": "nói, lời nói, ngôn từ",
+      "mnemonic": "Cái miệng (口) phát ra các làn sóng âm thanh bay lên phía trên (亠 và 二) thành lời nói — đó là NGÔN.",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Bộ Ngôn",
+          "meaning_vi": "lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cái miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "音",
+        "立",
+        "高"
+      ],
+      "compounds": [
+        {
+          "word": "言葉",
+          "han_viet": "Ngôn diệp",
+          "meaning_vi": "từ ngữ, ngôn ngữ",
+          "note": "言 (lời nói) + 葉 (chiếc lá) = lời nói, từ vựng."
+        },
+        {
+          "word": "言語",
+          "han_viet": "Ngôn ngữ",
+          "meaning_vi": "ngôn ngữ",
+          "note": "言 (lời nói) + 語 (tiếng nói) = ngôn ngữ nói chung."
+        },
+        {
+          "word": "伝言",
+          "han_viet": "Truyền ngôn",
+          "meaning_vi": "lời nhắn",
+          "note": "伝 (truyền đạt) + 言 (lời nói) = lời nhắn gửi."
+        },
+        {
+          "word": "方言",
+          "han_viet": "Phương ngôn",
+          "meaning_vi": "tiếng địa phương, phương ngữ",
+          "note": "方 (vùng miền) + 言 (lời nói) = tiếng nói địa phương."
+        }
+      ]
+    },
+    {
+      "character": "話",
+      "han_viet": "THOẠI",
+      "meaning_vi": "nói chuyện, câu chuyện",
+      "mnemonic": "Dùng lời nói (言) kết hợp với đầu lưỡi (舌) uốn lượn để trò chuyện, kể chuyện — đó là THOẠI.",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Bộ Ngôn",
+          "meaning_vi": "lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "舌",
+          "name_vi": "Bộ Thiệt",
+          "meaning_vi": "cái lưỡi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "語",
+        "読",
+        "活"
+      ],
+      "compounds": [
+        {
+          "word": "電話",
+          "han_viet": "Điện thoại",
+          "meaning_vi": "điện thoại",
+          "note": "電 (điện) + 話 (nói chuyện) = máy nói chuyện qua đường điện."
+        },
+        {
+          "word": "話題",
+          "han_viet": "Thoại đề",
+          "meaning_vi": "chủ đề câu chuyện",
+          "note": "話 (câu chuyện) + 題 (đề tài) = chủ đề trò chuyện."
+        },
+        {
+          "word": "世話",
+          "han_viet": "Thế thoại",
+          "meaning_vi": "sự chăm sóc, giúp đỡ",
+          "note": "世 (đời, xã hội) + 話 (trò chuyện, lo liệu) = sự chăm lo, giúp đỡ."
+        },
+        {
+          "word": "手話",
+          "han_viet": "Thủ thoại",
+          "meaning_vi": "ngôn ngữ ký hiệu",
+          "note": "手 (bàn tay) + 話 (nói chuyện) = giao tiếp bằng tay."
+        }
+      ]
+    },
+    {
+      "character": "立",
+      "han_viet": "LẬP",
+      "meaning_vi": "đứng, thành lập, dựng lên",
+      "mnemonic": "Hình một người dang rộng hai tay đứng thẳng vững vàng trên mặt đất (立) — đó là LẬP.",
+      "radicals": [
+        {
+          "symbol": "立",
+          "name_vi": "Bộ Lập",
+          "meaning_vi": "đứng",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "音",
+        "言",
+        "辛"
+      ],
+      "compounds": [
+        {
+          "word": "国立",
+          "han_viet": "Quốc lập",
+          "meaning_vi": "công lập, do nhà nước lập",
+          "note": "国 (nhà nước) + 立 (thành lập) = cơ sở do quốc gia thành lập."
+        },
+        {
+          "word": "私立",
+          "han_viet": "Tư lập",
+          "meaning_vi": "tư thục",
+          "note": "私 (tư nhân) + 立 (thành lập) = trường hoặc cơ sở tư nhân."
+        },
+        {
+          "word": "起立",
+          "han_viet": "Khởi lập",
+          "meaning_vi": "đứng dậy, đứng lên",
+          "note": "起 (trỗi dậy) + 立 (đứng) = đứng thẳng dậy."
+        },
+        {
+          "word": "立派",
+          "han_viet": "Lập phái",
+          "meaning_vi": "xuất sắc, oai phong, bề thế",
+          "note": "立 (đứng vững) + 派 (phong thái) = dáng vẻ đường hoàng, xuất sắc."
+        }
+      ]
+    },
+    {
+      "character": "待",
+      "han_viet": "ĐÃI",
+      "meaning_vi": "đợi, chờ đợi, tiếp đãi",
+      "mnemonic": "Dừng bước trên con đường (彳) trước cổng ngôi chùa (寺) để chờ đợi người hẹn — đó là ĐÃI.",
+      "radicals": [
+        {
+          "symbol": "彳",
+          "name_vi": "Bộ Xích",
+          "meaning_vi": "bước chân, con đường",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "寺",
+          "name_vi": "Chữ Tự",
+          "meaning_vi": "ngôi chùa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "持",
+        "特",
+        "時"
+      ],
+      "compounds": [
+        {
+          "word": "招待",
+          "han_viet": "Chiêu đãi",
+          "meaning_vi": "sự mời mọc, chiêu đãi",
+          "note": "招 (mời gọi) + 待 (tiếp đãi) = mời đến dự tiệc hoặc sự kiện."
+        },
+        {
+          "word": "期待",
+          "han_viet": "Kỳ đãi",
+          "meaning_vi": "sự kỳ vọng, mong đợi",
+          "note": "期 (mong mỏi) + 待 (chờ đợi) = kỳ vọng vào điều tốt đẹp."
+        },
+        {
+          "word": "待合室",
+          "han_viet": "Đãi hợp thất",
+          "meaning_vi": "phòng chờ",
+          "note": "待 (chờ) + 合 (tụ họp) + 室 (phòng) = phòng đợi ở ga, bệnh viện."
+        }
+      ]
+    },
+    {
+      "character": "周",
+      "han_viet": "CHU",
+      "meaning_vi": "xung quanh, vòng quanh, chu vi",
+      "mnemonic": "Khung bao quanh (冂) ôm trọn mảnh đất (土) và cửa miệng (口) tạo thành một vòng tròn khép kín — đó là CHU.",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cái miệng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冂",
+          "name_vi": "Bộ Quynh",
+          "meaning_vi": "vùng biên, khung bao",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Bộ Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "同",
+        "週",
+        "調"
+      ],
+      "compounds": [
+        {
+          "word": "周辺",
+          "han_viet": "Chu biên",
+          "meaning_vi": "vùng lân cận, xung quanh",
+          "note": "周 (vòng quanh) + 辺 (vùng ven) = khu vực xung quanh."
+        },
+        {
+          "word": "周期",
+          "han_viet": "Chu kỳ",
+          "meaning_vi": "chu kỳ",
+          "note": "周 (một vòng) + 期 (kỳ hạn) = khoảng thời gian lặp lại một vòng."
+        },
+        {
+          "word": "一周",
+          "han_viet": "Nhất chu",
+          "meaning_vi": "một vòng",
+          "note": "一 (một) + 周 (vòng quanh) = đi hết một vòng."
+        },
+        {
+          "word": "一周年",
+          "han_viet": "Nhất chu niên",
+          "meaning_vi": "kỷ niệm một năm",
+          "note": "一 (một) + 周 (vòng) + 年 (năm) = tròn một năm."
+        }
+      ]
+    },
+    {
+      "character": "週",
+      "han_viet": "CHU",
+      "meaning_vi": "tuần lễ",
+      "mnemonic": "Con đường bước đi (辶) xoay trọn một vòng chu kỳ (周) bảy ngày — đó là CHU (tuần lễ).",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Bộ Sước",
+          "meaning_vi": "bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "周",
+          "name_vi": "Chữ Chu",
+          "meaning_vi": "vòng quanh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "周",
+        "道",
+        "通"
+      ],
+      "compounds": [
+        {
+          "word": "今週",
+          "han_viet": "Kim chu",
+          "meaning_vi": "tuần này",
+          "note": "今 (hiện tại) + 週 (tuần) = tuần lễ hiện tại."
+        },
+        {
+          "word": "先週",
+          "han_viet": "Tiên chu",
+          "meaning_vi": "tuần trước",
+          "note": "先 (trước) + 週 (tuần) = tuần lễ vừa qua."
+        },
+        {
+          "word": "毎週",
+          "han_viet": "Mỗi chu",
+          "meaning_vi": "hằng tuần, mỗi tuần",
+          "note": "毎 (mỗi) + 週 (tuần) = lặp lại mỗi tuần."
+        },
+        {
+          "word": "週末",
+          "han_viet": "Chu mạt",
+          "meaning_vi": "cuối tuần",
+          "note": "週 (tuần) + 末 (cuối cùng) = những ngày cuối tuần."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,922 @@
+{
+  "lesson": {
+    "code": "N3-24",
+    "title": "Bài 24: Sinh hoạt, Tiện ích & Lễ hội",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "全",
+      "han_viet": "TOÀN",
+      "meaning_vi": "toàn bộ, tất cả, an toàn",
+      "mnemonic": "Dưới mái che lớn như bộ Nhân (人), nhà vua (王) quản lý và bảo vệ toàn bộ lãnh thổ một cách trọn vẹn (TOÀN).",
+      "radicals": [
+        {
+          "symbol": "人",
+          "name_vi": "Nhân",
+          "meaning_vi": "người, mái che",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "王",
+          "name_vi": "Vương",
+          "meaning_vi": "nhà vua",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "金",
+        "企",
+        "会"
+      ],
+      "compounds": [
+        {
+          "word": "全部",
+          "han_viet": "Toàn bộ",
+          "meaning_vi": "toàn bộ, tất cả",
+          "note": "全 (trọn vẹn) + 部 (bộ phận) → gom đủ mọi phần không thiếu gì."
+        },
+        {
+          "word": "安全",
+          "han_viet": "An toàn",
+          "meaning_vi": "an toàn",
+          "note": "安 (yên ổn) + 全 (trọn vẹn) → không gặp nguy hiểm hay tổn hại."
+        },
+        {
+          "word": "全国",
+          "han_viet": "Toàn quốc",
+          "meaning_vi": "toàn quốc, cả nước",
+          "note": "全 (tất cả) + 国 (đất nước) → trên khắp phạm vi cả nước."
+        },
+        {
+          "word": "全員",
+          "han_viet": "Toàn viên",
+          "meaning_vi": "tất cả thành viên",
+          "note": "全 (tất cả) + 員 (thành viên) → toàn thể mọi người trong nhóm."
+        }
+      ]
+    },
+    {
+      "character": "部",
+      "han_viet": "BỘ",
+      "meaning_vi": "bộ phận, phòng ban, câu lạc bộ",
+      "mnemonic": "Người đứng (立) phát biểu bằng miệng (口) tại một khu vực đất đai (阝) chia tách riêng, đó là phòng ban, bộ phận (BỘ).",
+      "radicals": [
+        {
+          "symbol": "阝",
+          "name_vi": "Ấp",
+          "meaning_vi": "vùng đất, khu vực",
+          "is_primary": true,
+          "variant_of": "邑"
+        },
+        {
+          "symbol": "立",
+          "name_vi": "Lập",
+          "meaning_vi": "đứng",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "都",
+        "陪",
+        "郵"
+      ],
+      "compounds": [
+        {
+          "word": "部屋",
+          "han_viet": "Bộ ốc",
+          "meaning_vi": "căn phòng",
+          "note": "部 (phần ngăn ra) + 屋 (nhà) → căn phòng trong ngôi nhà."
+        },
+        {
+          "word": "部長",
+          "han_viet": "Bộ trưởng",
+          "meaning_vi": "trưởng phòng, trưởng ban",
+          "note": "部 (phòng ban) + 長 (người đứng đầu) → người phụ trách một phòng ban."
+        },
+        {
+          "word": "全部",
+          "han_viet": "Toàn bộ",
+          "meaning_vi": "toàn bộ",
+          "note": "全 (trọn vẹn) + 部 (bộ phận) → toàn thể tất cả."
+        },
+        {
+          "word": "一部",
+          "han_viet": "Nhất bộ",
+          "meaning_vi": "một phần",
+          "note": "一 (một) + 部 (bộ phận) → một phần nhỏ trong tổng thể."
+        }
+      ]
+    },
+    {
+      "character": "必",
+      "han_viet": "TẤT",
+      "meaning_vi": "nhất định, chắc chắn, cần thiết",
+      "mnemonic": "Một nét phẩy (丿) sắc bén xuyên thẳng qua trái tim (心) thể hiện ý chí nhất định phải đạt được (TẤT).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Tâm",
+          "meaning_vi": "tim, tấm lòng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丿",
+          "name_vi": "Phiệt",
+          "meaning_vi": "nét phẩy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "心",
+        "秘",
+        "泌"
+      ],
+      "compounds": [
+        {
+          "word": "必要",
+          "han_viet": "Tất yếu",
+          "meaning_vi": "cần thiết",
+          "note": "必 (nhất định) + 要 (cần) → điều không thể thiếu."
+        },
+        {
+          "word": "必死",
+          "han_viet": "Tất tử",
+          "meaning_vi": "hết sức, liều mạng",
+          "note": "必 (nhất định) + 死 (chết) → nỗ lực hết mình như đánh cược sinh mạng."
+        },
+        {
+          "word": "必修",
+          "han_viet": "Tất tu",
+          "meaning_vi": "bắt buộc (môn học)",
+          "note": "必 (nhất định) + 修 (tu học) → môn học bắt buộc phải hoàn thành."
+        },
+        {
+          "word": "必需品",
+          "han_viet": "Tất nhu phẩm",
+          "meaning_vi": "nhu yếu phẩm",
+          "note": "必須 (cần thiết) + 品 (hàng hóa) → đồ dùng thiết yếu hằng ngày."
+        }
+      ]
+    },
+    {
+      "character": "要",
+      "han_viet": "YẾU",
+      "meaning_vi": "cần thiết, trọng yếu, yêu cầu",
+      "mnemonic": "Người phụ nữ (女) ôm giữ chiếc hộp (覀) chứa những đồ vật trọng yếu và cần thiết nhất (YẾU).",
+      "radicals": [
+        {
+          "symbol": "覀",
+          "name_vi": "Á",
+          "meaning_vi": "che đậy, khung vuông",
+          "is_primary": true,
+          "variant_of": "西"
+        },
+        {
+          "symbol": "女",
+          "name_vi": "Nữ",
+          "meaning_vi": "phụ nữ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "西",
+        "腰",
+        "票"
+      ],
+      "compounds": [
+        {
+          "word": "必要",
+          "han_viet": "Tất yếu",
+          "meaning_vi": "cần thiết",
+          "note": "必 (nhất định) + 要 (cần) → thứ nhất định phải có."
+        },
+        {
+          "word": "重要",
+          "han_viet": "Trọng yếu",
+          "meaning_vi": "quan trọng",
+          "note": "重 (nặng, lớn) + 要 (cốt yếu) → mang tầm quan trọng lớn."
+        },
+        {
+          "word": "不要",
+          "han_viet": "Bất yếu",
+          "meaning_vi": "không cần thiết",
+          "note": "不 (không) + 要 (cần) → không có nhu cầu sử dụng."
+        },
+        {
+          "word": "要求",
+          "han_viet": "Yêu cầu",
+          "meaning_vi": "yêu cầu, đòi hỏi",
+          "note": "要 (cần) + 求 (tìm kiếm, xin) → đề nghị đáp ứng điều mình cần."
+        }
+      ]
+    },
+    {
+      "character": "荷",
+      "han_viet": "HÀ",
+      "meaning_vi": "hành lý, hàng hóa, gánh vác",
+      "mnemonic": "Nhìn bó cỏ (艹) buộc chặt nhô ra, ai cũng tự hỏi bên trong có thứ gì (何), đó chính là hành lý mang vác (HÀ).",
+      "radicals": [
+        {
+          "symbol": "艹",
+          "name_vi": "Thảo",
+          "meaning_vi": "cỏ cây",
+          "is_primary": true,
+          "variant_of": "艸"
+        },
+        {
+          "symbol": "何",
+          "name_vi": "Hà",
+          "meaning_vi": "cái gì",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "何",
+        "苛",
+        "河"
+      ],
+      "compounds": [
+        {
+          "word": "荷物",
+          "han_viet": "Hà vật",
+          "meaning_vi": "hành lý, bưu kiện",
+          "note": "荷 (gánh vác) + 物 (đồ vật) → đồ đạc mang theo hoặc gửi đi."
+        },
+        {
+          "word": "入荷",
+          "han_viet": "Nhập hà",
+          "meaning_vi": "nhập hàng",
+          "note": "入 (vào) + 荷 (hàng hóa) → hàng hóa mới nhập về kho hoặc cửa tiệm."
+        },
+        {
+          "word": "出荷",
+          "han_viet": "Xuất hà",
+          "meaning_vi": "xuất hàng",
+          "note": "出 (ra) + 荷 (hàng hóa) → gửi hàng hóa đi tiêu thụ."
+        },
+        {
+          "word": "重荷",
+          "han_viet": "Trọng hà",
+          "meaning_vi": "gánh nặng",
+          "note": "重 (nặng) + 荷 (hành lý, gánh) → gánh nặng về vật chất hoặc trách nhiệm."
+        }
+      ]
+    },
+    {
+      "character": "由",
+      "han_viet": "DO",
+      "meaning_vi": "lý do, duyên do, tự do",
+      "mnemonic": "Một mầm cây (丨) vươn thẳng lên khỏi thửa ruộng (田), bắt đầu từ gốc rễ tạo nên nguồn gốc và lý do (DO).",
+      "radicals": [
+        {
+          "symbol": "田",
+          "name_vi": "Điền",
+          "meaning_vi": "ruộng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丨",
+          "name_vi": "Cổn",
+          "meaning_vi": "nét sổ thẳng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "田",
+        "申",
+        "甲"
+      ],
+      "compounds": [
+        {
+          "word": "自由",
+          "han_viet": "Tự do",
+          "meaning_vi": "tự do",
+          "note": "自 (tự mình) + 由 (tùy theo) → tự mình quyết định không bị ràng buộc."
+        },
+        {
+          "word": "理由",
+          "han_viet": "Lý do",
+          "meaning_vi": "lý do",
+          "note": "理 (lẽ phải) + 由 (nguyên do) → căn cứ giải thích vì sao sự việc xảy ra."
+        },
+        {
+          "word": "経由",
+          "han_viet": "Kinh do",
+          "meaning_vi": "đi qua, quá cảnh",
+          "note": "経 (trải qua) + 由 (theo lối) → đi ngang qua một địa điểm trung gian."
+        },
+        {
+          "word": "由来",
+          "han_viet": "Do lai",
+          "meaning_vi": "nguồn gốc, xuất xứ",
+          "note": "由 (nguyên do) + 来 (đến từ) → căn nguyên hình thành của sự vật."
+        }
+      ]
+    },
+    {
+      "character": "届",
+      "han_viet": "GIỚI",
+      "meaning_vi": "giao tới, gửi tới, khai báo",
+      "mnemonic": "Chiếc hộp chứa vật gửi (由) được đưa thẳng vào tận mái nhà (尸), biểu thị hàng đã giao tới và giấy tờ đã nộp (GIỚI).",
+      "radicals": [
+        {
+          "symbol": "尸",
+          "name_vi": "Thi",
+          "meaning_vi": "mái nhà, thân thể",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "由",
+          "name_vi": "Do",
+          "meaning_vi": "hộp, nguyên do",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "居",
+        "屋",
+        "局"
+      ],
+      "compounds": [
+        {
+          "word": "婚姻届",
+          "han_viet": "Hôn nhân giới",
+          "meaning_vi": "giấy đăng ký kết hôn",
+          "note": "婚姻 (kết hôn) + 届 (tờ khai báo) → đơn đăng ký kết hôn nộp cho chính quyền."
+        },
+        {
+          "word": "欠席届",
+          "han_viet": "Khiếm tịch giới",
+          "meaning_vi": "đơn xin nghỉ học hoặc nghỉ họp",
+          "note": "欠席 (vắng mặt) + 届 (tờ khai) → giấy báo xin phép vắng mặt."
+        },
+        {
+          "word": "出生届",
+          "han_viet": "Xuất sinh giới",
+          "meaning_vi": "giấy khai sinh",
+          "note": "出生 (ra đời) + 届 (tờ khai báo) → tờ khai đăng ký khai sinh."
+        }
+      ]
+    },
+    {
+      "character": "利",
+      "han_viet": "LỢI",
+      "meaning_vi": "lợi ích, thuận tiện, sắc bén",
+      "mnemonic": "Dùng con dao sắc (刂) gặt hái những bông lúa chín vàng (禾) để thu hoạch nguồn lợi ích dồi dào (LỢI).",
+      "radicals": [
+        {
+          "symbol": "刂",
+          "name_vi": "Đao",
+          "meaning_vi": "con dao",
+          "is_primary": true,
+          "variant_of": "刀"
+        },
+        {
+          "symbol": "禾",
+          "name_vi": "Hòa",
+          "meaning_vi": "cây lúa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "和",
+        "私",
+        "科"
+      ],
+      "compounds": [
+        {
+          "word": "便利",
+          "han_viet": "Tiện lợi",
+          "meaning_vi": "tiện lợi, thuận tiện",
+          "note": "便 (thuận tiện) + 利 (có ích) → dễ dàng và tiện dụng."
+        },
+        {
+          "word": "利用",
+          "han_viet": "Lợi dụng",
+          "meaning_vi": "sử dụng, tận dụng",
+          "note": "利 (lợi ích) + 用 (dùng) → dùng một cách hữu ích."
+        },
+        {
+          "word": "利益",
+          "han_viet": "Lợi ích",
+          "meaning_vi": "lợi ích, lợi nhuận",
+          "note": "利 (thuận lợi) + 益 (ích lợi) → khoản lời hoặc giá trị thu được."
+        },
+        {
+          "word": "権利",
+          "han_viet": "Quyền lợi",
+          "meaning_vi": "quyền lợi",
+          "note": "権 (quyền hạn) + 利 (lợi ích) → quyền chính đáng được hưởng."
+        }
+      ]
+    },
+    {
+      "character": "払",
+      "han_viet": "PHẤT",
+      "meaning_vi": "trả tiền, thanh toán, gạt bỏ",
+      "mnemonic": "Dùng bàn tay (扌) trao phần tiền riêng của mình (厶) để thanh toán hoặc gạt sạch mọi vướng bận (PHẤT).",
+      "radicals": [
+        {
+          "symbol": "扌",
+          "name_vi": "Thủ",
+          "meaning_vi": "bàn tay",
+          "is_primary": true,
+          "variant_of": "手"
+        },
+        {
+          "symbol": "厶",
+          "name_vi": "Tư",
+          "meaning_vi": "riêng tư",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "私",
+        "仏",
+        "弘"
+      ],
+      "compounds": [
+        {
+          "word": "払拭",
+          "han_viet": "Phất thức",
+          "meaning_vi": "quét sạch, xóa bỏ hoàn toàn",
+          "note": "払 (gạt bỏ) + 拭 (lau sạch) → xóa sạch nghi ngờ hay ấn tượng xấu."
+        },
+        {
+          "word": "支払額",
+          "han_viet": "Chi phất ngạch",
+          "meaning_vi": "số tiền thanh toán",
+          "note": "支払 (chi trả) + 額 (số tiền) → tổng số tiền cần phải trả."
+        },
+        {
+          "word": "払戻金",
+          "han_viet": "Phất lệ kim",
+          "meaning_vi": "tiền hoàn lại",
+          "note": "払戻 (trả lại) + 金 (tiền) → khoản tiền được hoàn trả."
+        }
+      ]
+    },
+    {
+      "character": "濯",
+      "han_viet": "TRẠC",
+      "meaning_vi": "giặt giũ",
+      "mnemonic": "Chú chim (隹) vỗ đôi cánh lông vũ (羽) vùng vẫy trong dòng nước (氵) sạch bóng như đang giặt giũ quần áo (TRẠC).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "羽",
+          "name_vi": "Vũ",
+          "meaning_vi": "lông vũ, đôi cánh",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "隹",
+          "name_vi": "Chuy",
+          "meaning_vi": "chim đuôi ngắn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "曜",
+        "躍",
+        "準"
+      ],
+      "compounds": [
+        {
+          "word": "洗濯",
+          "han_viet": "Tẩy trạc",
+          "meaning_vi": "giặt giũ",
+          "note": "洗 (rửa) + 濯 (giặt) → việc giặt sạch quần áo."
+        },
+        {
+          "word": "洗濯機",
+          "han_viet": "Tẩy trạc cơ",
+          "meaning_vi": "máy giặt",
+          "note": "洗濯 (giặt giũ) + 機 (máy móc) → máy dùng để giặt quần áo."
+        },
+        {
+          "word": "洗濯物",
+          "han_viet": "Tẩy trạc vật",
+          "meaning_vi": "quần áo cần giặt hoặc đã giặt",
+          "note": "洗濯 (giặt giũ) + 物 (đồ vật) → đồ vải vóc đem đi giặt."
+        }
+      ]
+    },
+    {
+      "character": "寝",
+      "han_viet": "TẨM",
+      "meaning_vi": "ngủ, nằm nghỉ",
+      "mnemonic": "Dưới mái nhà (宀), đặt bàn tay (又) nghỉ ngơi trên chiếc giường ván (丬) để chìm vào giấc ngủ yên bình (TẨM).",
+      "radicals": [
+        {
+          "symbol": "宀",
+          "name_vi": "Miên",
+          "meaning_vi": "mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丬",
+          "name_vi": "Tường",
+          "meaning_vi": "tấm ván, chiếc giường",
+          "is_primary": false,
+          "variant_of": "爿"
+        },
+        {
+          "symbol": "又",
+          "name_vi": "Hựu",
+          "meaning_vi": "bàn tay",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "浸",
+        "宿",
+        "寂"
+      ],
+      "compounds": [
+        {
+          "word": "寝室",
+          "han_viet": "Tẩm thất",
+          "meaning_vi": "phòng ngủ",
+          "note": "寝 (ngủ) + 室 (phòng) → căn phòng dùng để ngủ nghỉ."
+        },
+        {
+          "word": "昼寝",
+          "han_viet": "Trú tẩm",
+          "meaning_vi": "ngủ trưa",
+          "note": "昼 (ban trưa) + 寝 (ngủ) → giấc ngủ ngắn vào buổi trưa."
+        },
+        {
+          "word": "寝坊",
+          "han_viet": "Tẩm phường",
+          "meaning_vi": "ngủ quên, dậy muộn",
+          "note": "寝 (ngủ) + 坊 (chú bé, người) → người ngủ nướng quá giờ."
+        },
+        {
+          "word": "寝台車",
+          "han_viet": "Tẩm đài xa",
+          "meaning_vi": "toa tàu giường nằm",
+          "note": "寝台 (giường ngủ) + 車 (toa xe) → toa tàu hỏa có bố trí giường nằm."
+        }
+      ]
+    },
+    {
+      "character": "踊",
+      "han_viet": "DŨNG",
+      "meaning_vi": "nhảy múa, khiêu vũ",
+      "mnemonic": "Đôi chân (足) bật nhịp thông suốt, mạnh mẽ (甬) theo tiếng nhạc tạo nên những bước nhảy múa rộn ràng (DŨNG).",
+      "radicals": [
+        {
+          "symbol": "足",
+          "name_vi": "Túc",
+          "meaning_vi": "bàn chân",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "甬",
+          "name_vi": "Dũng",
+          "meaning_vi": "bật lên, thông suốt",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "通",
+        "痛",
+        "跳"
+      ],
+      "compounds": [
+        {
+          "word": "舞踊",
+          "han_viet": "Vũ dũng",
+          "meaning_vi": "vũ đạo, nghệ thuật múa",
+          "note": "舞 (múa) + 踊 (nhảy) → nghệ thuật biểu diễn nhảy múa."
+        },
+        {
+          "word": "日本舞踊",
+          "han_viet": "Nhật Bản vũ dũng",
+          "meaning_vi": "múa truyền thống Nhật Bản",
+          "note": "日本 (Nhật Bản) + 舞踊 (vũ đạo) → loại hình múa cổ truyền của Nhật."
+        },
+        {
+          "word": "舞踊家",
+          "han_viet": "Vũ dũng gia",
+          "meaning_vi": "nghệ sĩ múa, vũ công",
+          "note": "舞踊 (vũ đạo) + 家 (chuyên gia) → người hoạt động chuyên nghiệp trong ngành múa."
+        }
+      ]
+    },
+    {
+      "character": "活",
+      "han_viet": "HOẠT",
+      "meaning_vi": "sinh hoạt, hoạt động, sống động",
+      "mnemonic": "Nước mát (氵) thấm ướt đầu lưỡi (舌) giúp con người tỉnh táo, tràn đầy sức sống và hoạt động linh hoạt (HOẠT).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "舌",
+          "name_vi": "Thiệt",
+          "meaning_vi": "cái lưỡi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "話",
+        "治",
+        "泳"
+      ],
+      "compounds": [
+        {
+          "word": "生活",
+          "han_viet": "Sinh hoạt",
+          "meaning_vi": "cuộc sống, sinh hoạt",
+          "note": "生 (sống) + 活 (hoạt động) → đời sống sinh hoạt hằng ngày."
+        },
+        {
+          "word": "活動",
+          "han_viet": "Hoạt động",
+          "meaning_vi": "hoạt động",
+          "note": "活 (sống động) + 動 (chuyển động) → sự vận động, tham gia công việc."
+        },
+        {
+          "word": "活気",
+          "han_viet": "Hoạt khí",
+          "meaning_vi": "sự sôi nổi, tràn đầy sức sống",
+          "note": "活 (sống động) + 気 (khí thế) → bầu không khí nhộn nhịp, đầy năng lượng."
+        },
+        {
+          "word": "食生活",
+          "han_viet": "Thực sinh hoạt",
+          "meaning_vi": "thói quen ăn uống",
+          "note": "食 (ăn uống) + 生活 (sinh hoạt) → nếp sống ăn uống hằng ngày."
+        }
+      ]
+    },
+    {
+      "character": "末",
+      "han_viet": "MẠT",
+      "meaning_vi": "cuối cùng, ngọn, kết thúc",
+      "mnemonic": "Cái cây (木) có nét ngang dài (一) đánh dấu ở tận phần ngọn cao nhất, biểu thị điểm cuối cùng của một giai đoạn (MẠT).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây cối",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một nét ngang",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "未",
+        "本",
+        "夫"
+      ],
+      "compounds": [
+        {
+          "word": "週末",
+          "han_viet": "Chu mạt",
+          "meaning_vi": "cuối tuần",
+          "note": "週 (tuần) + 末 (cuối) → hai ngày cuối cùng của tuần."
+        },
+        {
+          "word": "月末",
+          "han_viet": "Nguyệt mạt",
+          "meaning_vi": "cuối tháng",
+          "note": "月 (tháng) + 末 (cuối) → những ngày cuối cùng của tháng."
+        },
+        {
+          "word": "年末",
+          "han_viet": "Niên mạt",
+          "meaning_vi": "cuối năm",
+          "note": "年 (năm) + 末 (cuối) → thời điểm kết thúc một năm."
+        },
+        {
+          "word": "期末試験",
+          "han_viet": "Kỳ mạt thí nghiệm",
+          "meaning_vi": "kỳ thi cuối kỳ",
+          "note": "期末 (cuối học kỳ) + 試験 (thi cử) → bài thi tổng kết học kỳ."
+        }
+      ]
+    },
+    {
+      "character": "宅",
+      "han_viet": "TRẠCH",
+      "meaning_vi": "nhà ở, tư gia",
+      "mnemonic": "Nơi có mái nhà (宀) ấm cúng để gia đình nương tựa (乇) và sinh sống lâu dài gọi là tư gia, nhà ở (TRẠCH).",
+      "radicals": [
+        {
+          "symbol": "宀",
+          "name_vi": "Miên",
+          "meaning_vi": "mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "乇",
+          "name_vi": "Thác",
+          "meaning_vi": "nương tựa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "字",
+        "安",
+        "完"
+      ],
+      "compounds": [
+        {
+          "word": "帰宅",
+          "han_viet": "Quy trạch",
+          "meaning_vi": "về nhà",
+          "note": "帰 (trở về) + 宅 (nhà) → trở về nhà sau giờ học, giờ làm."
+        },
+        {
+          "word": "自宅",
+          "han_viet": "Tự trạch",
+          "meaning_vi": "nhà riêng của mình",
+          "note": "自 (bản thân) + 宅 (nhà ở) → ngôi nhà của chính mình."
+        },
+        {
+          "word": "住宅",
+          "han_viet": "Trú trạch",
+          "meaning_vi": "nhà ở, khu dân cư",
+          "note": "住 (cư trú) + 宅 (nhà) → công trình xây dựng để ở."
+        },
+        {
+          "word": "宅配便",
+          "han_viet": "Trạch phối tiện",
+          "meaning_vi": "dịch vụ giao hàng tận nhà",
+          "note": "宅 (nhà) + 配 (giao) + 便 (dịch vụ chuyển phát) → chuyển phát bưu kiện tới tận cửa nhà."
+        }
+      ]
+    },
+    {
+      "character": "祭",
+      "han_viet": "TẾ",
+      "meaning_vi": "lễ hội, cúng tế",
+      "mnemonic": "Dùng bàn tay (又) thành kính dâng miếng thịt (月) đặt lên bàn thờ (示) trong nghi thức cúng tế và lễ hội (TẾ).",
+      "radicals": [
+        {
+          "symbol": "示",
+          "name_vi": "Thị",
+          "meaning_vi": "bàn thờ, thần linh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "月",
+          "name_vi": "Nhục",
+          "meaning_vi": "miếng thịt",
+          "is_primary": false,
+          "variant_of": "肉"
+        },
+        {
+          "symbol": "又",
+          "name_vi": "Hựu",
+          "meaning_vi": "bàn tay",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "際",
+        "察",
+        "擦"
+      ],
+      "compounds": [
+        {
+          "word": "祭日",
+          "han_viet": "Tế nhật",
+          "meaning_vi": "ngày lễ",
+          "note": "祭 (lễ hội, cúng tế) + 日 (ngày) → ngày tổ chức lễ truyền thống."
+        },
+        {
+          "word": "学園祭",
+          "han_viet": "Học viên tế",
+          "meaning_vi": "lễ hội trường học",
+          "note": "学園 (trường học) + 祭 (lễ hội) → ngày hội văn hóa của sinh viên, học sinh."
+        },
+        {
+          "word": "文化祭",
+          "han_viet": "Văn hóa tế",
+          "meaning_vi": "lễ hội văn hóa",
+          "note": "文化 (văn hóa) + 祭 (lễ hội) → lễ hội trưng bày và biểu diễn văn hóa."
+        },
+        {
+          "word": "祭典",
+          "han_viet": "Tế điển",
+          "meaning_vi": "lễ hội, đại lễ",
+          "note": "祭 (lễ tế) + 典 (nghi thức trang trọng) → lễ hội lớn tổ chức trang trọng."
+        }
+      ]
+    }
+  ]
+}

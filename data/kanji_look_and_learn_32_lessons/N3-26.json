@@ -1,0 +1,912 @@
+{
+  "lesson": {
+    "code": "N3-26",
+    "title": "Bài 26: Giải trí, Cảnh quan & Khí hậu",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "遊",
+      "han_viet": "DU",
+      "meaning_vi": "chơi đùa, dạo chơi, du ngoạn",
+      "mnemonic": "Đứa trẻ (子) cầm cờ chỉ phương hướng (方) bước đi trên con đường (辶) để đi chơi, DU ngoạn khắp nơi.",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Sước",
+          "meaning_vi": "bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "方",
+          "name_vi": "Phương",
+          "meaning_vi": "phương hướng, lá cờ",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "子",
+          "name_vi": "Tử",
+          "meaning_vi": "đứa trẻ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "旅",
+        "族",
+        "放"
+      ],
+      "compounds": [
+        {
+          "word": "遊園地",
+          "han_viet": "Du viên địa",
+          "meaning_vi": "công viên giải trí",
+          "note": "Du (vui chơi) + Viên (vườn) + Địa (khu đất) = khu vui chơi giải trí."
+        },
+        {
+          "word": "周遊",
+          "han_viet": "Chu du",
+          "meaning_vi": "du ngoạn vòng quanh",
+          "note": "Chu (vòng quanh) + Du (dạo chơi) = đi du lịch qua nhiều địa điểm."
+        },
+        {
+          "word": "回遊",
+          "han_viet": "Hồi du",
+          "meaning_vi": "di cư vòng quanh, đi vòng quanh",
+          "note": "Hồi (xoay vòng) + Du (di chuyển) = hành trình đi vòng quanh theo chu kỳ."
+        }
+      ]
+    },
+    {
+      "character": "泳",
+      "han_viet": "VỊNH",
+      "meaning_vi": "bơi lội",
+      "mnemonic": "Vươn mình dài mãi (永) trong dòng nước (氵) để tiến về phía trước, đó là động tác bơi lội (VỊNH).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "永",
+          "name_vi": "Vĩnh",
+          "meaning_vi": "lâu dài, dòng chảy dài",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "永",
+        "氷",
+        "求"
+      ],
+      "compounds": [
+        {
+          "word": "水泳",
+          "han_viet": "Thủy vịnh",
+          "meaning_vi": "môn bơi lội",
+          "note": "Thủy (nước) + Vịnh (bơi) = hoạt động thể thao bơi lội dưới nước."
+        },
+        {
+          "word": "競泳",
+          "han_viet": "Cạnh vịnh",
+          "meaning_vi": "thi đấu bơi lội",
+          "note": "Cạnh (thi đua) + Vịnh (bơi) = cuộc thi bơi tốc độ."
+        },
+        {
+          "word": "遠泳",
+          "han_viet": "Viễn vịnh",
+          "meaning_vi": "bơi đường dài",
+          "note": "Viễn (xa) + Vịnh (bơi) = bơi cự ly xa trên biển hoặc hồ."
+        }
+      ]
+    },
+    {
+      "character": "疲",
+      "han_viet": "BÌ",
+      "meaning_vi": "mệt mỏi, kiệt sức",
+      "mnemonic": "Cơ thể như mang bệnh (疒) khiến lớp da thịt (皮) rã rời, biểu hiện sự BÌ mệt sau khi lao lực.",
+      "radicals": [
+        {
+          "symbol": "疒",
+          "name_vi": "Nạch",
+          "meaning_vi": "bệnh tật, nằm nghỉ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "皮",
+          "name_vi": "Bì",
+          "meaning_vi": "da, lớp vỏ ngoài",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "病",
+        "痛",
+        "彼",
+        "波"
+      ],
+      "compounds": [
+        {
+          "word": "疲労",
+          "han_viet": "Bì lao",
+          "meaning_vi": "sự mệt mỏi, lao lực",
+          "note": "Bì (mệt) + Lao (vất vả) = trạng thái cơ thể suy kiệt do làm việc nhiều."
+        },
+        {
+          "word": "疲弊",
+          "han_viet": "Bì tệ",
+          "meaning_vi": "kiệt quệ, suy sụp",
+          "note": "Bì (mệt mỏi) + Tệ (rách nát) = tình trạng kiệt sức hoặc kinh tế suy kiệt."
+        }
+      ]
+    },
+    {
+      "character": "暖",
+      "han_viet": "NOÃN",
+      "meaning_vi": "ấm áp, sưởi ấm",
+      "mnemonic": "Dưới ánh mặt trời (日), bàn tay người bạn (友) nắm lấy tay nhau truyền hơi ấm (爫) thật NOÃN áp.",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời, ánh nắng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "爫",
+          "name_vi": "Trảo",
+          "meaning_vi": "bàn tay úp xuống",
+          "is_primary": false,
+          "variant_of": "爪"
+        },
+        {
+          "symbol": "友",
+          "name_vi": "Hữu",
+          "meaning_vi": "bạn bè",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "緩",
+        "援",
+        "晴"
+      ],
+      "compounds": [
+        {
+          "word": "暖房",
+          "han_viet": "Noãn phòng",
+          "meaning_vi": "máy sưởi, hệ thống sưởi ấm",
+          "note": "Noãn (ấm) + Phòng (căn phòng) = thiết bị làm ấm không gian trong phòng."
+        },
+        {
+          "word": "温暖",
+          "han_viet": "Ôn noãn",
+          "meaning_vi": "ấm áp, ôn hòa (khí hậu)",
+          "note": "Ôn (ôn hòa) + Noãn (ấm) = khí hậu dịu nhẹ, ấm áp."
+        },
+        {
+          "word": "暖冬",
+          "han_viet": "Noãn đông",
+          "meaning_vi": "mùa đông ấm",
+          "note": "Noãn (ấm) + Đông (mùa đông) = mùa đông có nhiệt độ cao hơn bình thường."
+        }
+      ]
+    },
+    {
+      "character": "涼",
+      "han_viet": "LƯƠNG",
+      "meaning_vi": "mát mẻ",
+      "mnemonic": "Cơn mưa nước (氵) rơi xuống kinh đô (京) làm dịu cái nóng, mang lại không khí mát mẻ (LƯƠNG).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "京",
+          "name_vi": "Kinh",
+          "meaning_vi": "kinh đô",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "景",
+        "京",
+        "冷"
+      ],
+      "compounds": [
+        {
+          "word": "清涼",
+          "han_viet": "Thanh lương",
+          "meaning_vi": "mát mẻ, sảng khoái",
+          "note": "Thanh (trong lành) + Lương (mát mẻ) = cảm giác mát dịu dễ chịu."
+        },
+        {
+          "word": "納涼",
+          "han_viet": "Nạp lương",
+          "meaning_vi": "hóng mát mùa hè",
+          "note": "Nạp (đón nhận) + Lương (hơi mát) = hoạt động tận hưởng gió mát buổi tối mùa hè."
+        },
+        {
+          "word": "冷涼",
+          "han_viet": "Lãnh lương",
+          "meaning_vi": "mát lạnh (khí hậu)",
+          "note": "Lãnh (lạnh) + Lương (mát) = vùng khí hậu mát mẻ quanh năm."
+        }
+      ]
+    },
+    {
+      "character": "静",
+      "han_viet": "TĨNH",
+      "meaning_vi": "yên tĩnh, tĩnh lặng, điềm tĩnh",
+      "mnemonic": "Khi cuộc tranh chấp (争) lắng xuống, bầu trời lại xanh trong (青) và vạn vật trở nên yên TĨNH.",
+      "radicals": [
+        {
+          "symbol": "青",
+          "name_vi": "Thanh",
+          "meaning_vi": "màu xanh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "争",
+          "name_vi": "Tranh",
+          "meaning_vi": "tranh giành",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "青",
+        "情",
+        "晴",
+        "精"
+      ],
+      "compounds": [
+        {
+          "word": "冷静",
+          "han_viet": "Lãnh tĩnh",
+          "meaning_vi": "bình tĩnh, điềm tĩnh",
+          "note": "Lãnh (lạnh, giữ đầu lạnh) + Tĩnh (yên tĩnh) = trạng thái tâm lý bình tĩnh."
+        },
+        {
+          "word": "安静",
+          "han_viet": "An tĩnh",
+          "meaning_vi": "nghỉ ngơi yên tĩnh (khi bệnh)",
+          "note": "An (yên ổn) + Tĩnh (tĩnh lặng) = nằm yên nghỉ dưỡng để hồi phục."
+        },
+        {
+          "word": "静養",
+          "han_viet": "Tĩnh dưỡng",
+          "meaning_vi": "nghỉ dưỡng phục hồi sức khỏe",
+          "note": "Tĩnh (yên tĩnh) + Dưỡng (bồi dưỡng) = nghỉ ngơi tĩnh dưỡng."
+        },
+        {
+          "word": "静脈",
+          "han_viet": "Tĩnh mạch",
+          "meaning_vi": "tĩnh mạch",
+          "note": "Tĩnh (êm dịu) + Mạch (mạch máu) = mạch dẫn máu trở về tim."
+        }
+      ]
+    },
+    {
+      "character": "公",
+      "han_viet": "CÔNG",
+      "meaning_vi": "công cộng, công khai, công bằng",
+      "mnemonic": "Chia đều (八) những lợi ích riêng tư (厶) cho tất cả mọi người cùng hưởng, đó là tinh thần CÔNG cộng.",
+      "radicals": [
+        {
+          "symbol": "八",
+          "name_vi": "Bát",
+          "meaning_vi": "chia ra, phân tán",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "厶",
+          "name_vi": "Tư",
+          "meaning_vi": "riêng tư",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "台",
+        "会",
+        "松"
+      ],
+      "compounds": [
+        {
+          "word": "公園",
+          "han_viet": "Công viên",
+          "meaning_vi": "công viên",
+          "note": "Công (công cộng) + Viên (khu vườn) = khu vườn dành cho mọi người."
+        },
+        {
+          "word": "公平",
+          "han_viet": "Công bình",
+          "meaning_vi": "công bằng",
+          "note": "Công (chung) + Bình (ngang bằng) = không thiên vị ai."
+        },
+        {
+          "word": "公務員",
+          "han_viet": "Công vụ viên",
+          "meaning_vi": "công chức, viên chức nhà nước",
+          "note": "Công (nhà nước) + Vụ (công việc) + Viên (người làm) = người làm việc cho cơ quan công quyền."
+        },
+        {
+          "word": "公開",
+          "han_viet": "Công khai",
+          "meaning_vi": "công khai, mở cửa cho công chúng",
+          "note": "Công (công chúng) + Khai (mở ra) = công bố rộng rãi."
+        }
+      ]
+    },
+    {
+      "character": "園",
+      "han_viet": "VIÊN",
+      "meaning_vi": "khu vườn, công viên",
+      "mnemonic": "Bức tường bao quanh (囗) mảnh đất (土) có ao hồ (口) và cây cối như tà áo (衣) xanh tươi tạo thành hoa VIÊN.",
+      "radicals": [
+        {
+          "symbol": "囗",
+          "name_vi": "Vi",
+          "meaning_vi": "vây quanh, khuôn viên",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "ô vuông, hồ nhỏ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "遠",
+        "国",
+        "図",
+        "困"
+      ],
+      "compounds": [
+        {
+          "word": "公園",
+          "han_viet": "Công viên",
+          "meaning_vi": "công viên",
+          "note": "Công (công cộng) + Viên (vườn) = công viên công cộng."
+        },
+        {
+          "word": "動物園",
+          "han_viet": "Động vật viên",
+          "meaning_vi": "sở thú",
+          "note": "Động vật + Viên (khu vườn) = khu nuôi dưỡng động vật cho khách tham quan."
+        },
+        {
+          "word": "幼稚園",
+          "han_viet": "Ấu trĩ viên",
+          "meaning_vi": "trường mẫu giáo",
+          "note": "Ấu trĩ (trẻ nhỏ) + Viên (vườn) = vườn ươm dạy trẻ nhỏ."
+        },
+        {
+          "word": "庭園",
+          "han_viet": "Đình viên",
+          "meaning_vi": "sân vườn, hoa viên",
+          "note": "Đình (sân) + Viên (vườn) = khu vườn cảnh quan."
+        }
+      ]
+    },
+    {
+      "character": "込",
+      "han_viet": "NHẬP",
+      "meaning_vi": "đông đúc, chui vào, bao gồm",
+      "mnemonic": "Dòng người đi trên con đường (辶) nối đuôi nhau bước vào (入) bên trong khiến không gian trở nên đông đúc, dồn NHẬP lại.",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Sước",
+          "meaning_vi": "bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "入",
+          "name_vi": "Nhập",
+          "meaning_vi": "vào trong",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "入",
+        "辺",
+        "近"
+      ],
+      "compounds": [
+        {
+          "word": "税込",
+          "han_viet": "Thuế nhập",
+          "meaning_vi": "đã bao gồm thuế",
+          "note": "Thuế (tiền thuế) + Nhập (gộp vào) = giá bán đã tính cả thuế."
+        },
+        {
+          "word": "申込",
+          "han_viet": "Thân nhập",
+          "meaning_vi": "đăng ký, nộp đơn",
+          "note": "Thân (trình bày) + Nhập (gửi vào) = thủ tục đăng ký tham gia."
+        },
+        {
+          "word": "振込",
+          "han_viet": "Chấn nhập",
+          "meaning_vi": "chuyển khoản ngân hàng",
+          "note": "Chấn (chuyển) + Nhập (đưa tiền vào) = gửi tiền vào tài khoản."
+        }
+      ]
+    },
+    {
+      "character": "連",
+      "han_viet": "LIÊN",
+      "meaning_vi": "liên tiếp, nối liền, dẫn theo",
+      "mnemonic": "Những chiếc xe (車) nối đuôi nhau chạy liên tiếp trên con đường (辶), tạo thành chuỗi LIÊN kết không ngừng.",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Sước",
+          "meaning_vi": "bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "車",
+          "name_vi": "Xa",
+          "meaning_vi": "xe cộ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "運",
+        "転",
+        "軽"
+      ],
+      "compounds": [
+        {
+          "word": "連絡",
+          "han_viet": "Liên lạc",
+          "meaning_vi": "liên lạc, thông báo",
+          "note": "Liên (nối liền) + Lạc (gắn kết) = giữ thông tin liên lạc với nhau."
+        },
+        {
+          "word": "連続",
+          "han_viet": "Liên tục",
+          "meaning_vi": "liên tục, nối tiếp",
+          "note": "Liên (nối tiếp) + Tục (tiếp diễn) = diễn ra liên tiếp không ngắt quãng."
+        },
+        {
+          "word": "連休",
+          "han_viet": "Liên hưu",
+          "meaning_vi": "kỳ nghỉ dài ngày liên tiếp",
+          "note": "Liên (liên tiếp) + Hưu (nghỉ ngơi) = nhiều ngày nghỉ nối liền nhau."
+        },
+        {
+          "word": "関連",
+          "han_viet": "Quan liên",
+          "meaning_vi": "sự liên quan, gắn kết",
+          "note": "Quan (quan hệ) + Liên (nối liền) = có mối liên hệ với nhau."
+        }
+      ]
+    },
+    {
+      "character": "窓",
+      "han_viet": "SONG",
+      "meaning_vi": "cửa sổ, quầy giao dịch",
+      "mnemonic": "Khoảng trống trên mái nhà như cái hang nhỏ (穴) mở ra ánh sáng, giúp tâm hồn (心) thoáng đãng qua khung cửa SONG.",
+      "radicals": [
+        {
+          "symbol": "穴",
+          "name_vi": "Huyệt",
+          "meaning_vi": "hang, lỗ hổng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "心",
+          "name_vi": "Tâm",
+          "meaning_vi": "trái tim, tấm lòng",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "厶",
+          "name_vi": "Tư",
+          "meaning_vi": "khung nhỏ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "空",
+        "究",
+        "突"
+      ],
+      "compounds": [
+        {
+          "word": "窓口",
+          "han_viet": "Song khẩu",
+          "meaning_vi": "quầy giao dịch, cửa tiếp dân",
+          "note": "Song (cửa sổ) + Khẩu (cửa) = nơi tiếp nhận thủ tục hành chính, giao dịch."
+        },
+        {
+          "word": "同窓会",
+          "han_viet": "Đồng song hội",
+          "meaning_vi": "buổi họp lớp, hội cựu học sinh",
+          "note": "Đồng (cùng) + Song (cửa sổ lớp học) + Hội (gặp mặt) = gặp lại bạn học cũ."
+        },
+        {
+          "word": "車窓",
+          "han_viet": "Xa song",
+          "meaning_vi": "cửa sổ tàu xe",
+          "note": "Xa (xe, tàu) + Song (cửa sổ) = khung cửa sổ nhìn ra ngoài từ trên tàu xe."
+        }
+      ]
+    },
+    {
+      "character": "側",
+      "han_viet": "TRẮC",
+      "meaning_vi": "bên cạnh, phía, mặt bên",
+      "mnemonic": "Người (亻) đứng sát bên cạnh quy tắc (則 gồm vỏ sò 貝 và dao 刂) để quan sát từ phía bên, mặt TRẮC.",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân đứng",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "貝",
+          "name_vi": "Bối",
+          "meaning_vi": "vỏ sò, tiền của",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "刂",
+          "name_vi": "Đao đứng",
+          "meaning_vi": "con dao",
+          "is_primary": false,
+          "variant_of": "刀"
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "則",
+        "測",
+        "例",
+        "倒"
+      ],
+      "compounds": [
+        {
+          "word": "右側",
+          "han_viet": "Hữu trắc",
+          "meaning_vi": "phía bên phải",
+          "note": "Hữu (phải) + Trắc (phía, bên) = phía bên tay phải."
+        },
+        {
+          "word": "左側",
+          "han_viet": "Tả trắc",
+          "meaning_vi": "phía bên trái",
+          "note": "Tả (trái) + Trắc (phía, bên) = phía bên tay trái."
+        },
+        {
+          "word": "両側",
+          "han_viet": "Lưỡng trắc",
+          "meaning_vi": "cả hai bên",
+          "note": "Lưỡng (hai) + Trắc (bên) = hai phía trái và phải."
+        },
+        {
+          "word": "側面",
+          "han_viet": "Trắc diện",
+          "meaning_vi": "mặt bên, khía cạnh",
+          "note": "Trắc (bên cạnh) + Diện (bề mặt) = bề mặt bên hông hoặc một góc nhìn."
+        }
+      ]
+    },
+    {
+      "character": "葉",
+      "han_viet": "DIỆP",
+      "meaning_vi": "chiếc lá, ngôn từ",
+      "mnemonic": "Cả thế gian (世) được phủ xanh bởi cỏ (艹) và lá của muôn loài cây (木), đó là chữ DIỆP nghĩa là lá.",
+      "radicals": [
+        {
+          "symbol": "艹",
+          "name_vi": "Thảo đầu",
+          "meaning_vi": "cỏ cây",
+          "is_primary": true,
+          "variant_of": "艸"
+        },
+        {
+          "symbol": "世",
+          "name_vi": "Thế",
+          "meaning_vi": "thế gian, thế hệ",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây gỗ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "薬",
+        "菜",
+        "茶",
+        "業"
+      ],
+      "compounds": [
+        {
+          "word": "言葉",
+          "han_viet": "Ngôn diệp",
+          "meaning_vi": "từ ngữ, ngôn ngữ",
+          "note": "Ngôn (lời nói) + Diệp (lá) = lời nói nảy nở phong phú như cành lá."
+        },
+        {
+          "word": "紅葉",
+          "han_viet": "Hồng diệp",
+          "meaning_vi": "lá đỏ mùa thu",
+          "note": "Hồng (đỏ) + Diệp (lá) = hiện tượng lá cây chuyển màu đỏ vào mùa thu."
+        },
+        {
+          "word": "葉書",
+          "han_viet": "Diệp thư",
+          "meaning_vi": "bưu thiếp",
+          "note": "Diệp (tờ mỏng như lá) + Thư (viết thư) = tấm bưu thiếp gửi thư ngắn."
+        }
+      ]
+    },
+    {
+      "character": "景",
+      "han_viet": "CẢNH",
+      "meaning_vi": "cảnh vật, phong cảnh, tình hình",
+      "mnemonic": "Ánh nắng mặt trời (日) chiếu rực rỡ xuống kinh đô (京) làm hiện lên khung CẢNH đẹp rạng ngời.",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "京",
+          "name_vi": "Kinh",
+          "meaning_vi": "kinh đô",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "影",
+        "涼",
+        "京"
+      ],
+      "compounds": [
+        {
+          "word": "景色",
+          "han_viet": "Cảnh sắc",
+          "meaning_vi": "phong cảnh, cảnh sắc",
+          "note": "Cảnh (cảnh vật) + Sắc (màu sắc) = cảnh đẹp thiên nhiên."
+        },
+        {
+          "word": "風景",
+          "han_viet": "Phong cảnh",
+          "meaning_vi": "phong cảnh",
+          "note": "Phong (gió, phong vị) + Cảnh (cảnh vật) = cảnh quan xung quanh."
+        },
+        {
+          "word": "夜景",
+          "han_viet": "Dạ cảnh",
+          "meaning_vi": "cảnh đêm",
+          "note": "Dạ (ban đêm) + Cảnh (cảnh vật) = quang cảnh thành phố về đêm."
+        },
+        {
+          "word": "景気",
+          "han_viet": "Cảnh khí",
+          "meaning_vi": "tình hình kinh tế, thịnh vượng",
+          "note": "Cảnh (tình cảnh) + Khí (khí thế) = mức độ sôi động của nền kinh tế."
+        }
+      ]
+    },
+    {
+      "character": "記",
+      "han_viet": "KÝ",
+      "meaning_vi": "ghi chép, ký ức, ký sự",
+      "mnemonic": "Ghi chép lại những lời nói (言) của chính bản thân mình (己) vào sổ để làm KÝ ức lâu dài.",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Ngôn",
+          "meaning_vi": "lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "己",
+          "name_vi": "Kỷ",
+          "meaning_vi": "bản thân mình",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "起",
+        "配",
+        "計",
+        "語"
+      ],
+      "compounds": [
+        {
+          "word": "日記",
+          "han_viet": "Nhật ký",
+          "meaning_vi": "nhật ký",
+          "note": "Nhật (ngày) + Ký (ghi chép) = sổ ghi lại sự việc hằng ngày."
+        },
+        {
+          "word": "記事",
+          "han_viet": "Ký sự",
+          "meaning_vi": "bài báo, tin tức",
+          "note": "Ký (ghi lại) + Sự (sự việc) = bài viết tường thuật trên báo chí."
+        },
+        {
+          "word": "記者",
+          "han_viet": "Ký giả",
+          "meaning_vi": "phóng viên, nhà báo",
+          "note": "Ký (viết bài) + Giả (người) = người chuyên viết tin bài báo chí."
+        },
+        {
+          "word": "記録",
+          "han_viet": "Ký lục",
+          "meaning_vi": "kỷ lục, bản ghi chép",
+          "note": "Ký (ghi lại) + Lục (chép vào sổ) = lưu trữ dữ liệu hoặc thành tích cao nhất."
+        }
+      ]
+    },
+    {
+      "character": "形",
+      "han_viet": "HÌNH",
+      "meaning_vi": "hình dáng, hình thức",
+      "mnemonic": "Dùng khung khuôn cân đối (干 kép) kết hợp với nét trang trí hoa văn (彡) để tạo nên HÌNH dáng sắc nét.",
+      "radicals": [
+        {
+          "symbol": "彡",
+          "name_vi": "Sam",
+          "meaning_vi": "nét lông, hoa văn trang trí",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "干",
+          "name_vi": "Can",
+          "meaning_vi": "khung sườn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "刑",
+        "研",
+        "影"
+      ],
+      "compounds": [
+        {
+          "word": "人形",
+          "han_viet": "Nhân hình",
+          "meaning_vi": "búp bê",
+          "note": "Nhân (người) + Hình (hình dáng) = đồ chơi mô phỏng hình dáng con người."
+        },
+        {
+          "word": "図形",
+          "han_viet": "Đồ hình",
+          "meaning_vi": "hình vẽ, hình học",
+          "note": "Đồ (bản vẽ) + Hình (hình dạng) = các hình khối hình học."
+        },
+        {
+          "word": "形容詞",
+          "han_viet": "Hình dung từ",
+          "meaning_vi": "tính từ",
+          "note": "Hình dung (miêu tả trạng thái) + Từ (từ loại) = từ chỉ tính chất."
+        },
+        {
+          "word": "正方形",
+          "han_viet": "Chính phương hình",
+          "meaning_vi": "hình vuông",
+          "note": "Chính (ngay ngắn) + Phương (vuông) + Hình = hình vuông đều bốn cạnh."
+        }
+      ]
+    }
+  ]
+}

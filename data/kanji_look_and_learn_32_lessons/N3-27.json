@@ -1,0 +1,925 @@
+{
+  "lesson": {
+    "code": "N3-27",
+    "title": "Bài 27: Hôn nhân, Thế hệ & Quan hệ",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "吉",
+      "han_viet": "CÁT",
+      "meaning_vi": "tốt lành, may mắn",
+      "mnemonic": "Bậc quân tử, võ sĩ (士) cất lời chúc phúc từ cái miệng (口) luôn mang lại điềm CÁT tường, may mắn.",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "士",
+          "name_vi": "Sĩ",
+          "meaning_vi": "võ sĩ, kẻ sĩ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "古",
+        "告",
+        "結"
+      ],
+      "compounds": [
+        {
+          "word": "大吉",
+          "han_viet": "Đại cát",
+          "meaning_vi": "đại cát, rất may mắn",
+          "note": "Đại (lớn) + Cát (tốt lành) = quẻ bói tốt nhất, vận may lớn."
+        },
+        {
+          "word": "吉日",
+          "han_viet": "Cát nhật",
+          "meaning_vi": "ngày lành tháng tốt",
+          "note": "Cát (tốt lành) + Nhật (ngày) = ngày đẹp để tổ chức sự kiện trọng đại."
+        },
+        {
+          "word": "不吉",
+          "han_viet": "Bất cát",
+          "meaning_vi": "điềm gở, không may",
+          "note": "Bất (không) + Cát (tốt lành) = dấu hiệu xui xẻo."
+        },
+        {
+          "word": "吉報",
+          "han_viet": "Cát báo",
+          "meaning_vi": "tin vui, tin lành",
+          "note": "Cát (may mắn) + Báo (thông báo) = tin tức đáng mừng."
+        }
+      ]
+    },
+    {
+      "character": "結",
+      "han_viet": "KẾT",
+      "meaning_vi": "buộc, kết nối, kết hôn, kết quả",
+      "mnemonic": "Dùng sợi chỉ đỏ (糸) buộc chặt điều tốt lành (吉) lại với nhau, tạo nên sự gắn KẾT bền lâu.",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Mịch",
+          "meaning_vi": "sợi tơ, sợi chỉ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "吉",
+          "name_vi": "Cát",
+          "meaning_vi": "tốt lành",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "経",
+        "続",
+        "終",
+        "給"
+      ],
+      "compounds": [
+        {
+          "word": "結婚",
+          "han_viet": "Kết hôn",
+          "meaning_vi": "kết hôn, cưới xin",
+          "note": "Kết (gắn kết) + Hôn (hôn nhân) = nên duyên vợ chồng."
+        },
+        {
+          "word": "結果",
+          "han_viet": "Kết quả",
+          "meaning_vi": "kết quả",
+          "note": "Kết (đọng lại) + Quả (trái cây) = thành quả sau một quá trình."
+        },
+        {
+          "word": "結論",
+          "han_viet": "Kết luận",
+          "meaning_vi": "kết luận",
+          "note": "Kết (chốt lại) + Luận (bàn luận) = nhận định cuối cùng."
+        },
+        {
+          "word": "団結",
+          "han_viet": "Đoàn kết",
+          "meaning_vi": "đoàn kết",
+          "note": "Đoàn (tập hợp) + Kết (gắn bó) = chung sức đồng lòng."
+        }
+      ]
+    },
+    {
+      "character": "婚",
+      "han_viet": "HÔN",
+      "meaning_vi": "kết hôn, hôn nhân",
+      "mnemonic": "Người phụ nữ (女) đổi sang họ mới (氏) vào ngày (日) hoàng hôn cử hành lễ cưới, đó là HÔN nhân.",
+      "radicals": [
+        {
+          "symbol": "女",
+          "name_vi": "Nữ",
+          "meaning_vi": "phụ nữ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "氏",
+          "name_vi": "Thị",
+          "meaning_vi": "họ tộc",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "ngày, mặt trời",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "娘",
+        "姉",
+        "妹",
+        "昏"
+      ],
+      "compounds": [
+        {
+          "word": "結婚",
+          "han_viet": "Kết hôn",
+          "meaning_vi": "kết hôn",
+          "note": "Kết (gắn bó) + Hôn (cưới hỏi) = lập gia đình."
+        },
+        {
+          "word": "離婚",
+          "han_viet": "Ly hôn",
+          "meaning_vi": "ly hôn",
+          "note": "Ly (tách rời) + Hôn (hôn nhân) = chấm dứt quan hệ vợ chồng."
+        },
+        {
+          "word": "婚約",
+          "han_viet": "Hôn ước",
+          "meaning_vi": "đính hôn, hứa hôn",
+          "note": "Hôn (cưới xin) + Ước (hẹn ước) = giao ước sẽ kết hôn."
+        },
+        {
+          "word": "未婚",
+          "han_viet": "Vị hôn",
+          "meaning_vi": "chưa kết hôn, độc thân",
+          "note": "Vị (chưa) + Hôn (kết hôn) = người chưa lập gia đình."
+        }
+      ]
+    },
+    {
+      "character": "共",
+      "han_viet": "CỘNG",
+      "meaning_vi": "cùng nhau, chung, cộng đồng",
+      "mnemonic": "Hai mươi bàn tay (廿) nâng đỡ cùng hai chân (八) đứng chung một chỗ, thể hiện sự CỘNG tác cùng nhau.",
+      "radicals": [
+        {
+          "symbol": "八",
+          "name_vi": "Bát",
+          "meaning_vi": "tám, hai bên cân xứng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "廿",
+          "name_vi": "Nhập",
+          "meaning_vi": "hai mươi, số nhiều",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "供",
+        "具",
+        "昔"
+      ],
+      "compounds": [
+        {
+          "word": "共通",
+          "han_viet": "Cộng thông",
+          "meaning_vi": "chung, phổ biến chung",
+          "note": "Cộng (cùng chung) + Thông (thông suốt) = điểm chung giữa nhiều đối tượng."
+        },
+        {
+          "word": "公共",
+          "han_viet": "Công cộng",
+          "meaning_vi": "công cộng",
+          "note": "Công (của chung) + Cộng (dùng chung) = cơ sở phục vụ cộng đồng."
+        },
+        {
+          "word": "共同",
+          "han_viet": "Cộng đồng",
+          "meaning_vi": "hợp tác chung, cùng làm",
+          "note": "Cộng (cùng nhau) + Đồng (giống nhau) = cùng chung sức thực hiện."
+        },
+        {
+          "word": "共感",
+          "han_viet": "Cộng cảm",
+          "meaning_vi": "đồng cảm, thấu hiểu",
+          "note": "Cộng (cùng) + Cảm (cảm nhận) = chia sẻ chung cảm xúc."
+        }
+      ]
+    },
+    {
+      "character": "供",
+      "han_viet": "CUNG / CÚNG",
+      "meaning_vi": "cung cấp, dâng cúng, trẻ em",
+      "mnemonic": "Con người (亻) cùng chung tay (共) dâng đồ lễ và CUNG cấp sự giúp đỡ cho mọi người.",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân đứng",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "共",
+          "name_vi": "Cộng",
+          "meaning_vi": "cùng nhau",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "共",
+        "併",
+        "借"
+      ],
+      "compounds": [
+        {
+          "word": "子供",
+          "han_viet": "Tử cung",
+          "meaning_vi": "trẻ em, con cái",
+          "note": "Tử (con) + Cung (người đi theo cùng) = trẻ nhỏ trong gia đình."
+        },
+        {
+          "word": "提供",
+          "han_viet": "Đề cung",
+          "meaning_vi": "cung cấp, tài trợ",
+          "note": "Đề (đưa ra) + Cung (cung cấp) = cung cấp dịch vụ, thông tin hoặc hàng hóa."
+        },
+        {
+          "word": "供給",
+          "han_viet": "Cung cấp",
+          "meaning_vi": "cung ứng, cung cấp",
+          "note": "Cung (đưa đến) + Cấp (phân phát) = nguồn cung ứng cho nhu cầu."
+        }
+      ]
+    },
+    {
+      "character": "両",
+      "han_viet": "LƯỠNG",
+      "meaning_vi": "cả hai, đôi",
+      "mnemonic": "Một thanh ngang (一) cân bằng trên khung đôi (冂) gánh hai bên như dãy núi (山), tượng trưng cho cả hai (LƯỠNG).",
+      "radicals": [
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một, thanh đòn gánh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冂",
+          "name_vi": "Quynh",
+          "meaning_vi": "khung bao ngoài",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "山",
+          "name_vi": "Sơn",
+          "meaning_vi": "núi, hai vế cân nhau",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "西",
+        "雨",
+        "満"
+      ],
+      "compounds": [
+        {
+          "word": "両親",
+          "han_viet": "Lưỡng thân",
+          "meaning_vi": "cha mẹ (cả hai đấng sinh thành)",
+          "note": "Lưỡng (cả hai) + Thân (cha mẹ) = cả bố lẫn mẹ."
+        },
+        {
+          "word": "両方",
+          "han_viet": "Lưỡng phương",
+          "meaning_vi": "cả hai phía, cả hai cái",
+          "note": "Lưỡng (hai) + Phương (phía) = cả hai bên."
+        },
+        {
+          "word": "両替",
+          "han_viet": "Lưỡng thế",
+          "meaning_vi": "đổi tiền",
+          "note": "Lưỡng (đơn vị tiền tệ) + Thế (thay đổi) = quy đổi tiền tệ hoặc tiền lẻ."
+        },
+        {
+          "word": "両手",
+          "han_viet": "Lưỡng thủ",
+          "meaning_vi": "cả hai tay",
+          "note": "Lưỡng (hai) + Thủ (bàn tay) = hai bàn tay trái và phải."
+        }
+      ]
+    },
+    {
+      "character": "若",
+      "han_viet": "NHƯỢC",
+      "meaning_vi": "trẻ tuổi, non trẻ",
+      "mnemonic": "Dùng bàn tay phải (右) hái những ngọn cỏ (艹) non mơn mởn mới nhú, tượng trưng cho tuổi trẻ (NHƯỢC).",
+      "radicals": [
+        {
+          "symbol": "艹",
+          "name_vi": "Thảo đầu",
+          "meaning_vi": "cỏ non",
+          "is_primary": true,
+          "variant_of": "艸"
+        },
+        {
+          "symbol": "右",
+          "name_vi": "Hữu",
+          "meaning_vi": "bên phải, tay phải",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "苦",
+        "君",
+        "右"
+      ],
+      "compounds": [
+        {
+          "word": "若者",
+          "han_viet": "Nhược giả",
+          "meaning_vi": "giới trẻ, thanh niên",
+          "note": "Nhược (trẻ) + Giả (người) = những người trẻ tuổi."
+        },
+        {
+          "word": "老若男女",
+          "han_viet": "Lão nhược nam nữ",
+          "meaning_vi": "già trẻ gái trai",
+          "note": "Lão (già) + Nhược (trẻ) + Nam + Nữ = mọi lứa tuổi và giới tính."
+        },
+        {
+          "word": "若干",
+          "han_viet": "Nhược can",
+          "meaning_vi": "một chút, một số ít",
+          "note": "Nhược (như) + Can (mấy) = số lượng ít, không đáng kể."
+        }
+      ]
+    },
+    {
+      "character": "老",
+      "han_viet": "LÃO",
+      "meaning_vi": "già, lớn tuổi, lão hóa",
+      "mnemonic": "Người già lưng còng chống gậy đi trên đất (土) và ngồi nghỉ co chân (匕), khắc họa hình ảnh tuổi LÃO.",
+      "radicals": [
+        {
+          "symbol": "老",
+          "name_vi": "Lão",
+          "meaning_vi": "người già",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "匕",
+          "name_vi": "Chủy",
+          "meaning_vi": "người ngồi co lại",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "考",
+        "者",
+        "孝"
+      ],
+      "compounds": [
+        {
+          "word": "老人",
+          "han_viet": "Lão nhân",
+          "meaning_vi": "người cao tuổi, cụ già",
+          "note": "Lão (già) + Nhân (người) = người lớn tuổi."
+        },
+        {
+          "word": "老化",
+          "han_viet": "Lão hóa",
+          "meaning_vi": "sự lão hóa",
+          "note": "Lão (già đi) + Hóa (biến đổi) = quá trình già hóa của cơ thể hoặc vật chất."
+        },
+        {
+          "word": "老眼",
+          "han_viet": "Lão nhãn",
+          "meaning_vi": "tật lão thị",
+          "note": "Lão (già) + Nhãn (mắt) = hiện tượng mắt kém khi nhìn gần do tuổi tác."
+        }
+      ]
+    },
+    {
+      "character": "息",
+      "han_viet": "TỨC",
+      "meaning_vi": "hơi thở, nghỉ ngơi, con trai",
+      "mnemonic": "Hơi thở đi qua chiếc mũi của chính mình (自) xuống tận trái tim (心), giữ nhịp sống và sự nghỉ ngơi (TỨC).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Tâm",
+          "meaning_vi": "trái tim",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "自",
+          "name_vi": "Tự",
+          "meaning_vi": "cái mũi, bản thân",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "思",
+        "意",
+        "急"
+      ],
+      "compounds": [
+        {
+          "word": "息子",
+          "han_viet": "Tức tử",
+          "meaning_vi": "con trai",
+          "note": "Tức (sinh sôi) + Tử (con) = đứa con trai trong nhà."
+        },
+        {
+          "word": "休息",
+          "han_viet": "Hưu tức",
+          "meaning_vi": "nghỉ ngơi",
+          "note": "Hưu (dừng nghỉ) + Tức (lấy lại hơi) = thời gian thư giãn lấy sức."
+        },
+        {
+          "word": "消息",
+          "han_viet": "Tiêu tức",
+          "meaning_vi": "tin tức, tung tích",
+          "note": "Tiêu (mất đi) + Tức (sinh ra) = tin tức về tình hình của ai đó."
+        }
+      ]
+    },
+    {
+      "character": "娘",
+      "han_viet": "NƯƠNG",
+      "meaning_vi": "con gái, thiếu nữ",
+      "mnemonic": "Người con gái (女) nết na, tốt đẹp (良) trong gia đình chính là cô con gái (NƯƠNG).",
+      "radicals": [
+        {
+          "symbol": "女",
+          "name_vi": "Nữ",
+          "meaning_vi": "phụ nữ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "良",
+          "name_vi": "Lương",
+          "meaning_vi": "tốt đẹp, hiền lành",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "婚",
+        "姉",
+        "妹",
+        "良"
+      ],
+      "compounds": [
+        {
+          "word": "一人娘",
+          "han_viet": "Nhất nhân nương",
+          "meaning_vi": "con gái duy nhất",
+          "note": "Nhất nhân (một người) + Nương (con gái) = cô con gái một trong nhà."
+        },
+        {
+          "word": "愛娘",
+          "han_viet": "Ái nương",
+          "meaning_vi": "con gái cưng",
+          "note": "Ái (yêu quý) + Nương (con gái) = cô con gái hết mực thương yêu."
+        }
+      ]
+    },
+    {
+      "character": "奥",
+      "han_viet": "ÁO",
+      "meaning_vi": "sâu bên trong, phu nhân",
+      "mnemonic": "Hạt gạo quý (米) được cất giữ kỹ trong ngôi nhà rộng lớn (大) ở góc sâu kín nhất (ÁO).",
+      "radicals": [
+        {
+          "symbol": "大",
+          "name_vi": "Đại",
+          "meaning_vi": "to lớn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "米",
+          "name_vi": "Mễ",
+          "meaning_vi": "hạt gạo",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "冂",
+          "name_vi": "Quynh",
+          "meaning_vi": "gian nhà kín",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "米",
+        "類",
+        "興"
+      ],
+      "compounds": [
+        {
+          "word": "奥歯",
+          "han_viet": "Áo xỉ",
+          "meaning_vi": "răng hàm (răng trong cùng)",
+          "note": "Áo (sâu bên trong) + Xỉ (răng) = chiếc răng nằm sâu phía trong."
+        },
+        {
+          "word": "奥地",
+          "han_viet": "Áo địa",
+          "meaning_vi": "vùng sâu vùng xa, nội địa",
+          "note": "Áo (sâu thẳm) + Địa (vùng đất) = khu vực nằm sâu trong núi rừng."
+        },
+        {
+          "word": "奥底",
+          "han_viet": "Áo để",
+          "meaning_vi": "đáy sâu (lòng người)",
+          "note": "Áo (sâu kín) + Để (đáy) = nơi sâu thẳm nhất."
+        }
+      ]
+    },
+    {
+      "character": "将",
+      "han_viet": "TƯỚNG / TƯƠNG",
+      "meaning_vi": "tướng quân, tương lai, sắp sửa",
+      "mnemonic": "Vị chỉ huy dùng bàn tay (寸) dâng miếng thịt (夕) trên bàn gỗ (丬) khao quân, hoạch định TƯƠNG lai cho TƯỚNG sĩ.",
+      "radicals": [
+        {
+          "symbol": "寸",
+          "name_vi": "Thốn",
+          "meaning_vi": "tấc, bàn tay",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丬",
+          "name_vi": "Tường",
+          "meaning_vi": "tấm ván, khung gỗ",
+          "is_primary": false,
+          "variant_of": "爿"
+        },
+        {
+          "symbol": "夕",
+          "name_vi": "Tịch",
+          "meaning_vi": "miếng thịt, buổi chiều",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "壮",
+        "状",
+        "奨"
+      ],
+      "compounds": [
+        {
+          "word": "将来",
+          "han_viet": "Tương lai",
+          "meaning_vi": "tương lai",
+          "note": "Tương (sắp tới) + Lai (đến) = khoảng thời gian phía trước."
+        },
+        {
+          "word": "将軍",
+          "han_viet": "Tướng quân",
+          "meaning_vi": "tướng quân, tổng tư lệnh",
+          "note": "Tướng (chỉ huy) + Quân (quân đội) = thống soái quân sự."
+        },
+        {
+          "word": "将棋",
+          "han_viet": "Tướng kỳ",
+          "meaning_vi": "cờ tướng Nhật Bản",
+          "note": "Tướng (vị tướng) + Kỳ (cờ) = trò chơi cờ truyền thống của Nhật."
+        },
+        {
+          "word": "主将",
+          "han_viet": "Chủ tướng",
+          "meaning_vi": "đội trưởng, chủ tướng",
+          "note": "Chủ (chính) + Tướng (người đứng đầu) = người dẫn dắt đội nhóm."
+        }
+      ]
+    },
+    {
+      "character": "祖",
+      "han_viet": "TỔ",
+      "meaning_vi": "tổ tiên, ông bà",
+      "mnemonic": "Bàn thờ cúng (礻) đặt cạnh bia mộ đá xếp tầng (且), nơi con cháu tưởng nhớ ông bà TỔ tiên.",
+      "radicals": [
+        {
+          "symbol": "礻",
+          "name_vi": "Thị",
+          "meaning_vi": "bàn thờ, tế lễ",
+          "is_primary": true,
+          "variant_of": "示"
+        },
+        {
+          "symbol": "且",
+          "name_vi": "Thả",
+          "meaning_vi": "bài vị, bia đá xếp tầng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "組",
+        "粗",
+        "社",
+        "神"
+      ],
+      "compounds": [
+        {
+          "word": "祖父",
+          "han_viet": "Tổ phụ",
+          "meaning_vi": "ông (nội hoặc ngoại)",
+          "note": "Tổ (đời trước) + Phụ (cha) = cha của cha hoặc mẹ."
+        },
+        {
+          "word": "祖母",
+          "han_viet": "Tổ mẫu",
+          "meaning_vi": "bà (nội hoặc ngoại)",
+          "note": "Tổ (đời trước) + Mẫu (mẹ) = mẹ của cha hoặc mẹ."
+        },
+        {
+          "word": "祖先",
+          "han_viet": "Tổ tiên",
+          "meaning_vi": "tổ tiên",
+          "note": "Tổ (gốc gác) + Tiên (đi trước) = các thế hệ tiền nhân."
+        },
+        {
+          "word": "祖国",
+          "han_viet": "Tổ quốc",
+          "meaning_vi": "tổ quốc, quê hương",
+          "note": "Tổ (ông cha) + Quốc (đất nước) = đất nước của tổ tiên."
+        }
+      ]
+    },
+    {
+      "character": "育",
+      "han_viet": "DỤC",
+      "meaning_vi": "nuôi dưỡng, trưởng thành, giáo dục",
+      "mnemonic": "Đứa trẻ mới sinh (亠 và 厶) được chăm bẵm từng miếng thịt (月) để lớn khôn từng ngày, đó là dưỡng DỤC.",
+      "radicals": [
+        {
+          "symbol": "月",
+          "name_vi": "Nhục (Nguyệt)",
+          "meaning_vi": "thịt, thân thể",
+          "is_primary": true,
+          "variant_of": "肉"
+        },
+        {
+          "symbol": "亠",
+          "name_vi": "Đầu",
+          "meaning_vi": "phần đầu",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "厶",
+          "name_vi": "Tư",
+          "meaning_vi": "hình hài đứa trẻ mới sinh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "背",
+        "胃",
+        "有"
+      ],
+      "compounds": [
+        {
+          "word": "教育",
+          "han_viet": "Giáo dục",
+          "meaning_vi": "giáo dục",
+          "note": "Giáo (dạy dỗ) + Dục (nuôi dưỡng) = quá trình đào tạo con người."
+        },
+        {
+          "word": "体育",
+          "han_viet": "Thể dục",
+          "meaning_vi": "thể dục, giáo dục thể chất",
+          "note": "Thể (cơ thể) + Dục (rèn luyện phát triển) = môn rèn luyện thân thể."
+        },
+        {
+          "word": "育児",
+          "han_viet": "Dục nhi",
+          "meaning_vi": "chăm sóc, nuôi dạy trẻ nhỏ",
+          "note": "Dục (nuôi dưỡng) + Nhi (trẻ em) = việc nuôi con nhỏ."
+        },
+        {
+          "word": "保育",
+          "han_viet": "Bảo dục",
+          "meaning_vi": "nuôi giữ, chăm sóc trẻ mầm non",
+          "note": "Bảo (bảo vệ) + Dục (nuôi dưỡng) = chăm sóc và dạy dỗ trẻ nhỏ."
+        }
+      ]
+    },
+    {
+      "character": "性",
+      "han_viet": "TÍNH",
+      "meaning_vi": "giới tính, tính cách, bản chất",
+      "mnemonic": "Tấm lòng, tâm trí (忄) vốn có sẵn ngay từ khi mới sinh ra (生), đó là bản TÍNH và giới TÍNH của mỗi người.",
+      "radicals": [
+        {
+          "symbol": "忄",
+          "name_vi": "Tâm đứng",
+          "meaning_vi": "trái tim, tinh thần",
+          "is_primary": true,
+          "variant_of": "心"
+        },
+        {
+          "symbol": "生",
+          "name_vi": "Sinh",
+          "meaning_vi": "sinh ra, sự sống",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "姓",
+        "星",
+        "情",
+        "生"
+      ],
+      "compounds": [
+        {
+          "word": "男性",
+          "han_viet": "Nam tính",
+          "meaning_vi": "nam giới, đàn ông",
+          "note": "Nam (đàn ông) + Tính (giới tính) = người thuộc phái nam."
+        },
+        {
+          "word": "女性",
+          "han_viet": "Nữ tính",
+          "meaning_vi": "nữ giới, phụ nữ",
+          "note": "Nữ (phụ nữ) + Tính (giới tính) = người thuộc phái nữ."
+        },
+        {
+          "word": "性格",
+          "han_viet": "Tính cách",
+          "meaning_vi": "tính cách",
+          "note": "Tính (bản tính) + Cách (phẩm cách) = đặc điểm tâm lý cá nhân."
+        },
+        {
+          "word": "性別",
+          "han_viet": "Tính biệt",
+          "meaning_vi": "giới tính",
+          "note": "Tính (giới tính) + Biệt (phân biệt) = sự phân loại nam nữ."
+        }
+      ]
+    },
+    {
+      "character": "招",
+      "han_viet": "CHIÊU",
+      "meaning_vi": "mời gọi, vẫy gọi, chiêu mộ",
+      "mnemonic": "Dùng bàn tay (扌) vẫy gọi (召 gồm dao 刀 và miệng 口) mời khách đến nhà, đó là CHIÊU đãi, mời gọi.",
+      "radicals": [
+        {
+          "symbol": "扌",
+          "name_vi": "Thủ gẩy",
+          "meaning_vi": "bàn tay",
+          "is_primary": true,
+          "variant_of": "手"
+        },
+        {
+          "symbol": "刀",
+          "name_vi": "Đao",
+          "meaning_vi": "con dao",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng gọi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "召",
+        "紹",
+        "照",
+        "昭"
+      ],
+      "compounds": [
+        {
+          "word": "招待",
+          "han_viet": "Chiêu đãi",
+          "meaning_vi": "mời, chiêu đãi",
+          "note": "Chiêu (mời gọi) + Đãi (đón tiếp) = mời khách đến dự tiệc hoặc sự kiện."
+        },
+        {
+          "word": "招待状",
+          "han_viet": "Chiêu đãi trạng",
+          "meaning_vi": "thiệp mời",
+          "note": "Chiêu đãi (mời) + Trạng (lá thư) = giấy mời chính thức."
+        },
+        {
+          "word": "招集",
+          "han_viet": "Chiêu tập",
+          "meaning_vi": "triệu tập, tập hợp",
+          "note": "Chiêu (gọi đến) + Tập (tập trung) = gọi mọi người tập hợp lại."
+        }
+      ]
+    }
+  ]
+}

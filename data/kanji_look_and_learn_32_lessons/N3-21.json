@@ -1,0 +1,890 @@
+{
+  "lesson": {
+    "code": "N3-21",
+    "title": "Bài 21: Hương vị, Thực phẩm & Đời sống",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "丸",
+      "han_viet": "HOÀN",
+      "meaning_vi": "tròn, viên tròn, cuộn tròn",
+      "mnemonic": "Số chín (九) thêm một chấm (丶) ở giữa tạo thành viên tròn (HOÀN) đầy đặn, trọn vẹn.",
+      "radicals": [
+        {
+          "symbol": "丶",
+          "name_vi": "Chủ",
+          "meaning_vi": "dấu chấm",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "九",
+          "name_vi": "Cửu",
+          "meaning_vi": "số chín",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "九",
+        "凡",
+        "力"
+      ],
+      "compounds": [
+        {
+          "word": "弾丸",
+          "han_viet": "Đạn hoàn",
+          "meaning_vi": "viên đạn",
+          "note": "弾 (đạn, bắn) + 丸 (viên tròn) → viên đạn."
+        },
+        {
+          "word": "丸太",
+          "han_viet": "Hoàn thái",
+          "meaning_vi": "khúc gỗ tròn",
+          "note": "丸 (tròn) + 太 (to, dày) → thân cây gỗ tròn to."
+        },
+        {
+          "word": "丸薬",
+          "han_viet": "Hoàn dược",
+          "meaning_vi": "thuốc viên",
+          "note": "丸 (viên tròn) + 薬 (thuốc) → thuốc bào chế dạng viên tròn."
+        }
+      ]
+    },
+    {
+      "character": "熱",
+      "han_viet": "NHIỆT",
+      "meaning_vi": "nóng, nhiệt độ, sốt, nhiệt tình",
+      "mnemonic": "Cầm nắm đất (土) vo thành viên tròn (丸) đặt trên ngọn lửa (灬) hừng hực tỏa ra hơi nóng (NHIỆT).",
+      "radicals": [
+        {
+          "symbol": "灬",
+          "name_vi": "Hỏa",
+          "meaning_vi": "lửa",
+          "is_primary": true,
+          "variant_of": "火"
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "丸",
+          "name_vi": "Hoàn",
+          "meaning_vi": "tròn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "熟",
+        "勢",
+        "黙"
+      ],
+      "compounds": [
+        {
+          "word": "熱心",
+          "han_viet": "Nhiệt tâm",
+          "meaning_vi": "nhiệt tình, say mê",
+          "note": "熱 (nóng) + 心 (tâm, lòng) → tấm lòng nóng bỏng, hết mình."
+        },
+        {
+          "word": "熱中",
+          "han_viet": "Nhiệt trung",
+          "meaning_vi": "đắm chìm, say sưa",
+          "note": "熱 (nhiệt) + 中 (bên trong) → dồn hết nhiệt huyết vào bên trong việc gì."
+        },
+        {
+          "word": "熱帯",
+          "han_viet": "Nhiệt đới",
+          "meaning_vi": "vùng nhiệt đới",
+          "note": "熱 (nóng) + 帯 (dải đất, đới) → vùng khí hậu nóng."
+        },
+        {
+          "word": "加熱",
+          "han_viet": "Gia nhiệt",
+          "meaning_vi": "làm nóng, đun nóng",
+          "note": "加 (thêm vào) + 熱 (nhiệt) → tăng thêm nhiệt lượng."
+        }
+      ]
+    },
+    {
+      "character": "冷",
+      "han_viet": "LÃNH",
+      "meaning_vi": "lạnh, mát lạnh, làm lạnh",
+      "mnemonic": "Mệnh lệnh (令) của mùa đông mang theo băng giá (冫) khiến mọi thứ trở nên lạnh lẽo (LÃNH).",
+      "radicals": [
+        {
+          "symbol": "冫",
+          "name_vi": "Băng",
+          "meaning_vi": "băng giá",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "令",
+          "name_vi": "Lệnh",
+          "meaning_vi": "mệnh lệnh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "令",
+        "涼",
+        "凍"
+      ],
+      "compounds": [
+        {
+          "word": "冷蔵庫",
+          "han_viet": "Lãnh tàng khố",
+          "meaning_vi": "tủ lạnh",
+          "note": "冷 (lạnh) + 蔵 (cất giữ) + 庫 (kho) → nơi cất giữ đồ ăn lạnh."
+        },
+        {
+          "word": "冷房",
+          "han_viet": "Lãnh phòng",
+          "meaning_vi": "máy điều hòa làm lạnh",
+          "note": "冷 (làm lạnh) + 房 (căn phòng) → thiết bị làm mát phòng."
+        },
+        {
+          "word": "冷凍",
+          "han_viet": "Lãnh đông",
+          "meaning_vi": "đông lạnh",
+          "note": "冷 (lạnh) + 凍 (đóng băng) → làm đông cứng thực phẩm."
+        },
+        {
+          "word": "冷静",
+          "han_viet": "Lãnh tĩnh",
+          "meaning_vi": "bình tĩnh, điềm tĩnh",
+          "note": "冷 (lạnh, tỉnh táo) + 静 (yên tĩnh) → giữ cái đầu lạnh và bình tĩnh."
+        }
+      ]
+    },
+    {
+      "character": "甘",
+      "han_viet": "CAM",
+      "meaning_vi": "ngọt, ngọt ngào, dễ dãi",
+      "mnemonic": "Chữ Cam (甘) gợi hình chiếc hũ đựng mật ong có một nét ngang (一) giữ vị ngọt (CAM) đọng lại bên trong.",
+      "radicals": [
+        {
+          "symbol": "甘",
+          "name_vi": "Cam",
+          "meaning_vi": "ngọt",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một nét ngang",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "某",
+        "世",
+        "共"
+      ],
+      "compounds": [
+        {
+          "word": "甘味料",
+          "han_viet": "Cam vị liệu",
+          "meaning_vi": "chất tạo ngọt",
+          "note": "甘 (ngọt) + 味 (vị) + 料 (nguyên liệu) → phụ gia tạo vị ngọt."
+        },
+        {
+          "word": "甘口",
+          "han_viet": "Cam khẩu",
+          "meaning_vi": "vị ngọt, không cay",
+          "note": "甘 (ngọt) + 口 (miệng, khẩu vị) → món ăn hoặc rượu có vị ngọt dịu."
+        },
+        {
+          "word": "甘党",
+          "han_viet": "Cam đảng",
+          "meaning_vi": "người thích đồ ngọt",
+          "note": "甘 (ngọt) + 党 (nhóm người) → người hảo đồ ngọt."
+        }
+      ]
+    },
+    {
+      "character": "汚",
+      "han_viet": "Ô",
+      "meaning_vi": "bẩn, ô nhiễm, làm bẩn",
+      "mnemonic": "Dòng nước (氵) chảy qua chỗ bị khuyết lõm (亏) tù đọng lâu ngày trở nên bẩn thỉu, ô nhiễm (Ô).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "亏",
+          "name_vi": "Khuy",
+          "meaning_vi": "chỗ khuyết, móc",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "汗",
+        "池",
+        "江"
+      ],
+      "compounds": [
+        {
+          "word": "汚染",
+          "han_viet": "Ô nhiễm",
+          "meaning_vi": "sự ô nhiễm",
+          "note": "汚 (bẩn) + 染 (nhuộm, nhiễm) → bị vấy bẩn, ô nhiễm môi trường."
+        },
+        {
+          "word": "汚職",
+          "han_viet": "Ô chức",
+          "meaning_vi": "tham nhũng",
+          "note": "汚 (làm bẩn) + 職 (chức vụ) → làm hoen ố chức quyền để trục lợi."
+        },
+        {
+          "word": "汚水",
+          "han_viet": "Ô thủy",
+          "meaning_vi": "nước thải, nước bẩn",
+          "note": "汚 (bẩn) + 水 (nước) → nước đã bị ô nhiễm."
+        }
+      ]
+    },
+    {
+      "character": "果",
+      "han_viet": "QUẢ",
+      "meaning_vi": "trái cây, hoa quả, kết quả",
+      "mnemonic": "Trên ngọn cây (木) kết thành trái tròn chia múi như thửa ruộng (田), đó chính là hoa quả và thành quả (QUẢ).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây cối",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "田",
+          "name_vi": "Điền",
+          "meaning_vi": "ruộng, hình vuông chia ô",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "東",
+        "巣",
+        "楽"
+      ],
+      "compounds": [
+        {
+          "word": "果物",
+          "han_viet": "Quả vật",
+          "meaning_vi": "trái cây, hoa quả",
+          "note": "果 (quả) + 物 (đồ vật) → các loại trái cây ăn được."
+        },
+        {
+          "word": "結果",
+          "han_viet": "Kết quả",
+          "meaning_vi": "kết quả",
+          "note": "結 (kết thành) + 果 (trái, quả) → thành quả sau một quá trình."
+        },
+        {
+          "word": "効果",
+          "han_viet": "Hiệu quả",
+          "meaning_vi": "hiệu quả, tác dụng",
+          "note": "効 (công hiệu) + 果 (kết quả) → kết quả tốt mang lại."
+        },
+        {
+          "word": "成果",
+          "han_viet": "Thành quả",
+          "meaning_vi": "thành quả, thành tựu",
+          "note": "成 (hoàn thành) + 果 (quả) → kết quả đạt được nhờ nỗ lực."
+        }
+      ]
+    },
+    {
+      "character": "卵",
+      "han_viet": "NOÃN",
+      "meaning_vi": "trứng",
+      "mnemonic": "Hai nửa vỏ cong như bộ Tiết (卩) tách đôi để lộ hai dấu chấm (丶) lòng trứng bên trong tạo thành chữ trứng (NOÃN).",
+      "radicals": [
+        {
+          "symbol": "卩",
+          "name_vi": "Tiết",
+          "meaning_vi": "đốt tre, mảnh cong",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丶",
+          "name_vi": "Chủ",
+          "meaning_vi": "dấu chấm",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "印",
+        "柳",
+        "即"
+      ],
+      "compounds": [
+        {
+          "word": "卵黄",
+          "han_viet": "Noãn hoàng",
+          "meaning_vi": "lòng đỏ trứng",
+          "note": "卵 (trứng) + 黄 (màu vàng) → phần lòng vàng của quả trứng."
+        },
+        {
+          "word": "卵白",
+          "han_viet": "Noãn bạch",
+          "meaning_vi": "lòng trắng trứng",
+          "note": "卵 (trứng) + 白 (màu trắng) → phần lòng trắng của quả trứng."
+        },
+        {
+          "word": "産卵",
+          "han_viet": "Sản noãn",
+          "meaning_vi": "đẻ trứng",
+          "note": "産 (sinh sản) + 卵 (trứng) → quá trình đẻ trứng của động vật."
+        }
+      ]
+    },
+    {
+      "character": "皿",
+      "han_viet": "MÃNH",
+      "meaning_vi": "đĩa, bát đĩa",
+      "mnemonic": "Chữ Mãnh (皿) là hình vẽ trực diện chiếc đĩa lòng sâu có đế phẳng để bày thức ăn trên bàn (MÃNH).",
+      "radicals": [
+        {
+          "symbol": "皿",
+          "name_vi": "Mãnh",
+          "meaning_vi": "bát đĩa",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "血",
+        "四",
+        "且"
+      ],
+      "compounds": [
+        {
+          "word": "灰皿",
+          "han_viet": "Hôi mãnh",
+          "meaning_vi": "gạt tàn thuốc",
+          "note": "灰 (tro, tàn) + 皿 (đĩa) → chiếc đĩa nhỏ đựng tàn thuốc."
+        },
+        {
+          "word": "紙皿",
+          "han_viet": "Chỉ mãnh",
+          "meaning_vi": "đĩa giấy",
+          "note": "紙 (giấy) + 皿 (đĩa) → đĩa làm bằng giấy dùng một lần."
+        },
+        {
+          "word": "大皿",
+          "han_viet": "Đại mãnh",
+          "meaning_vi": "đĩa lớn",
+          "note": "大 (lớn) + 皿 (đĩa) → chiếc đĩa cỡ to."
+        },
+        {
+          "word": "小皿",
+          "han_viet": "Tiểu mãnh",
+          "meaning_vi": "đĩa nhỏ",
+          "note": "小 (nhỏ) + 皿 (đĩa) → chiếc đĩa nhỏ đựng nước chấm hoặc đồ ăn phụ."
+        }
+      ]
+    },
+    {
+      "character": "酒",
+      "han_viet": "TỬU",
+      "meaning_vi": "rượu",
+      "mnemonic": "Nước tinh khiết (氵) ủ lên men trong chiếc bình cổ thon (酉) sẽ tạo nên thứ rượu ngon (TỬU).",
+      "radicals": [
+        {
+          "symbol": "酉",
+          "name_vi": "Dậu",
+          "meaning_vi": "bình rượu",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": false,
+          "variant_of": "水"
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "配",
+        "酔",
+        "酸"
+      ],
+      "compounds": [
+        {
+          "word": "日本酒",
+          "han_viet": "Nhật Bản tửu",
+          "meaning_vi": "rượu truyền thống Nhật Bản",
+          "note": "日本 (Nhật Bản) + 酒 (rượu) → rượu gạo truyền thống của Nhật."
+        },
+        {
+          "word": "居酒屋",
+          "han_viet": "Cư tửu ốc",
+          "meaning_vi": "quán nhậu kiểu Nhật",
+          "note": "居 (ngồi lại) + 酒 (rượu) + 屋 (cửa tiệm) → quán ngồi uống rượu và ăn nhậu."
+        },
+        {
+          "word": "洋酒",
+          "han_viet": "Dương tửu",
+          "meaning_vi": "rượu Tây",
+          "note": "洋 (phương Tây) + 酒 (rượu) → các loại rượu xuất xứ phương Tây."
+        },
+        {
+          "word": "飲酒運転",
+          "han_viet": "Ẩm tửu vận chuyển",
+          "meaning_vi": "lái xe sau khi uống rượu",
+          "note": "飲酒 (uống rượu) + 運転 (lái xe) → hành vi điều khiển xe khi có nồng độ cồn."
+        }
+      ]
+    },
+    {
+      "character": "塩",
+      "han_viet": "DIÊM",
+      "meaning_vi": "muối",
+      "mnemonic": "Từ vùng đất (土) ven biển, người ta gạn lấy từng hạt khoáng chất bỏ vào miệng (口) nếm rồi bày lên đĩa (皿), đó là muối (DIÊM).",
+      "radicals": [
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "皿",
+          "name_vi": "Mãnh",
+          "meaning_vi": "đĩa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "監",
+        "温",
+        "盤"
+      ],
+      "compounds": [
+        {
+          "word": "食塩",
+          "han_viet": "Thực diêm",
+          "meaning_vi": "muối ăn",
+          "note": "食 (ăn) + 塩 (muối) → muối tinh dùng trong nấu ăn."
+        },
+        {
+          "word": "塩分",
+          "han_viet": "Diêm phân",
+          "meaning_vi": "hàm lượng muối",
+          "note": "塩 (muối) + 分 (thành phần) → lượng muối có trong thức ăn."
+        },
+        {
+          "word": "塩水",
+          "han_viet": "Diêm thủy",
+          "meaning_vi": "nước muối",
+          "note": "塩 (muối) + 水 (nước) → dung dịch nước pha muối."
+        }
+      ]
+    },
+    {
+      "character": "付",
+      "han_viet": "PHÓ / PHỤ",
+      "meaning_vi": "gắn vào, đính kèm, giao phó",
+      "mnemonic": "Một người (亻) dùng bàn tay (寸) đưa đồ vật gắn sát hoặc trao tận tay người khác, mang nghĩa đính kèm hay giao phó (PHÓ / PHỤ).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "寸",
+          "name_vi": "Thốn",
+          "meaning_vi": "tấc, bàn tay",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "村",
+        "対",
+        "代"
+      ],
+      "compounds": [
+        {
+          "word": "受付",
+          "han_viet": "Thụ phó",
+          "meaning_vi": "quầy lễ tân, sự tiếp nhận",
+          "note": "受 (nhận) + 付 (giao phó, tiếp nhận) → nơi đón tiếp và nhận hồ sơ."
+        },
+        {
+          "word": "寄付",
+          "han_viet": "Ký phó",
+          "meaning_vi": "quyên góp, đóng góp",
+          "note": "寄 (gửi gắm) + 付 (trao cho) → trao tặng tiền hoặc vật phẩm từ thiện."
+        },
+        {
+          "word": "付録",
+          "han_viet": "Phụ lục",
+          "meaning_vi": "phụ lục, quà đính kèm",
+          "note": "付 (đính kèm) + 録 (ghi chép) → phần tài liệu hoặc quà kèm theo sách báo."
+        },
+        {
+          "word": "日付",
+          "han_viet": "Nhật phó",
+          "meaning_vi": "ngày tháng",
+          "note": "日 (ngày) + 付 (ghi kèm vào) → ngày tháng ghi trên văn bản."
+        }
+      ]
+    },
+    {
+      "character": "片",
+      "han_viet": "PHIẾN",
+      "meaning_vi": "một bên, một phía, mảnh",
+      "mnemonic": "Chữ Phiến (片) là hình nửa thân cây bị chẻ dọc làm đôi, biểu thị một mảnh hoặc một phía duy nhất (PHIẾN).",
+      "radicals": [
+        {
+          "symbol": "片",
+          "name_vi": "Phiến",
+          "meaning_vi": "mảnh gỗ, một bên",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "斤",
+        "戸",
+        "氏"
+      ],
+      "compounds": [
+        {
+          "word": "片道",
+          "han_viet": "Phiến đạo",
+          "meaning_vi": "một chiều",
+          "note": "片 (một bên) + 道 (con đường) → lộ trình đi một chiều."
+        },
+        {
+          "word": "片手",
+          "han_viet": "Phiến thủ",
+          "meaning_vi": "một tay",
+          "note": "片 (một bên) + 手 (tay) → chỉ dùng một bàn tay."
+        },
+        {
+          "word": "破片",
+          "han_viet": "Phá phiến",
+          "meaning_vi": "mảnh vỡ",
+          "note": "破 (vỡ) + 片 (mảnh) → mảnh nhỏ vỡ ra từ vật lớn."
+        },
+        {
+          "word": "片方",
+          "han_viet": "Phiến phương",
+          "meaning_vi": "một phía, một chiếc trong đôi",
+          "note": "片 (một bên) + 方 (phía) → một bên trong cặp đôi."
+        }
+      ]
+    },
+    {
+      "character": "焼",
+      "han_viet": "THIÊU",
+      "meaning_vi": "nướng, đốt, cháy",
+      "mnemonic": "Đốt lửa (火) ngay dưới giàn gỗ ghép từ nhiều thanh (十) đặt trên bệ cao (兀) để nướng thức ăn hoặc thiêu đốt (THIÊU).",
+      "radicals": [
+        {
+          "symbol": "火",
+          "name_vi": "Hỏa",
+          "meaning_vi": "lửa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "mười, thanh chéo",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "兀",
+          "name_vi": "Ngột",
+          "meaning_vi": "bệ cao",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "暁",
+        "煙",
+        "炭"
+      ],
+      "compounds": [
+        {
+          "word": "焼肉",
+          "han_viet": "Thiêu nhục",
+          "meaning_vi": "thịt nướng",
+          "note": "焼 (nướng) + 肉 (thịt) → món thịt nướng."
+        },
+        {
+          "word": "燃焼",
+          "han_viet": "Nhiên thiêu",
+          "meaning_vi": "sự đốt cháy",
+          "note": "燃 (cháy) + 焼 (thiêu đốt) → quá trình cháy tỏa nhiệt."
+        },
+        {
+          "word": "焼鳥",
+          "han_viet": "Thiêu điểu",
+          "meaning_vi": "gà nướng xiên",
+          "note": "焼 (nướng) + 鳥 (chim, gà) → món thịt gà xiên nướng."
+        },
+        {
+          "word": "全焼",
+          "han_viet": "Toàn thiêu",
+          "meaning_vi": "cháy rụi hoàn toàn",
+          "note": "全 (toàn bộ) + 焼 (cháy) → bị lửa thiêu rụi hết."
+        }
+      ]
+    },
+    {
+      "character": "消",
+      "han_viet": "TIÊU",
+      "meaning_vi": "tắt, xóa, biến mất, tiêu hóa",
+      "mnemonic": "Dùng nước (氵) dội xuống khiến bóng dáng nhỏ dần (肖) rồi tắt ngấm và tiêu tan hoàn toàn (TIÊU).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "肖",
+          "name_vi": "Tiếu",
+          "meaning_vi": "nhỏ dần, giống",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "清",
+        "削",
+        "硝"
+      ],
+      "compounds": [
+        {
+          "word": "消化",
+          "han_viet": "Tiêu hóa",
+          "meaning_vi": "sự tiêu hóa",
+          "note": "消 (tan biến) + 化 (biến hóa) → chuyển hóa thức ăn trong cơ thể."
+        },
+        {
+          "word": "消防署",
+          "han_viet": "Tiêu phòng thự",
+          "meaning_vi": "trạm cứu hỏa",
+          "note": "消 (dập tắt) + 防 (phòng chống) + 署 (cơ quan) → cơ quan phòng cháy chữa cháy."
+        },
+        {
+          "word": "消去",
+          "han_viet": "Tiêu khứ",
+          "meaning_vi": "xóa bỏ",
+          "note": "消 (xóa) + 去 (đi mất) → xóa sạch dữ liệu hoặc dấu vết."
+        },
+        {
+          "word": "消費",
+          "han_viet": "Tiêu phí",
+          "meaning_vi": "sự tiêu dùng",
+          "note": "消 (tiêu hao) + 費 (chi phí) → việc sử dụng tiền bạc, hàng hóa."
+        }
+      ]
+    },
+    {
+      "character": "固",
+      "han_viet": "CỐ",
+      "meaning_vi": "cứng, kiên cố, cố định",
+      "mnemonic": "Ngôi thành cổ (古) được xây tường bao bọc kín mít (囗) bốn phía nên cực kỳ cứng cáp, kiên cố (CỐ).",
+      "radicals": [
+        {
+          "symbol": "囗",
+          "name_vi": "Vi",
+          "meaning_vi": "vây quanh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "古",
+          "name_vi": "Cổ",
+          "meaning_vi": "cũ kỹ, lâu đời",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "国",
+        "困",
+        "個"
+      ],
+      "compounds": [
+        {
+          "word": "固定",
+          "han_viet": "Cố định",
+          "meaning_vi": "sự cố định",
+          "note": "固 (cứng chắc) + 定 (định vị) → gắn chặt không thay đổi."
+        },
+        {
+          "word": "固体",
+          "han_viet": "Cố thể",
+          "meaning_vi": "chất rắn",
+          "note": "固 (cứng) + 体 (thể chất) → vật chất ở trạng thái rắn."
+        },
+        {
+          "word": "頑固",
+          "han_viet": "Ngoan cố",
+          "meaning_vi": "bướng bỉnh, cứng đầu",
+          "note": "頑 (cứng nhắc) + 固 (kiên cố) → giữ chặt ý mình không chịu đổi."
+        },
+        {
+          "word": "固有",
+          "han_viet": "Cố hữu",
+          "meaning_vi": "vốn có, đặc thù",
+          "note": "固 (gắn chặt) + 有 (có) → đặc tính riêng vốn có từ lâu."
+        }
+      ]
+    },
+    {
+      "character": "個",
+      "han_viet": "CÁ",
+      "meaning_vi": "cá nhân, chiếc, cái",
+      "mnemonic": "Mỗi con người (亻) đều có lập trường kiên cố (固) riêng biệt tạo nên bản sắc của từng cá nhân (CÁ).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "固",
+          "name_vi": "Cố",
+          "meaning_vi": "kiên cố",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "固",
+        "値",
+        "側"
+      ],
+      "compounds": [
+        {
+          "word": "個人",
+          "han_viet": "Cá nhân",
+          "meaning_vi": "cá nhân",
+          "note": "個 (từng cá thể) + 人 (người) → một người riêng lẻ."
+        },
+        {
+          "word": "個性",
+          "han_viet": "Cá tính",
+          "meaning_vi": "cá tính",
+          "note": "個 (riêng lẻ) + 性 (tính cách) → nét tính cách đặc trưng của mỗi người."
+        },
+        {
+          "word": "個室",
+          "han_viet": "Cá thất",
+          "meaning_vi": "phòng riêng",
+          "note": "個 (riêng) + 室 (phòng) → căn phòng dành riêng cho cá nhân hoặc nhóm nhỏ."
+        },
+        {
+          "word": "一個",
+          "han_viet": "Nhất cá",
+          "meaning_vi": "một cái",
+          "note": "一 (một) + 個 (đơn vị đếm) → một chiếc, một vật nhỏ."
+        }
+      ]
+    }
+  ]
+}

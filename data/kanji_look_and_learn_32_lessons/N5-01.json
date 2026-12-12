@@ -1,0 +1,798 @@
+{
+  "lesson": {
+    "code": "N5-01",
+    "title": "Bài 1: Số đếm & Cơ bản",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "一",
+      "han_viet": "NHẤT",
+      "meaning_vi": "Một, thứ nhất",
+      "mnemonic": "Một nét ngang duy nhất của bộ Nhất (一) giống như một ngón tay giơ ngang, biểu thị số một (NHẤT).",
+      "radicals": [
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "二",
+        "三"
+      ],
+      "compounds": [
+        {
+          "word": "一日",
+          "han_viet": "Nhất nhật",
+          "meaning_vi": "một ngày; mùng một",
+          "note": "Nhất (một) + Nhật (ngày) → một ngày hoặc ngày mùng một."
+        },
+        {
+          "word": "一人",
+          "han_viet": "Nhất nhân",
+          "meaning_vi": "một người",
+          "note": "Nhất (một) + Nhân (người) → một người."
+        },
+        {
+          "word": "一番",
+          "han_viet": "Nhất phiên",
+          "meaning_vi": "số một, nhất",
+          "note": "Nhất (một) + Phiên (lượt, thứ tự) → đứng đầu, nhất."
+        },
+        {
+          "word": "一時",
+          "han_viet": "Nhất thời",
+          "meaning_vi": "một giờ; tạm thời",
+          "note": "Nhất (một) + Thời (giờ, lúc) → một giờ hoặc một lúc."
+        }
+      ]
+    },
+    {
+      "character": "二",
+      "han_viet": "NHỊ",
+      "meaning_vi": "Hai",
+      "mnemonic": "Hai nét ngang song song xếp chồng của bộ Nhị (二) tượng trưng cho hai ngón tay, biểu thị số hai (NHỊ).",
+      "radicals": [
+        {
+          "symbol": "二",
+          "name_vi": "Nhị",
+          "meaning_vi": "hai",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "一",
+        "三",
+        "工"
+      ],
+      "compounds": [
+        {
+          "word": "二人",
+          "han_viet": "Nhị nhân",
+          "meaning_vi": "hai người",
+          "note": "Nhị (hai) + Nhân (người) → hai người."
+        },
+        {
+          "word": "二月",
+          "han_viet": "Nhị nguyệt",
+          "meaning_vi": "tháng hai",
+          "note": "Nhị (hai) + Nguyệt (tháng) → tháng hai."
+        },
+        {
+          "word": "二階",
+          "han_viet": "Nhị giai",
+          "meaning_vi": "tầng hai",
+          "note": "Nhị (hai) + Giai (tầng, bậc) → tầng hai."
+        }
+      ]
+    },
+    {
+      "character": "三",
+      "han_viet": "TAM",
+      "meaning_vi": "Ba",
+      "mnemonic": "Chữ gồm ba nét ngang xếp chồng nhau từ bộ Nhất (一) và bộ Nhị (二), tượng trưng cho trời - người - đất và số ba (TAM).",
+      "radicals": [
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "二",
+          "name_vi": "Nhị",
+          "meaning_vi": "hai",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "二",
+        "王"
+      ],
+      "compounds": [
+        {
+          "word": "三月",
+          "han_viet": "Tam nguyệt",
+          "meaning_vi": "tháng ba",
+          "note": "Tam (ba) + Nguyệt (tháng) → tháng ba."
+        },
+        {
+          "word": "三人",
+          "han_viet": "Tam nhân",
+          "meaning_vi": "ba người",
+          "note": "Tam (ba) + Nhân (người) → ba người."
+        },
+        {
+          "word": "三角",
+          "han_viet": "Tam giác",
+          "meaning_vi": "hình tam giác",
+          "note": "Tam (ba) + Giác (góc) → hình có ba góc."
+        }
+      ]
+    },
+    {
+      "character": "四",
+      "han_viet": "TỨ",
+      "meaning_vi": "Bốn",
+      "mnemonic": "Khung vuông bốn góc của bộ Vi (囗) bao lấy đôi chân bộ Nhân đi (儿) ở bên trong, gợi hình bốn góc của số bốn (TỨ).",
+      "radicals": [
+        {
+          "symbol": "囗",
+          "name_vi": "Vi",
+          "meaning_vi": "vây quanh, khung vuông",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "儿",
+          "name_vi": "Nhân đi",
+          "meaning_vi": "đôi chân người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "西",
+        "回",
+        "田"
+      ],
+      "compounds": [
+        {
+          "word": "四月",
+          "han_viet": "Tứ nguyệt",
+          "meaning_vi": "tháng tư",
+          "note": "Tứ (bốn) + Nguyệt (tháng) → tháng tư."
+        },
+        {
+          "word": "四季",
+          "han_viet": "Tứ quý",
+          "meaning_vi": "bốn mùa",
+          "note": "Tứ (bốn) + Quý (mùa) → bốn mùa xuân hạ thu đông."
+        },
+        {
+          "word": "四角",
+          "han_viet": "Tứ giác",
+          "meaning_vi": "hình vuông, tứ giác",
+          "note": "Tứ (bốn) + Giác (góc) → hình có bốn góc."
+        }
+      ]
+    },
+    {
+      "character": "五",
+      "han_viet": "NGŨ",
+      "meaning_vi": "Năm",
+      "mnemonic": "Hai nét ngang trời đất của bộ Nhị (二) kẹp ở giữa hai nét giao nhau tạo thế cân bằng của ngũ hành, biểu thị số năm (NGŨ).",
+      "radicals": [
+        {
+          "symbol": "二",
+          "name_vi": "Nhị",
+          "meaning_vi": "hai",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "正",
+        "玉",
+        "互"
+      ],
+      "compounds": [
+        {
+          "word": "五月",
+          "han_viet": "Ngũ nguyệt",
+          "meaning_vi": "tháng năm",
+          "note": "Ngũ (năm) + Nguyệt (tháng) → tháng năm."
+        },
+        {
+          "word": "五分",
+          "han_viet": "Ngũ phân",
+          "meaning_vi": "năm phút; năm phần",
+          "note": "Ngũ (năm) + Phân (phút, phần) → năm phút."
+        },
+        {
+          "word": "五年",
+          "han_viet": "Ngũ niên",
+          "meaning_vi": "năm năm",
+          "note": "Ngũ (năm) + Niên (năm) → khoảng thời gian năm năm."
+        }
+      ]
+    },
+    {
+      "character": "六",
+      "han_viet": "LỤC",
+      "meaning_vi": "Sáu",
+      "mnemonic": "Phía trên là bộ Đầu (亠) như mái nhà, phía dưới là bộ Bát (八) mở rộng hai chân đứng vững, tạo hình số sáu (LỤC).",
+      "radicals": [
+        {
+          "symbol": "八",
+          "name_vi": "Bát",
+          "meaning_vi": "tám, tách ra",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "亠",
+          "name_vi": "Đầu",
+          "meaning_vi": "đầu, nắp trên",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "大",
+        "立",
+        "文"
+      ],
+      "compounds": [
+        {
+          "word": "六月",
+          "han_viet": "Lục nguyệt",
+          "meaning_vi": "tháng sáu",
+          "note": "Lục (sáu) + Nguyệt (tháng) → tháng sáu."
+        },
+        {
+          "word": "六百",
+          "han_viet": "Lục bách",
+          "meaning_vi": "sáu trăm",
+          "note": "Lục (sáu) + Bách (trăm) → sáu trăm."
+        },
+        {
+          "word": "六時",
+          "han_viet": "Lục thời",
+          "meaning_vi": "sáu giờ",
+          "note": "Lục (sáu) + Thời (giờ) → sáu giờ."
+        }
+      ]
+    },
+    {
+      "character": "七",
+      "han_viet": "THẤT",
+      "meaning_vi": "Bảy",
+      "mnemonic": "Một nét ngang của bộ Nhất (一) cắt qua nét sổ cong của bộ Ất (乙), như dấu gạch chia cắt biểu thị số bảy (THẤT).",
+      "radicals": [
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "乙",
+          "name_vi": "Ất",
+          "meaning_vi": "nét cong, vị trí thứ hai",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "十",
+        "切",
+        "九"
+      ],
+      "compounds": [
+        {
+          "word": "七月",
+          "han_viet": "Thất nguyệt",
+          "meaning_vi": "tháng bảy",
+          "note": "Thất (bảy) + Nguyệt (tháng) → tháng bảy."
+        },
+        {
+          "word": "七夕",
+          "han_viet": "Thất tịch",
+          "meaning_vi": "lễ Thất tịch",
+          "note": "Thất (bảy) + Tịch (đêm) → đêm mùng bảy tháng bảy."
+        },
+        {
+          "word": "七日",
+          "han_viet": "Thất nhật",
+          "meaning_vi": "mùng bảy; bảy ngày",
+          "note": "Thất (bảy) + Nhật (ngày) → ngày mùng bảy hoặc bảy ngày."
+        }
+      ]
+    },
+    {
+      "character": "八",
+      "han_viet": "BÁT",
+      "meaning_vi": "Tám",
+      "mnemonic": "Hai nét phẩy mác tách hẳn sang hai bên của bộ Bát (八) biểu thị sự chia đôi đều đặn, chính là số tám (BÁT).",
+      "radicals": [
+        {
+          "symbol": "八",
+          "name_vi": "Bát",
+          "meaning_vi": "tám, chia tách",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "人",
+        "入"
+      ],
+      "compounds": [
+        {
+          "word": "八月",
+          "han_viet": "Bát nguyệt",
+          "meaning_vi": "tháng tám",
+          "note": "Bát (tám) + Nguyệt (tháng) → tháng tám."
+        },
+        {
+          "word": "八百屋",
+          "han_viet": "Bát bách ốc",
+          "meaning_vi": "cửa hàng rau quả",
+          "note": "Bát (tám) + Bách (trăm) + Ốc (tiệm) → cửa hàng bán đủ thứ rau củ."
+        },
+        {
+          "word": "八日",
+          "han_viet": "Bát nhật",
+          "meaning_vi": "mùng tám; tám ngày",
+          "note": "Bát (tám) + Nhật (ngày) → ngày mùng tám hoặc tám ngày."
+        }
+      ]
+    },
+    {
+      "character": "九",
+      "han_viet": "CỬU",
+      "meaning_vi": "Chín",
+      "mnemonic": "Nét phẩy của bộ Phiệt (丿) xuyên qua nét móc cong của bộ Ất (乙) như cánh tay gập khuỷu, tượng trưng cho số chín (CỬU).",
+      "radicals": [
+        {
+          "symbol": "乙",
+          "name_vi": "Ất",
+          "meaning_vi": "nét cong, vị trí thứ hai",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丿",
+          "name_vi": "Phiệt",
+          "meaning_vi": "nét phẩy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "丸",
+        "力",
+        "七"
+      ],
+      "compounds": [
+        {
+          "word": "九月",
+          "han_viet": "Cửu nguyệt",
+          "meaning_vi": "tháng chín",
+          "note": "Cửu (chín) + Nguyệt (tháng) → tháng chín."
+        },
+        {
+          "word": "九州",
+          "han_viet": "Cửu Châu",
+          "meaning_vi": "đảo Kyushu (Nhật Bản)",
+          "note": "Cửu (chín) + Châu (vùng, tỉnh) → vùng chín tỉnh cũ ở miền nam Nhật Bản."
+        },
+        {
+          "word": "九日",
+          "han_viet": "Cửu nhật",
+          "meaning_vi": "mùng chín; chín ngày",
+          "note": "Cửu (chín) + Nhật (ngày) → ngày mùng chín hoặc chín ngày."
+        }
+      ]
+    },
+    {
+      "character": "十",
+      "han_viet": "THẬP",
+      "meaning_vi": "Mười",
+      "mnemonic": "Một nét ngang và một nét sổ cắt vuông góc tạo thành bộ Thập (十), bao trọn bốn phương tám hướng, biểu thị số mười tròn trịa (THẬP).",
+      "radicals": [
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "mười, đầy đủ",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "千",
+        "七",
+        "土"
+      ],
+      "compounds": [
+        {
+          "word": "十分",
+          "han_viet": "Thập phân",
+          "meaning_vi": "đầy đủ; mười phút",
+          "note": "Thập (mười) + Phân (phần, phút) → đủ mười phần hoặc mười phút."
+        },
+        {
+          "word": "十月",
+          "han_viet": "Thập nguyệt",
+          "meaning_vi": "tháng mười",
+          "note": "Thập (mười) + Nguyệt (tháng) → tháng mười."
+        },
+        {
+          "word": "赤十字",
+          "han_viet": "Xích thập tự",
+          "meaning_vi": "Hội Chữ thập đỏ",
+          "note": "Xích (đỏ) + Thập (dấu cộng) + Tự (chữ) → biểu tượng chữ thập đỏ."
+        }
+      ]
+    },
+    {
+      "character": "百",
+      "han_viet": "BÁCH",
+      "meaning_vi": "Một trăm",
+      "mnemonic": "Phía trên là nét ngang bộ Nhất (一), phía dưới là bộ Bạch (白), gợi nghĩa một trăm (BÁCH) tròn trĩnh sáng rõ.",
+      "radicals": [
+        {
+          "symbol": "白",
+          "name_vi": "Bạch",
+          "meaning_vi": "trắng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "白",
+        "自",
+        "目"
+      ],
+      "compounds": [
+        {
+          "word": "百円",
+          "han_viet": "Bách viên",
+          "meaning_vi": "một trăm yên",
+          "note": "Bách (trăm) + Viên (đồng yên) → một trăm yên."
+        },
+        {
+          "word": "百貨店",
+          "han_viet": "Bách hóa điếm",
+          "meaning_vi": "cửa hàng bách hóa",
+          "note": "Bách (trăm) + Hóa (hàng hóa) + Điếm (tiệm) → nơi bán trăm loại hàng."
+        },
+        {
+          "word": "百科事典",
+          "han_viet": "Bách khoa sự điển",
+          "meaning_vi": "bách khoa toàn thư",
+          "note": "Bách (trăm) + Khoa (ngành) + Sự điển (từ điển sự vật) → sách tra cứu mọi ngành."
+        }
+      ]
+    },
+    {
+      "character": "千",
+      "han_viet": "THIÊN",
+      "meaning_vi": "Một nghìn",
+      "mnemonic": "Thêm nét phẩy bộ Phiệt (丿) trên đầu bộ Thập (十) để nâng bậc số đếm lên gấp bội thành một nghìn (THIÊN).",
+      "radicals": [
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "mười",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丿",
+          "name_vi": "Phiệt",
+          "meaning_vi": "nét phẩy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "十",
+        "午",
+        "干"
+      ],
+      "compounds": [
+        {
+          "word": "千円",
+          "han_viet": "Thiên viên",
+          "meaning_vi": "một nghìn yên",
+          "note": "Thiên (nghìn) + Viên (yên) → một nghìn yên."
+        },
+        {
+          "word": "千年",
+          "han_viet": "Thiên niên",
+          "meaning_vi": "một nghìn năm",
+          "note": "Thiên (nghìn) + Niên (năm) → một thiên niên kỷ."
+        },
+        {
+          "word": "千葉県",
+          "han_viet": "Thiên Diệp huyện",
+          "meaning_vi": "tỉnh Chiba",
+          "note": "Thiên (nghìn) + Diệp (lá) + Huyện (tỉnh) → tên tỉnh Chiba của Nhật Bản."
+        }
+      ]
+    },
+    {
+      "character": "万",
+      "han_viet": "VẠN",
+      "meaning_vi": "Mười nghìn, vạn",
+      "mnemonic": "Dưới nét ngang bộ Nhất (一) là nét phẩy móc cong rộng của bộ Phiệt (丿) và nét gập, gợi con số lớn mười nghìn (VẠN).",
+      "radicals": [
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丿",
+          "name_vi": "Phiệt",
+          "meaning_vi": "nét phẩy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "方",
+        "力",
+        "刀"
+      ],
+      "compounds": [
+        {
+          "word": "一万",
+          "han_viet": "Nhất vạn",
+          "meaning_vi": "mười nghìn",
+          "note": "Nhất (một) + Vạn (mười nghìn) → số 10.000."
+        },
+        {
+          "word": "万歳",
+          "han_viet": "Vạn tuế",
+          "meaning_vi": "muôn năm, hoan hô",
+          "note": "Vạn (mười nghìn) + Tuế (tuổi) → lời chúc sống muôn năm, tiếng hô mừng."
+        },
+        {
+          "word": "万一",
+          "han_viet": "Vạn nhất",
+          "meaning_vi": "vạn nhất, lỡ như",
+          "note": "Vạn (mười nghìn) + Nhất (một) → tỷ lệ một phần vạn, phòng khi hiếm gặp."
+        },
+        {
+          "word": "万年筆",
+          "han_viet": "Vạn niên bút",
+          "meaning_vi": "bút máy",
+          "note": "Vạn (mười nghìn) + Niên (năm) + Bút (cây bút) → cây bút bền dùng lâu dài."
+        }
+      ]
+    },
+    {
+      "character": "円",
+      "han_viet": "VIÊN",
+      "meaning_vi": "Đồng yên; hình tròn",
+      "mnemonic": "Khung bao ngoài bộ Quynh (冂) ôm lấy nét ngang bộ Nhất (一) và nét sổ bộ Cổn (丨), gợi hình đồng tiền tròn và đơn vị tiền yên (VIÊN).",
+      "radicals": [
+        {
+          "symbol": "冂",
+          "name_vi": "Quynh",
+          "meaning_vi": "vùng biên, khung bao",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "丨",
+          "name_vi": "Cổn",
+          "meaning_vi": "nét sổ thẳng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "内",
+        "用",
+        "同"
+      ],
+      "compounds": [
+        {
+          "word": "百円",
+          "han_viet": "Bách viên",
+          "meaning_vi": "một trăm yên",
+          "note": "Bách (trăm) + Viên (yên) → 100 yên."
+        },
+        {
+          "word": "円高",
+          "han_viet": "Viên cao",
+          "meaning_vi": "đồng yên lên giá",
+          "note": "Viên (đồng yên) + Cao (cao) → tỷ giá đồng yên tăng cao."
+        },
+        {
+          "word": "円安",
+          "han_viet": "Viên an",
+          "meaning_vi": "đồng yên mất giá",
+          "note": "Viên (đồng yên) + An (rẻ, thấp) → tỷ giá đồng yên giảm thấp."
+        },
+        {
+          "word": "円満",
+          "han_viet": "Viên mãn",
+          "meaning_vi": "tròn đầy, hòa thuận",
+          "note": "Viên (tròn) + Mãn (đầy) → trọn vẹn, êm ấm."
+        }
+      ]
+    },
+    {
+      "character": "口",
+      "han_viet": "KHẨU",
+      "meaning_vi": "Miệng, cửa ra vào",
+      "mnemonic": "Chữ tượng hình bộ Khẩu (口) vẽ chiếc miệng đang mở vuông vắn, vừa chỉ cái miệng vừa chỉ lối ra vào (KHẨU).",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "日",
+        "目",
+        "田"
+      ],
+      "compounds": [
+        {
+          "word": "人口",
+          "han_viet": "Nhân khẩu",
+          "meaning_vi": "dân số",
+          "note": "Nhân (người) + Khẩu (miệng ăn) → tổng số dân cư."
+        },
+        {
+          "word": "入口",
+          "han_viet": "Nhập khẩu",
+          "meaning_vi": "lối vào",
+          "note": "Nhập (vào) + Khẩu (cửa, miệng) → cửa đi vào."
+        },
+        {
+          "word": "出口",
+          "han_viet": "Xuất khẩu",
+          "meaning_vi": "lối ra",
+          "note": "Xuất (ra) + Khẩu (cửa, miệng) → cửa đi ra."
+        },
+        {
+          "word": "窓口",
+          "han_viet": "Song khẩu",
+          "meaning_vi": "quầy giao dịch, cửa tiếp nhận",
+          "note": "Song (cửa sổ) + Khẩu (cửa) → ô cửa giao dịch ở cơ quan, ngân hàng."
+        }
+      ]
+    },
+    {
+      "character": "目",
+      "han_viet": "MỤC",
+      "meaning_vi": "Con mắt; hạng mục",
+      "mnemonic": "Chữ tượng hình bộ Mục (目) mô phỏng con mắt dựng đứng với con ngươi ở giữa, biểu thị đôi mắt và sự nhìn ngắm (MỤC).",
+      "radicals": [
+        {
+          "symbol": "目",
+          "name_vi": "Mục",
+          "meaning_vi": "con mắt",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "日",
+        "自",
+        "白",
+        "貝"
+      ],
+      "compounds": [
+        {
+          "word": "目的",
+          "han_viet": "Mục đích",
+          "meaning_vi": "mục đích",
+          "note": "Mục (mắt nhìn tới) + Đích (cái bia) → đích nhắm tới."
+        },
+        {
+          "word": "科目",
+          "han_viet": "Khoa mục",
+          "meaning_vi": "môn học",
+          "note": "Khoa (ngành, loại) + Mục (hạng mục) → từng môn học trong chương trình."
+        },
+        {
+          "word": "注目",
+          "han_viet": "Chú mục",
+          "meaning_vi": "chú ý, để mắt tới",
+          "note": "Chú (rót, tập trung) + Mục (mắt) → dồn ánh nhìn vào một điểm."
+        },
+        {
+          "word": "目次",
+          "han_viet": "Mục thứ",
+          "meaning_vi": "mục lục",
+          "note": "Mục (hạng mục) + Thứ (thứ tự) → danh sách thứ tự các mục trong sách."
+        }
+      ]
+    }
+  ]
+}

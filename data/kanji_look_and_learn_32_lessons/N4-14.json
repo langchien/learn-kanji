@@ -1,0 +1,909 @@
+{
+  "lesson": {
+    "code": "N4-14",
+    "title": "Bài 14: Trường học, Thi cử & Ngôn ngữ",
+    "jlpt_level": "N4"
+  },
+  "kanjis": [
+    {
+      "character": "教",
+      "han_viet": "GIÁO",
+      "meaning_vi": "dạy dỗ, giáo dục",
+      "mnemonic": "Bậc trưởng lão (耂) cầm roi gậy uốn nắn (攵) để dạy bảo đứa trẻ (子) nên người — đó là dạy dỗ (GIÁO).",
+      "radicals": [
+        {
+          "symbol": "攵",
+          "name_vi": "Bộ Phộc",
+          "meaning_vi": "tay cầm gậy đánh khẽ, dạy bảo",
+          "is_primary": true,
+          "variant_of": "攴"
+        },
+        {
+          "symbol": "耂",
+          "name_vi": "Bộ Lão",
+          "meaning_vi": "người già",
+          "is_primary": false,
+          "variant_of": "老"
+        },
+        {
+          "symbol": "子",
+          "name_vi": "Bộ Tử",
+          "meaning_vi": "trẻ em, con cái",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "孝",
+        "考",
+        "数"
+      ],
+      "compounds": [
+        {
+          "word": "教室",
+          "han_viet": "Giáo thất",
+          "meaning_vi": "phòng học, lớp học",
+          "note": "教 (dạy học) + 室 (phòng) = phòng dùng để giảng dạy"
+        },
+        {
+          "word": "教育",
+          "han_viet": "Giáo dục",
+          "meaning_vi": "giáo dục",
+          "note": "教 (dạy dỗ) + 育 (nuôi dưỡng) = dạy dỗ và bồi dưỡng con người"
+        },
+        {
+          "word": "教師",
+          "han_viet": "Giáo sư",
+          "meaning_vi": "giáo viên",
+          "note": "教 (dạy) + 師 (thầy) = người làm nghề dạy học"
+        },
+        {
+          "word": "教科書",
+          "han_viet": "Giáo khoa thư",
+          "meaning_vi": "sách giáo khoa",
+          "note": "教 (dạy) + 科 (môn học) + 書 (sách) = sách dùng để giảng dạy các môn học"
+        }
+      ]
+    },
+    {
+      "character": "室",
+      "han_viet": "THẤT",
+      "meaning_vi": "phòng, căn phòng",
+      "mnemonic": "Dưới mái nhà (宀) là nơi con người đi đến (至) để nghỉ ngơi, sinh hoạt — chính là căn phòng (THẤT).",
+      "radicals": [
+        {
+          "symbol": "宀",
+          "name_vi": "Bộ Miên",
+          "meaning_vi": "mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "至",
+          "name_vi": "Bộ Chí",
+          "meaning_vi": "đi đến, dừng lại",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "屋",
+        "家",
+        "宅"
+      ],
+      "compounds": [
+        {
+          "word": "教室",
+          "han_viet": "Giáo thất",
+          "meaning_vi": "phòng học",
+          "note": "教 (dạy học) + 室 (phòng) = phòng học"
+        },
+        {
+          "word": "研究室",
+          "han_viet": "Nghiên cứu thất",
+          "meaning_vi": "phòng nghiên cứu",
+          "note": "研究 (nghiên cứu) + 室 (phòng) = phòng làm việc nghiên cứu"
+        },
+        {
+          "word": "会議室",
+          "han_viet": "Hội nghị thất",
+          "meaning_vi": "phòng họp",
+          "note": "会議 (hội nghị, cuộc họp) + 室 (phòng) = phòng tổ chức họp"
+        },
+        {
+          "word": "和室",
+          "han_viet": "Hòa thất",
+          "meaning_vi": "phòng kiểu Nhật",
+          "note": "和 (Nhật Bản) + 室 (phòng) = căn phòng trải chiếu kiểu Nhật"
+        }
+      ]
+    },
+    {
+      "character": "羽",
+      "han_viet": "VŨ",
+      "meaning_vi": "lông vũ, đôi cánh",
+      "mnemonic": "Hình tượng hai chiếc cánh chim xếp song song nhau tạo thành bộ Vũ (羽) — nghĩa là đôi cánh, lông chim (VŨ).",
+      "radicals": [
+        {
+          "symbol": "羽",
+          "name_vi": "Bộ Vũ",
+          "meaning_vi": "lông chim, đôi cánh",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "弱",
+        "習"
+      ],
+      "compounds": [
+        {
+          "word": "羽根",
+          "han_viet": "Vũ căn",
+          "meaning_vi": "lông chim, cánh quạt",
+          "note": "羽 (lông vũ) + 根 (gốc) = chiếc lông chim hoặc cánh quạt"
+        },
+        {
+          "word": "羽毛",
+          "han_viet": "Vũ mao",
+          "meaning_vi": "lông vũ, lông tơ",
+          "note": "羽 (cánh, lông) + 毛 (lông) = lông vũ mịn của chim"
+        },
+        {
+          "word": "千羽",
+          "han_viet": "Thiên vũ",
+          "meaning_vi": "một nghìn con chim",
+          "note": "千 (một nghìn) + 羽 (đơn vị đếm chim) = số lượng một nghìn con chim"
+        }
+      ]
+    },
+    {
+      "character": "習",
+      "han_viet": "TẬP",
+      "meaning_vi": "học tập, luyện tập",
+      "mnemonic": "Chim non vỗ đôi cánh (羽) lặp đi lặp lại mỗi ngày trắng (白) sáng để học bay — đó là luyện tập (TẬP).",
+      "radicals": [
+        {
+          "symbol": "羽",
+          "name_vi": "Bộ Vũ",
+          "meaning_vi": "đôi cánh, lông vũ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "白",
+          "name_vi": "Bộ Bạch",
+          "meaning_vi": "màu trắng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "羽",
+        "百",
+        "白"
+      ],
+      "compounds": [
+        {
+          "word": "練習",
+          "han_viet": "Luyện tập",
+          "meaning_vi": "luyện tập, thực hành",
+          "note": "練 (rèn luyện) + 習 (tập) = rèn đi rèn lại cho thành thạo"
+        },
+        {
+          "word": "習慣",
+          "han_viet": "Tập quán",
+          "meaning_vi": "thói quen, tập quán",
+          "note": "習 (lặp lại) + 慣 (quen) = hành vi lặp lại lâu ngày thành thói quen"
+        },
+        {
+          "word": "復習",
+          "han_viet": "Phục tập",
+          "meaning_vi": "ôn tập",
+          "note": "復 (lặp lại) + 習 (học tập) = học lại bài cũ để ghi nhớ"
+        },
+        {
+          "word": "予習",
+          "han_viet": "Dự tập",
+          "meaning_vi": "soạn bài trước",
+          "note": "予 (trước) + 習 (học tập) = học chuẩn bị trước khi lên lớp"
+        }
+      ]
+    },
+    {
+      "character": "漢",
+      "han_viet": "HÁN",
+      "meaning_vi": "nhà Hán, chữ Hán, đàn ông",
+      "mnemonic": "Dòng sông (氵) chảy qua vùng đồng cỏ (艹) nơi người đàn ông (夫) dựng nên triều đại nhà Hán (HÁN).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Bộ Thủy (3 chấm)",
+          "meaning_vi": "nước, sông",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "艹",
+          "name_vi": "Bộ Thảo",
+          "meaning_vi": "cỏ cây",
+          "is_primary": false,
+          "variant_of": "艸"
+        },
+        {
+          "symbol": "夫",
+          "name_vi": "Chữ Phu",
+          "meaning_vi": "người đàn ông",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "難",
+        "嘆"
+      ],
+      "compounds": [
+        {
+          "word": "漢字",
+          "han_viet": "Hán tự",
+          "meaning_vi": "chữ Hán",
+          "note": "漢 (nhà Hán) + 字 (chữ viết) = hệ thống chữ viết có nguồn gốc từ nhà Hán"
+        },
+        {
+          "word": "漢文",
+          "han_viet": "Hán văn",
+          "meaning_vi": "văn cổ chữ Hán",
+          "note": "漢 (Hán) + 文 (văn chương) = văn bản viết bằng Hán văn cổ"
+        },
+        {
+          "word": "漢方薬",
+          "han_viet": "Hán phương dược",
+          "meaning_vi": "thuốc Đông y",
+          "note": "漢方 (phương thuốc Hán) + 薬 (thuốc) = thuốc cổ truyền Đông y"
+        }
+      ]
+    },
+    {
+      "character": "字",
+      "han_viet": "TỰ",
+      "meaning_vi": "chữ viết, ký tự",
+      "mnemonic": "Đứa trẻ (子) ngồi học viết chữ dưới mái nhà (宀) — chữ viết (TỰ).",
+      "radicals": [
+        {
+          "symbol": "子",
+          "name_vi": "Bộ Tử",
+          "meaning_vi": "trẻ em, con cái",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "宀",
+          "name_vi": "Bộ Miên",
+          "meaning_vi": "mái nhà",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "学",
+        "安",
+        "守"
+      ],
+      "compounds": [
+        {
+          "word": "漢字",
+          "han_viet": "Hán tự",
+          "meaning_vi": "chữ Hán",
+          "note": "漢 (Hán) + 字 (chữ) = chữ Hán"
+        },
+        {
+          "word": "文字",
+          "han_viet": "Văn tự",
+          "meaning_vi": "chữ viết, ký tự",
+          "note": "文 (văn) + 字 (chữ) = ký tự chữ viết nói chung"
+        },
+        {
+          "word": "数字",
+          "han_viet": "Số tự",
+          "meaning_vi": "chữ số",
+          "note": "数 (số đếm) + 字 (chữ) = ký hiệu biểu thị con số"
+        },
+        {
+          "word": "習字",
+          "han_viet": "Tập tự",
+          "meaning_vi": "tập viết chữ đẹp, thư pháp",
+          "note": "習 (luyện tập) + 字 (chữ) = luyện viết chữ"
+        }
+      ]
+    },
+    {
+      "character": "式",
+      "han_viet": "THỨC",
+      "meaning_vi": "nghi lễ, kiểu cách, công thức",
+      "mnemonic": "Người thợ dùng thước thợ (工) và cây giáo đo đạc (弋) tạo nên khuôn mẫu, nghi thức chuẩn mực (THỨC).",
+      "radicals": [
+        {
+          "symbol": "弋",
+          "name_vi": "Bộ Dặc",
+          "meaning_vi": "cây cọc, vũ khí",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "工",
+          "name_vi": "Bộ Công",
+          "meaning_vi": "thước thợ, kỹ thuật",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "左",
+        "代",
+        "武"
+      ],
+      "compounds": [
+        {
+          "word": "入学式",
+          "han_viet": "Nhập học thức",
+          "meaning_vi": "lễ nhập học",
+          "note": "入学 (vào trường) + 式 (nghi lễ) = buổi lễ khai giảng nhập học"
+        },
+        {
+          "word": "結婚式",
+          "han_viet": "Kết hôn thức",
+          "meaning_vi": "lễ cưới",
+          "note": "結婚 (kết hôn) + 式 (nghi lễ) = nghi lễ tổ chức đám cưới"
+        },
+        {
+          "word": "正式",
+          "han_viet": "Chính thức",
+          "meaning_vi": "chính thức",
+          "note": "正 (đúng đắn) + 式 (nghi thức, thể thức) = đúng quy chuẩn, chính thức"
+        },
+        {
+          "word": "洋式",
+          "han_viet": "Dương thức",
+          "meaning_vi": "kiểu phương Tây",
+          "note": "洋 (phương Tây) + 式 (kiểu cách) = phong cách phương Tây"
+        }
+      ]
+    },
+    {
+      "character": "試",
+      "han_viet": "THÍ",
+      "meaning_vi": "thử nghiệm, thi cử",
+      "mnemonic": "Dùng lời nói (言) kiểm tra theo đúng quy chuẩn, thể thức (式) — đó là thử nghiệm, thi cử (THÍ).",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Bộ Ngôn",
+          "meaning_vi": "lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "式",
+          "name_vi": "Chữ Thức",
+          "meaning_vi": "thể thức, khuôn mẫu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "話",
+        "説",
+        "計"
+      ],
+      "compounds": [
+        {
+          "word": "試験",
+          "han_viet": "Thí nghiệm",
+          "meaning_vi": "kỳ thi, bài kiểm tra",
+          "note": "試 (thử, thi) + 験 (kiểm tra) = kỳ thi đánh giá năng lực"
+        },
+        {
+          "word": "試合",
+          "han_viet": "Thí hợp",
+          "meaning_vi": "trận đấu",
+          "note": "試 (thử sức) + 合 (gặp nhau, đối đầu) = trận thi đấu thể thao"
+        },
+        {
+          "word": "入学試験",
+          "han_viet": "Nhập học thí nghiệm",
+          "meaning_vi": "kỳ thi tuyển sinh",
+          "note": "入学 (vào học) + 試験 (kỳ thi) = kỳ thi đầu vào trường học"
+        },
+        {
+          "word": "試食",
+          "han_viet": "Thí thực",
+          "meaning_vi": "ăn thử",
+          "note": "試 (thử) + 食 (ăn) = nếm thử đồ ăn trước khi mua"
+        }
+      ]
+    },
+    {
+      "character": "験",
+      "han_viet": "NGHIỆM",
+      "meaning_vi": "kiểm nghiệm, kinh nghiệm",
+      "mnemonic": "Con người (人) đứng trước con ngựa (馬) kiểm tra sức khỏe kỹ lưỡng trước chuyến đi xa — đó là kiểm nghiệm (NGHIỆM).",
+      "radicals": [
+        {
+          "symbol": "馬",
+          "name_vi": "Bộ Mã",
+          "meaning_vi": "con ngựa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "人",
+          "name_vi": "Bộ Nhân",
+          "meaning_vi": "con người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "駅",
+        "駐",
+        "険"
+      ],
+      "compounds": [
+        {
+          "word": "試験",
+          "han_viet": "Thí nghiệm",
+          "meaning_vi": "kỳ thi",
+          "note": "試 (thử) + 験 (kiểm nghiệm) = kỳ thi"
+        },
+        {
+          "word": "経験",
+          "han_viet": "Kinh nghiệm",
+          "meaning_vi": "kinh nghiệm",
+          "note": "経 (trải qua) + 験 (chiêm nghiệm) = điều đúc kết sau khi từng trải"
+        },
+        {
+          "word": "実験",
+          "han_viet": "Thực nghiệm",
+          "meaning_vi": "thí nghiệm khoa học",
+          "note": "実 (thực tế) + 験 (kiểm chứng) = tiến hành thử nghiệm thực tế"
+        },
+        {
+          "word": "受験",
+          "han_viet": "Thụ nghiệm",
+          "meaning_vi": "dự thi",
+          "note": "受 (nhận, tham dự) + 験 (kỳ thi) = tham gia kỳ thi"
+        }
+      ]
+    },
+    {
+      "character": "宿",
+      "han_viet": "TÚC",
+      "meaning_vi": "nhà trọ, lưu trú",
+      "mnemonic": "Dưới mái nhà (宀) có thể đón cả trăm (百) người (亻) vào nghỉ qua đêm — đó là quán trọ, chỗ lưu trú (TÚC).",
+      "radicals": [
+        {
+          "symbol": "宀",
+          "name_vi": "Bộ Miên",
+          "meaning_vi": "mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "亻",
+          "name_vi": "Bộ Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": false,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "百",
+          "name_vi": "Chữ Bách",
+          "meaning_vi": "một trăm",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "家",
+        "室",
+        "宅"
+      ],
+      "compounds": [
+        {
+          "word": "宿題",
+          "han_viet": "Túc đề",
+          "meaning_vi": "bài tập về nhà",
+          "note": "宿 (ở nhà, để lại) + 題 (đề bài) = đề bài mang về nhà làm"
+        },
+        {
+          "word": "宿泊",
+          "han_viet": "Túc bạc",
+          "meaning_vi": "lưu trú, trọ lại",
+          "note": "宿 (nhà trọ) + 泊 (ngủ lại qua đêm) = ở trọ qua đêm"
+        },
+        {
+          "word": "下宿",
+          "han_viet": "Hạ túc",
+          "meaning_vi": "nhà trọ sinh viên",
+          "note": "下 (ở nhờ) + 宿 (trọ) = thuê phòng trọ sinh hoạt"
+        },
+        {
+          "word": "民宿",
+          "han_viet": "Dân túc",
+          "meaning_vi": "nhà nghỉ bình dân",
+          "note": "民 (người dân) + 宿 (nhà trọ) = nhà dân mở đón khách du lịch nghỉ trọ"
+        }
+      ]
+    },
+    {
+      "character": "題",
+      "han_viet": "ĐỀ",
+      "meaning_vi": "đề tài, tiêu đề, câu hỏi",
+      "mnemonic": "Dùng cái đầu (頁) suy nghĩ xem điều gì là đúng (是) để đặt ra chủ đề, đề bài (ĐỀ).",
+      "radicals": [
+        {
+          "symbol": "頁",
+          "name_vi": "Bộ Hiệt",
+          "meaning_vi": "cái đầu, trang giấy",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "是",
+          "name_vi": "Chữ Thị",
+          "meaning_vi": "đúng, chính đáng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "頭",
+        "顔",
+        "類"
+      ],
+      "compounds": [
+        {
+          "word": "宿題",
+          "han_viet": "Túc đề",
+          "meaning_vi": "bài tập về nhà",
+          "note": "宿 (nhà) + 題 (đề bài) = bài tập về nhà"
+        },
+        {
+          "word": "問題",
+          "han_viet": "Vấn đề",
+          "meaning_vi": "vấn đề, câu hỏi",
+          "note": "問 (hỏi) + 題 (đề mục) = câu hỏi bài thi hoặc vấn đề cần giải quyết"
+        },
+        {
+          "word": "話題",
+          "han_viet": "Thoại đề",
+          "meaning_vi": "chủ đề trò chuyện",
+          "note": "話 (câu chuyện) + 題 (đề tài) = đề tài được mọi người bàn tán"
+        },
+        {
+          "word": "課題",
+          "han_viet": "Khóa đề",
+          "meaning_vi": "nhiệm vụ, bài tập lớn",
+          "note": "課 (bài học, phần việc) + 題 (đề tài) = bài tập hoặc mục tiêu cần hoàn thành"
+        }
+      ]
+    },
+    {
+      "character": "文",
+      "han_viet": "VĂN",
+      "meaning_vi": "văn chương, câu văn, chữ viết",
+      "mnemonic": "Bộ Văn (文) mô phỏng hoa văn đan chéo tinh xảo khắc trên đồ gốm cổ, từ đó phát triển thành chữ viết và văn chương (VĂN).",
+      "radicals": [
+        {
+          "symbol": "文",
+          "name_vi": "Bộ Văn",
+          "meaning_vi": "hoa văn, chữ viết",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "父",
+        "交",
+        "対"
+      ],
+      "compounds": [
+        {
+          "word": "文学",
+          "han_viet": "Văn học",
+          "meaning_vi": "văn học",
+          "note": "文 (văn chương) + 学 (học thuật) = ngành nghiên cứu và sáng tác văn chương"
+        },
+        {
+          "word": "作文",
+          "han_viet": "Tác văn",
+          "meaning_vi": "bài tập làm văn",
+          "note": "作 (tạo ra, viết) + 文 (bài văn) = bài viết văn"
+        },
+        {
+          "word": "文化",
+          "han_viet": "Văn hóa",
+          "meaning_vi": "văn hóa",
+          "note": "文 (văn minh, tri thức) + 化 (biến đổi, giáo hóa) = nền văn hóa xã hội"
+        },
+        {
+          "word": "文法",
+          "han_viet": "Văn pháp",
+          "meaning_vi": "ngữ pháp",
+          "note": "文 (câu văn) + 法 (quy tắc) = quy tắc cấu tạo câu"
+        }
+      ]
+    },
+    {
+      "character": "英",
+      "han_viet": "ANH",
+      "meaning_vi": "nước Anh, xuất chúng, tinh hoa",
+      "mnemonic": "Giữa muôn ngàn cỏ hoa (艹), bông hoa tỏa sáng ở vị trí trung tâm (央) là tinh hoa xuất chúng — nước Anh, anh tài (ANH).",
+      "radicals": [
+        {
+          "symbol": "艹",
+          "name_vi": "Bộ Thảo",
+          "meaning_vi": "cỏ hoa",
+          "is_primary": true,
+          "variant_of": "艸"
+        },
+        {
+          "symbol": "央",
+          "name_vi": "Chữ Ương",
+          "meaning_vi": "trung tâm",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "映",
+        "央",
+        "茶"
+      ],
+      "compounds": [
+        {
+          "word": "英語",
+          "han_viet": "Anh ngữ",
+          "meaning_vi": "tiếng Anh",
+          "note": "英 (nước Anh) + 語 (ngôn ngữ) = ngôn ngữ tiếng Anh"
+        },
+        {
+          "word": "英雄",
+          "han_viet": "Anh hùng",
+          "meaning_vi": "anh hùng",
+          "note": "英 (xuất chúng) + 雄 (mạnh mẽ) = người tài năng kiệt xuất, anh hùng"
+        },
+        {
+          "word": "英国",
+          "han_viet": "Anh quốc",
+          "meaning_vi": "nước Anh",
+          "note": "英 (Anh) + 国 (đất nước) = Vương quốc Anh"
+        },
+        {
+          "word": "英会話",
+          "han_viet": "Anh hội thoại",
+          "meaning_vi": "hội thoại tiếng Anh",
+          "note": "英 (tiếng Anh) + 会話 (hội thoại) = giao tiếp bằng tiếng Anh"
+        }
+      ]
+    },
+    {
+      "character": "質",
+      "han_viet": "CHẤT",
+      "meaning_vi": "chất lượng, bản chất, hỏi han",
+      "mnemonic": "Dùng hai chiếc rìu (斤) bổ đôi vỏ sò quý (貝) để kiểm tra kỹ bản chất, chất lượng bên trong (CHẤT).",
+      "radicals": [
+        {
+          "symbol": "貝",
+          "name_vi": "Bộ Bối",
+          "meaning_vi": "vỏ sò, tiền bạc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "斤",
+          "name_vi": "Bộ Cân",
+          "meaning_vi": "cái rìu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "賛",
+        "買",
+        "賃"
+      ],
+      "compounds": [
+        {
+          "word": "質問",
+          "han_viet": "Chất vấn",
+          "meaning_vi": "câu hỏi",
+          "note": "質 (hỏi rõ bản chất) + 問 (hỏi) = đặt câu hỏi để làm rõ"
+        },
+        {
+          "word": "性質",
+          "han_viet": "Tính chất",
+          "meaning_vi": "tính chất, bản tính",
+          "note": "性 (bản tính) + 質 (chất) = đặc tính vốn có của sự vật, con người"
+        },
+        {
+          "word": "物質",
+          "han_viet": "Vật chất",
+          "meaning_vi": "vật chất",
+          "note": "物 (sự vật) + 質 (chất liệu) = vật chất cấu tạo nên vạn vật"
+        },
+        {
+          "word": "素質",
+          "han_viet": "Tố chất",
+          "meaning_vi": "tố chất, năng khiếu",
+          "note": "素 (vốn có) + 質 (bản chất) = khả năng thiên bẩm sẵn có"
+        }
+      ]
+    },
+    {
+      "character": "問",
+      "han_viet": "VẤN",
+      "meaning_vi": "hỏi, câu hỏi",
+      "mnemonic": "Đứng ngoài cánh cổng (門) cất tiếng miệng (口) gọi hỏi thăm — đó là hỏi han (VẤN).",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cái miệng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "門",
+          "name_vi": "Bộ Môn",
+          "meaning_vi": "cánh cổng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "間",
+        "聞",
+        "門"
+      ],
+      "compounds": [
+        {
+          "word": "問題",
+          "han_viet": "Vấn đề",
+          "meaning_vi": "vấn đề, câu hỏi",
+          "note": "問 (hỏi) + 題 (đề bài) = câu hỏi hoặc vấn đề"
+        },
+        {
+          "word": "質問",
+          "han_viet": "Chất vấn",
+          "meaning_vi": "câu hỏi",
+          "note": "質 (làm rõ) + 問 (hỏi) = hỏi han, thắc mắc"
+        },
+        {
+          "word": "訪問",
+          "han_viet": "Phỏng vấn",
+          "meaning_vi": "đến thăm, viếng thăm",
+          "note": "訪 (ghé thăm) + 問 (hỏi thăm) = đến thăm hỏi ai đó"
+        },
+        {
+          "word": "疑問",
+          "han_viet": "Nghi vấn",
+          "meaning_vi": "nghi ngờ, thắc mắc",
+          "note": "疑 (nghi ngờ) + 問 (hỏi) = câu hỏi còn nghi ngại"
+        }
+      ]
+    },
+    {
+      "character": "説",
+      "han_viet": "THUYẾT",
+      "meaning_vi": "giải thích, thuyết minh",
+      "mnemonic": "Người anh trai (兄) mở lời nói (言) cặn kẽ, rõ ràng để giải thích cho mọi người hiểu — đó là giải thích, thuyết trình (THUYẾT).",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Bộ Ngôn",
+          "meaning_vi": "lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "兄",
+          "name_vi": "Chữ Huynh",
+          "meaning_vi": "anh trai",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "話",
+        "読",
+        "語"
+      ],
+      "compounds": [
+        {
+          "word": "説明",
+          "han_viet": "Thuyết minh",
+          "meaning_vi": "giải thích",
+          "note": "説 (nói rõ) + 明 (sáng tỏ) = trình bày cho rõ ràng, dễ hiểu"
+        },
+        {
+          "word": "小説",
+          "han_viet": "Tiểu thuyết",
+          "meaning_vi": "tiểu thuyết",
+          "note": "小 (nhỏ, đời thường) + 説 (lời kể) = tác phẩm văn xuôi kể chuyện"
+        },
+        {
+          "word": "解説",
+          "han_viet": "Giải thuyết",
+          "meaning_vi": "bình luận, chú giải",
+          "note": "解 (phân tích, gỡ rối) + 説 (giải thích) = phân tích giải thích chi tiết"
+        },
+        {
+          "word": "説得",
+          "han_viet": "Thuyết đắc",
+          "meaning_vi": "thuyết phục",
+          "note": "説 (giải thích) + 得 (đạt được) = nói cho người khác đồng tình"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,916 @@
+{
+  "lesson": {
+    "code": "N5-09",
+    "title": "Bài 9: Bốn mùa, Thời gian & Cơ thể",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "春",
+      "han_viet": "XUÂN",
+      "meaning_vi": "mùa xuân",
+      "mnemonic": "Ba (三) người (人) cùng nhau ngắm mặt trời (日) ấm áp khi mùa xuân (XUÂN) về.",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời, ngày",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "三",
+          "name_vi": "Tam",
+          "meaning_vi": "số ba",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "人",
+          "name_vi": "Nhân",
+          "meaning_vi": "con người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "青",
+        "看",
+        "奏"
+      ],
+      "compounds": [
+        {
+          "word": "春夏秋冬",
+          "han_viet": "Xuân hạ thu đông",
+          "meaning_vi": "bốn mùa trong năm",
+          "note": "Ghép bốn mùa: Xuân (春), Hạ (夏), Thu (秋) và Đông (冬)."
+        },
+        {
+          "word": "青春",
+          "han_viet": "Thanh xuân",
+          "meaning_vi": "tuổi trẻ, thanh xuân",
+          "note": "Thanh (青 - xanh tươi) + Xuân (春 - mùa xuân), chỉ thời tuổi trẻ tràn đầy sức sống."
+        },
+        {
+          "word": "春分",
+          "han_viet": "Xuân phân",
+          "meaning_vi": "tiết Xuân phân",
+          "note": "Xuân (春 - mùa xuân) + Phân (分 - chia đều), ngày giữa mùa xuân có ngày đêm dài bằng nhau."
+        },
+        {
+          "word": "春学期",
+          "han_viet": "Xuân học kỳ",
+          "meaning_vi": "học kỳ mùa xuân",
+          "note": "Xuân (春 - mùa xuân) + Học kỳ (学期 - kỳ học)."
+        }
+      ]
+    },
+    {
+      "character": "夏",
+      "han_viet": "HẠ",
+      "meaning_vi": "mùa hạ, mùa hè",
+      "mnemonic": "Dưới mái che một nét (一), bản thân (自) cảm thấy nắng nóng nên bước chân chậm chạp (夂) trong mùa hạ (HẠ).",
+      "radicals": [
+        {
+          "symbol": "夂",
+          "name_vi": "Truy",
+          "meaning_vi": "bước chậm",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "自",
+          "name_vi": "Tự",
+          "meaning_vi": "bản thân, cái mũi",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một, mái che",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "復",
+        "憂"
+      ],
+      "compounds": [
+        {
+          "word": "初夏",
+          "han_viet": "Sơ hạ",
+          "meaning_vi": "đầu mùa hè",
+          "note": "Sơ (初 - ban đầu) + Hạ (夏 - mùa hè)."
+        },
+        {
+          "word": "夏至",
+          "han_viet": "Hạ chí",
+          "meaning_vi": "ngày Hạ chí",
+          "note": "Hạ (夏 - mùa hè) + Chí (至 - đến đỉnh điểm), ngày dài nhất trong năm."
+        },
+        {
+          "word": "真夏",
+          "han_viet": "Chân hạ",
+          "meaning_vi": "giữa mùa hè",
+          "note": "Chân (真 - chính giữa, thật sự) + Hạ (夏 - mùa hè)."
+        },
+        {
+          "word": "夏服",
+          "han_viet": "Hạ phục",
+          "meaning_vi": "quần áo mùa hè",
+          "note": "Hạ (夏 - mùa hè) + Phục (服 - trang phục)."
+        }
+      ]
+    },
+    {
+      "character": "秋",
+      "han_viet": "THU",
+      "meaning_vi": "mùa thu",
+      "mnemonic": "Cây lúa (禾) chín vàng rực và lá cây đỏ như lửa (火) là dấu hiệu của mùa thu (THU).",
+      "radicals": [
+        {
+          "symbol": "禾",
+          "name_vi": "Hòa",
+          "meaning_vi": "cây lúa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "火",
+          "name_vi": "Hỏa",
+          "meaning_vi": "lửa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "科",
+        "和",
+        "私"
+      ],
+      "compounds": [
+        {
+          "word": "秋分",
+          "han_viet": "Thu phân",
+          "meaning_vi": "tiết Thu phân",
+          "note": "Thu (秋 - mùa thu) + Phân (分 - chia đều), ngày giữa mùa thu."
+        },
+        {
+          "word": "晩秋",
+          "han_viet": "Vãn thu",
+          "meaning_vi": "cuối thu",
+          "note": "Vãn (晩 - muộn) + Thu (秋 - mùa thu)."
+        },
+        {
+          "word": "秋風",
+          "han_viet": "Thu phong",
+          "meaning_vi": "gió mùa thu",
+          "note": "Thu (秋 - mùa thu) + Phong (風 - gió)."
+        }
+      ]
+    },
+    {
+      "character": "冬",
+      "han_viet": "ĐÔNG",
+      "meaning_vi": "mùa đông",
+      "mnemonic": "Bước chân chậm chạp (夂) trên lớp băng giá (冫) trơn trượt của mùa đông (ĐÔNG).",
+      "radicals": [
+        {
+          "symbol": "夂",
+          "name_vi": "Truy",
+          "meaning_vi": "bước chậm",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冫",
+          "name_vi": "Băng",
+          "meaning_vi": "băng giá, nước đá",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "終",
+        "各",
+        "条"
+      ],
+      "compounds": [
+        {
+          "word": "冬至",
+          "han_viet": "Đông chí",
+          "meaning_vi": "ngày Đông chí",
+          "note": "Đông (冬 - mùa đông) + Chí (至 - đến đỉnh điểm), đêm dài nhất trong năm."
+        },
+        {
+          "word": "冬眠",
+          "han_viet": "Đông miên",
+          "meaning_vi": "ngủ đông",
+          "note": "Đông (冬 - mùa đông) + Miên (眠 - ngủ)."
+        },
+        {
+          "word": "暖冬",
+          "han_viet": "Noãn đông",
+          "meaning_vi": "mùa đông ấm áp",
+          "note": "Noãn (暖 - ấm áp) + Đông (冬 - mùa đông)."
+        },
+        {
+          "word": "真冬",
+          "han_viet": "Chân đông",
+          "meaning_vi": "giữa mùa đông",
+          "note": "Chân (真 - chính giữa) + Đông (冬 - mùa đông)."
+        }
+      ]
+    },
+    {
+      "character": "朝",
+      "han_viet": "TRIỀU",
+      "meaning_vi": "buổi sáng, triều đại",
+      "mnemonic": "Mặt trời (日) mọc lên giữa hai chữ thập (十) trong khi vầng trăng (月) vừa khuất bóng báo hiệu buổi sáng (TRIỀU).",
+      "radicals": [
+        {
+          "symbol": "月",
+          "name_vi": "Nguyệt",
+          "meaning_vi": "mặt trăng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "số mười",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "期",
+        "潮",
+        "早"
+      ],
+      "compounds": [
+        {
+          "word": "朝食",
+          "han_viet": "Triều thực",
+          "meaning_vi": "bữa sáng",
+          "note": "Triều (朝 - buổi sáng) + Thực (食 - ăn)."
+        },
+        {
+          "word": "毎朝",
+          "han_viet": "Mỗi triều",
+          "meaning_vi": "mỗi sáng",
+          "note": "Mỗi (毎 - mỗi) + Triều (朝 - buổi sáng)."
+        },
+        {
+          "word": "今朝",
+          "han_viet": "Kim triều",
+          "meaning_vi": "sáng nay",
+          "note": "Kim (今 - hiện tại) + Triều (朝 - buổi sáng)."
+        },
+        {
+          "word": "朝刊",
+          "han_viet": "Triều san",
+          "meaning_vi": "báo buổi sáng",
+          "note": "Triều (朝 - buổi sáng) + San (刊 - xuất bản)."
+        }
+      ]
+    },
+    {
+      "character": "昼",
+      "han_viet": "TRÚ",
+      "meaning_vi": "buổi trưa, ban ngày",
+      "mnemonic": "Khi mặt trời (日) lên cao trên mặt đất (一), người ta kéo rèm che đo bằng thước (尺) vào buổi trưa (TRÚ).",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời, ngày",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "尺",
+          "name_vi": "Xích",
+          "meaning_vi": "cái thước",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một, mặt đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "書",
+        "画",
+        "尽"
+      ],
+      "compounds": [
+        {
+          "word": "昼食",
+          "han_viet": "Trú thực",
+          "meaning_vi": "bữa trưa",
+          "note": "Trú (昼 - buổi trưa) + Thực (食 - ăn)."
+        },
+        {
+          "word": "昼間",
+          "han_viet": "Trú gian",
+          "meaning_vi": "ban ngày",
+          "note": "Trú (昼 - ban ngày) + Gian (間 - khoảng thời gian)."
+        },
+        {
+          "word": "昼寝",
+          "han_viet": "Trú tẩm",
+          "meaning_vi": "giấc ngủ trưa",
+          "note": "Trú (昼 - buổi trưa) + Tẩm (寝 - ngủ)."
+        }
+      ]
+    },
+    {
+      "character": "夕",
+      "han_viet": "TỊCH",
+      "meaning_vi": "buổi chiều tối",
+      "mnemonic": "Hình ảnh vầng trăng khuyết lấp ló lúc chạng vạng tạo nên chữ Tịch (夕) chỉ buổi chiều tối (TỊCH).",
+      "radicals": [
+        {
+          "symbol": "夕",
+          "name_vi": "Tịch",
+          "meaning_vi": "chiều tối",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "月",
+        "多",
+        "外",
+        "名"
+      ],
+      "compounds": [
+        {
+          "word": "夕方",
+          "han_viet": "Tịch phương",
+          "meaning_vi": "chiều tối, chạng vạng",
+          "note": "Tịch (夕 - chiều tối) + Phương (方 - khoảng thời điểm)."
+        },
+        {
+          "word": "夕食",
+          "han_viet": "Tịch thực",
+          "meaning_vi": "bữa tối",
+          "note": "Tịch (夕 - buổi tối) + Thực (食 - ăn)."
+        },
+        {
+          "word": "夕日",
+          "han_viet": "Tịch nhật",
+          "meaning_vi": "ánh nắng chiều, hoàng hôn",
+          "note": "Tịch (夕 - chiều tối) + Nhật (日 - mặt trời)."
+        },
+        {
+          "word": "七夕",
+          "han_viet": "Thất tịch",
+          "meaning_vi": "lễ Thất tịch",
+          "note": "Thất (七 - bảy) + Tịch (夕 - đêm), lễ hội mùng 7 tháng 7."
+        }
+      ]
+    },
+    {
+      "character": "方",
+      "han_viet": "PHƯƠNG",
+      "meaning_vi": "phương hướng, cách thức, ngài",
+      "mnemonic": "Chữ Phương (方) mang dáng dấp lá cờ chỉ đường hoặc chiếc cày rẽ lối, chỉ phương hướng và cách thức (PHƯƠNG).",
+      "radicals": [
+        {
+          "symbol": "方",
+          "name_vi": "Phương",
+          "meaning_vi": "vuông, phương hướng",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "万",
+        "力",
+        "刀"
+      ],
+      "compounds": [
+        {
+          "word": "方向",
+          "han_viet": "Phương hướng",
+          "meaning_vi": "phương hướng",
+          "note": "Phương (方 - hướng) + Hướng (向 - hướng về)."
+        },
+        {
+          "word": "方法",
+          "han_viet": "Phương pháp",
+          "meaning_vi": "phương pháp, cách làm",
+          "note": "Phương (方 - cách thức) + Pháp (法 - phép tắc)."
+        },
+        {
+          "word": "両方",
+          "han_viet": "Lưỡng phương",
+          "meaning_vi": "cả hai phía, cả hai bên",
+          "note": "Lưỡng (両 - hai) + Phương (方 - phía, bên)."
+        },
+        {
+          "word": "方言",
+          "han_viet": "Phương ngôn",
+          "meaning_vi": "tiếng địa phương",
+          "note": "Phương (方 - vùng miền) + Ngôn (言 - lời nói)."
+        }
+      ]
+    },
+    {
+      "character": "晩",
+      "han_viet": "VÃN",
+      "meaning_vi": "buổi tối, muộn",
+      "mnemonic": "Khi mặt trời (日) khuất bóng và người ta được miễn (免) việc đồng áng để về nhà nghỉ ngơi là lúc buổi tối (VÃN).",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời, ngày",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "免",
+          "name_vi": "Miễn",
+          "meaning_vi": "miễn trừ, thoát khỏi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "勉",
+        "暖",
+        "暗"
+      ],
+      "compounds": [
+        {
+          "word": "今晩",
+          "han_viet": "Kim vãn",
+          "meaning_vi": "tối nay",
+          "note": "Kim (今 - nay) + Vãn (晩 - buổi tối)."
+        },
+        {
+          "word": "毎晩",
+          "han_viet": "Mỗi vãn",
+          "meaning_vi": "mỗi tối",
+          "note": "Mỗi (毎 - mỗi) + Vãn (晩 - buổi tối)."
+        },
+        {
+          "word": "晩年",
+          "han_viet": "Vãn niên",
+          "meaning_vi": "những năm cuối đời",
+          "note": "Vãn (晩 - muộn) + Niên (年 - năm tháng)."
+        },
+        {
+          "word": "晩婚",
+          "han_viet": "Vãn hôn",
+          "meaning_vi": "kết hôn muộn",
+          "note": "Vãn (晩 - muộn) + Hôn (婚 - kết hôn)."
+        }
+      ]
+    },
+    {
+      "character": "夜",
+      "han_viet": "DẠ",
+      "meaning_vi": "ban đêm",
+      "mnemonic": "Dưới mái trời (亠), con người (亻) ngước nhìn trăng chiều (夕) dần chuyển sang màn đêm (DẠ).",
+      "radicals": [
+        {
+          "symbol": "夕",
+          "name_vi": "Tịch",
+          "meaning_vi": "chiều tối",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "亠",
+          "name_vi": "Đầu",
+          "meaning_vi": "nắp, đỉnh",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": false,
+          "variant_of": "人"
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "液",
+        "変",
+        "複"
+      ],
+      "compounds": [
+        {
+          "word": "今夜",
+          "han_viet": "Kim dạ",
+          "meaning_vi": "đêm nay",
+          "note": "Kim (今 - hiện tại) + Dạ (夜 - ban đêm)."
+        },
+        {
+          "word": "深夜",
+          "han_viet": "Thâm dạ",
+          "meaning_vi": "đêm khuya",
+          "note": "Thâm (深 - sâu) + Dạ (夜 - ban đêm)."
+        },
+        {
+          "word": "夜中",
+          "han_viet": "Dạ trung",
+          "meaning_vi": "nửa đêm",
+          "note": "Dạ (夜 - đêm) + Trung (中 - chính giữa)."
+        },
+        {
+          "word": "夜食",
+          "han_viet": "Dạ thực",
+          "meaning_vi": "bữa ăn đêm",
+          "note": "Dạ (夜 - ban đêm) + Thực (食 - ăn)."
+        }
+      ]
+    },
+    {
+      "character": "心",
+      "han_viet": "TÂM",
+      "meaning_vi": "trái tim, tấm lòng, trung tâm",
+      "mnemonic": "Chữ Tâm (心) mô phỏng hình dáng quả tim đang đập với các nhịp máu, biểu trưng cho tấm lòng và tâm trí (TÂM).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Tâm",
+          "meaning_vi": "trái tim, tấm lòng",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "必",
+        "思",
+        "急"
+      ],
+      "compounds": [
+        {
+          "word": "安心",
+          "han_viet": "An tâm",
+          "meaning_vi": "yên tâm",
+          "note": "An (安 - bình yên) + Tâm (心 - tấm lòng)."
+        },
+        {
+          "word": "心配",
+          "han_viet": "Tâm phối",
+          "meaning_vi": "lo lắng",
+          "note": "Tâm (心 - lòng) + Phối (配 - phân chia, bận tâm)."
+        },
+        {
+          "word": "中心",
+          "han_viet": "Trung tâm",
+          "meaning_vi": "trung tâm, chính giữa",
+          "note": "Trung (中 - ở giữa) + Tâm (心 - lõi, tim)."
+        },
+        {
+          "word": "心理学",
+          "han_viet": "Tâm lý học",
+          "meaning_vi": "tâm lý học",
+          "note": "Tâm (心 - tâm trí) + Lý (理 - quy luật) + Học (学 - môn học)."
+        }
+      ]
+    },
+    {
+      "character": "手",
+      "han_viet": "THỦ",
+      "meaning_vi": "bàn tay, người làm nghề",
+      "mnemonic": "Chữ Thủ (手) vẽ hình bàn tay xòe năm ngón rõ ràng, dùng để cầm nắm và hành động (THỦ).",
+      "radicals": [
+        {
+          "symbol": "手",
+          "name_vi": "Thủ",
+          "meaning_vi": "bàn tay",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "毛",
+        "牛",
+        "午"
+      ],
+      "compounds": [
+        {
+          "word": "手紙",
+          "han_viet": "Thủ chỉ",
+          "meaning_vi": "bức thư",
+          "note": "Thủ (手 - tay viết) + Chỉ (紙 - giấy)."
+        },
+        {
+          "word": "歌手",
+          "han_viet": "Ca thủ",
+          "meaning_vi": "ca sĩ",
+          "note": "Ca (歌 - hát) + Thủ (手 - người chuyên về một việc)."
+        },
+        {
+          "word": "切手",
+          "han_viet": "Thiết thủ",
+          "meaning_vi": "tem thư",
+          "note": "Thiết (切 - cắt rời) + Thủ (手 - phiếu/tay), mảnh tem xé rời."
+        },
+        {
+          "word": "上手",
+          "han_viet": "Thượng thủ",
+          "meaning_vi": "giỏi, khéo léo",
+          "note": "Thượng (上 - bậc trên) + Thủ (手 - tay nghề)."
+        }
+      ]
+    },
+    {
+      "character": "足",
+      "han_viet": "TÚC",
+      "meaning_vi": "bàn chân, đầy đủ",
+      "mnemonic": "Phía trên là đầu gối tròn như miệng (口), phía dưới là bàn chân đang bước rồi dừng (止), hợp thành chữ Túc (足) nghĩa là chân và đầy đủ (TÚC).",
+      "radicals": [
+        {
+          "symbol": "足",
+          "name_vi": "Túc",
+          "meaning_vi": "bàn chân, đầy đủ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng, đầu gối",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "止",
+          "name_vi": "Chỉ",
+          "meaning_vi": "dừng lại, bàn chân",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "走",
+        "定",
+        "起"
+      ],
+      "compounds": [
+        {
+          "word": "遠足",
+          "han_viet": "Viễn túc",
+          "meaning_vi": "chuyến dã ngoại",
+          "note": "Viễn (遠 - xa) + Túc (足 - đi bộ bằng chân)."
+        },
+        {
+          "word": "満足",
+          "han_viet": "Mãn túc",
+          "meaning_vi": "hài lòng, thỏa mãn",
+          "note": "Mãn (満 - đầy) + Túc (足 - đủ)."
+        },
+        {
+          "word": "不足",
+          "han_viet": "Bất túc",
+          "meaning_vi": "thiếu hụt",
+          "note": "Bất (不 - không) + Túc (足 - đủ)."
+        },
+        {
+          "word": "足音",
+          "han_viet": "Túc âm",
+          "meaning_vi": "tiếng bước chân",
+          "note": "Túc (足 - chân) + Âm (音 - âm thanh)."
+        }
+      ]
+    },
+    {
+      "character": "体",
+      "han_viet": "THỂ",
+      "meaning_vi": "cơ thể, thể chất, hình thể",
+      "mnemonic": "Con người (亻) lấy sức khỏe làm gốc rễ (本), tạo nên cơ thể (THỂ) vững chắc.",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "本",
+          "name_vi": "Bản",
+          "meaning_vi": "gốc rễ, căn bản",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "休",
+        "仲",
+        "仕"
+      ],
+      "compounds": [
+        {
+          "word": "体重",
+          "han_viet": "Thể trọng",
+          "meaning_vi": "cân nặng cơ thể",
+          "note": "Thể (体 - cơ thể) + Trọng (重 - sức nặng)."
+        },
+        {
+          "word": "体温",
+          "han_viet": "Thể ôn",
+          "meaning_vi": "thân nhiệt",
+          "note": "Thể (体 - cơ thể) + Ôn (温 - nhiệt độ ấm)."
+        },
+        {
+          "word": "体操",
+          "han_viet": "Thể thao",
+          "meaning_vi": "thể dục",
+          "note": "Thể (体 - cơ thể) + Thao (操 - vận động, rèn luyện)."
+        },
+        {
+          "word": "全体",
+          "han_viet": "Toàn thể",
+          "meaning_vi": "toàn bộ, toàn thể",
+          "note": "Toàn (全 - tất cả) + Thể (体 - khối, thể)."
+        }
+      ]
+    },
+    {
+      "character": "首",
+      "han_viet": "THỦ",
+      "meaning_vi": "cái cổ, cái đầu, đứng đầu",
+      "mnemonic": "Chữ Thủ (首) vẽ cái đầu có chỏm tóc phía trên khuôn mặt (自), chỉ cái cổ và vị trí đứng đầu (THỦ).",
+      "radicals": [
+        {
+          "symbol": "首",
+          "name_vi": "Thủ",
+          "meaning_vi": "cái đầu, cái cổ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "自",
+          "name_vi": "Tự",
+          "meaning_vi": "cái mũi, khuôn mặt",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "自",
+        "目",
+        "道"
+      ],
+      "compounds": [
+        {
+          "word": "首都",
+          "han_viet": "Thủ đô",
+          "meaning_vi": "thủ đô",
+          "note": "Thủ (首 - đứng đầu) + Đô (都 - kinh đô)."
+        },
+        {
+          "word": "首相",
+          "han_viet": "Thủ tướng",
+          "meaning_vi": "thủ tướng",
+          "note": "Thủ (首 - đứng đầu) + Tướng (相 - tể tướng, quan đầu triều)."
+        },
+        {
+          "word": "手首",
+          "han_viet": "Thủ thủ",
+          "meaning_vi": "cổ tay",
+          "note": "Thủ (手 - bàn tay) + Thủ (首 - phần cổ nối)."
+        },
+        {
+          "word": "部首",
+          "han_viet": "Bộ thủ",
+          "meaning_vi": "bộ thủ chữ Hán",
+          "note": "Bộ (部 - nhóm, phần) + Thủ (首 - đứng đầu)."
+        }
+      ]
+    },
+    {
+      "character": "道",
+      "han_viet": "ĐẠO",
+      "meaning_vi": "con đường, đạo lý",
+      "mnemonic": "Hướng đầu (首) bước đi (辶) thẳng về phía trước chính là con đường và đạo lý (ĐẠO).",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Sước",
+          "meaning_vi": "bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "首",
+          "name_vi": "Thủ",
+          "meaning_vi": "cái đầu, dẫn đầu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "通",
+        "進",
+        "運",
+        "連"
+      ],
+      "compounds": [
+        {
+          "word": "歩道",
+          "han_viet": "Bộ đạo",
+          "meaning_vi": "vỉa hè, đường đi bộ",
+          "note": "Bộ (歩 - đi bộ) + Đạo (道 - con đường)."
+        },
+        {
+          "word": "書道",
+          "han_viet": "Thư đạo",
+          "meaning_vi": "thư pháp",
+          "note": "Thư (書 - viết chữ) + Đạo (道 - nghệ thuật, đạo lý)."
+        },
+        {
+          "word": "道具",
+          "han_viet": "Đạo cụ",
+          "meaning_vi": "dụng cụ, công cụ",
+          "note": "Đạo (道 - phương tiện) + Cụ (具 - đồ dùng)."
+        },
+        {
+          "word": "柔道",
+          "han_viet": "Nhu đạo",
+          "meaning_vi": "môn võ Nhu đạo",
+          "note": "Nhu (柔 - mềm dẻo) + Đạo (道 - võ đạo)."
+        }
+      ]
+    }
+  ]
+}

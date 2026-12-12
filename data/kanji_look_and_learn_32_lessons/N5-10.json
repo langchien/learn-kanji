@@ -1,0 +1,928 @@
+{
+  "lesson": {
+    "code": "N5-10",
+    "title": "Bài 10: Thiên nhiên, Màu sắc & Động vật",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "山",
+      "han_viet": "SƠN",
+      "meaning_vi": "ngọn núi",
+      "mnemonic": "Chữ Sơn (山) vẽ hình ba ngọn núi nhấp nhô vươn cao lên trời (SƠN).",
+      "radicals": [
+        {
+          "symbol": "山",
+          "name_vi": "Sơn",
+          "meaning_vi": "ngọn núi",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "出",
+        "島",
+        "岩"
+      ],
+      "compounds": [
+        {
+          "word": "火山",
+          "han_viet": "Hỏa sơn",
+          "meaning_vi": "núi lửa",
+          "note": "Hỏa (火 - lửa) + Sơn (山 - núi)."
+        },
+        {
+          "word": "登山",
+          "han_viet": "Đăng sơn",
+          "meaning_vi": "leo núi",
+          "note": "Đăng (登 - trèo lên) + Sơn (山 - núi)."
+        },
+        {
+          "word": "山林",
+          "han_viet": "Sơn lâm",
+          "meaning_vi": "núi rừng",
+          "note": "Sơn (山 - núi) + Lâm (林 - rừng)."
+        },
+        {
+          "word": "山道",
+          "han_viet": "Sơn đạo",
+          "meaning_vi": "đường núi",
+          "note": "Sơn (山 - núi) + Đạo (道 - con đường)."
+        }
+      ]
+    },
+    {
+      "character": "川",
+      "han_viet": "XUYÊN",
+      "meaning_vi": "dòng sông",
+      "mnemonic": "Chữ Xuyên (川) mô phỏng ba dòng nước uốn lượn chảy song song tạo thành con sông (XUYÊN).",
+      "radicals": [
+        {
+          "symbol": "川",
+          "name_vi": "Xuyên",
+          "meaning_vi": "dòng sông",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "州",
+        "順",
+        "訓"
+      ],
+      "compounds": [
+        {
+          "word": "河川",
+          "han_viet": "Hà xuyên",
+          "meaning_vi": "sông ngòi",
+          "note": "Hà (河 - sông lớn) + Xuyên (川 - dòng sông)."
+        },
+        {
+          "word": "小川",
+          "han_viet": "Tiểu xuyên",
+          "meaning_vi": "con suối nhỏ",
+          "note": "Tiểu (小 - nhỏ) + Xuyên (川 - dòng sông)."
+        },
+        {
+          "word": "川岸",
+          "han_viet": "Xuyên ngạn",
+          "meaning_vi": "bờ sông",
+          "note": "Xuyên (川 - sông) + Ngạn (岸 - bờ)."
+        },
+        {
+          "word": "川上",
+          "han_viet": "Xuyên thượng",
+          "meaning_vi": "thượng nguồn sông",
+          "note": "Xuyên (川 - sông) + Thượng (上 - phía trên)."
+        }
+      ]
+    },
+    {
+      "character": "林",
+      "han_viet": "LÂM",
+      "meaning_vi": "rừng thưa, khu rừng",
+      "mnemonic": "Hai cây gỗ (木) đứng cạnh nhau tạo thành một khu rừng thưa (LÂM).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây cối, gỗ",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "森",
+        "村",
+        "休"
+      ],
+      "compounds": [
+        {
+          "word": "森林",
+          "han_viet": "Sâm lâm",
+          "meaning_vi": "rừng rậm, rừng cây",
+          "note": "Sâm (森 - rừng rậm) + Lâm (林 - rừng thưa)."
+        },
+        {
+          "word": "林業",
+          "han_viet": "Lâm nghiệp",
+          "meaning_vi": "ngành lâm nghiệp",
+          "note": "Lâm (林 - rừng) + Nghiệp (業 - ngành nghề)."
+        },
+        {
+          "word": "林道",
+          "han_viet": "Lâm đạo",
+          "meaning_vi": "đường xuyên rừng",
+          "note": "Lâm (林 - rừng) + Đạo (道 - con đường)."
+        },
+        {
+          "word": "密林",
+          "han_viet": "Mật lâm",
+          "meaning_vi": "rừng rậm rạp",
+          "note": "Mật (密 - dày đặc) + Lâm (林 - rừng)."
+        }
+      ]
+    },
+    {
+      "character": "森",
+      "han_viet": "SÂM",
+      "meaning_vi": "rừng rậm",
+      "mnemonic": "Ba cây gỗ (木) chồng xếp lên khu rừng (林) tạo nên khu rừng rậm rạp, sâu thẳm (SÂM).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây cối, gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "林",
+          "name_vi": "Lâm",
+          "meaning_vi": "rừng thưa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "林",
+        "品",
+        "晶"
+      ],
+      "compounds": [
+        {
+          "word": "森林",
+          "han_viet": "Sâm lâm",
+          "meaning_vi": "rừng rậm, rừng núi",
+          "note": "Sâm (森 - rừng sâu) + Lâm (林 - khu rừng)."
+        },
+        {
+          "word": "森羅万象",
+          "han_viet": "Sâm la vạn tượng",
+          "meaning_vi": "vạn vật trong vũ trụ",
+          "note": "Sâm la (森羅 - dày đặc như rừng) + Vạn tượng (万象 - muôn hình vạn trạng)."
+        },
+        {
+          "word": "青森",
+          "han_viet": "Thanh Sâm",
+          "meaning_vi": "tỉnh Thanh Sâm (vùng Đông Bắc Nhật Bản)",
+          "note": "Thanh (青 - xanh thẳm) + Sâm (森 - rừng rậm)."
+        }
+      ]
+    },
+    {
+      "character": "空",
+      "han_viet": "KHÔNG",
+      "meaning_vi": "bầu trời, trống rỗng",
+      "mnemonic": "Khoảng trống sâu rộng như hang động (穴) do bàn tay thợ (工) đục rỗng gợi liên tưởng đến bầu trời bao la và sự trống không (KHÔNG).",
+      "radicals": [
+        {
+          "symbol": "穴",
+          "name_vi": "Huyệt",
+          "meaning_vi": "hang động, khoảng trống",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "工",
+          "name_vi": "Công",
+          "meaning_vi": "thợ, công cụ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "究",
+        "窓",
+        "室"
+      ],
+      "compounds": [
+        {
+          "word": "空気",
+          "han_viet": "Không khí",
+          "meaning_vi": "không khí, bầu không khí",
+          "note": "Không (空 - khoảng không) + Khí (気 - hơi, khí)."
+        },
+        {
+          "word": "空港",
+          "han_viet": "Không cảng",
+          "meaning_vi": "sân bay",
+          "note": "Không (空 - bầu trời) + Cảng (港 - bến cảng)."
+        },
+        {
+          "word": "青空",
+          "han_viet": "Thanh không",
+          "meaning_vi": "bầu trời xanh",
+          "note": "Thanh (青 - màu xanh) + Không (空 - bầu trời)."
+        },
+        {
+          "word": "航空便",
+          "han_viet": "Hàng không tiện",
+          "meaning_vi": "thư gửi đường hàng không",
+          "note": "Hàng không (航空 - bay trên trời) + Tiện (便 - chuyến thư)."
+        }
+      ]
+    },
+    {
+      "character": "海",
+      "han_viet": "HẢI",
+      "meaning_vi": "biển cả",
+      "mnemonic": "Vùng nước (氵) bao la nuôi dưỡng mọi (毎) sinh vật như người mẹ lớn chính là biển cả (HẢI).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Chấm thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "毎",
+          "name_vi": "Mỗi",
+          "meaning_vi": "mỗi, mọi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "毎",
+        "梅",
+        "池"
+      ],
+      "compounds": [
+        {
+          "word": "海外",
+          "han_viet": "Hải ngoại",
+          "meaning_vi": "nước ngoài",
+          "note": "Hải (海 - biển) + Ngoại (外 - bên ngoài), vùng đất bên kia biển."
+        },
+        {
+          "word": "海岸",
+          "han_viet": "Hải ngạn",
+          "meaning_vi": "bờ biển",
+          "note": "Hải (海 - biển) + Ngạn (岸 - bờ)."
+        },
+        {
+          "word": "海水",
+          "han_viet": "Hải thủy",
+          "meaning_vi": "nước biển",
+          "note": "Hải (海 - biển) + Thủy (水 - nước)."
+        },
+        {
+          "word": "海賊",
+          "han_viet": "Hải tặc",
+          "meaning_vi": "cướp biển",
+          "note": "Hải (海 - biển) + Tặc (賊 - kẻ cướp)."
+        }
+      ]
+    },
+    {
+      "character": "化",
+      "han_viet": "HÓA",
+      "meaning_vi": "biến hóa, thay đổi",
+      "mnemonic": "Một người đang đứng (亻) chuyển sang tư thế ngồi gập (匕), biểu thị sự thay đổi, biến hóa (HÓA).",
+      "radicals": [
+        {
+          "symbol": "匕",
+          "name_vi": "Chủy",
+          "meaning_vi": "cái thìa, người ngồi",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": false,
+          "variant_of": "人"
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "北",
+        "比",
+        "花",
+        "他"
+      ],
+      "compounds": [
+        {
+          "word": "文化",
+          "han_viet": "Văn hóa",
+          "meaning_vi": "văn hóa",
+          "note": "Văn (文 - văn minh) + Hóa (化 - giáo hóa, phát triển)."
+        },
+        {
+          "word": "化学",
+          "han_viet": "Hóa học",
+          "meaning_vi": "môn hóa học",
+          "note": "Hóa (化 - biến hóa chất) + Học (学 - khoa học)."
+        },
+        {
+          "word": "変化",
+          "han_viet": "Biến hóa",
+          "meaning_vi": "sự thay đổi",
+          "note": "Biến (変 - đổi khác) + Hóa (化 - chuyển hóa)."
+        },
+        {
+          "word": "進化",
+          "han_viet": "Tiến hóa",
+          "meaning_vi": "sự tiến hóa",
+          "note": "Tiến (進 - tiến lên) + Hóa (化 - biến đổi)."
+        }
+      ]
+    },
+    {
+      "character": "花",
+      "han_viet": "HOA",
+      "meaning_vi": "bông hoa",
+      "mnemonic": "Cỏ cây (艹) biến hóa (化) nở rộ rực rỡ thành những bông hoa (HOA).",
+      "radicals": [
+        {
+          "symbol": "艹",
+          "name_vi": "Thảo đầu",
+          "meaning_vi": "cỏ cây",
+          "is_primary": true,
+          "variant_of": "艸"
+        },
+        {
+          "symbol": "化",
+          "name_vi": "Hóa",
+          "meaning_vi": "biến hóa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "草",
+        "茶",
+        "菜",
+        "化"
+      ],
+      "compounds": [
+        {
+          "word": "花火",
+          "han_viet": "Hoa hỏa",
+          "meaning_vi": "pháo hoa",
+          "note": "Hoa (花 - bông hoa) + Hỏa (火 - lửa)."
+        },
+        {
+          "word": "花見",
+          "han_viet": "Hoa kiến",
+          "meaning_vi": "ngắm hoa anh đào",
+          "note": "Hoa (花 - hoa) + Kiến (見 - ngắm nhìn)."
+        },
+        {
+          "word": "花瓶",
+          "han_viet": "Hoa bình",
+          "meaning_vi": "lọ hoa, bình hoa",
+          "note": "Hoa (花 - hoa) + Bình (瓶 - cái bình)."
+        },
+        {
+          "word": "花粉症",
+          "han_viet": "Hoa phấn chứng",
+          "meaning_vi": "bệnh dị ứng phấn hoa",
+          "note": "Hoa phấn (花粉 - phấn hoa) + Chứng (症 - triệu chứng bệnh)."
+        }
+      ]
+    },
+    {
+      "character": "天",
+      "han_viet": "THIÊN",
+      "meaning_vi": "bầu trời, thiên nhiên",
+      "mnemonic": "Vầng mây một nét (一) bao trùm lên trên đỉnh đầu người lớn (大) chính là bầu trời cao rộng (THIÊN).",
+      "radicals": [
+        {
+          "symbol": "大",
+          "name_vi": "Đại",
+          "meaning_vi": "to lớn, người dang tay",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một, tầng cao nhất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "夫",
+        "矢",
+        "失",
+        "太"
+      ],
+      "compounds": [
+        {
+          "word": "天気",
+          "han_viet": "Thiên khí",
+          "meaning_vi": "thời tiết",
+          "note": "Thiên (天 - trời) + Khí (気 - khí hậu)."
+        },
+        {
+          "word": "天国",
+          "han_viet": "Thiên quốc",
+          "meaning_vi": "thiên đường",
+          "note": "Thiên (天 - trời) + Quốc (国 - đất nước)."
+        },
+        {
+          "word": "天才",
+          "han_viet": "Thiên tài",
+          "meaning_vi": "thiên tài",
+          "note": "Thiên (天 - trời ban) + Tài (才 - tài năng)."
+        },
+        {
+          "word": "天使",
+          "han_viet": "Thiên sứ",
+          "meaning_vi": "thiên thần",
+          "note": "Thiên (天 - trời) + Sứ (使 - sứ giả)."
+        }
+      ]
+    },
+    {
+      "character": "赤",
+      "han_viet": "XÍCH",
+      "meaning_vi": "màu đỏ",
+      "mnemonic": "Nung đất (土) trên ngọn lửa bừng cháy phía dưới cho ra màu gạch đỏ rực của chữ Xích (赤) (XÍCH).",
+      "radicals": [
+        {
+          "symbol": "赤",
+          "name_vi": "Xích",
+          "meaning_vi": "màu đỏ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "亦",
+        "変",
+        "走"
+      ],
+      "compounds": [
+        {
+          "word": "赤道",
+          "han_viet": "Xích đạo",
+          "meaning_vi": "đường xích đạo",
+          "note": "Xích (赤 - đỏ, nóng) + Đạo (道 - đường)."
+        },
+        {
+          "word": "赤字",
+          "han_viet": "Xích tự",
+          "meaning_vi": "thâm hụt, thua lỗ",
+          "note": "Xích (赤 - mực đỏ) + Tự (字 - chữ số), chỉ số âm ghi bằng mực đỏ."
+        },
+        {
+          "word": "赤十字",
+          "han_viet": "Xích thập tự",
+          "meaning_vi": "Hội Chữ thập đỏ",
+          "note": "Xích (赤 - đỏ) + Thập tự (十字 - dấu chữ thập)."
+        },
+        {
+          "word": "赤飯",
+          "han_viet": "Xích phạn",
+          "meaning_vi": "cơm đậu đỏ (món ăn dịp mừng)",
+          "note": "Xích (赤 - đỏ) + Phạn (飯 - cơm)."
+        }
+      ]
+    },
+    {
+      "character": "青",
+      "han_viet": "THANH",
+      "meaning_vi": "màu xanh lam, xanh tươi",
+      "mnemonic": "Chồi cây mọc tươi tốt phía trên vầng trăng (月) trong trẻo tạo nên sắc xanh mát của chữ Thanh (青) (THANH).",
+      "radicals": [
+        {
+          "symbol": "青",
+          "name_vi": "Thanh",
+          "meaning_vi": "màu xanh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "月",
+          "name_vi": "Nguyệt",
+          "meaning_vi": "mặt trăng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "春",
+        "晴",
+        "静",
+        "情"
+      ],
+      "compounds": [
+        {
+          "word": "青空",
+          "han_viet": "Thanh không",
+          "meaning_vi": "bầu trời xanh",
+          "note": "Thanh (青 - xanh) + Không (空 - bầu trời)."
+        },
+        {
+          "word": "青年",
+          "han_viet": "Thanh niên",
+          "meaning_vi": "thanh niên, người trẻ",
+          "note": "Thanh (青 - xanh trẻ) + Niên (年 - tuổi tác)."
+        },
+        {
+          "word": "青春",
+          "han_viet": "Thanh xuân",
+          "meaning_vi": "tuổi thanh xuân",
+          "note": "Thanh (青 - xanh tươi) + Xuân (春 - mùa xuân)."
+        },
+        {
+          "word": "青信号",
+          "han_viet": "Thanh tín hiệu",
+          "meaning_vi": "đèn xanh giao thông",
+          "note": "Thanh (青 - màu xanh) + Tín hiệu (信号 - đèn tín hiệu)."
+        }
+      ]
+    },
+    {
+      "character": "白",
+      "han_viet": "BẠCH",
+      "meaning_vi": "màu trắng",
+      "mnemonic": "Tia nắng đầu tiên (丿) ló rạng từ mặt trời (日) tỏa ánh sáng tinh khôi tạo nên màu trắng (BẠCH) của chữ Bạch (白).",
+      "radicals": [
+        {
+          "symbol": "白",
+          "name_vi": "Bạch",
+          "meaning_vi": "màu trắng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "丿",
+          "name_vi": "Phiệt",
+          "meaning_vi": "nét phẩy, tia sáng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "百",
+        "自",
+        "目",
+        "日"
+      ],
+      "compounds": [
+        {
+          "word": "白黒",
+          "han_viet": "Bạch hắc",
+          "meaning_vi": "trắng đen, rõ ràng đúng sai",
+          "note": "Bạch (白 - trắng) + Hắc (黒 - đen)."
+        },
+        {
+          "word": "白紙",
+          "han_viet": "Bạch chỉ",
+          "meaning_vi": "giấy trắng, tờ giấy trống",
+          "note": "Bạch (白 - trắng) + Chỉ (紙 - giấy)."
+        },
+        {
+          "word": "白鳥",
+          "han_viet": "Bạch điểu",
+          "meaning_vi": "thiên nga",
+          "note": "Bạch (白 - trắng) + Điểu (鳥 - chim)."
+        },
+        {
+          "word": "白髪",
+          "han_viet": "Bạch phát",
+          "meaning_vi": "tóc bạc",
+          "note": "Bạch (白 - trắng) + Phát (髪 - tóc)."
+        }
+      ]
+    },
+    {
+      "character": "黒",
+      "han_viet": "HẮC",
+      "meaning_vi": "màu đen",
+      "mnemonic": "Đất ruộng trong làng (里) bị ngọn lửa (灬) thiêu cháy ám khói trở thành màu đen (HẮC) của chữ Hắc (黒).",
+      "radicals": [
+        {
+          "symbol": "黒",
+          "name_vi": "Hắc",
+          "meaning_vi": "màu đen",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "里",
+          "name_vi": "Lý",
+          "meaning_vi": "làng xóm, ruộng đất",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "灬",
+          "name_vi": "Hỏa chấm",
+          "meaning_vi": "ngọn lửa",
+          "is_primary": false,
+          "variant_of": "火"
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "里",
+        "魚",
+        "点",
+        "墨"
+      ],
+      "compounds": [
+        {
+          "word": "黒板",
+          "han_viet": "Hắc bản",
+          "meaning_vi": "bảng đen",
+          "note": "Hắc (黒 - màu đen) + Bản (板 - tấm ván)."
+        },
+        {
+          "word": "黒字",
+          "han_viet": "Hắc tự",
+          "meaning_vi": "có lãi, thặng dư",
+          "note": "Hắc (黒 - mực đen) + Tự (字 - chữ số), đối lập với thâm hụt mực đỏ."
+        },
+        {
+          "word": "黒髪",
+          "han_viet": "Hắc phát",
+          "meaning_vi": "tóc đen",
+          "note": "Hắc (黒 - đen) + Phát (髪 - tóc)."
+        },
+        {
+          "word": "白黒",
+          "han_viet": "Bạch hắc",
+          "meaning_vi": "trắng đen",
+          "note": "Bạch (白 - trắng) + Hắc (黒 - đen)."
+        }
+      ]
+    },
+    {
+      "character": "色",
+      "han_viet": "SẮC",
+      "meaning_vi": "màu sắc, sắc thái",
+      "mnemonic": "Nét bao bọc (勹) ôm lấy vòng xoáy (巴) hòa quyện tạo nên sắc màu đa dạng của chữ Sắc (色) (SẮC).",
+      "radicals": [
+        {
+          "symbol": "色",
+          "name_vi": "Sắc",
+          "meaning_vi": "màu sắc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "勹",
+          "name_vi": "Bao",
+          "meaning_vi": "bao bọc",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "巴",
+          "name_vi": "Ba",
+          "meaning_vi": "cuộn xoáy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "絶",
+        "魚",
+        "危"
+      ],
+      "compounds": [
+        {
+          "word": "景色",
+          "han_viet": "Cảnh sắc",
+          "meaning_vi": "phong cảnh",
+          "note": "Cảnh (景 - cảnh vật) + Sắc (色 - màu sắc, diện mạo)."
+        },
+        {
+          "word": "特色",
+          "han_viet": "Đặc sắc",
+          "meaning_vi": "nét đặc trưng, đặc sắc",
+          "note": "Đặc (特 - đặc biệt) + Sắc (色 - sắc thái)."
+        },
+        {
+          "word": "水色",
+          "han_viet": "Thủy sắc",
+          "meaning_vi": "màu xanh da trời nhạt",
+          "note": "Thủy (水 - nước) + Sắc (色 - màu sắc)."
+        },
+        {
+          "word": "灰色",
+          "han_viet": "Hôi sắc",
+          "meaning_vi": "màu xám tro",
+          "note": "Hôi (灰 - tro) + Sắc (色 - màu sắc)."
+        }
+      ]
+    },
+    {
+      "character": "魚",
+      "han_viet": "NGƯ",
+      "meaning_vi": "con cá",
+      "mnemonic": "Chữ Ngư (魚) vẽ đầu cá phía trên, thân có vảy như ô ruộng (田) và đuôi xòe bốn nét như đốm lửa (灬) (NGƯ).",
+      "radicals": [
+        {
+          "symbol": "魚",
+          "name_vi": "Ngư",
+          "meaning_vi": "con cá",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "田",
+          "name_vi": "Điền",
+          "meaning_vi": "ô ruộng, vảy cá",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "灬",
+          "name_vi": "Hỏa chấm",
+          "meaning_vi": "bốn nét đuôi cá",
+          "is_primary": false,
+          "variant_of": "火"
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "黒",
+        "角",
+        "鳥"
+      ],
+      "compounds": [
+        {
+          "word": "金魚",
+          "han_viet": "Kim ngư",
+          "meaning_vi": "cá vàng",
+          "note": "Kim (金 - vàng) + Ngư (魚 - cá)."
+        },
+        {
+          "word": "人魚",
+          "han_viet": "Nhân ngư",
+          "meaning_vi": "nàng tiên cá",
+          "note": "Nhân (人 - người) + Ngư (魚 - cá)."
+        },
+        {
+          "word": "熱帯魚",
+          "han_viet": "Nhiệt đới ngư",
+          "meaning_vi": "cá nhiệt đới",
+          "note": "Nhiệt đới (熱帯 - vùng nhiệt đới) + Ngư (魚 - cá)."
+        },
+        {
+          "word": "魚市場",
+          "han_viet": "Ngư thị trường",
+          "meaning_vi": "chợ cá",
+          "note": "Ngư (魚 - cá) + Thị trường (市場 - khu chợ)."
+        }
+      ]
+    },
+    {
+      "character": "犬",
+      "han_viet": "KHUYỂN",
+      "meaning_vi": "con chó",
+      "mnemonic": "Chữ Khuyển (犬) có dáng chữ Đại (大) dang chân và thêm một chấm (丶) như cái tai vểnh của con chó (KHUYỂN).",
+      "radicals": [
+        {
+          "symbol": "犬",
+          "name_vi": "Khuyển",
+          "meaning_vi": "con chó",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "大",
+          "name_vi": "Đại",
+          "meaning_vi": "to lớn",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "丶",
+          "name_vi": "Chủ",
+          "meaning_vi": "nét chấm",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "大",
+        "太",
+        "天",
+        "夫"
+      ],
+      "compounds": [
+        {
+          "word": "番犬",
+          "han_viet": "Phiên khuyển",
+          "meaning_vi": "chó giữ nhà",
+          "note": "Phiên (番 - canh gác) + Khuyển (犬 - chó)."
+        },
+        {
+          "word": "盲導犬",
+          "han_viet": "Manh đạo khuyển",
+          "meaning_vi": "chó dẫn đường cho người mù",
+          "note": "Manh (盲 - mù) + Đạo (導 - dẫn đường) + Khuyển (犬 - chó)."
+        },
+        {
+          "word": "猟犬",
+          "han_viet": "Liệp khuyển",
+          "meaning_vi": "chó săn",
+          "note": "Liệp (猟 - săn bắn) + Khuyển (犬 - chó)."
+        },
+        {
+          "word": "狂犬病",
+          "han_viet": "Cuồng khuyển bệnh",
+          "meaning_vi": "bệnh dại",
+          "note": "Cuồng khuyển (狂犬 - chó dại) + Bệnh (病 - căn bệnh)."
+        }
+      ]
+    }
+  ]
+}

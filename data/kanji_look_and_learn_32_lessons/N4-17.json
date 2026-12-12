@@ -1,0 +1,896 @@
+{
+  "lesson": {
+    "code": "N4-17",
+    "title": "Bài 17: Y tế, Nghiên cứu & Công việc",
+    "jlpt_level": "N4"
+  },
+  "kanjis": [
+    {
+      "character": "医",
+      "han_viet": "Y",
+      "meaning_vi": "bác sĩ, y học, chữa bệnh",
+      "mnemonic": "Mũi tên (矢) được cất gọn trong chiếc hộp (匚) của người thầy thuốc rút tên chữa thương — đó là nghề Y (医).",
+      "radicals": [
+        {
+          "symbol": "匚",
+          "name_vi": "Bộ Phương",
+          "meaning_vi": "cái hộp, tủ đựng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "矢",
+          "name_vi": "Bộ Thỉ",
+          "meaning_vi": "mũi tên",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "区",
+        "矢",
+        "匠"
+      ],
+      "compounds": [
+        {
+          "word": "医者",
+          "han_viet": "Y giả",
+          "meaning_vi": "bác sĩ",
+          "note": "医 (y học, chữa bệnh) + 者 (người) = người hành nghề y, bác sĩ."
+        },
+        {
+          "word": "医学",
+          "han_viet": "Y học",
+          "meaning_vi": "ngành y học",
+          "note": "医 (y tế) + 学 (học thuật) = ngành khoa học chữa bệnh."
+        },
+        {
+          "word": "医院",
+          "han_viet": "Y viện",
+          "meaning_vi": "phòng khám, bệnh viện nhỏ",
+          "note": "医 (y tế) + 院 (viện, cơ sở) = cơ sở khám chữa bệnh."
+        },
+        {
+          "word": "医療",
+          "han_viet": "Y liệu",
+          "meaning_vi": "y tế, điều trị y khoa",
+          "note": "医 (y học) + 療 (chữa trị) = dịch vụ và hoạt động điều trị y tế."
+        }
+      ]
+    },
+    {
+      "character": "始",
+      "han_viet": "THỦY / THỈ",
+      "meaning_vi": "bắt đầu, khởi đầu",
+      "mnemonic": "Người phụ nữ (女) bước lên bục đài (台) để khai mạc và bắt đầu (THỦY) buổi lễ.",
+      "radicals": [
+        {
+          "symbol": "女",
+          "name_vi": "Bộ Nữ",
+          "meaning_vi": "phụ nữ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "台",
+          "name_vi": "Chữ Đài",
+          "meaning_vi": "bục, đài",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "治",
+        "姉",
+        "妹"
+      ],
+      "compounds": [
+        {
+          "word": "開始",
+          "han_viet": "Khai thủy",
+          "meaning_vi": "sự bắt đầu, khai mạc",
+          "note": "開 (mở ra) + 始 (bắt đầu) = mở đầu một sự việc hay sự kiện."
+        },
+        {
+          "word": "始発",
+          "han_viet": "Thủy phát",
+          "meaning_vi": "chuyến tàu/xe đầu tiên trong ngày",
+          "note": "始 (bắt đầu) + 発 (xuất phát) = chuyến khởi hành đầu tiên."
+        },
+        {
+          "word": "始終",
+          "han_viet": "Thủy chung",
+          "meaning_vi": "từ đầu đến cuối, luôn luôn",
+          "note": "始 (bắt đầu) + 終 (kết thúc) = xuyên suốt từ đầu tới cuối."
+        }
+      ]
+    },
+    {
+      "character": "終",
+      "han_viet": "CHUNG",
+      "meaning_vi": "kết thúc, chấm dứt, cuối cùng",
+      "mnemonic": "Sợi tơ (糸) kéo dài suốt năm đến mùa đông (冬) thì khép lại và kết thúc (CHUNG).",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Bộ Mịch",
+          "meaning_vi": "sợi tơ, sợi chỉ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冬",
+          "name_vi": "Chữ Đông",
+          "meaning_vi": "mùa đông",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "続",
+        "結",
+        "紙"
+      ],
+      "compounds": [
+        {
+          "word": "最終",
+          "han_viet": "Tối chung",
+          "meaning_vi": "cuối cùng, chót",
+          "note": "最 (nhất) + 終 (kết thúc) = điểm hoặc lần sau cùng nhất."
+        },
+        {
+          "word": "終了",
+          "han_viet": "Chung liễu",
+          "meaning_vi": "hoàn tất, kết thúc",
+          "note": "終 (kết thúc) + 了 (xong) = chấm dứt, hoàn thành trọn vẹn."
+        },
+        {
+          "word": "終電",
+          "han_viet": "Chung điện",
+          "meaning_vi": "chuyến tàu điện cuối cùng trong ngày",
+          "note": "終 (cuối cùng) + 電 (tàu điện) = chuyến tàu chót."
+        },
+        {
+          "word": "終点",
+          "han_viet": "Chung điểm",
+          "meaning_vi": "điểm cuối, ga cuối",
+          "note": "終 (kết thúc) + 点 (điểm) = trạm dừng cuối cùng của tuyến."
+        }
+      ]
+    },
+    {
+      "character": "石",
+      "han_viet": "THẠCH",
+      "meaning_vi": "đá, hòn đá",
+      "mnemonic": "Dưới vách núi đá nhô ra (厂) có một khối đá tròn như cái miệng (口) — đó là hòn đá (THẠCH).",
+      "radicals": [
+        {
+          "symbol": "石",
+          "name_vi": "Bộ Thạch",
+          "meaning_vi": "đá",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "厂",
+          "name_vi": "Bộ Hán",
+          "meaning_vi": "vách núi",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "miệng, khối vuông",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "右",
+        "岩",
+        "研"
+      ],
+      "compounds": [
+        {
+          "word": "宝石",
+          "han_viet": "Bảo thạch",
+          "meaning_vi": "đá quý, trang sức",
+          "note": "宝 (quý báu) + 石 (đá) = loại đá quý hiếm."
+        },
+        {
+          "word": "石油",
+          "han_viet": "Thạch du",
+          "meaning_vi": "dầu mỏ",
+          "note": "石 (đá) + 油 (dầu) = dầu khai thác từ tầng đá dưới lòng đất."
+        },
+        {
+          "word": "石炭",
+          "han_viet": "Thạch thán",
+          "meaning_vi": "than đá",
+          "note": "石 (đá) + 炭 (than) = nhiên liệu than dạng đá."
+        }
+      ]
+    },
+    {
+      "character": "研",
+      "han_viet": "NGHIÊN",
+      "meaning_vi": "mài giũa, nghiên cứu",
+      "mnemonic": "Dùng đá (石) đặt trên chiếc bàn phẳng cân xứng (幵) để mài giũa sắc bén — biểu tượng cho việc mài mò nghiên cứu (NGHIÊN).",
+      "radicals": [
+        {
+          "symbol": "石",
+          "name_vi": "Bộ Thạch",
+          "meaning_vi": "đá",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "幵",
+          "name_vi": "Thành phần Khiên",
+          "meaning_vi": "bằng phẳng, cái giá",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "開",
+        "形",
+        "石"
+      ],
+      "compounds": [
+        {
+          "word": "研究",
+          "han_viet": "Nghiên cứu",
+          "meaning_vi": "nghiên cứu",
+          "note": "研 (mài giũa, tìm tòi) + 究 (khám phá tận cùng) = đào sâu nghiên cứu."
+        },
+        {
+          "word": "研究者",
+          "han_viet": "Nghiên cứu giả",
+          "meaning_vi": "nhà nghiên cứu",
+          "note": "研究 (nghiên cứu) + 者 (người) = người làm công tác nghiên cứu."
+        },
+        {
+          "word": "研究室",
+          "han_viet": "Nghiên cứu thất",
+          "meaning_vi": "phòng nghiên cứu, phòng thí nghiệm",
+          "note": "研究 (nghiên cứu) + 室 (phòng) = phòng làm việc của giảng viên và nhà nghiên cứu."
+        },
+        {
+          "word": "研修",
+          "han_viet": "Nghiên tu",
+          "meaning_vi": "đào tạo, tu nghiệp, tập huấn",
+          "note": "研 (mài giũa) + 修 (tu dưỡng, rèn luyện) = khóa đào tạo nâng cao nghiệp vụ."
+        }
+      ]
+    },
+    {
+      "character": "究",
+      "han_viet": "CỨU",
+      "meaning_vi": "tìm hiểu đến tận cùng, nghiên cứu",
+      "mnemonic": "Ngồi trong hang phòng (穴) suốt chín (九) năm trời để tìm tòi đến tận cùng sự thật — đó là CỨU (究).",
+      "radicals": [
+        {
+          "symbol": "穴",
+          "name_vi": "Bộ Huyệt",
+          "meaning_vi": "hang, lỗ, không gian sâu",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "九",
+          "name_vi": "Chữ Cửu",
+          "meaning_vi": "số chín, tận cùng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "空",
+        "突",
+        "窓"
+      ],
+      "compounds": [
+        {
+          "word": "研究",
+          "han_viet": "Nghiên cứu",
+          "meaning_vi": "nghiên cứu",
+          "note": "研 (mài giũa) + 究 (tìm đến cùng) = công việc nghiên cứu chuyên sâu."
+        },
+        {
+          "word": "究明",
+          "han_viet": "Cứu minh",
+          "meaning_vi": "điều tra làm sáng tỏ",
+          "note": "究 (tìm đến cùng) + 明 (sáng rõ) = truy tìm cho ra chân tướng."
+        },
+        {
+          "word": "探究",
+          "han_viet": "Thám cứu",
+          "meaning_vi": "khám phá, tìm tòi sâu",
+          "note": "探 (dò tìm) + 究 (tìm tận cùng) = quá trình khám phá tri thức."
+        }
+      ]
+    },
+    {
+      "character": "留",
+      "han_viet": "LƯU",
+      "meaning_vi": "ở lại, giữ lại, lưu trú",
+      "mnemonic": "Ở lại bên cánh đồng (田), tay cầm dao (刀) cắt lúa chứ không bỏ đi — mang nghĩa lưu lại, dừng chân (LƯU).",
+      "radicals": [
+        {
+          "symbol": "田",
+          "name_vi": "Bộ Điền",
+          "meaning_vi": "ruộng đồng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "刀",
+          "name_vi": "Bộ Đao",
+          "meaning_vi": "con dao",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "貿",
+        "細",
+        "番"
+      ],
+      "compounds": [
+        {
+          "word": "留学",
+          "han_viet": "Lưu học",
+          "meaning_vi": "du học",
+          "note": "留 (ở lại) + 学 (học tập) = sang nước ngoài lưu trú để học tập."
+        },
+        {
+          "word": "留学生",
+          "han_viet": "Lưu học sinh",
+          "meaning_vi": "du học sinh",
+          "note": "留学 (du học) + 生 (học sinh, sinh viên) = sinh viên đi du học."
+        },
+        {
+          "word": "留守",
+          "han_viet": "Lưu thủ",
+          "meaning_vi": "vắng nhà, trông nhà",
+          "note": "留 (ở lại) + 守 (giữ gìn) = tình trạng chủ nhà đi vắng."
+        }
+      ]
+    },
+    {
+      "character": "有",
+      "han_viet": "HỮU",
+      "meaning_vi": "có, tồn tại, sở hữu",
+      "mnemonic": "Bàn tay đưa ra (𠂇) nắm giữ miếng thịt hay vầng trăng (月) — tượng trưng cho việc sở hữu, đang có (HỮU).",
+      "radicals": [
+        {
+          "symbol": "月",
+          "name_vi": "Bộ Nguyệt",
+          "meaning_vi": "mặt trăng, miếng thịt",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Bộ Thập",
+          "meaning_vi": "nét bàn tay vươn ra",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "右",
+        "布",
+        "友"
+      ],
+      "compounds": [
+        {
+          "word": "有名",
+          "han_viet": "Hữu danh",
+          "meaning_vi": "nổi tiếng",
+          "note": "有 (có) + 名 (tên tuổi) = có tiếng tăm được nhiều người biết."
+        },
+        {
+          "word": "有料",
+          "han_viet": "Hữu liệu",
+          "meaning_vi": "có tính phí",
+          "note": "有 (có) + 料 (phí, lệ phí) = phải trả tiền khi sử dụng."
+        },
+        {
+          "word": "有効",
+          "han_viet": "Hữu hiệu",
+          "meaning_vi": "có hiệu lực, hiệu quả",
+          "note": "有 (có) + 効 (hiệu quả) = còn giá trị sử dụng hoặc phát huy tác dụng."
+        },
+        {
+          "word": "有無",
+          "han_viet": "Hữu vô",
+          "meaning_vi": "có hay không",
+          "note": "有 (có) + 無 (không) = sự tồn tại hay không tồn tại."
+        }
+      ]
+    },
+    {
+      "character": "産",
+      "han_viet": "SẢN",
+      "meaning_vi": "sinh ra, sản xuất, tài sản",
+      "mnemonic": "Đứng (立) dưới mái vách sườn đồi (厂) chăm chút mầm sống (生) nảy nở — đó là sự sinh sôi và sản xuất (SẢN).",
+      "radicals": [
+        {
+          "symbol": "生",
+          "name_vi": "Bộ Sinh",
+          "meaning_vi": "sinh ra, sự sống",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "立",
+          "name_vi": "Bộ Lập",
+          "meaning_vi": "đứng",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "厂",
+          "name_vi": "Bộ Hán",
+          "meaning_vi": "vách núi, mái che",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "顔",
+        "度",
+        "店"
+      ],
+      "compounds": [
+        {
+          "word": "産業",
+          "han_viet": "Sản nghiệp",
+          "meaning_vi": "ngành công nghiệp, nền sản xuất",
+          "note": "産 (sản xuất) + 業 (nghề nghiệp, kinh doanh) = các ngành sản xuất kinh tế."
+        },
+        {
+          "word": "生産",
+          "han_viet": "Sinh sản",
+          "meaning_vi": "sản xuất",
+          "note": "生 (tạo ra) + 産 (sản phẩm) = làm ra hàng hóa, của cải."
+        },
+        {
+          "word": "財産",
+          "han_viet": "Tài sản",
+          "meaning_vi": "tài sản, của cải",
+          "note": "財 (tiền của) + 産 (sản nghiệp) = toàn bộ của cải sở hữu."
+        },
+        {
+          "word": "不動産",
+          "han_viet": "Bất động sản",
+          "meaning_vi": "bất động sản",
+          "note": "不 (không) + 動 (di chuyển) + 産 (tài sản) = đất đai, nhà cửa không thể di dời."
+        }
+      ]
+    },
+    {
+      "character": "業",
+      "han_viet": "NGHIỆP",
+      "meaning_vi": "nghề nghiệp, công việc, sự nghiệp",
+      "mnemonic": "Phía trên là dàn cọc rào nuôi đàn cừu (羊) đặt trên giá gỗ (木) — hình ảnh công việc chăn nuôi, làm ăn kinh doanh (NGHIỆP).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Bộ Mộc",
+          "meaning_vi": "cây, gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "羊",
+          "name_vi": "Bộ Dương",
+          "meaning_vi": "con cừu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "薬",
+        "葉",
+        "様"
+      ],
+      "compounds": [
+        {
+          "word": "工業",
+          "han_viet": "Công nghiệp",
+          "meaning_vi": "công nghiệp",
+          "note": "工 (chế tạo) + 業 (ngành nghề) = ngành sản xuất công nghiệp."
+        },
+        {
+          "word": "授業",
+          "han_viet": "Thụ nghiệp",
+          "meaning_vi": "giờ học, tiết giảng",
+          "note": "授 (truyền dạy) + 業 (học nghiệp) = buổi giảng dạy trên lớp."
+        },
+        {
+          "word": "卒業",
+          "han_viet": "Tốt nghiệp",
+          "meaning_vi": "tốt nghiệp",
+          "note": "卒 (hoàn thành) + 業 (học nghiệp) = hoàn tất chương trình học."
+        },
+        {
+          "word": "職業",
+          "han_viet": "Chức nghiệp",
+          "meaning_vi": "nghề nghiệp",
+          "note": "職 (chức vụ, công việc) + 業 (nghề) = công việc mưu sinh chuyên môn."
+        }
+      ]
+    },
+    {
+      "character": "薬",
+      "han_viet": "DƯỢC",
+      "meaning_vi": "thuốc, thảo dược",
+      "mnemonic": "Dùng cỏ cây thảo mộc (艹) bào chế giúp cơ thể khỏe khoắn, vui vẻ (楽) trở lại — đó là thuốc (DƯỢC).",
+      "radicals": [
+        {
+          "symbol": "艹",
+          "name_vi": "Bộ Thảo",
+          "meaning_vi": "cỏ, thực vật",
+          "is_primary": true,
+          "variant_of": "艸"
+        },
+        {
+          "symbol": "楽",
+          "name_vi": "Chữ Lạc",
+          "meaning_vi": "vui vẻ, dễ chịu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "楽",
+        "葉",
+        "菜"
+      ],
+      "compounds": [
+        {
+          "word": "薬局",
+          "han_viet": "Dược cục",
+          "meaning_vi": "hiệu thuốc, nhà thuốc",
+          "note": "薬 (thuốc) + 局 (cơ sở, quầy) = nơi bán và pha chế thuốc."
+        },
+        {
+          "word": "農薬",
+          "han_viet": "Nông dược",
+          "meaning_vi": "thuốc trừ sâu, hóa chất nông nghiệp",
+          "note": "農 (nông nghiệp) + 薬 (thuốc) = thuốc dùng trong trồng trọt."
+        },
+        {
+          "word": "薬学",
+          "han_viet": "Dược học",
+          "meaning_vi": "ngành dược học",
+          "note": "薬 (thuốc) + 学 (học thuật) = ngành khoa học nghiên cứu về thuốc."
+        },
+        {
+          "word": "医薬品",
+          "han_viet": "Y dược phẩm",
+          "meaning_vi": "dược phẩm, thuốc men y tế",
+          "note": "医 (y tế) + 薬 (thuốc) + 品 (sản phẩm) = các loại thuốc dùng trong y tế."
+        }
+      ]
+    },
+    {
+      "character": "働",
+      "han_viet": "ĐỘNG",
+      "meaning_vi": "làm việc, lao động",
+      "mnemonic": "Con người (亻) vận động, di chuyển (動) bằng sức lực — chính là làm việc, lao động (ĐỘNG).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Bộ Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "動",
+          "name_vi": "Chữ Động",
+          "meaning_vi": "di chuyển, vận động",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "動",
+        "重",
+        "助"
+      ],
+      "compounds": [
+        {
+          "word": "労働",
+          "han_viet": "Lao động",
+          "meaning_vi": "lao động, làm việc",
+          "note": "労 (vất vả, bỏ công sức) + 働 (làm việc) = hoạt động lao động."
+        },
+        {
+          "word": "労働者",
+          "han_viet": "Lao động giả",
+          "meaning_vi": "người lao động, công nhân",
+          "note": "労働 (lao động) + 者 (người) = người làm công ăn lương."
+        }
+      ]
+    },
+    {
+      "character": "員",
+      "han_viet": "VIÊN",
+      "meaning_vi": "thành viên, nhân viên",
+      "mnemonic": "Người có miệng (口) ghi tên và đóng tiền (貝) để nhận thẻ thành viên — chỉ nhân viên, hội viên (VIÊN).",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "miệng, nhân khẩu",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "貝",
+          "name_vi": "Bộ Bối",
+          "meaning_vi": "vỏ sò, tiền bạc",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "買",
+        "負",
+        "質"
+      ],
+      "compounds": [
+        {
+          "word": "会社員",
+          "han_viet": "Hội xã viên",
+          "meaning_vi": "nhân viên công ty",
+          "note": "会社 (công ty) + 員 (nhân viên) = người làm việc tại doanh nghiệp."
+        },
+        {
+          "word": "店員",
+          "han_viet": "Điếm viên",
+          "meaning_vi": "nhân viên cửa hàng",
+          "note": "店 (cửa hàng) + 員 (nhân viên) = người bán hàng trong tiệm."
+        },
+        {
+          "word": "全員",
+          "han_viet": "Toàn viên",
+          "meaning_vi": "toàn thể thành viên, tất cả mọi người",
+          "note": "全 (toàn bộ) + 員 (thành viên) = đầy đủ mọi thành viên."
+        },
+        {
+          "word": "会員",
+          "han_viet": "Hội viên",
+          "meaning_vi": "hội viên, thành viên",
+          "note": "会 (hội, câu lạc bộ) + 員 (thành viên) = người đăng ký tham gia hội."
+        }
+      ]
+    },
+    {
+      "character": "士",
+      "han_viet": "SĨ",
+      "meaning_vi": "võ sĩ, học giả, người có chuyên môn",
+      "mnemonic": "Gồm chữ thập (十) đứng vững trên nét ngang ngắn (一) ở đáy, dáng vai rộng ngực nở của bậc võ sĩ, trí thức (SĨ).",
+      "radicals": [
+        {
+          "symbol": "士",
+          "name_vi": "Bộ Sĩ",
+          "meaning_vi": "võ sĩ, kẻ sĩ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Bộ Thập",
+          "meaning_vi": "mười, đầy đủ",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Bộ Nhất",
+          "meaning_vi": "một, nền tảng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "土",
+        "工",
+        "上"
+      ],
+      "compounds": [
+        {
+          "word": "武士",
+          "han_viet": "Võ sĩ",
+          "meaning_vi": "võ sĩ Nhật Bản",
+          "note": "武 (võ nghệ) + 士 (kẻ sĩ) = tầng lớp chiến binh thời phong kiến."
+        },
+        {
+          "word": "博士",
+          "han_viet": "Bác sĩ",
+          "meaning_vi": "tiến sĩ",
+          "note": "博 (uyên bác) + 士 (học giả) = người đạt học vị tiến sĩ."
+        },
+        {
+          "word": "弁護士",
+          "han_viet": "Biện hộ sĩ",
+          "meaning_vi": "luật sư",
+          "note": "弁護 (bào chữa, bảo vệ) + 士 (chuyên gia) = người hành nghề luật sư."
+        },
+        {
+          "word": "消防士",
+          "han_viet": "Tiêu phòng sĩ",
+          "meaning_vi": "lính cứu hỏa",
+          "note": "消防 (phòng cháy chữa cháy) + 士 (chiến sĩ) = nhân viên cứu hỏa."
+        }
+      ]
+    },
+    {
+      "character": "仕",
+      "han_viet": "SĨ / SỰ",
+      "meaning_vi": "phụng sự, phục vụ, làm việc",
+      "mnemonic": "Con người (亻) mang phẩm chất của kẻ sĩ (士) tận tụy phục vụ, phụng sự (SĨ) cho công việc và tổ chức.",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Bộ Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "士",
+          "name_vi": "Bộ Sĩ",
+          "meaning_vi": "võ sĩ, kẻ sĩ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "社",
+        "住",
+        "任"
+      ],
+      "compounds": [
+        {
+          "word": "仕事",
+          "han_viet": "Sĩ sự",
+          "meaning_vi": "công việc, việc làm",
+          "note": "仕 (phục vụ, làm) + 事 (sự việc) = công việc hàng ngày."
+        },
+        {
+          "word": "仕方",
+          "han_viet": "Sĩ phương",
+          "meaning_vi": "cách làm, phương pháp",
+          "note": "仕 (làm) + 方 (phương hướng, cách) = cách thức tiến hành."
+        },
+        {
+          "word": "奉仕",
+          "han_viet": "Phụng sự",
+          "meaning_vi": "phụng sự, hoạt động tình nguyện",
+          "note": "奉 (dâng hiến) + 仕 (phục vụ) = phục vụ cộng đồng không vụ lợi."
+        }
+      ]
+    },
+    {
+      "character": "事",
+      "han_viet": "SỰ",
+      "meaning_vi": "sự việc, công việc, chuyện",
+      "mnemonic": "Bàn tay cầm chiếc bút (肀) có móc (亅) ghi chép từng lời nói (口) và mọi sự việc (SỰ) cần làm.",
+      "radicals": [
+        {
+          "symbol": "亅",
+          "name_vi": "Bộ Quyết",
+          "meaning_vi": "nét sổ móc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "miệng, lời ghi chép",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "書",
+        "画",
+        "車"
+      ],
+      "compounds": [
+        {
+          "word": "食事",
+          "han_viet": "Thực sự",
+          "meaning_vi": "bữa ăn, việc ăn uống",
+          "note": "食 (ăn) + 事 (việc) = việc dùng bữa."
+        },
+        {
+          "word": "火事",
+          "han_viet": "Hỏa sự",
+          "meaning_vi": "vụ hỏa hoạn, cháy nhà",
+          "note": "火 (lửa) + 事 (sự việc) = sự cố cháy nổ."
+        },
+        {
+          "word": "事故",
+          "han_viet": "Sự cố",
+          "meaning_vi": "tai nạn, sự cố",
+          "note": "事 (việc) + 故 (nguyên cớ bất ngờ) = tai nạn ngoài ý muốn."
+        },
+        {
+          "word": "事務所",
+          "han_viet": "Sự vụ sở",
+          "meaning_vi": "văn phòng làm việc",
+          "note": "事 (công việc) + 務 (nhiệm vụ) + 所 (nơi chốn) = nơi xử lý công việc hành chính."
+        }
+      ]
+    }
+  ]
+}

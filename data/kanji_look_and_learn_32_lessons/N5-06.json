@@ -1,0 +1,886 @@
+{
+  "lesson": {
+    "code": "N5-06",
+    "title": "Bài 6: Tính từ & Trạng thái cơ bản",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "大",
+      "han_viet": "ĐẠI",
+      "meaning_vi": "to, lớn",
+      "mnemonic": "Một người (人) dang rộng hai tay hai chân hết cỡ (大) để tỏ ra thật to lớn — đó là ĐẠI.",
+      "radicals": [
+        {
+          "symbol": "大",
+          "name_vi": "Bộ Đại",
+          "meaning_vi": "to lớn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "人",
+          "name_vi": "Bộ Nhân",
+          "meaning_vi": "người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "太",
+        "犬",
+        "天",
+        "夫"
+      ],
+      "compounds": [
+        {
+          "word": "大学",
+          "han_viet": "Đại học",
+          "meaning_vi": "trường đại học",
+          "note": "大 (lớn, bậc cao) + 学 (học) = bậc học cao nhất, đại học."
+        },
+        {
+          "word": "大人",
+          "han_viet": "Đại nhân",
+          "meaning_vi": "người lớn",
+          "note": "大 (lớn) + 人 (người) = người trưởng thành."
+        },
+        {
+          "word": "大切",
+          "han_viet": "Đại thiết",
+          "meaning_vi": "quan trọng, quý giá",
+          "note": "大 (lớn) + 切 (thiết yếu) = hết sức quan trọng."
+        },
+        {
+          "word": "大使館",
+          "han_viet": "Đại sứ quán",
+          "meaning_vi": "đại sứ quán",
+          "note": "大 (lớn) + 使 (sứ giả) + 館 (tòa nhà) = trụ sở đại sứ."
+        }
+      ]
+    },
+    {
+      "character": "小",
+      "han_viet": "TIỂU",
+      "meaning_vi": "nhỏ, bé",
+      "mnemonic": "Một vật bị chẻ đôi thành hai mảnh bé xíu hai bên đường dọc giữa (小) trông thật nhỏ bé — đó là TIỂU.",
+      "radicals": [
+        {
+          "symbol": "小",
+          "name_vi": "Bộ Tiểu",
+          "meaning_vi": "nhỏ bé",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "少",
+        "水",
+        "心"
+      ],
+      "compounds": [
+        {
+          "word": "小学校",
+          "han_viet": "Tiểu học hiệu",
+          "meaning_vi": "trường tiểu học",
+          "note": "小 (nhỏ, sơ cấp) + 学校 (trường học) = trường tiểu học."
+        },
+        {
+          "word": "小学生",
+          "han_viet": "Tiểu học sinh",
+          "meaning_vi": "học sinh tiểu học",
+          "note": "小 (nhỏ) + 学生 (học sinh) = học sinh cấp tiểu học."
+        },
+        {
+          "word": "小説",
+          "han_viet": "Tiểu thuyết",
+          "meaning_vi": "tiểu thuyết",
+          "note": "小 (nhỏ, đời thường) + 説 (lời kể) = truyện tiểu thuyết."
+        },
+        {
+          "word": "小川",
+          "han_viet": "Tiểu xuyên",
+          "meaning_vi": "con suối nhỏ",
+          "note": "小 (nhỏ) + 川 (sông) = dòng suối nhỏ."
+        }
+      ]
+    },
+    {
+      "character": "高",
+      "han_viet": "CAO",
+      "meaning_vi": "cao; đắt",
+      "mnemonic": "Trên mái lầu nhọn (亠) có tầng gác nhỏ (口) dựng chồng lên cổng lầu lớn (冂 và 口) vươn lên thật cao — đó là CAO.",
+      "radicals": [
+        {
+          "symbol": "高",
+          "name_vi": "Bộ Cao",
+          "meaning_vi": "cao",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "亠",
+          "name_vi": "Bộ Đầu",
+          "meaning_vi": "mái trên",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cửa sổ, ô vuông",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "京",
+        "言",
+        "亭"
+      ],
+      "compounds": [
+        {
+          "word": "高校",
+          "han_viet": "Cao hiệu",
+          "meaning_vi": "trường trung học phổ thông",
+          "note": "高 (cao, cấp ba) + 校 (trường) = trường cấp 3."
+        },
+        {
+          "word": "最高",
+          "han_viet": "Tối cao",
+          "meaning_vi": "cao nhất, tuyệt vời nhất",
+          "note": "最 (nhất) + 高 (cao) = mức cao nhất, tuyệt hảo."
+        },
+        {
+          "word": "高級",
+          "han_viet": "Cao cấp",
+          "meaning_vi": "cao cấp, hạng sang",
+          "note": "高 (cao) + 級 (cấp bậc) = đẳng cấp cao."
+        },
+        {
+          "word": "円高",
+          "han_viet": "Viên cao",
+          "meaning_vi": "đồng yên tăng giá",
+          "note": "円 (đồng yên) + 高 (cao) = tỷ giá đồng yên tăng cao."
+        }
+      ]
+    },
+    {
+      "character": "安",
+      "han_viet": "AN",
+      "meaning_vi": "rẻ; yên ổn, bình an",
+      "mnemonic": "Người phụ nữ (女) ở yên ấm dưới mái nhà vững chãi (宀) nên lòng cảm thấy bình yên, thanh thản — đó là AN.",
+      "radicals": [
+        {
+          "symbol": "宀",
+          "name_vi": "Bộ Miên",
+          "meaning_vi": "mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "女",
+          "name_vi": "Bộ Nữ",
+          "meaning_vi": "phụ nữ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "案",
+        "字",
+        "室"
+      ],
+      "compounds": [
+        {
+          "word": "安心",
+          "han_viet": "An tâm",
+          "meaning_vi": "yên tâm, nhẹ nhõm",
+          "note": "安 (yên ổn) + 心 (tấm lòng) = lòng cảm thấy yên ổn."
+        },
+        {
+          "word": "安全",
+          "han_viet": "An toàn",
+          "meaning_vi": "an toàn",
+          "note": "安 (yên lành) + 全 (trọn vẹn) = không gặp nguy hiểm."
+        },
+        {
+          "word": "不安",
+          "han_viet": "Bất an",
+          "meaning_vi": "bất an, lo lắng",
+          "note": "不 (không) + 安 (yên) = không yên lòng."
+        },
+        {
+          "word": "安定",
+          "han_viet": "An định",
+          "meaning_vi": "ổn định",
+          "note": "安 (yên) + 定 (cố định) = trạng thái vững vàng, ổn định."
+        }
+      ]
+    },
+    {
+      "character": "新",
+      "han_viet": "TÂN",
+      "meaning_vi": "mới",
+      "mnemonic": "Đứng thẳng (立) bên thân cây (木) dùng chiếc rìu (斤) đẽo gọt gỗ tươi để làm đồ mới — đó là TÂN.",
+      "radicals": [
+        {
+          "symbol": "斤",
+          "name_vi": "Bộ Cân",
+          "meaning_vi": "cái rìu",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "立",
+          "name_vi": "Bộ Lập",
+          "meaning_vi": "đứng",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "木",
+          "name_vi": "Bộ Mộc",
+          "meaning_vi": "cây, gỗ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "親",
+        "薪",
+        "折"
+      ],
+      "compounds": [
+        {
+          "word": "新聞",
+          "han_viet": "Tân văn",
+          "meaning_vi": "báo chí, tờ báo",
+          "note": "新 (mới) + 聞 (nghe, tin tức) = tin tức mới, tờ báo."
+        },
+        {
+          "word": "新年",
+          "han_viet": "Tân niên",
+          "meaning_vi": "năm mới",
+          "note": "新 (mới) + 年 (năm) = năm mới."
+        },
+        {
+          "word": "新幹線",
+          "han_viet": "Tân cán tuyến",
+          "meaning_vi": "tàu cao tốc Nhật Bản",
+          "note": "新 (mới) + 幹 (trục chính) + 線 (tuyến đường) = tuyến tàu cao tốc mới."
+        },
+        {
+          "word": "新鮮",
+          "han_viet": "Tân tiên",
+          "meaning_vi": "tươi ngon, mới mẻ",
+          "note": "新 (mới) + 鮮 (tươi) = tươi mới."
+        }
+      ]
+    },
+    {
+      "character": "古",
+      "han_viet": "CỔ",
+      "meaning_vi": "cũ, cổ xưa",
+      "mnemonic": "Lời truyền miệng (口) đã đi qua mười (十) thế hệ nên trở thành chuyện xưa cũ — đó là CỔ.",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cái miệng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Bộ Thập",
+          "meaning_vi": "số mười",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "右",
+        "石",
+        "固",
+        "苦"
+      ],
+      "compounds": [
+        {
+          "word": "中古",
+          "han_viet": "Trung cổ",
+          "meaning_vi": "đồ cũ, hàng đã qua sử dụng",
+          "note": "中 (giữa, đã dùng) + 古 (cũ) = đồ dùng lại."
+        },
+        {
+          "word": "古本",
+          "han_viet": "Cổ bản",
+          "meaning_vi": "sách cũ",
+          "note": "古 (cũ) + 本 (sách) = sách đã qua sử dụng."
+        },
+        {
+          "word": "古代",
+          "han_viet": "Cổ đại",
+          "meaning_vi": "thời cổ đại",
+          "note": "古 (cổ xưa) + 代 (thời đại) = thời kỳ cổ đại."
+        },
+        {
+          "word": "古都",
+          "han_viet": "Cổ đô",
+          "meaning_vi": "cố đô",
+          "note": "古 (cổ xưa) + 都 (kinh đô) = kinh đô xưa."
+        }
+      ]
+    },
+    {
+      "character": "元",
+      "han_viet": "NGUYÊN",
+      "meaning_vi": "khởi đầu, gốc rễ, nguyên khí",
+      "mnemonic": "Hai nét ngang (二) biểu thị trời đất nâng đỡ đôi chân người bước đi (儿), là khởi nguyên của vạn vật — đó là NGUYÊN.",
+      "radicals": [
+        {
+          "symbol": "儿",
+          "name_vi": "Bộ Nhi",
+          "meaning_vi": "chân người",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "二",
+          "name_vi": "Bộ Nhị",
+          "meaning_vi": "số hai",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "先",
+        "見",
+        "完"
+      ],
+      "compounds": [
+        {
+          "word": "元気",
+          "han_viet": "Nguyên khí",
+          "meaning_vi": "khỏe mạnh, tràn đầy năng lượng",
+          "note": "元 (gốc rễ) + 気 (khí lực) = khí lực dồi dào, khỏe khoắn."
+        },
+        {
+          "word": "元日",
+          "han_viet": "Nguyên nhật",
+          "meaning_vi": "ngày mùng Một Tết Dương lịch",
+          "note": "元 (đầu tiên) + 日 (ngày) = ngày đầu tiên của năm."
+        },
+        {
+          "word": "地元",
+          "han_viet": "Địa nguyên",
+          "meaning_vi": "địa phương, quê hương",
+          "note": "地 (vùng đất) + 元 (gốc gác) = nơi gốc gác, địa phương mình."
+        },
+        {
+          "word": "足元",
+          "han_viet": "Túc nguyên",
+          "meaning_vi": "dưới chân, ngay bước chân",
+          "note": "足 (chân) + 元 (gốc, bên dưới) = khu vực ngay dưới chân."
+        }
+      ]
+    },
+    {
+      "character": "気",
+      "han_viet": "KHÍ",
+      "meaning_vi": "khí, tinh thần, tâm trạng",
+      "mnemonic": "Luồng hơi bay lên trên (气) lan tỏa ra bốn hướng theo hai nét giao chéo ở giữa, tượng trưng cho hơi thở và tinh thần — đó là KHÍ.",
+      "radicals": [
+        {
+          "symbol": "气",
+          "name_vi": "Bộ Khí",
+          "meaning_vi": "hơi nước, khí",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "汽",
+        "風"
+      ],
+      "compounds": [
+        {
+          "word": "天気",
+          "han_viet": "Thiên khí",
+          "meaning_vi": "thời tiết",
+          "note": "天 (trời) + 気 (khí) = khí trời, thời tiết."
+        },
+        {
+          "word": "電気",
+          "han_viet": "Điện khí",
+          "meaning_vi": "điện, đèn điện",
+          "note": "電 (điện) + 気 (năng lượng, khí) = điện năng."
+        },
+        {
+          "word": "人気",
+          "han_viet": "Nhân khí",
+          "meaning_vi": "sự nổi tiếng, được ưa chuộng",
+          "note": "人 (người) + 気 (khí sắc, cảm tình) = sức hút với mọi người."
+        },
+        {
+          "word": "空気",
+          "han_viet": "Không khí",
+          "meaning_vi": "không khí, bầu không khí",
+          "note": "空 (bầu trời) + 気 (hơi, khí) = không khí."
+        }
+      ]
+    },
+    {
+      "character": "多",
+      "han_viet": "ĐA",
+      "meaning_vi": "nhiều, đông đúc",
+      "mnemonic": "Hai buổi chiều tối (夕) nối tiếp chồng lên nhau gợi hình ảnh số lượng dồn lại rất nhiều — đó là ĐA.",
+      "radicals": [
+        {
+          "symbol": "夕",
+          "name_vi": "Bộ Tịch",
+          "meaning_vi": "buổi chiều tối",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "夕",
+        "名",
+        "外"
+      ],
+      "compounds": [
+        {
+          "word": "多分",
+          "han_viet": "Đa phân",
+          "meaning_vi": "có lẽ, chắc là",
+          "note": "多 (nhiều) + 分 (phần) = phần nhiều là như vậy, có lẽ."
+        },
+        {
+          "word": "多少",
+          "han_viet": "Đa thiểu",
+          "meaning_vi": "ít nhiều, đôi chút",
+          "note": "多 (nhiều) + 少 (ít) = mức độ ít nhiều."
+        },
+        {
+          "word": "多数",
+          "han_viet": "Đa số",
+          "meaning_vi": "đa số, số đông",
+          "note": "多 (nhiều) + 数 (số lượng) = số lượng lớn, đa số."
+        },
+        {
+          "word": "多量",
+          "han_viet": "Đa lượng",
+          "meaning_vi": "lượng lớn, số lượng nhiều",
+          "note": "多 (nhiều) + 量 (khối lượng) = lượng lớn."
+        }
+      ]
+    },
+    {
+      "character": "少",
+      "han_viet": "THIỂU / THIẾU",
+      "meaning_vi": "ít, chút ít; trẻ tuổi",
+      "mnemonic": "Từ vật vốn đã nhỏ (小) lại bị một nét phẩy cắt bớt (丿) nên còn lại rất ít — đó là THIỂU / THIẾU.",
+      "radicals": [
+        {
+          "symbol": "小",
+          "name_vi": "Bộ Tiểu",
+          "meaning_vi": "nhỏ bé",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丿",
+          "name_vi": "Bộ Phiệt",
+          "meaning_vi": "nét phẩy cắt bớt",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "小",
+        "歩"
+      ],
+      "compounds": [
+        {
+          "word": "少年",
+          "han_viet": "Thiếu niên",
+          "meaning_vi": "thiếu niên, cậu bé",
+          "note": "少 (trẻ, ít tuổi) + 年 (tuổi, năm) = người trẻ tuổi, thiếu niên."
+        },
+        {
+          "word": "少女",
+          "han_viet": "Thiếu nữ",
+          "meaning_vi": "thiếu nữ, cô bé",
+          "note": "少 (trẻ) + 女 (nữ giới) = cô gái trẻ."
+        },
+        {
+          "word": "少々",
+          "han_viet": "Thiểu thiểu",
+          "meaning_vi": "một chút, đôi chút",
+          "note": "少 (ít) lặp lại = một chút ít."
+        },
+        {
+          "word": "減少",
+          "han_viet": "Giảm thiểu",
+          "meaning_vi": "sự giảm bớt",
+          "note": "減 (giảm) + 少 (ít đi) = giảm xuống ít hơn."
+        }
+      ]
+    },
+    {
+      "character": "広",
+      "han_viet": "QUẢNG",
+      "meaning_vi": "rộng, rộng rãi",
+      "mnemonic": "Dưới mái hiên nhà rộng lớn (广) có không gian thoáng đãng mở ra (厶) — đó là QUẢNG.",
+      "radicals": [
+        {
+          "symbol": "广",
+          "name_vi": "Bộ Nghiễm",
+          "meaning_vi": "mái nhà lớn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "厶",
+          "name_vi": "Bộ Tư",
+          "meaning_vi": "khoảng không bên trong",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "店",
+        "度",
+        "座"
+      ],
+      "compounds": [
+        {
+          "word": "広告",
+          "han_viet": "Quảng cáo",
+          "meaning_vi": "quảng cáo",
+          "note": "広 (rộng khắp) + 告 (thông báo) = thông báo rộng rãi."
+        },
+        {
+          "word": "広場",
+          "han_viet": "Quảng trường",
+          "meaning_vi": "quảng trường, bãi rộng",
+          "note": "広 (rộng) + 場 (nơi chốn) = khoảng sân rộng."
+        },
+        {
+          "word": "広島",
+          "han_viet": "Quảng Đảo",
+          "meaning_vi": "thành phố Hiroshima",
+          "note": "広 (rộng) + 島 (hòn đảo) = địa danh Hiroshima."
+        }
+      ]
+    },
+    {
+      "character": "早",
+      "han_viet": "TẢO",
+      "meaning_vi": "sớm, nhanh",
+      "mnemonic": "Mặt trời (日) vừa nhô lên trên ngọn cỏ hình chữ thập (十) báo hiệu buổi sáng sớm — đó là TẢO.",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Bộ Nhật",
+          "meaning_vi": "mặt trời, ngày",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Bộ Thập",
+          "meaning_vi": "số mười, chồi cây",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "草",
+        "古",
+        "車"
+      ],
+      "compounds": [
+        {
+          "word": "早朝",
+          "han_viet": "Tảo triêu",
+          "meaning_vi": "sáng sớm, tinh mơ",
+          "note": "早 (sớm) + 朝 (buổi sáng) = lúc sáng sớm."
+        },
+        {
+          "word": "早速",
+          "han_viet": "Tảo tốc",
+          "meaning_vi": "ngay lập tức, khẩn trương",
+          "note": "早 (sớm) + 速 (nhanh) = làm ngay không chậm trễ."
+        },
+        {
+          "word": "早口",
+          "han_viet": "Tảo khẩu",
+          "meaning_vi": "nói nhanh, người nói nhanh",
+          "note": "早 (nhanh) + 口 (miệng) = tốc độ nói nhanh."
+        }
+      ]
+    },
+    {
+      "character": "長",
+      "han_viet": "TRƯỜNG / TRƯỞNG",
+      "meaning_vi": "dài; người đứng đầu",
+      "mnemonic": "Hình mái tóc dài phất phơ của bậc trưởng lão đi trước dẫn đường (長) — vừa chỉ độ dài (TRƯỜNG) vừa chỉ người đứng đầu (TRƯỞNG).",
+      "radicals": [
+        {
+          "symbol": "長",
+          "name_vi": "Bộ Trường",
+          "meaning_vi": "dài, trưởng",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "良",
+        "張",
+        "髪"
+      ],
+      "compounds": [
+        {
+          "word": "社長",
+          "han_viet": "Xã trưởng",
+          "meaning_vi": "giám đốc công ty",
+          "note": "社 (công ty) + 長 (người đứng đầu) = người đứng đầu công ty."
+        },
+        {
+          "word": "部長",
+          "han_viet": "Bộ trưởng",
+          "meaning_vi": "trưởng phòng, trưởng bộ phận",
+          "note": "部 (bộ phận) + 長 (người đứng đầu) = trưởng phòng."
+        },
+        {
+          "word": "身長",
+          "han_viet": "Thân trường",
+          "meaning_vi": "chiều cao cơ thể",
+          "note": "身 (thân thể) + 長 (chiều dài) = chiều cao của người."
+        },
+        {
+          "word": "長男",
+          "han_viet": "Trưởng nam",
+          "meaning_vi": "con trai trưởng",
+          "note": "長 (lớn nhất) + 男 (con trai) = người con trai cả."
+        }
+      ]
+    },
+    {
+      "character": "明",
+      "han_viet": "MINH",
+      "meaning_vi": "sáng, rõ ràng",
+      "mnemonic": "Mặt trời (日) và mặt trăng (月) cùng tỏa ánh hào quang làm không gian sáng rực — đó là MINH.",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Bộ Nhật",
+          "meaning_vi": "mặt trời",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "月",
+          "name_vi": "Bộ Nguyệt",
+          "meaning_vi": "mặt trăng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "暗",
+        "朝",
+        "時"
+      ],
+      "compounds": [
+        {
+          "word": "明日",
+          "han_viet": "Minh nhật",
+          "meaning_vi": "ngày mai",
+          "note": "明 (sáng tiếp theo) + 日 (ngày) = ngày mai."
+        },
+        {
+          "word": "説明",
+          "han_viet": "Thuyết minh",
+          "meaning_vi": "giải thích, thuyết minh",
+          "note": "説 (nói, giảng) + 明 (rõ ràng) = giảng giải cho rõ."
+        },
+        {
+          "word": "証明書",
+          "han_viet": "Chứng minh thư",
+          "meaning_vi": "giấy chứng nhận, thẻ căn cước",
+          "note": "証 (chứng cứ) + 明 (rõ ràng) + 書 (giấy tờ) = giấy chứng minh."
+        },
+        {
+          "word": "明後日",
+          "han_viet": "Minh hậu nhật",
+          "meaning_vi": "ngày kia",
+          "note": "明 (mai) + 後 (sau) + 日 (ngày) = ngày sau ngày mai."
+        }
+      ]
+    },
+    {
+      "character": "好",
+      "han_viet": "HẢO / HIẾU",
+      "meaning_vi": "thích, yêu quý, tốt đẹp",
+      "mnemonic": "Người mẹ (女) ôm ấp đứa con thơ (子) thể hiện tình yêu thương, sự yêu thích và điều tốt đẹp — đó là HẢO / HIẾU.",
+      "radicals": [
+        {
+          "symbol": "女",
+          "name_vi": "Bộ Nữ",
+          "meaning_vi": "phụ nữ, người mẹ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "子",
+          "name_vi": "Bộ Tử",
+          "meaning_vi": "đứa trẻ, con",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "姉",
+        "妹",
+        "始"
+      ],
+      "compounds": [
+        {
+          "word": "好意",
+          "han_viet": "Hảo ý",
+          "meaning_vi": "thiện chí, lòng tốt",
+          "note": "好 (tốt đẹp, quý mến) + 意 (ý nghĩ) = thiện ý đối với người khác."
+        },
+        {
+          "word": "好感",
+          "han_viet": "Hảo cảm",
+          "meaning_vi": "thiện cảm, ấn tượng tốt",
+          "note": "好 (tốt, thích) + 感 (cảm giác) = cảm tình tốt đẹp."
+        },
+        {
+          "word": "友好",
+          "han_viet": "Hữu hảo",
+          "meaning_vi": "hữu nghị, thân thiện",
+          "note": "友 (bạn bè) + 好 (tốt đẹp) = mối quan hệ thân thiện."
+        },
+        {
+          "word": "良好",
+          "han_viet": "Lương hảo",
+          "meaning_vi": "tốt đẹp, thuận lợi",
+          "note": "良 (tốt lành) + 好 (đẹp) = trạng thái rất tốt."
+        }
+      ]
+    },
+    {
+      "character": "友",
+      "han_viet": "HỮU",
+      "meaning_vi": "bạn bè",
+      "mnemonic": "Hai bàn tay — bàn tay trái vươn ra và bàn tay phải (又) nắm chặt lấy nhau cùng nâng đỡ như đôi bạn thân — đó là HỮU.",
+      "radicals": [
+        {
+          "symbol": "又",
+          "name_vi": "Bộ Hựu",
+          "meaning_vi": "bàn tay phải",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "反",
+        "右",
+        "左",
+        "有"
+      ],
+      "compounds": [
+        {
+          "word": "友人",
+          "han_viet": "Hữu nhân",
+          "meaning_vi": "bạn bè, người bạn",
+          "note": "友 (bạn) + 人 (người) = người bạn."
+        },
+        {
+          "word": "親友",
+          "han_viet": "Thân hữu",
+          "meaning_vi": "bạn thân",
+          "note": "親 (thân thiết) + 友 (bạn) = người bạn thân thiết."
+        },
+        {
+          "word": "友情",
+          "han_viet": "Hữu tình",
+          "meaning_vi": "tình bạn",
+          "note": "友 (bạn bè) + 情 (tình cảm) = tình bạn."
+        },
+        {
+          "word": "友好",
+          "han_viet": "Hữu hảo",
+          "meaning_vi": "hữu nghị, thân thiện",
+          "note": "友 (bạn) + 好 (tốt đẹp) = mối quan hệ thân thiện, hữu nghị."
+        }
+      ]
+    }
+  ]
+}

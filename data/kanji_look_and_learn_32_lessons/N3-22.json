@@ -1,0 +1,873 @@
+{
+  "lesson": {
+    "code": "N3-22",
+    "title": "Bài 22: Cảm xúc & Tâm trạng",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "笑",
+      "han_viet": "TIẾU",
+      "meaning_vi": "cười",
+      "mnemonic": "Mắt cong tít như hai lá trúc (竹) và người nghiêng ngả (夭) ra sau khi cười sảng khoái (TIẾU).",
+      "radicals": [
+        {
+          "symbol": "竹",
+          "name_vi": "Trúc",
+          "meaning_vi": "cây tre, trúc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "夭",
+          "name_vi": "Yêu",
+          "meaning_vi": "nghiêng mình, uốn cong",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "答",
+        "第",
+        "咲"
+      ],
+      "compounds": [
+        {
+          "word": "笑顔",
+          "han_viet": "Tiếu nhan",
+          "meaning_vi": "nụ cười, gương mặt tươi cười",
+          "note": "笑 (cười) + 顔 (khuôn mặt) → gương mặt nở nụ cười."
+        },
+        {
+          "word": "微笑",
+          "han_viet": "Vi tiếu",
+          "meaning_vi": "mỉm cười",
+          "note": "微 (nhỏ nhẹ) + 笑 (cười) → nụ cười nhẹ nhàng."
+        },
+        {
+          "word": "爆笑",
+          "han_viet": "Bộc tiếu",
+          "meaning_vi": "cười phá lên",
+          "note": "爆 (bùng nổ) + 笑 (cười) → bật cười lớn không kìm được."
+        }
+      ]
+    },
+    {
+      "character": "泣",
+      "han_viet": "KHẤP",
+      "meaning_vi": "khóc",
+      "mnemonic": "Đứng yên (立) một chỗ để những giọt nước mắt (氵) lăn dài trên má khi bật khóc (KHẤP).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "立",
+          "name_vi": "Lập",
+          "meaning_vi": "đứng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "位",
+        "注",
+        "泳"
+      ],
+      "compounds": [
+        {
+          "word": "号泣",
+          "han_viet": "Hiệu khấp",
+          "meaning_vi": "gào khóc, khóc nức nở",
+          "note": "号 (kêu gào) + 泣 (khóc) → khóc thành tiếng lớn."
+        },
+        {
+          "word": "感泣",
+          "han_viet": "Cảm khấp",
+          "meaning_vi": "khóc vì cảm động",
+          "note": "感 (cảm động) + 泣 (khóc) → rơi nước mắt vì xúc động."
+        }
+      ]
+    },
+    {
+      "character": "怒",
+      "han_viet": "NỘ",
+      "meaning_vi": "giận dữ, tức giận",
+      "mnemonic": "Khi bị đối xử như kẻ nô lệ (奴), ngọn lửa bất bình bùng cháy trong trái tim (心) biến thành cơn thịnh nộ (NỘ).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Tâm",
+          "meaning_vi": "tim, tấm lòng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "奴",
+          "name_vi": "Nô",
+          "meaning_vi": "nô lệ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "努",
+        "怠",
+        "恐"
+      ],
+      "compounds": [
+        {
+          "word": "激怒",
+          "han_viet": "Kích nộ",
+          "meaning_vi": "nổi trận lôi đình",
+          "note": "激 (mãnh liệt) + 怒 (giận) → tức giận dữ dội."
+        },
+        {
+          "word": "怒気",
+          "han_viet": "Nộ khí",
+          "meaning_vi": "cơn giận, vẻ giận dữ",
+          "note": "怒 (giận) + 気 (khí sắc) → khí thế, sắc mặt giận dữ."
+        },
+        {
+          "word": "憤怒",
+          "han_viet": "Phẫn nộ",
+          "meaning_vi": "sự phẫn nộ",
+          "note": "憤 (uất ức) + 怒 (giận dữ) → sự tức giận sục sôi."
+        }
+      ]
+    },
+    {
+      "character": "幸",
+      "han_viet": "HẠNH",
+      "meaning_vi": "hạnh phúc, may mắn",
+      "mnemonic": "Có mảnh đất (土) yên bình và chiếc khiên (干) che chở tránh mọi tai ương là niềm hạnh phúc lớn lao (HẠNH).",
+      "radicals": [
+        {
+          "symbol": "干",
+          "name_vi": "Can",
+          "meaning_vi": "cái khiên, che chắn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "辛",
+        "達",
+        "寺"
+      ],
+      "compounds": [
+        {
+          "word": "幸福",
+          "han_viet": "Hạnh phúc",
+          "meaning_vi": "hạnh phúc",
+          "note": "幸 (may mắn, vui) + 福 (phúc lành) → cuộc sống đủ đầy, viên mãn."
+        },
+        {
+          "word": "不幸",
+          "han_viet": "Bất hạnh",
+          "meaning_vi": "bất hạnh, rủi ro",
+          "note": "不 (không) + 幸 (may mắn) → điều không may xảy đến."
+        },
+        {
+          "word": "幸運",
+          "han_viet": "Hạnh vận",
+          "meaning_vi": "vận may",
+          "note": "幸 (may mắn) + 運 (vận mệnh) → gặp được vận may tốt."
+        }
+      ]
+    },
+    {
+      "character": "悲",
+      "han_viet": "BI",
+      "meaning_vi": "buồn bã, đau buồn",
+      "mnemonic": "Trái tim (心) bị chia lìa, trái ngược ý muốn (非) khiến lòng ngập tràn nỗi buồn thương (BI).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Tâm",
+          "meaning_vi": "tim, tấm lòng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "非",
+          "name_vi": "Phi",
+          "meaning_vi": "không, trái ngược",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "非",
+        "罪",
+        "斐"
+      ],
+      "compounds": [
+        {
+          "word": "悲劇",
+          "han_viet": "Bi kịch",
+          "meaning_vi": "bi kịch",
+          "note": "悲 (đau buồn) + 劇 (vở kịch) → câu chuyện hay vở kịch kết thúc đau thương."
+        },
+        {
+          "word": "悲惨",
+          "han_viet": "Bi thảm",
+          "meaning_vi": "bi thảm",
+          "note": "悲 (buồn) + 惨 (thảm khốc) → tình cảnh vô cùng đau thương."
+        },
+        {
+          "word": "悲観",
+          "han_viet": "Bi quan",
+          "meaning_vi": "bi quan",
+          "note": "悲 (buồn bã) + 観 (nhìn nhận) → nhìn sự việc theo chiều hướng tiêu cực."
+        }
+      ]
+    },
+    {
+      "character": "苦",
+      "han_viet": "KHỔ",
+      "meaning_vi": "đắng, khổ cực, chịu đựng",
+      "mnemonic": "Thứ cỏ dại (艹) để lâu ngày đã cũ (古) ăn vào vừa đắng nghét vừa đầy khổ cực (KHỔ).",
+      "radicals": [
+        {
+          "symbol": "艹",
+          "name_vi": "Thảo",
+          "meaning_vi": "cỏ cây",
+          "is_primary": true,
+          "variant_of": "艸"
+        },
+        {
+          "symbol": "古",
+          "name_vi": "Cổ",
+          "meaning_vi": "cũ kỹ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "若",
+        "草",
+        "古"
+      ],
+      "compounds": [
+        {
+          "word": "苦労",
+          "han_viet": "Khổ lao",
+          "meaning_vi": "vất vả, gian khổ",
+          "note": "苦 (khổ cực) + 労 (lao nhọc) → sự vất vả, khó nhọc."
+        },
+        {
+          "word": "苦痛",
+          "han_viet": "Khổ thống",
+          "meaning_vi": "đau khổ, đau đớn",
+          "note": "苦 (khổ) + 痛 (đau) → nỗi đau về thể xác hoặc tinh thần."
+        },
+        {
+          "word": "苦情",
+          "han_viet": "Khổ tình",
+          "meaning_vi": "lời phàn nàn, khiếu nại",
+          "note": "苦 (khó chịu) + 情 (tình cảm) → bày tỏ sự bất mãn, khiếu nại."
+        },
+        {
+          "word": "苦手",
+          "han_viet": "Khổ thủ",
+          "meaning_vi": "không giỏi, điểm yếu",
+          "note": "苦 (khổ sở) + 手 (tay nghề) → việc bản thân thấy khó và kém."
+        }
+      ]
+    },
+    {
+      "character": "痛",
+      "han_viet": "THỐNG",
+      "meaning_vi": "đau, đau đớn",
+      "mnemonic": "Cơn bệnh tật (疒) đâm xuyên thông suốt (甬) qua cơ thể gây ra cảm giác đau nhức (THỐNG).",
+      "radicals": [
+        {
+          "symbol": "疒",
+          "name_vi": "Nạch",
+          "meaning_vi": "bệnh tật",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "甬",
+          "name_vi": "Dũng",
+          "meaning_vi": "thông suốt, đường ống",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "病",
+        "疲",
+        "通"
+      ],
+      "compounds": [
+        {
+          "word": "頭痛",
+          "han_viet": "Đầu thống",
+          "meaning_vi": "đau đầu",
+          "note": "頭 (đầu) + 痛 (đau) → chứng đau nhức đầu."
+        },
+        {
+          "word": "腹痛",
+          "han_viet": "Phúc thống",
+          "meaning_vi": "đau bụng",
+          "note": "腹 (bụng) + 痛 (đau) → cơn đau vùng bụng."
+        },
+        {
+          "word": "腰痛",
+          "han_viet": "Yêu thống",
+          "meaning_vi": "đau lưng",
+          "note": "腰 (thắt lưng) + 痛 (đau) → chứng đau thắt lưng."
+        },
+        {
+          "word": "苦痛",
+          "han_viet": "Khổ thống",
+          "meaning_vi": "nỗi đau khổ",
+          "note": "苦 (khổ) + 痛 (đau) → cảm giác đau đớn khổ sở."
+        }
+      ]
+    },
+    {
+      "character": "恥",
+      "han_viet": "SỈ",
+      "meaning_vi": "xấu hổ, hổ thẹn",
+      "mnemonic": "Đôi tai (耳) đỏ ửng lên khi trong lòng (心) cảm thấy ngượng ngùng, hổ thẹn (SỈ).",
+      "radicals": [
+        {
+          "symbol": "耳",
+          "name_vi": "Nhĩ",
+          "meaning_vi": "tai",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "心",
+          "name_vi": "Tâm",
+          "meaning_vi": "tim, tấm lòng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "取",
+        "職",
+        "聴"
+      ],
+      "compounds": [
+        {
+          "word": "羞恥心",
+          "han_viet": "Tu sỉ tâm",
+          "meaning_vi": "cảm giác xấu hổ, lòng tự trọng",
+          "note": "羞恥 (xấu hổ) + 心 (tấm lòng) → ý thức biết xấu hổ."
+        },
+        {
+          "word": "恥辱",
+          "han_viet": "Sỉ nhục",
+          "meaning_vi": "sự sỉ nhục",
+          "note": "恥 (xấu hổ) + 辱 (nhục nhã) → nỗi nhục nhã, mất danh dự."
+        },
+        {
+          "word": "無恥",
+          "han_viet": "Vô sỉ",
+          "meaning_vi": "trơ trẽn, không biết xấu hổ",
+          "note": "無 (không) + 恥 (xấu hổ) → thái độ không còn biết hổ thẹn."
+        }
+      ]
+    },
+    {
+      "character": "配",
+      "han_viet": "PHỐI",
+      "meaning_vi": "phân phát, phân phối, lo lắng",
+      "mnemonic": "Tự mình (己) quỳ xuống rót từng chén từ bình rượu (酉) chia đều cho mọi người là phân phối và chu đáo lo toan (PHỐI).",
+      "radicals": [
+        {
+          "symbol": "酉",
+          "name_vi": "Dậu",
+          "meaning_vi": "bình rượu",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "己",
+          "name_vi": "Kỷ",
+          "meaning_vi": "bản thân",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "酒",
+        "記",
+        "起"
+      ],
+      "compounds": [
+        {
+          "word": "心配",
+          "han_viet": "Tâm phối",
+          "meaning_vi": "lo lắng",
+          "note": "心 (lòng) + 配 (phân tán, bận tâm) → lòng dạ bất an, lo âu."
+        },
+        {
+          "word": "配達",
+          "han_viet": "Phối đạt",
+          "meaning_vi": "giao hàng, phát thư",
+          "note": "配 (phân phát) + 達 (đến nơi) → chuyển hàng tới tận tay người nhận."
+        },
+        {
+          "word": "支配",
+          "han_viet": "Chi phối",
+          "meaning_vi": "chi phối, kiểm soát",
+          "note": "支 (chống đỡ, điều hành) + 配 (phân bổ) → nắm quyền điều khiển."
+        },
+        {
+          "word": "配偶者",
+          "han_viet": "Phối ngẫu giả",
+          "meaning_vi": "vợ hoặc chồng",
+          "note": "配偶 (kết đôi) + 者 (người) → người bạn đời."
+        }
+      ]
+    },
+    {
+      "character": "困",
+      "han_viet": "KHỐN",
+      "meaning_vi": "khó khăn, lúng túng, khốn khổ",
+      "mnemonic": "Cái cây (木) bị nhốt chặt trong bức tường vây kín (囗) không thể vươn lớn nên rơi vào cảnh khốn khó (KHỐN).",
+      "radicals": [
+        {
+          "symbol": "囗",
+          "name_vi": "Vi",
+          "meaning_vi": "vây quanh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây cối",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "固",
+        "因",
+        "団"
+      ],
+      "compounds": [
+        {
+          "word": "困難",
+          "han_viet": "Khốn nan",
+          "meaning_vi": "khó khăn, gian nan",
+          "note": "困 (khốn khó) + 難 (khó) → trở ngại khó vượt qua."
+        },
+        {
+          "word": "貧困",
+          "han_viet": "Bần khốn",
+          "meaning_vi": "nghèo khổ",
+          "note": "貧 (nghèo) + 困 (khốn cùng) → tình trạng thiếu thốn nghèo đói."
+        },
+        {
+          "word": "困惑",
+          "han_viet": "Khốn hoặc",
+          "meaning_vi": "bối rối, lúng túng",
+          "note": "困 (bí bách) + 惑 (nghi hoặc) → lúng túng không biết xử lý thế nào."
+        }
+      ]
+    },
+    {
+      "character": "辛",
+      "han_viet": "TÂN",
+      "meaning_vi": "cay, cay đắng, gian khổ",
+      "mnemonic": "Đứng (立) chênh vênh trên cây cọc hình chữ thập (十) chịu đựng sự cay đắng, gian khổ (TÂN).",
+      "radicals": [
+        {
+          "symbol": "辛",
+          "name_vi": "Tân",
+          "meaning_vi": "cay đắng, cực nhọc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "立",
+          "name_vi": "Lập",
+          "meaning_vi": "đứng",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "mười, cây cọc",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "幸",
+        "辞",
+        "親"
+      ],
+      "compounds": [
+        {
+          "word": "香辛料",
+          "han_viet": "Hương tân liệu",
+          "meaning_vi": "gia vị cay thơm",
+          "note": "香 (thơm) + 辛 (cay) + 料 (nguyên liệu) → các loại gia vị có mùi thơm và vị cay."
+        },
+        {
+          "word": "辛抱",
+          "han_viet": "Tân bão",
+          "meaning_vi": "sự kiên nhẫn, chịu đựng",
+          "note": "辛 (gian khổ) + 抱 (ôm giữ) → cắn răng chịu đựng khó khăn."
+        },
+        {
+          "word": "辛口",
+          "han_viet": "Tân khẩu",
+          "meaning_vi": "vị cay; lời nhận xét gay gắt",
+          "note": "辛 (cay) + 口 (miệng) → đồ ăn vị cay hoặc lời phê bình thẳng thắn, sắc bén."
+        }
+      ]
+    },
+    {
+      "character": "眠",
+      "han_viet": "MIÊN",
+      "meaning_vi": "ngủ, buồn ngủ",
+      "mnemonic": "Người dân (民) sau một ngày làm việc mệt nhoài chỉ muốn nhắm mắt (目) chìm vào giấc ngủ sâu (MIÊN).",
+      "radicals": [
+        {
+          "symbol": "目",
+          "name_vi": "Mục",
+          "meaning_vi": "mắt",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "民",
+          "name_vi": "Dân",
+          "meaning_vi": "người dân",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "眼",
+        "眺",
+        "睡"
+      ],
+      "compounds": [
+        {
+          "word": "睡眠",
+          "han_viet": "Thụy miên",
+          "meaning_vi": "giấc ngủ",
+          "note": "睡 (ngủ) + 眠 (ngủ) → trạng thái nghỉ ngơi bằng giấc ngủ."
+        },
+        {
+          "word": "冬眠",
+          "han_viet": "Đông miên",
+          "meaning_vi": "ngủ đông",
+          "note": "冬 (mùa đông) + 眠 (ngủ) → tập tính ngủ suốt mùa đông của động vật."
+        },
+        {
+          "word": "不眠",
+          "han_viet": "Bất miên",
+          "meaning_vi": "mất ngủ",
+          "note": "不 (không) + 眠 (ngủ) → trạng thái trằn trọc không ngủ được."
+        },
+        {
+          "word": "催眠術",
+          "han_viet": "Thôi miên thuật",
+          "meaning_vi": "thuật thôi miên",
+          "note": "催 (thúc giục) + 眠 (ngủ) + 術 (kỹ thuật) → phương pháp đưa vào trạng thái thôi miên."
+        }
+      ]
+    },
+    {
+      "character": "残",
+      "han_viet": "TÀN",
+      "meaning_vi": "còn lại, thừa lại, tàn dư",
+      "mnemonic": "Sau trận chiến bằng hai (二) ngọn giáo (戈), chỉ còn lại bộ xương tàn (歹) sót lại trên chiến trường (TÀN).",
+      "radicals": [
+        {
+          "symbol": "歹",
+          "name_vi": "Đãi",
+          "meaning_vi": "xương tàn, chết chóc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "戈",
+          "name_vi": "Qua",
+          "meaning_vi": "binh khí, cây giáo",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "二",
+          "name_vi": "Nhị",
+          "meaning_vi": "số hai",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "浅",
+        "銭",
+        "死"
+      ],
+      "compounds": [
+        {
+          "word": "残念",
+          "han_viet": "Tàn niệm",
+          "meaning_vi": "đáng tiếc",
+          "note": "残 (còn vương lại) + 念 (ý nghĩ) → nỗi tiếc nuối còn đọng lại."
+        },
+        {
+          "word": "残業",
+          "han_viet": "Tàn nghiệp",
+          "meaning_vi": "làm thêm giờ, tăng ca",
+          "note": "残 (ở lại) + 業 (công việc) → ở lại làm tiếp phần việc còn dở."
+        },
+        {
+          "word": "残高",
+          "han_viet": "Tàn cao",
+          "meaning_vi": "số dư tài khoản",
+          "note": "残 (còn lại) + 高 (số lượng, mức) → số tiền còn lại trong tài khoản."
+        },
+        {
+          "word": "残暑",
+          "han_viet": "Tàn thử",
+          "meaning_vi": "cái nóng cuối hạ",
+          "note": "残 (sót lại) + 暑 (nóng bức) → đợt nắng nóng kéo dài sang đầu thu."
+        }
+      ]
+    },
+    {
+      "character": "念",
+      "han_viet": "NIỆM",
+      "meaning_vi": "suy nghĩ, ý niệm, tưởng nhớ",
+      "mnemonic": "Ngay lúc này (今), trong trái tim (心) vẫn luôn khắc ghi một ý niệm và nỗi nhớ thương (NIỆM).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Tâm",
+          "meaning_vi": "tim, tấm lòng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "今",
+          "name_vi": "Kim",
+          "meaning_vi": "hiện tại, nay",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "忘",
+        "思",
+        "急"
+      ],
+      "compounds": [
+        {
+          "word": "記念",
+          "han_viet": "Kỷ niệm",
+          "meaning_vi": "kỷ niệm",
+          "note": "記 (ghi nhớ) + 念 (tưởng nhớ) → lưu giữ dấu ấn đáng nhớ."
+        },
+        {
+          "word": "残念",
+          "han_viet": "Tàn niệm",
+          "meaning_vi": "đáng tiếc",
+          "note": "残 (còn sót) + 念 (suy nghĩ) → cảm giác tiếc nuối."
+        },
+        {
+          "word": "信念",
+          "han_viet": "Tín niệm",
+          "meaning_vi": "niềm tin vững chắc",
+          "note": "信 (tin tưởng) + 念 (ý niệm) → niềm tin sâu sắc trong lòng."
+        },
+        {
+          "word": "概念",
+          "han_viet": "Khái niệm",
+          "meaning_vi": "khái niệm",
+          "note": "概 (tổng quát) + 念 (ý niệm) → định nghĩa bao quát về một sự vật."
+        }
+      ]
+    },
+    {
+      "character": "感",
+      "han_viet": "CẢM",
+      "meaning_vi": "cảm thấy, cảm giác, cảm động",
+      "mnemonic": "Mọi thứ trọn vẹn (咸) chạm đến tận đáy trái tim (心) đều khơi dậy cảm xúc và sự cảm động (CẢM).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Tâm",
+          "meaning_vi": "tim, tấm lòng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "咸",
+          "name_vi": "Hàm",
+          "meaning_vi": "tất cả, trọn vẹn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "惑",
+        "減",
+        "盛"
+      ],
+      "compounds": [
+        {
+          "word": "感動",
+          "han_viet": "Cảm động",
+          "meaning_vi": "sự cảm động",
+          "note": "感 (cảm nhận) + 動 (lay động) → trái tim bị lay động mạnh mẽ."
+        },
+        {
+          "word": "感謝",
+          "han_viet": "Cảm tạ",
+          "meaning_vi": "lòng biết ơn, cảm ơn",
+          "note": "感 (cảm kích) + 謝 (tạ ơn) → bày tỏ lòng biết ơn sâu sắc."
+        },
+        {
+          "word": "感想",
+          "han_viet": "Cảm tưởng",
+          "meaning_vi": "cảm tưởng, ấn tượng",
+          "note": "感 (cảm nhận) + 想 (suy nghĩ) → suy nghĩ đọng lại sau khi trải nghiệm."
+        },
+        {
+          "word": "感情",
+          "han_viet": "Cảm tình",
+          "meaning_vi": "cảm xúc, tình cảm",
+          "note": "感 (cảm giác) + 情 (tình cảm) → trạng thái cảm xúc của con người."
+        }
+      ]
+    },
+    {
+      "character": "情",
+      "han_viet": "TÌNH",
+      "meaning_vi": "tình cảm, cảm xúc, tình hình",
+      "mnemonic": "Trái tim (忄) luôn trong trẻo, tươi xanh (青) là nơi nảy nở mọi cung bậc tình cảm (TÌNH).",
+      "radicals": [
+        {
+          "symbol": "忄",
+          "name_vi": "Tâm",
+          "meaning_vi": "tim, tình cảm",
+          "is_primary": true,
+          "variant_of": "心"
+        },
+        {
+          "symbol": "青",
+          "name_vi": "Thanh",
+          "meaning_vi": "màu xanh, trong trẻo",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "晴",
+        "清",
+        "精"
+      ],
+      "compounds": [
+        {
+          "word": "感情",
+          "han_viet": "Cảm tình",
+          "meaning_vi": "cảm xúc",
+          "note": "感 (cảm thấy) + 情 (tình cảm) → tâm trạng, cảm xúc nội tâm."
+        },
+        {
+          "word": "情報",
+          "han_viet": "Tình báo",
+          "meaning_vi": "thông tin",
+          "note": "情 (tình hình) + 報 (báo tin) → tin tức, dữ liệu cần biết."
+        },
+        {
+          "word": "事情",
+          "han_viet": "Sự tình",
+          "meaning_vi": "hoàn cảnh, sự việc",
+          "note": "事 (sự việc) + 情 (tình trạng) → hoàn cảnh, nguyên nhân phía sau sự việc."
+        },
+        {
+          "word": "友情",
+          "han_viet": "Hữu tình",
+          "meaning_vi": "tình bạn",
+          "note": "友 (bạn bè) + 情 (tình cảm) → tình cảm gắn bó giữa bạn bè."
+        }
+      ]
+    }
+  ]
+}

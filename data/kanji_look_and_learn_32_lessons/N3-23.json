@@ -1,0 +1,900 @@
+{
+  "lesson": {
+    "code": "N3-23",
+    "title": "Bài 23: Giáo dục, Rèn luyện & Vai trò",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "覚",
+      "han_viet": "GIÁC",
+      "meaning_vi": "nhớ, tỉnh giấc, cảm giác",
+      "mnemonic": "Dưới mái trường (冖), học trò chăm chú nhìn thấy (見) kiến thức mới để ghi nhớ và giác ngộ (GIÁC).",
+      "radicals": [
+        {
+          "symbol": "見",
+          "name_vi": "Kiến",
+          "meaning_vi": "nhìn thấy",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冖",
+          "name_vi": "Mịch",
+          "meaning_vi": "mái che",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "党",
+        "堂",
+        "学"
+      ],
+      "compounds": [
+        {
+          "word": "感覚",
+          "han_viet": "Cảm giác",
+          "meaning_vi": "cảm giác, giác quan",
+          "note": "感 (cảm nhận) + 覚 (nhận biết) → khả năng cảm nhận của cơ thể."
+        },
+        {
+          "word": "自覚",
+          "han_viet": "Tự giác",
+          "meaning_vi": "sự tự giác, tự nhận thức",
+          "note": "自 (bản thân) + 覚 (giác ngộ) → tự mình nhận thức được trách nhiệm."
+        },
+        {
+          "word": "味覚",
+          "han_viet": "Vị giác",
+          "meaning_vi": "vị giác",
+          "note": "味 (mùi vị) + 覚 (giác quan) → giác quan nếm mùi vị."
+        },
+        {
+          "word": "視覚",
+          "han_viet": "Thị giác",
+          "meaning_vi": "thị giác",
+          "note": "視 (nhìn) + 覚 (giác quan) → khả năng nhìn của mắt."
+        }
+      ]
+    },
+    {
+      "character": "忘",
+      "han_viet": "VONG",
+      "meaning_vi": "quên",
+      "mnemonic": "Ký ức bị mất đi (亡) khỏi trái tim và tâm trí (心) chính là trạng thái quên lãng (VONG).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Tâm",
+          "meaning_vi": "tim, tâm trí",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "亡",
+          "name_vi": "Vong",
+          "meaning_vi": "mất đi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "忙",
+        "念",
+        "志"
+      ],
+      "compounds": [
+        {
+          "word": "忘年会",
+          "han_viet": "Vong niên hội",
+          "meaning_vi": "tiệc tất niên",
+          "note": "忘 (quên) + 年 (năm) + 会 (buổi họp mặt) → tiệc cuối năm để quên đi nhọc nhằn năm cũ."
+        },
+        {
+          "word": "忘却",
+          "han_viet": "Vong khước",
+          "meaning_vi": "sự lãng quên",
+          "note": "忘 (quên) + 却 (bỏ lại) → quên hẳn khỏi ký ức."
+        },
+        {
+          "word": "備忘録",
+          "han_viet": "Bị vong lục",
+          "meaning_vi": "sổ ghi nhớ, bản ghi nhớ",
+          "note": "備 (phòng bị) + 忘 (quên) + 録 (ghi chép) → ghi chép để tránh quên."
+        }
+      ]
+    },
+    {
+      "character": "決",
+      "han_viet": "QUYẾT",
+      "meaning_vi": "quyết định",
+      "mnemonic": "Dùng sức mở toang (夬) dòng nước (氵) chảy thông thoáng một hướng, tượng trưng cho sự dứt khoát quyết định (QUYẾT).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "夬",
+          "name_vi": "Quái",
+          "meaning_vi": "cắt đứt, mở ra",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "快",
+        "法",
+        "消"
+      ],
+      "compounds": [
+        {
+          "word": "決定",
+          "han_viet": "Quyết định",
+          "meaning_vi": "sự quyết định",
+          "note": "決 (chọn dứt khoát) + 定 (ấn định) → chốt lại phương án cuối cùng."
+        },
+        {
+          "word": "解決",
+          "han_viet": "Giải quyết",
+          "meaning_vi": "sự giải quyết",
+          "note": "解 (tháo gỡ) + 決 (xử lý dứt điểm) → xử lý xong vấn đề."
+        },
+        {
+          "word": "決心",
+          "han_viet": "Quyết tâm",
+          "meaning_vi": "quyết tâm",
+          "note": "決 (quyết định) + 心 (tâm trí) → định sẵn ý chí vững vàng trong lòng."
+        },
+        {
+          "word": "決勝",
+          "han_viet": "Quyết thắng",
+          "meaning_vi": "trận chung kết",
+          "note": "決 (phân định) + 勝 (chiến thắng) → trận đấu phân định người vô địch."
+        }
+      ]
+    },
+    {
+      "character": "定",
+      "han_viet": "ĐỊNH",
+      "meaning_vi": "cố định, quyết định, ổn định",
+      "mnemonic": "Đôi chân (疋) dừng bước an cư dưới một mái nhà (宀) để ổn định cuộc sống và ấn định kế hoạch (ĐỊNH).",
+      "radicals": [
+        {
+          "symbol": "宀",
+          "name_vi": "Miên",
+          "meaning_vi": "mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "疋",
+          "name_vi": "Thất",
+          "meaning_vi": "bàn chân, bước đi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "走",
+        "足",
+        "完"
+      ],
+      "compounds": [
+        {
+          "word": "予定",
+          "han_viet": "Dự định",
+          "meaning_vi": "kế hoạch, dự định",
+          "note": "予 (trước) + 定 (định sẵn) → kế hoạch sắp xếp từ trước."
+        },
+        {
+          "word": "決定",
+          "han_viet": "Quyết định",
+          "meaning_vi": "quyết định",
+          "note": "決 (dứt khoát) + 定 (cố định) → sự ấn định rõ ràng."
+        },
+        {
+          "word": "定期券",
+          "han_viet": "Định kỳ khoán",
+          "meaning_vi": "vé tháng, vé định kỳ",
+          "note": "定期 (theo kỳ hạn cố định) + 券 (vé) → vé tàu xe dùng trong thời hạn cố định."
+        },
+        {
+          "word": "安定",
+          "han_viet": "An định",
+          "meaning_vi": "sự ổn định",
+          "note": "安 (yên ổn) + 定 (vững chắc) → trạng thái yên ổn, ít biến động."
+        }
+      ]
+    },
+    {
+      "character": "比",
+      "han_viet": "TỶ",
+      "meaning_vi": "so sánh",
+      "mnemonic": "Hai người (匕) đứng cạnh nhau theo cùng một hướng để dễ dàng đối chiếu và so sánh (TỶ).",
+      "radicals": [
+        {
+          "symbol": "比",
+          "name_vi": "Tỷ",
+          "meaning_vi": "so sánh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "匕",
+          "name_vi": "Chủy",
+          "meaning_vi": "người ngồi, cái thìa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "北",
+        "皆",
+        "化"
+      ],
+      "compounds": [
+        {
+          "word": "比較",
+          "han_viet": "Tỷ giảo",
+          "meaning_vi": "sự so sánh",
+          "note": "比 (so sánh) + 較 (đối chiếu) → đặt hai vật cạnh nhau để xem hơn kém."
+        },
+        {
+          "word": "比例",
+          "han_viet": "Tỷ lệ",
+          "meaning_vi": "tỷ lệ",
+          "note": "比 (so sánh) + 例 (quy tắc) → mối tương quan số lượng giữa hai đại lượng."
+        },
+        {
+          "word": "対比",
+          "han_viet": "Đối tỷ",
+          "meaning_vi": "sự đối chiếu, tương phản",
+          "note": "対 (đối diện) + 比 (so sánh) → đối chiếu để làm nổi bật điểm khác biệt."
+        }
+      ]
+    },
+    {
+      "character": "受",
+      "han_viet": "THỤ",
+      "meaning_vi": "nhận, tiếp nhận, dự thi",
+      "mnemonic": "Bàn tay trên (爫) trao vật qua tấm ngăn (冖) xuống bàn tay dưới (又) đang xòe ra tiếp nhận (THỤ).",
+      "radicals": [
+        {
+          "symbol": "又",
+          "name_vi": "Hựu",
+          "meaning_vi": "bàn tay phải",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "爫",
+          "name_vi": "Trảo",
+          "meaning_vi": "bàn tay trên, móng vuốt",
+          "is_primary": false,
+          "variant_of": "爪"
+        },
+        {
+          "symbol": "冖",
+          "name_vi": "Mịch",
+          "meaning_vi": "mái che, tấm ngăn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "授",
+        "愛",
+        "妥"
+      ],
+      "compounds": [
+        {
+          "word": "受験",
+          "han_viet": "Thụ nghiệm",
+          "meaning_vi": "dự thi",
+          "note": "受 (tiếp nhận) + 験 (kiểm tra) → tham gia kỳ thi."
+        },
+        {
+          "word": "受付",
+          "han_viet": "Thụ phó",
+          "meaning_vi": "quầy lễ tân, tiếp nhận",
+          "note": "受 (nhận) + 付 (giao phó) → nơi tiếp đón và nhận giấy tờ."
+        },
+        {
+          "word": "受信",
+          "han_viet": "Thụ tín",
+          "meaning_vi": "nhận tin nhắn, thu tín hiệu",
+          "note": "受 (nhận) + 信 (tin tức) → nhận thư điện tử hoặc sóng tín hiệu."
+        },
+        {
+          "word": "受賞",
+          "han_viet": "Thụ thưởng",
+          "meaning_vi": "nhận giải thưởng",
+          "note": "受 (nhận) + 賞 (giải thưởng) → vinh dự được trao giải."
+        }
+      ]
+    },
+    {
+      "character": "授",
+      "han_viet": "THỤ",
+      "meaning_vi": "trao cho, truyền thụ, giảng dạy",
+      "mnemonic": "Dùng bàn tay (扌) trao tri thức cho người đang mở lòng tiếp nhận (受), đó là truyền thụ và giảng dạy (THỤ).",
+      "radicals": [
+        {
+          "symbol": "扌",
+          "name_vi": "Thủ",
+          "meaning_vi": "bàn tay",
+          "is_primary": true,
+          "variant_of": "手"
+        },
+        {
+          "symbol": "受",
+          "name_vi": "Thụ",
+          "meaning_vi": "tiếp nhận",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "受",
+        "援",
+        "採"
+      ],
+      "compounds": [
+        {
+          "word": "授業",
+          "han_viet": "Thụ nghiệp",
+          "meaning_vi": "giờ học, tiết học",
+          "note": "授 (giảng dạy) + 業 (học nghiệp) → buổi giảng dạy trên lớp."
+        },
+        {
+          "word": "教授",
+          "han_viet": "Giáo thụ",
+          "meaning_vi": "giáo sư",
+          "note": "教 (dạy bảo) + 授 (truyền thụ) → học hàm giảng viên cao cấp ở đại học."
+        },
+        {
+          "word": "授業料",
+          "han_viet": "Thụ nghiệp liệu",
+          "meaning_vi": "học phí",
+          "note": "授業 (giờ học) + 料 (chi phí) → tiền đóng cho việc học."
+        },
+        {
+          "word": "授受",
+          "han_viet": "Thụ thụ",
+          "meaning_vi": "sự trao và nhận",
+          "note": "授 (trao cho) + 受 (nhận lấy) → hành động trao đổi qua lại."
+        }
+      ]
+    },
+    {
+      "character": "徒",
+      "han_viet": "ĐỒ",
+      "meaning_vi": "học trò, đồ đệ, đi bộ",
+      "mnemonic": "Người bước đi trên con đường (彳) và chạy (走) theo gót thầy học đạo chính là môn đồ, học trò (ĐỒ).",
+      "radicals": [
+        {
+          "symbol": "彳",
+          "name_vi": "Xích",
+          "meaning_vi": "bước chân, con đường",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "走",
+          "name_vi": "Tẩu",
+          "meaning_vi": "chạy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "従",
+        "待",
+        "後"
+      ],
+      "compounds": [
+        {
+          "word": "生徒",
+          "han_viet": "Sinh đồ",
+          "meaning_vi": "học sinh",
+          "note": "生 (học trò) + 徒 (môn đồ) → học sinh cấp trung học."
+        },
+        {
+          "word": "徒歩",
+          "han_viet": "Đồ bộ",
+          "meaning_vi": "đi bộ",
+          "note": "徒 (không dùng xe) + 歩 (bước đi) → di chuyển bằng chân."
+        },
+        {
+          "word": "教徒",
+          "han_viet": "Giáo đồ",
+          "meaning_vi": "tín đồ tôn giáo",
+          "note": "教 (tôn giáo) + 徒 (người đi theo) → người tin theo một tôn giáo."
+        }
+      ]
+    },
+    {
+      "character": "練",
+      "han_viet": "LUYỆN",
+      "meaning_vi": "luyện tập, rèn luyện",
+      "mnemonic": "Ở phương đông (東), người thợ miệt mài xe từng sợi tơ (糸) cho mềm mượt và bền chắc, đó là rèn luyện (LUYỆN).",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Mịch",
+          "meaning_vi": "sợi tơ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "東",
+          "name_vi": "Đông",
+          "meaning_vi": "phương đông",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "結",
+        "続",
+        "凍"
+      ],
+      "compounds": [
+        {
+          "word": "練習",
+          "han_viet": "Luyện tập",
+          "meaning_vi": "luyện tập",
+          "note": "練 (rèn luyện) + 習 (học tập) → thực hành lặp đi lặp lại cho thuần thục."
+        },
+        {
+          "word": "訓練",
+          "han_viet": "Huấn luyện",
+          "meaning_vi": "huấn luyện, đào tạo",
+          "note": "訓 (chỉ dẫn) + 練 (rèn luyện) → rèn giũa kỹ năng chuyên môn."
+        },
+        {
+          "word": "試練",
+          "han_viet": "Thí luyện",
+          "meaning_vi": "thử thách",
+          "note": "試 (thử) + 練 (rèn luyện) → khó khăn để tôi luyện bản thân."
+        },
+        {
+          "word": "洗練",
+          "han_viet": "Tẩy luyện",
+          "meaning_vi": "sự tinh tế, trau chuốt",
+          "note": "洗 (gột rửa) + 練 (tôi luyện) → gọt giũa trở nên thanh lịch, tinh tế."
+        }
+      ]
+    },
+    {
+      "character": "復",
+      "han_viet": "PHỤC",
+      "meaning_vi": "lặp lại, phục hồi, quay lại",
+      "mnemonic": "Bước chân (彳) mỗi ngày (日) lại chậm rãi quay về (夂) con đường cũ, biểu thị sự lặp lại và hồi phục (PHỤC).",
+      "radicals": [
+        {
+          "symbol": "彳",
+          "name_vi": "Xích",
+          "meaning_vi": "bước chân",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "ngày, mặt trời",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "夂",
+          "name_vi": "Trĩ",
+          "meaning_vi": "bước chậm theo sau",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "腹",
+        "複",
+        "後"
+      ],
+      "compounds": [
+        {
+          "word": "復習",
+          "han_viet": "Phục tập",
+          "meaning_vi": "ôn tập",
+          "note": "復 (lặp lại) + 習 (học) → học lại bài đã học để nhớ kỹ."
+        },
+        {
+          "word": "回復",
+          "han_viet": "Hồi phục",
+          "meaning_vi": "hồi phục",
+          "note": "回 (quay về) + 復 (trở lại) → lấy lại sức khỏe hoặc trạng thái ban đầu."
+        },
+        {
+          "word": "往復",
+          "han_viet": "Vãng phục",
+          "meaning_vi": "khứ hồi, đi và về",
+          "note": "往 (đi) + 復 (về) → cả lượt đi lẫn lượt về."
+        },
+        {
+          "word": "復活",
+          "han_viet": "Phục hoạt",
+          "meaning_vi": "hồi sinh, sống lại",
+          "note": "復 (trở lại) + 活 (sống) → sống lại hoặc khôi phục lại như xưa."
+        }
+      ]
+    },
+    {
+      "character": "表",
+      "han_viet": "BIỂU",
+      "meaning_vi": "bề mặt, biểu thị, bảng biểu",
+      "mnemonic": "Lớp áo (衣) ngoài cùng khoác trên mảnh đất (土) lộ rõ ra bên ngoài cho mọi người thấy, mang nghĩa bề mặt và biểu lộ (BIỂU).",
+      "radicals": [
+        {
+          "symbol": "衣",
+          "name_vi": "Y",
+          "meaning_vi": "áo, trang phục",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "俵",
+        "青",
+        "責"
+      ],
+      "compounds": [
+        {
+          "word": "発表",
+          "han_viet": "Phát biểu",
+          "meaning_vi": "thuyết trình, công bố",
+          "note": "発 (phát ra) + 表 (bày tỏ) → trình bày công khai trước mọi người."
+        },
+        {
+          "word": "代表",
+          "han_viet": "Đại biểu",
+          "meaning_vi": "người đại diện",
+          "note": "代 (thay mặt) + 表 (biểu thị) → người đứng ra đại diện cho tập thể."
+        },
+        {
+          "word": "表情",
+          "han_viet": "Biểu tình",
+          "meaning_vi": "nét mặt, biểu cảm",
+          "note": "表 (bộc lộ) + 情 (tình cảm) → sắc thái cảm xúc hiện trên khuôn mặt."
+        },
+        {
+          "word": "表紙",
+          "han_viet": "Biểu chỉ",
+          "meaning_vi": "bìa sách",
+          "note": "表 (mặt ngoài) + 紙 (giấy) → tờ giấy bọc ngoài cùng của quyển sách."
+        }
+      ]
+    },
+    {
+      "character": "卒",
+      "han_viet": "TỐT",
+      "meaning_vi": "tốt nghiệp, kết thúc, binh sĩ",
+      "mnemonic": "Trên đầu (亠) đội mũ, hai người (人) cùng vượt qua mười (十) năm đèn sách để hoàn thành khóa học và tốt nghiệp (TỐT).",
+      "radicals": [
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "số mười",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "亠",
+          "name_vi": "Đầu",
+          "meaning_vi": "phần đầu, chóp",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "人",
+          "name_vi": "Nhân",
+          "meaning_vi": "người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "辛",
+        "幸",
+        "率"
+      ],
+      "compounds": [
+        {
+          "word": "卒業",
+          "han_viet": "Tốt nghiệp",
+          "meaning_vi": "tốt nghiệp",
+          "note": "卒 (hoàn tất) + 業 (học nghiệp) → hoàn thành chương trình học."
+        },
+        {
+          "word": "卒業式",
+          "han_viet": "Tốt nghiệp thức",
+          "meaning_vi": "lễ tốt nghiệp",
+          "note": "卒業 (tốt nghiệp) + 式 (nghi lễ) → buổi lễ trao bằng tốt nghiệp."
+        },
+        {
+          "word": "卒業生",
+          "han_viet": "Tốt nghiệp sinh",
+          "meaning_vi": "học sinh, sinh viên tốt nghiệp",
+          "note": "卒業 (tốt nghiệp) + 生 (học sinh) → người đã hoàn thành khóa học."
+        },
+        {
+          "word": "新卒",
+          "han_viet": "Tân tốt",
+          "meaning_vi": "sinh viên mới ra trường",
+          "note": "新 (mới) + 卒 (tốt nghiệp) → người vừa mới tốt nghiệp đi xin việc."
+        }
+      ]
+    },
+    {
+      "character": "違",
+      "han_viet": "VI",
+      "meaning_vi": "khác biệt, sai sót, vi phạm",
+      "mnemonic": "Bước đi trên con đường (辶) nhưng lại đi vòng quanh (韋) ngược hướng nhau nên sinh ra khác biệt và sai lệch (VI).",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Sước",
+          "meaning_vi": "bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "韋",
+          "name_vi": "Vi",
+          "meaning_vi": "đi ngược chiều, vòng quanh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "遠",
+        "達",
+        "運"
+      ],
+      "compounds": [
+        {
+          "word": "違反",
+          "han_viet": "Vi phản",
+          "meaning_vi": "vi phạm",
+          "note": "違 (làm trái) + 反 (phản lại) → làm trái quy định, pháp luật."
+        },
+        {
+          "word": "相違",
+          "han_viet": "Tương vi",
+          "meaning_vi": "sự khác biệt",
+          "note": "相 (lẫn nhau) + 違 (khác nhau) → điểm khác nhau giữa hai đối tượng."
+        },
+        {
+          "word": "違法",
+          "han_viet": "Vi pháp",
+          "meaning_vi": "bất hợp pháp, phạm pháp",
+          "note": "違 (trái với) + 法 (pháp luật) → hành vi trái quy định pháp luật."
+        }
+      ]
+    },
+    {
+      "character": "役",
+      "han_viet": "DỊCH",
+      "meaning_vi": "vai trò, nhiệm vụ, nghĩa vụ",
+      "mnemonic": "Người bước ra đường (彳) tay cầm binh khí (殳) đi canh gác biên ải, gánh vác vai trò và nghĩa vụ (DỊCH).",
+      "radicals": [
+        {
+          "symbol": "彳",
+          "name_vi": "Xích",
+          "meaning_vi": "bước chân",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "殳",
+          "name_vi": "Thù",
+          "meaning_vi": "binh khí, gậy dài",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "彼",
+        "投",
+        "設"
+      ],
+      "compounds": [
+        {
+          "word": "市役所",
+          "han_viet": "Thị dịch sở",
+          "meaning_vi": "tòa thị chính, ủy ban thành phố",
+          "note": "市 (thành phố) + 役所 (cơ quan công vụ) → cơ quan hành chính thành phố."
+        },
+        {
+          "word": "主役",
+          "han_viet": "Chủ dịch",
+          "meaning_vi": "vai chính",
+          "note": "主 (chính) + 役 (vai diễn) → nhân vật trung tâm trong tác phẩm."
+        },
+        {
+          "word": "役者",
+          "han_viet": "Dịch giả",
+          "meaning_vi": "diễn viên",
+          "note": "役 (vai diễn) + 者 (người) → người đảm nhận các vai diễn."
+        },
+        {
+          "word": "兵役",
+          "han_viet": "Binh dịch",
+          "meaning_vi": "nghĩa vụ quân sự",
+          "note": "兵 (binh lính) + 役 (nghĩa vụ) → nghĩa vụ phục vụ trong quân đội."
+        }
+      ]
+    },
+    {
+      "character": "皆",
+      "han_viet": "GIAI",
+      "meaning_vi": "mọi người, tất cả",
+      "mnemonic": "Đặt hai người cạnh nhau so sánh (比) dưới ánh sáng trắng (白) rõ ràng thì thấy tất cả mọi người đều như nhau (GIAI).",
+      "radicals": [
+        {
+          "symbol": "白",
+          "name_vi": "Bạch",
+          "meaning_vi": "màu trắng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "比",
+          "name_vi": "Tỷ",
+          "meaning_vi": "so sánh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "階",
+        "比",
+        "背"
+      ],
+      "compounds": [
+        {
+          "word": "皆勤",
+          "han_viet": "Giai cần",
+          "meaning_vi": "chuyên cần, đi đủ không vắng buổi nào",
+          "note": "皆 (tất cả) + 勤 (đi làm, đi học) → có mặt đầy đủ mọi buổi."
+        },
+        {
+          "word": "皆無",
+          "han_viet": "Giai vô",
+          "meaning_vi": "hoàn toàn không có",
+          "note": "皆 (tất cả) + 無 (không có) → chẳng còn sót lại chút nào."
+        },
+        {
+          "word": "皆様",
+          "han_viet": "Giai dạng",
+          "meaning_vi": "quý vị, tất cả mọi người",
+          "note": "皆 (mọi người) + 様 (kính ngữ) → cách gọi trang trọng dành cho tập thể."
+        }
+      ]
+    },
+    {
+      "character": "彼",
+      "han_viet": "BỈ",
+      "meaning_vi": "anh ấy, bạn trai, phía kia",
+      "mnemonic": "Người bước đi (彳) bên kia đường khoác chiếc áo da (皮) là hình ảnh gợi nhớ đến anh ấy ở phía kia (BỈ).",
+      "radicals": [
+        {
+          "symbol": "彳",
+          "name_vi": "Xích",
+          "meaning_vi": "bước chân",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "皮",
+          "name_vi": "Bì",
+          "meaning_vi": "da",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "役",
+        "疲",
+        "波"
+      ],
+      "compounds": [
+        {
+          "word": "彼女",
+          "han_viet": "Bỉ nữ",
+          "meaning_vi": "cô ấy, bạn gái",
+          "note": "彼 (người ấy) + 女 (nữ) → đại từ chỉ phái nữ hoặc người yêu nữ."
+        },
+        {
+          "word": "彼氏",
+          "han_viet": "Bỉ thị",
+          "meaning_vi": "bạn trai",
+          "note": "彼 (anh ấy) + 氏 (người, họ) → người yêu nam."
+        },
+        {
+          "word": "彼岸",
+          "han_viet": "Bỉ ngạn",
+          "meaning_vi": "bờ bên kia, tuần lễ xuân phân và thu phân",
+          "note": "彼 (bên kia) + 岸 (bờ) → bờ bên kia, tên dịp lễ tảo mộ của Nhật."
+        }
+      ]
+    }
+  ]
+}

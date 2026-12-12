@@ -1,0 +1,855 @@
+{
+  "lesson": {
+    "code": "N5-04",
+    "title": "Bài 4: Con người, Gia đình & Quốc gia",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "田",
+      "han_viet": "ĐIỀN",
+      "meaning_vi": "Ruộng đồng",
+      "mnemonic": "Chữ tượng hình bộ Điền (田) vẽ thửa ruộng chia thành bốn ô vuông vắn bởi bờ mương cắt nhau, nghĩa là ruộng đồng (ĐIỀN).",
+      "radicals": [
+        {
+          "symbol": "田",
+          "name_vi": "Điền",
+          "meaning_vi": "ruộng",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "由",
+        "申",
+        "四",
+        "口"
+      ],
+      "compounds": [
+        {
+          "word": "水田",
+          "han_viet": "Thủy điền",
+          "meaning_vi": "ruộng lúa nước",
+          "note": "Thủy (nước) + Điền (ruộng) → cánh đồng trồng lúa nước."
+        },
+        {
+          "word": "田舎",
+          "han_viet": "Điền xá",
+          "meaning_vi": "nông thôn, miền quê",
+          "note": "Điền (ruộng) + Xá (nhà ở) → vùng quê có nhà cửa giữa ruộng đồng."
+        },
+        {
+          "word": "田園",
+          "han_viet": "Điền viên",
+          "meaning_vi": "đồng quê, ruộng vườn",
+          "note": "Điền (ruộng) + Viên (vườn) → cảnh quan nông thôn ruộng vườn."
+        }
+      ]
+    },
+    {
+      "character": "力",
+      "han_viet": "LỰC",
+      "meaning_vi": "Sức mạnh, năng lực",
+      "mnemonic": "Bộ Lực (力) tượng hình lưỡi cày hay cánh tay cuồn cuộn cơ bắp đang gồng lên, biểu thị sức mạnh (LỰC).",
+      "radicals": [
+        {
+          "symbol": "力",
+          "name_vi": "Lực",
+          "meaning_vi": "sức mạnh",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "刀",
+        "九",
+        "万"
+      ],
+      "compounds": [
+        {
+          "word": "電力",
+          "han_viet": "Điện lực",
+          "meaning_vi": "điện lực, năng lượng điện",
+          "note": "Điện (điện) + Lực (sức mạnh) → sức mạnh từ dòng điện."
+        },
+        {
+          "word": "努力",
+          "han_viet": "Nỗ lực",
+          "meaning_vi": "sự cố gắng, nỗ lực",
+          "note": "Nỗ (gắng sức) + Lực (sức) → dồn sức phấn đấu."
+        },
+        {
+          "word": "学力",
+          "han_viet": "Học lực",
+          "meaning_vi": "học lực, năng lực học tập",
+          "note": "Học (học tập) + Lực (sức, năng lực) → trình độ học vấn."
+        },
+        {
+          "word": "協力",
+          "han_viet": "Hiệp lực",
+          "meaning_vi": "sự hợp tác",
+          "note": "Hiệp (chung nhau) + Lực (sức) → chung sức làm việc."
+        }
+      ]
+    },
+    {
+      "character": "男",
+      "han_viet": "NAM",
+      "meaning_vi": "Đàn ông, con trai",
+      "mnemonic": "Người bỏ sức mạnh bộ Lực (力) ra cày cấy trên thửa ruộng bộ Điền (田) chính là người đàn ông trụ cột (NAM).",
+      "radicals": [
+        {
+          "symbol": "田",
+          "name_vi": "Điền",
+          "meaning_vi": "ruộng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "力",
+          "name_vi": "Lực",
+          "meaning_vi": "sức mạnh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "勇",
+        "思",
+        "界"
+      ],
+      "compounds": [
+        {
+          "word": "男性",
+          "han_viet": "Nam tính",
+          "meaning_vi": "nam giới",
+          "note": "Nam (đàn ông) + Tính (giới tính) → giới tính nam."
+        },
+        {
+          "word": "長男",
+          "han_viet": "Trưởng nam",
+          "meaning_vi": "con trai trưởng",
+          "note": "Trưởng (lớn nhất) + Nam (con trai) → người con trai cả."
+        },
+        {
+          "word": "男女",
+          "han_viet": "Nam nữ",
+          "meaning_vi": "nam và nữ",
+          "note": "Nam (đàn ông) + Nữ (phụ nữ) → hai giới nam nữ."
+        },
+        {
+          "word": "男子",
+          "han_viet": "Nam tử",
+          "meaning_vi": "con trai, nam sinh",
+          "note": "Nam (đàn ông) + Tử (con, người) → người con trai."
+        }
+      ]
+    },
+    {
+      "character": "女",
+      "han_viet": "NỮ",
+      "meaning_vi": "Phụ nữ, con gái",
+      "mnemonic": "Chữ tượng hình bộ Nữ (女) vẽ dáng người phụ nữ thanh mảnh đang quỳ ngồi duyên dáng, nghĩa là phụ nữ (NỮ).",
+      "radicals": [
+        {
+          "symbol": "女",
+          "name_vi": "Nữ",
+          "meaning_vi": "phụ nữ",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "母",
+        "安",
+        "好"
+      ],
+      "compounds": [
+        {
+          "word": "女性",
+          "han_viet": "Nữ tính",
+          "meaning_vi": "nữ giới, phụ nữ",
+          "note": "Nữ (phụ nữ) + Tính (giới tính) → giới tính nữ."
+        },
+        {
+          "word": "彼女",
+          "han_viet": "Bỉ nữ",
+          "meaning_vi": "cô ấy; bạn gái",
+          "note": "Bỉ (kia) + Nữ (phụ nữ) → người con gái kia, bạn gái."
+        },
+        {
+          "word": "少女",
+          "han_viet": "Thiếu nữ",
+          "meaning_vi": "thiếu nữ, bé gái",
+          "note": "Thiếu (trẻ, ít tuổi) + Nữ (con gái) → cô gái trẻ."
+        },
+        {
+          "word": "長女",
+          "han_viet": "Trưởng nữ",
+          "meaning_vi": "con gái trưởng",
+          "note": "Trưởng (lớn nhất) + Nữ (con gái) → người con gái cả."
+        }
+      ]
+    },
+    {
+      "character": "子",
+      "han_viet": "TỬ",
+      "meaning_vi": "Đứa trẻ, con cái",
+      "mnemonic": "Chữ tượng hình bộ Tử (子) vẽ em bé có đầu tròn, hai tay dang rộng và thân quấn tã, nghĩa là trẻ nhỏ, con cái (TỬ).",
+      "radicals": [
+        {
+          "symbol": "子",
+          "name_vi": "Tử",
+          "meaning_vi": "con cái, trẻ nhỏ",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "字",
+        "学",
+        "了"
+      ],
+      "compounds": [
+        {
+          "word": "子供",
+          "han_viet": "Tử cung",
+          "meaning_vi": "trẻ em, con cái",
+          "note": "Tử (con) + Cung (cùng đi theo) → trẻ nhỏ nói chung."
+        },
+        {
+          "word": "女子",
+          "han_viet": "Nữ tử",
+          "meaning_vi": "nữ sinh, con gái",
+          "note": "Nữ (con gái) + Tử (người, con) → người con gái."
+        },
+        {
+          "word": "電子",
+          "han_viet": "Điện tử",
+          "meaning_vi": "điện tử",
+          "note": "Điện (điện) + Tử (hạt nhỏ) → hạt điện tử, công nghệ điện tử."
+        },
+        {
+          "word": "様子",
+          "han_viet": "Dạng tử",
+          "meaning_vi": "tình hình, dáng vẻ",
+          "note": "Dạng (kiểu dáng) + Tử (hậu tố danh từ) → bộ dạng, trạng thái."
+        }
+      ]
+    },
+    {
+      "character": "学",
+      "han_viet": "HỌC",
+      "meaning_vi": "Học tập, trường học",
+      "mnemonic": "Đứa trẻ bộ Tử (子) ngồi dưới mái trường bộ Mịch (冖) tiếp thu tri thức rọi xuống từ trên cao, biểu thị việc học tập (HỌC).",
+      "radicals": [
+        {
+          "symbol": "子",
+          "name_vi": "Tử",
+          "meaning_vi": "đứa trẻ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冖",
+          "name_vi": "Mịch",
+          "meaning_vi": "mái che, khăn trùm",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "字",
+        "覚",
+        "栄"
+      ],
+      "compounds": [
+        {
+          "word": "学生",
+          "han_viet": "Học sinh",
+          "meaning_vi": "học sinh, sinh viên",
+          "note": "Học (học) + Sinh (người đang học) → học sinh, sinh viên."
+        },
+        {
+          "word": "大学",
+          "han_viet": "Đại học",
+          "meaning_vi": "trường đại học",
+          "note": "Đại (lớn, bậc cao) + Học (học) → bậc học đại học."
+        },
+        {
+          "word": "学校",
+          "han_viet": "Học hiệu",
+          "meaning_vi": "trường học",
+          "note": "Học (học tập) + Hiệu (ngôi trường) → cơ sở giáo dục."
+        },
+        {
+          "word": "文学",
+          "han_viet": "Văn học",
+          "meaning_vi": "văn học",
+          "note": "Văn (văn chương) + Học (môn học) → ngành văn học."
+        }
+      ]
+    },
+    {
+      "character": "生",
+      "han_viet": "SINH / SANH",
+      "meaning_vi": "Sinh ra, sống; tươi sống",
+      "mnemonic": "Bộ Sinh (生) vẽ mầm cây non đâm chồi vươn khỏi mặt đất bộ Thổ (土), tượng trưng cho sự nảy mầm, sinh sôi và sự sống (SINH).",
+      "radicals": [
+        {
+          "symbol": "生",
+          "name_vi": "Sinh",
+          "meaning_vi": "sinh ra, sống",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "先",
+        "牛",
+        "主",
+        "王"
+      ],
+      "compounds": [
+        {
+          "word": "先生",
+          "han_viet": "Tiên sinh",
+          "meaning_vi": "thầy cô giáo; bác sĩ",
+          "note": "Tiên (trước) + Sinh (sinh ra) → người đi trước giàu kinh nghiệm để dạy bảo."
+        },
+        {
+          "word": "学生",
+          "han_viet": "Học sinh",
+          "meaning_vi": "học sinh, sinh viên",
+          "note": "Học (học) + Sinh (người học) → người đang theo học."
+        },
+        {
+          "word": "生活",
+          "han_viet": "Sinh hoạt",
+          "meaning_vi": "cuộc sống, sinh hoạt",
+          "note": "Sinh (sống) + Hoạt (hoạt động) → đời sống hằng ngày."
+        },
+        {
+          "word": "誕生日",
+          "han_viet": "Đản sinh nhật",
+          "meaning_vi": "ngày sinh nhật",
+          "note": "Đản sinh (ra đời) + Nhật (ngày) → ngày kỷ niệm ra đời."
+        }
+      ]
+    },
+    {
+      "character": "先",
+      "han_viet": "TIÊN",
+      "meaning_vi": "Trước, dẫn đầu",
+      "mnemonic": "Phía dưới là đôi chân bộ Nhân đi (儿) sải bước về phía trước, phía trên là nét mầm vươn đầu, biểu thị người đi trước (TIÊN).",
+      "radicals": [
+        {
+          "symbol": "儿",
+          "name_vi": "Nhân đi",
+          "meaning_vi": "đôi chân người",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "生",
+        "失",
+        "元",
+        "光"
+      ],
+      "compounds": [
+        {
+          "word": "先生",
+          "han_viet": "Tiên sinh",
+          "meaning_vi": "giáo viên",
+          "note": "Tiên (trước) + Sinh (sinh ra) → thầy cô giáo."
+        },
+        {
+          "word": "先週",
+          "han_viet": "Tiên chu",
+          "meaning_vi": "tuần trước",
+          "note": "Tiên (trước) + Chu (tuần) → tuần lễ vừa qua."
+        },
+        {
+          "word": "先月",
+          "han_viet": "Tiên nguyệt",
+          "meaning_vi": "tháng trước",
+          "note": "Tiên (trước) + Nguyệt (tháng) → tháng vừa qua."
+        },
+        {
+          "word": "先輩",
+          "han_viet": "Tiên bối",
+          "meaning_vi": "tiền bối, đàn anh đàn chị",
+          "note": "Tiên (trước) + Bối (thế hệ) → người khóa trên, đi trước."
+        }
+      ]
+    },
+    {
+      "character": "何",
+      "han_viet": "HÀ",
+      "meaning_vi": "Cái gì, mấy, nào",
+      "mnemonic": "Người bộ Nhân đứng (亻) vác vật nặng bên chữ Khả (可) chứa bộ Khẩu (口) mở miệng hỏi đây là cái gì (HÀ).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân đứng",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "荷",
+        "可",
+        "伺"
+      ],
+      "compounds": [
+        {
+          "word": "何人",
+          "han_viet": "Hà nhân",
+          "meaning_vi": "mấy người",
+          "note": "Hà (mấy, nào) + Nhân (người) → hỏi số lượng người."
+        },
+        {
+          "word": "何時",
+          "han_viet": "Hà thời",
+          "meaning_vi": "mấy giờ",
+          "note": "Hà (mấy) + Thời (giờ) → hỏi thời gian mấy giờ."
+        },
+        {
+          "word": "何度",
+          "han_viet": "Hà độ",
+          "meaning_vi": "mấy lần; mấy độ",
+          "note": "Hà (mấy) + Độ (lần, độ) → hỏi số lần hoặc nhiệt độ."
+        },
+        {
+          "word": "幾何学",
+          "han_viet": "Kỷ hà học",
+          "meaning_vi": "hình học",
+          "note": "Kỷ hà (bao nhiêu) + Học (môn học) → môn toán học về hình khối."
+        }
+      ]
+    },
+    {
+      "character": "父",
+      "han_viet": "PHỤ",
+      "meaning_vi": "Cha, bố",
+      "mnemonic": "Bộ Phụ (父) vẽ hai nét trên như bộ Bát (八) và hai nét chéo bên dưới tựa hàng ria mép hay bàn tay cầm rìu lao động của người cha (PHỤ).",
+      "radicals": [
+        {
+          "symbol": "父",
+          "name_vi": "Phụ",
+          "meaning_vi": "cha, bố",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "交",
+        "文",
+        "公"
+      ],
+      "compounds": [
+        {
+          "word": "父母",
+          "han_viet": "Phụ mẫu",
+          "meaning_vi": "cha mẹ",
+          "note": "Phụ (cha) + Mẫu (mẹ) → bố mẹ."
+        },
+        {
+          "word": "祖父",
+          "han_viet": "Tổ phụ",
+          "meaning_vi": "ông nội, ông ngoại",
+          "note": "Tổ (ông bà tổ tiên) + Phụ (cha) → ông."
+        },
+        {
+          "word": "父親",
+          "han_viet": "Phụ thân",
+          "meaning_vi": "người cha, bố",
+          "note": "Phụ (cha) + Thân (cha mẹ ruột thịt) → người cha."
+        }
+      ]
+    },
+    {
+      "character": "母",
+      "han_viet": "MẪU",
+      "meaning_vi": "Mẹ",
+      "mnemonic": "Từ dáng người phụ nữ phát triển thành bộ Vô (毋) thêm hai dấu chấm ở giữa tượng trưng cho bầu sữa nuôi con, chỉ người mẹ (MẪU).",
+      "radicals": [
+        {
+          "symbol": "毋",
+          "name_vi": "Vô",
+          "meaning_vi": "chớ, khung chữ mẹ",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "毎",
+        "女",
+        "海"
+      ],
+      "compounds": [
+        {
+          "word": "父母",
+          "han_viet": "Phụ mẫu",
+          "meaning_vi": "cha mẹ",
+          "note": "Phụ (cha) + Mẫu (mẹ) → bố mẹ."
+        },
+        {
+          "word": "祖母",
+          "han_viet": "Tổ mẫu",
+          "meaning_vi": "bà nội, bà ngoại",
+          "note": "Tổ (tổ tiên) + Mẫu (mẹ) → bà."
+        },
+        {
+          "word": "母親",
+          "han_viet": "Mẫu thân",
+          "meaning_vi": "người mẹ",
+          "note": "Mẫu (mẹ) + Thân (cha mẹ) → người mẹ."
+        },
+        {
+          "word": "母語",
+          "han_viet": "Mẫu ngữ",
+          "meaning_vi": "tiếng mẹ đẻ",
+          "note": "Mẫu (mẹ) + Ngữ (ngôn ngữ) → ngôn ngữ bản xứ."
+        }
+      ]
+    },
+    {
+      "character": "年",
+      "han_viet": "NIÊN",
+      "meaning_vi": "Năm; tuổi tác",
+      "mnemonic": "Nét phẩy bộ Phiệt (丿) phía trên khung bộ Can (干) gợi dáng người gánh lúa chín sau một mùa thu hoạch, đánh dấu trọn một năm (NIÊN).",
+      "radicals": [
+        {
+          "symbol": "干",
+          "name_vi": "Can",
+          "meaning_vi": "cái khiên, thân cây",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丿",
+          "name_vi": "Phiệt",
+          "meaning_vi": "nét phẩy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "午",
+        "牛",
+        "手"
+      ],
+      "compounds": [
+        {
+          "word": "今年",
+          "han_viet": "Kim niên",
+          "meaning_vi": "năm nay",
+          "note": "Kim (nay) + Niên (năm) → năm hiện tại."
+        },
+        {
+          "word": "去年",
+          "han_viet": "Khứ niên",
+          "meaning_vi": "năm ngoái",
+          "note": "Khứ (đã qua) + Niên (năm) → năm vừa qua."
+        },
+        {
+          "word": "来年",
+          "han_viet": "Lai niên",
+          "meaning_vi": "năm sau",
+          "note": "Lai (sắp tới) + Niên (năm) → năm kế tiếp."
+        },
+        {
+          "word": "毎年",
+          "han_viet": "Mỗi niên",
+          "meaning_vi": "mỗi năm, hằng năm",
+          "note": "Mỗi (mỗi) + Niên (năm) → đều đặn hằng năm."
+        }
+      ]
+    },
+    {
+      "character": "去",
+      "han_viet": "KHỨ",
+      "meaning_vi": "Đi qua, quá khứ, rời đi",
+      "mnemonic": "Phía trên là đất bộ Thổ (土), phía dưới là bộ Tư (厶) như cái bóng đã khuất đi, gợi nghĩa đã rời xa vào quá khứ (KHỨ).",
+      "radicals": [
+        {
+          "symbol": "厶",
+          "name_vi": "Tư",
+          "meaning_vi": "riêng tư, vòng khép",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "法",
+        "土",
+        "台"
+      ],
+      "compounds": [
+        {
+          "word": "去年",
+          "han_viet": "Khứ niên",
+          "meaning_vi": "năm ngoái",
+          "note": "Khứ (đã qua) + Niên (năm) → năm đã qua."
+        },
+        {
+          "word": "過去",
+          "han_viet": "Quá khứ",
+          "meaning_vi": "quá khứ",
+          "note": "Quá (trôi qua) + Khứ (đi mất) → thời gian đã qua."
+        },
+        {
+          "word": "消去",
+          "han_viet": "Tiêu khứ",
+          "meaning_vi": "xóa bỏ",
+          "note": "Tiêu (tắt, tan biến) + Khứ (bỏ đi) → làm biến mất, xóa sạch."
+        }
+      ]
+    },
+    {
+      "character": "毎",
+      "han_viet": "MỖI",
+      "meaning_vi": "Mỗi, hằng (ngày/tháng)",
+      "mnemonic": "Nét mầm mọc trên đầu chữ Mẹ (母) dùng bộ Vô (毋), gợi hình ảnh mỗi người đều có mẹ và cỏ mọc đều đặn từng đợt (MỖI).",
+      "radicals": [
+        {
+          "symbol": "毋",
+          "name_vi": "Vô",
+          "meaning_vi": "khung chữ mẹ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "母",
+          "name_vi": "Mẫu",
+          "meaning_vi": "mẹ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "母",
+        "海",
+        "梅"
+      ],
+      "compounds": [
+        {
+          "word": "毎日",
+          "han_viet": "Mỗi nhật",
+          "meaning_vi": "mỗi ngày",
+          "note": "Mỗi (mỗi) + Nhật (ngày) → ngày nào cũng vậy."
+        },
+        {
+          "word": "毎週",
+          "han_viet": "Mỗi chu",
+          "meaning_vi": "mỗi tuần",
+          "note": "Mỗi (mỗi) + Chu (tuần) → tuần nào cũng vậy."
+        },
+        {
+          "word": "毎朝",
+          "han_viet": "Mỗi triêu",
+          "meaning_vi": "mỗi sáng",
+          "note": "Mỗi (mỗi) + Triêu (buổi sáng) → sáng nào cũng vậy."
+        },
+        {
+          "word": "毎年",
+          "han_viet": "Mỗi niên",
+          "meaning_vi": "mỗi năm",
+          "note": "Mỗi (mỗi) + Niên (năm) → năm nào cũng vậy."
+        }
+      ]
+    },
+    {
+      "character": "王",
+      "han_viet": "VƯƠNG",
+      "meaning_vi": "Nhà vua, quốc vương",
+      "mnemonic": "Nét sổ bộ Cổn (丨) nối liền ba nét ngang trời - người - đất của bộ Ngọc (玉) không chấm, biểu thị bậc quân vương thống trị thiên hạ (VƯƠNG).",
+      "radicals": [
+        {
+          "symbol": "玉",
+          "name_vi": "Ngọc",
+          "meaning_vi": "ngọc quý, vua",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丨",
+          "name_vi": "Cổn",
+          "meaning_vi": "nét sổ nối thông",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "玉",
+        "主",
+        "三",
+        "土"
+      ],
+      "compounds": [
+        {
+          "word": "国王",
+          "han_viet": "Quốc vương",
+          "meaning_vi": "quốc vương, nhà vua",
+          "note": "Quốc (đất nước) + Vương (vua) → vị vua của một nước."
+        },
+        {
+          "word": "王国",
+          "han_viet": "Vương quốc",
+          "meaning_vi": "vương quốc",
+          "note": "Vương (vua) + Quốc (nước) → đất nước do vua trị vì."
+        },
+        {
+          "word": "王子",
+          "han_viet": "Vương tử",
+          "meaning_vi": "hoàng tử",
+          "note": "Vương (vua) + Tử (con) → con trai của nhà vua."
+        },
+        {
+          "word": "女王",
+          "han_viet": "Nữ vương",
+          "meaning_vi": "nữ hoàng",
+          "note": "Nữ (phụ nữ) + Vương (vua) → vị vua nữ."
+        }
+      ]
+    },
+    {
+      "character": "国",
+      "han_viet": "QUỐC",
+      "meaning_vi": "Đất nước, quốc gia",
+      "mnemonic": "Bờ cõi biên giới bao quanh bằng bộ Vi (囗) bảo vệ viên ngọc quý ấn tín bộ Ngọc (玉) ở bên trong, tạo thành một quốc gia (QUỐC).",
+      "radicals": [
+        {
+          "symbol": "囗",
+          "name_vi": "Vi",
+          "meaning_vi": "vây quanh, biên giới",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "玉",
+          "name_vi": "Ngọc",
+          "meaning_vi": "ngọc quý",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "図",
+        "回",
+        "固",
+        "園"
+      ],
+      "compounds": [
+        {
+          "word": "外国",
+          "han_viet": "Ngoại quốc",
+          "meaning_vi": "nước ngoài",
+          "note": "Ngoại (ngoài) + Quốc (nước) → đất nước khác."
+        },
+        {
+          "word": "中国",
+          "han_viet": "Trung Quốc",
+          "meaning_vi": "Trung Quốc",
+          "note": "Trung (giữa) + Quốc (nước) → đất nước Trung Quốc."
+        },
+        {
+          "word": "国際",
+          "han_viet": "Quốc tế",
+          "meaning_vi": "quốc tế",
+          "note": "Quốc (nước) + Tế (giao tiếp, ranh giới) → quan hệ giữa các quốc gia."
+        },
+        {
+          "word": "国内",
+          "han_viet": "Quốc nội",
+          "meaning_vi": "trong nước, nội địa",
+          "note": "Quốc (nước) + Nội (bên trong) → phạm vi bên trong đất nước."
+        }
+      ]
+    }
+  ]
+}

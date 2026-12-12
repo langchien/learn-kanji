@@ -1,0 +1,866 @@
+{
+  "lesson": {
+    "code": "N5-03",
+    "title": "Bài 3: Vị trí & Phương hướng",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "上",
+      "han_viet": "THƯỢNG",
+      "meaning_vi": "Trên, lên trên",
+      "mnemonic": "Trên đường chuẩn ngang của bộ Nhất (一) có nét dựng bộ Bốc (卜) chỉ hướng vươn lên, biểu thị phía trên (THƯỢNG).",
+      "radicals": [
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "đường chuẩn ngang",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "卜",
+          "name_vi": "Bốc",
+          "meaning_vi": "que chỉ, bói",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "下",
+        "土",
+        "止"
+      ],
+      "compounds": [
+        {
+          "word": "上手",
+          "han_viet": "Thượng thủ",
+          "meaning_vi": "giỏi, khéo tay",
+          "note": "Thượng (cao) + Thủ (tay nghề) → tay nghề cao, làm giỏi."
+        },
+        {
+          "word": "屋上",
+          "han_viet": "Ốc thượng",
+          "meaning_vi": "sân thượng",
+          "note": "Ốc (mái nhà) + Thượng (trên) → khoảng sân trên mái nhà."
+        },
+        {
+          "word": "上下",
+          "han_viet": "Thượng hạ",
+          "meaning_vi": "trên dưới",
+          "note": "Thượng (trên) + Hạ (dưới) → hai chiều trên và dưới."
+        },
+        {
+          "word": "以上",
+          "han_viet": "Dĩ thượng",
+          "meaning_vi": "trở lên",
+          "note": "Dĩ (lấy mốc) + Thượng (trên) → từ mốc đó trở lên."
+        }
+      ]
+    },
+    {
+      "character": "下",
+      "han_viet": "HẠ",
+      "meaning_vi": "Dưới, xuống dưới",
+      "mnemonic": "Dưới đường chuẩn ngang của bộ Nhất (一) có nét chỉ xuống của bộ Bốc (卜), biểu thị vị trí bên dưới (HẠ).",
+      "radicals": [
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "đường chuẩn ngang",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "卜",
+          "name_vi": "Bốc",
+          "meaning_vi": "que chỉ, bói",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "上",
+        "不",
+        "丁"
+      ],
+      "compounds": [
+        {
+          "word": "地下鉄",
+          "han_viet": "Địa hạ thiết",
+          "meaning_vi": "tàu điện ngầm",
+          "note": "Địa (đất) + Hạ (dưới) + Thiết (đường sắt) → đường sắt chạy dưới lòng đất."
+        },
+        {
+          "word": "下手",
+          "han_viet": "Hạ thủ",
+          "meaning_vi": "kém, vụng về",
+          "note": "Hạ (thấp) + Thủ (tay nghề) → tay nghề thấp, làm kém."
+        },
+        {
+          "word": "以下",
+          "han_viet": "Dĩ hạ",
+          "meaning_vi": "trở xuống",
+          "note": "Dĩ (lấy mốc) + Hạ (dưới) → từ mốc đó trở xuống."
+        },
+        {
+          "word": "地下",
+          "han_viet": "Địa hạ",
+          "meaning_vi": "dưới lòng đất, tầng hầm",
+          "note": "Địa (đất) + Hạ (dưới) → phần bên dưới mặt đất."
+        }
+      ]
+    },
+    {
+      "character": "中",
+      "han_viet": "TRUNG",
+      "meaning_vi": "Ở giữa, bên trong",
+      "mnemonic": "Một nét sổ thẳng bộ Cổn (丨) đâm xuyên chính giữa khung vuông bộ Khẩu (口), chỉ vị trí trung tâm, ở giữa (TRUNG).",
+      "radicals": [
+        {
+          "symbol": "丨",
+          "name_vi": "Cổn",
+          "meaning_vi": "nét sổ xuyên thẳng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng, ô vuông",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "申",
+        "虫",
+        "口"
+      ],
+      "compounds": [
+        {
+          "word": "中国",
+          "han_viet": "Trung Quốc",
+          "meaning_vi": "Trung Quốc",
+          "note": "Trung (giữa) + Quốc (nước) → nước Trung Quốc."
+        },
+        {
+          "word": "中学校",
+          "han_viet": "Trung học hiệu",
+          "meaning_vi": "trường trung học cơ sở",
+          "note": "Trung (giữa) + Học hiệu (trường học) → trường cấp hai."
+        },
+        {
+          "word": "中止",
+          "han_viet": "Trung chỉ",
+          "meaning_vi": "đình chỉ, hủy bỏ giữa chừng",
+          "note": "Trung (giữa) + Chỉ (dừng) → dừng lại giữa chừng."
+        },
+        {
+          "word": "中心",
+          "han_viet": "Trung tâm",
+          "meaning_vi": "trung tâm",
+          "note": "Trung (giữa) + Tâm (lòng, lõi) → điểm chính giữa."
+        }
+      ]
+    },
+    {
+      "character": "外",
+      "han_viet": "NGOẠI",
+      "meaning_vi": "Bên ngoài, khác",
+      "mnemonic": "Người xưa bói toán bằng bộ Bốc (卜) vào ban ngày; nếu bói vào buổi tối bộ Tịch (夕) là điều khác thường, nằm bên ngoài thông lệ (NGOẠI).",
+      "radicals": [
+        {
+          "symbol": "夕",
+          "name_vi": "Tịch",
+          "meaning_vi": "buổi tối",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "卜",
+          "name_vi": "Bốc",
+          "meaning_vi": "bói toán",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "夕",
+        "名",
+        "多"
+      ],
+      "compounds": [
+        {
+          "word": "外国",
+          "han_viet": "Ngoại quốc",
+          "meaning_vi": "nước ngoài",
+          "note": "Ngoại (ngoài) + Quốc (nước) → quốc gia bên ngoài nước mình."
+        },
+        {
+          "word": "海外",
+          "han_viet": "Hải ngoại",
+          "meaning_vi": "nước ngoài, hải ngoại",
+          "note": "Hải (biển) + Ngoại (ngoài) → vùng đất bên kia đại dương."
+        },
+        {
+          "word": "以外",
+          "han_viet": "Dĩ ngoại",
+          "meaning_vi": "ngoài ra, ngoại trừ",
+          "note": "Dĩ (lấy mốc) + Ngoại (ngoài) → nằm ngoài phạm vi đã nêu."
+        },
+        {
+          "word": "外科",
+          "han_viet": "Ngoại khoa",
+          "meaning_vi": "khoa ngoại (y học)",
+          "note": "Ngoại (ngoài) + Khoa (chuyên khoa) → chuyên khoa phẫu thuật."
+        }
+      ]
+    },
+    {
+      "character": "右",
+      "han_viet": "HỮU",
+      "meaning_vi": "Bên phải",
+      "mnemonic": "Bàn tay (nét phẩy và ngang ở trên) đưa thức ăn vào miệng bộ Khẩu (口), vì đa số mọi người ăn bằng tay phải nên mang nghĩa bên phải (HỮU).",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "左",
+        "石",
+        "有",
+        "古"
+      ],
+      "compounds": [
+        {
+          "word": "右手",
+          "han_viet": "Hữu thủ",
+          "meaning_vi": "tay phải",
+          "note": "Hữu (phải) + Thủ (tay) → bàn tay phải."
+        },
+        {
+          "word": "左右",
+          "han_viet": "Tả hữu",
+          "meaning_vi": "trái và phải",
+          "note": "Tả (trái) + Hữu (phải) → hai bên trái phải."
+        },
+        {
+          "word": "右側",
+          "han_viet": "Hữu trắc",
+          "meaning_vi": "phía bên phải",
+          "note": "Hữu (phải) + Trắc (bên, phía) → phía bên phải."
+        }
+      ]
+    },
+    {
+      "character": "工",
+      "han_viet": "CÔNG",
+      "meaning_vi": "Thợ, công việc, kỹ thuật",
+      "mnemonic": "Bộ Công (工) tượng hình cây thước đo của người thợ mộc nối liền hai mặt trên dưới, biểu thị nghề thợ và công việc chế tác (CÔNG).",
+      "radicals": [
+        {
+          "symbol": "工",
+          "name_vi": "Công",
+          "meaning_vi": "thợ, thước thợ",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "土",
+        "二",
+        "王",
+        "上"
+      ],
+      "compounds": [
+        {
+          "word": "工場",
+          "han_viet": "Công trường",
+          "meaning_vi": "nhà máy, công xưởng",
+          "note": "Công (sản xuất) + Trường (nơi chốn) → nơi sản xuất công nghiệp."
+        },
+        {
+          "word": "工業",
+          "han_viet": "Công nghiệp",
+          "meaning_vi": "ngành công nghiệp",
+          "note": "Công (chế tạo) + Nghiệp (ngành nghề) → ngành sản xuất chế tạo."
+        },
+        {
+          "word": "工事",
+          "han_viet": "Công sự",
+          "meaning_vi": "công trình thi công",
+          "note": "Công (xây dựng) + Sự (công việc) → việc thi công, sửa chữa."
+        },
+        {
+          "word": "大工",
+          "han_viet": "Đại công",
+          "meaning_vi": "thợ mộc",
+          "note": "Đại (lớn, chính) + Công (thợ) → người thợ xây dựng nhà gỗ."
+        }
+      ]
+    },
+    {
+      "character": "左",
+      "han_viet": "TẢ",
+      "meaning_vi": "Bên trái",
+      "mnemonic": "Bàn tay ở trên cầm cây thước của người thợ bộ Công (工) giữ cố định đồ vật, đó là công việc của tay trái nên có nghĩa bên trái (TẢ).",
+      "radicals": [
+        {
+          "symbol": "工",
+          "name_vi": "Công",
+          "meaning_vi": "thợ, thước thợ",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "右",
+        "在",
+        "友",
+        "有"
+      ],
+      "compounds": [
+        {
+          "word": "左手",
+          "han_viet": "Tả thủ",
+          "meaning_vi": "tay trái",
+          "note": "Tả (trái) + Thủ (tay) → bàn tay trái."
+        },
+        {
+          "word": "左右",
+          "han_viet": "Tả hữu",
+          "meaning_vi": "trái và phải",
+          "note": "Tả (trái) + Hữu (phải) → cả hai bên trái phải."
+        },
+        {
+          "word": "左側",
+          "han_viet": "Tả trắc",
+          "meaning_vi": "phía bên trái",
+          "note": "Tả (trái) + Trắc (bên, phía) → phía bên trái."
+        }
+      ]
+    },
+    {
+      "character": "前",
+      "han_viet": "TIỀN",
+      "meaning_vi": "Trước, phía trước",
+      "mnemonic": "Trước khi trăng bộ Nguyệt (月) lên cao, người ta dùng dao đứng bộ Đao (刂) chuẩn bị sẵn sàng mọi thứ, gợi nghĩa phía trước, trước đó (TIỀN).",
+      "radicals": [
+        {
+          "symbol": "刂",
+          "name_vi": "Đao đứng",
+          "meaning_vi": "con dao",
+          "is_primary": true,
+          "variant_of": "刀"
+        },
+        {
+          "symbol": "月",
+          "name_vi": "Nguyệt",
+          "meaning_vi": "mặt trăng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "削",
+        "煎"
+      ],
+      "compounds": [
+        {
+          "word": "午前",
+          "han_viet": "Ngọ tiền",
+          "meaning_vi": "buổi sáng (trước 12 giờ trưa)",
+          "note": "Ngọ (trưa) + Tiền (trước) → khoảng thời gian trước buổi trưa."
+        },
+        {
+          "word": "名前",
+          "han_viet": "Danh tiền",
+          "meaning_vi": "tên gọi",
+          "note": "Danh (tên) + Tiền (trước) → tên riêng của người hay vật."
+        },
+        {
+          "word": "前半",
+          "han_viet": "Tiền bán",
+          "meaning_vi": "nửa đầu",
+          "note": "Tiền (trước) + Bán (nửa) → nửa đầu của trận đấu hay giai đoạn."
+        },
+        {
+          "word": "駅前",
+          "han_viet": "Dịch tiền",
+          "meaning_vi": "trước nhà ga",
+          "note": "Dịch (nhà ga) + Tiền (trước) → khu vực phía trước nhà ga."
+        }
+      ]
+    },
+    {
+      "character": "後",
+      "han_viet": "HẬU",
+      "meaning_vi": "Sau, phía sau",
+      "mnemonic": "Trên bước đường bộ Xích (彳), một sợi dây nhỏ bộ Yêu (幺) níu bước chân đi chậm của bộ Truy (夂) nên tụt lại phía sau (HẬU).",
+      "radicals": [
+        {
+          "symbol": "彳",
+          "name_vi": "Xích",
+          "meaning_vi": "bước chân, con đường",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "幺",
+          "name_vi": "Yêu",
+          "meaning_vi": "nhỏ bé, sợi tơ",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "夂",
+          "name_vi": "Truy",
+          "meaning_vi": "đi chậm",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "復",
+        "待",
+        "彼"
+      ],
+      "compounds": [
+        {
+          "word": "午後",
+          "han_viet": "Ngọ hậu",
+          "meaning_vi": "buổi chiều (sau 12 giờ trưa)",
+          "note": "Ngọ (trưa) + Hậu (sau) → khoảng thời gian sau buổi trưa."
+        },
+        {
+          "word": "最後",
+          "han_viet": "Tối hậu",
+          "meaning_vi": "cuối cùng",
+          "note": "Tối (nhất) + Hậu (sau) → sau cùng, cuối cùng."
+        },
+        {
+          "word": "後半",
+          "han_viet": "Hậu bán",
+          "meaning_vi": "nửa sau",
+          "note": "Hậu (sau) + Bán (nửa) → nửa sau của trận đấu hay giai đoạn."
+        },
+        {
+          "word": "以後",
+          "han_viet": "Dĩ hậu",
+          "meaning_vi": "từ nay về sau, sau đó",
+          "note": "Dĩ (lấy mốc) + Hậu (sau) → khoảng thời gian từ mốc đó về sau."
+        }
+      ]
+    },
+    {
+      "character": "午",
+      "han_viet": "NGỌ",
+      "meaning_vi": "Buổi trưa, chính ngọ",
+      "mnemonic": "Nét phẩy bộ Phiệt (丿) nghiêng trên hai nét ngang và nét sổ của bộ Thập (十), gợi 10 cộng 2 bằng 12 giờ đúng là chính trưa (NGỌ).",
+      "radicals": [
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "mười",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丿",
+          "name_vi": "Phiệt",
+          "meaning_vi": "nét phẩy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "牛",
+        "千",
+        "年"
+      ],
+      "compounds": [
+        {
+          "word": "午前",
+          "han_viet": "Ngọ tiền",
+          "meaning_vi": "buổi sáng",
+          "note": "Ngọ (trưa) + Tiền (trước) → buổi sáng trước 12 giờ."
+        },
+        {
+          "word": "午後",
+          "han_viet": "Ngọ hậu",
+          "meaning_vi": "buổi chiều",
+          "note": "Ngọ (trưa) + Hậu (sau) → buổi chiều sau 12 giờ."
+        },
+        {
+          "word": "正午",
+          "han_viet": "Chính ngọ",
+          "meaning_vi": "đúng 12 giờ trưa",
+          "note": "Chính (đúng) + Ngọ (trưa) → đúng giữa trưa."
+        }
+      ]
+    },
+    {
+      "character": "門",
+      "han_viet": "MÔN",
+      "meaning_vi": "Cổng, cửa lớn; chuyên ngành",
+      "mnemonic": "Chữ tượng hình bộ Môn (門) vẽ hai cánh cửa lớn đối xứng mở ra hai bên, chỉ cánh cổng và cửa vào ngành học (MÔN).",
+      "radicals": [
+        {
+          "symbol": "門",
+          "name_vi": "Môn",
+          "meaning_vi": "cổng, cửa hai cánh",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "間",
+        "問",
+        "開",
+        "閉"
+      ],
+      "compounds": [
+        {
+          "word": "専門",
+          "han_viet": "Chuyên môn",
+          "meaning_vi": "chuyên môn, chuyên ngành",
+          "note": "Chuyên (riêng biệt) + Môn (ngành, cửa) → lĩnh vực chuyên sâu."
+        },
+        {
+          "word": "正門",
+          "han_viet": "Chính môn",
+          "meaning_vi": "cổng chính",
+          "note": "Chính (chính) + Môn (cổng) → cổng ra vào chính."
+        },
+        {
+          "word": "入門",
+          "han_viet": "Nhập môn",
+          "meaning_vi": "nhập môn, bước đầu học",
+          "note": "Nhập (vào) + Môn (cổng) → bước vào cửa đầu tiên của một môn học."
+        },
+        {
+          "word": "部門",
+          "han_viet": "Bộ môn",
+          "meaning_vi": "bộ phận, phòng ban",
+          "note": "Bộ (phần) + Môn (ngành) → một mảng, bộ phận trong tổ chức."
+        }
+      ]
+    },
+    {
+      "character": "間",
+      "han_viet": "GIAN",
+      "meaning_vi": "Ở giữa, khoảng thời gian, căn phòng",
+      "mnemonic": "Ánh mặt trời bộ Nhật (日) lọt qua khe hở giữa hai cánh cổng bộ Môn (門), biểu thị khoảng không gian và thời gian ở giữa (GIAN).",
+      "radicals": [
+        {
+          "symbol": "門",
+          "name_vi": "Môn",
+          "meaning_vi": "cổng, cửa hai cánh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "問",
+        "聞",
+        "門",
+        "開"
+      ],
+      "compounds": [
+        {
+          "word": "時間",
+          "han_viet": "Thời gian",
+          "meaning_vi": "thời gian",
+          "note": "Thời (giờ) + Gian (khoảng) → khoảng thời gian."
+        },
+        {
+          "word": "人間",
+          "han_viet": "Nhân gian",
+          "meaning_vi": "con người",
+          "note": "Nhân (người) + Gian (giữa) → con người sống trong đời."
+        },
+        {
+          "word": "一週間",
+          "han_viet": "Nhất chu gian",
+          "meaning_vi": "một tuần lễ",
+          "note": "Nhất (một) + Chu (tuần) + Gian (khoảng) → khoảng thời gian một tuần."
+        },
+        {
+          "word": "世間",
+          "han_viet": "Thế gian",
+          "meaning_vi": "xã hội, đời người",
+          "note": "Thế (đời) + Gian (giữa) → thế giới xã hội quanh ta."
+        }
+      ]
+    },
+    {
+      "character": "東",
+      "han_viet": "ĐÔNG",
+      "meaning_vi": "Hướng đông",
+      "mnemonic": "Vầng mặt trời bộ Nhật (日) đang từ từ mọc lên phía sau tán cây bộ Mộc (木), đó chính là hướng mặt trời mọc, hướng đông (ĐÔNG).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "車",
+        "束",
+        "重"
+      ],
+      "compounds": [
+        {
+          "word": "東京",
+          "han_viet": "Đông Kinh",
+          "meaning_vi": "thủ đô Tokyo",
+          "note": "Đông (phía đông) + Kinh (kinh đô) → kinh đô phía đông của Nhật Bản."
+        },
+        {
+          "word": "東洋",
+          "han_viet": "Đông Dương",
+          "meaning_vi": "phương Đông",
+          "note": "Đông (hướng đông) + Dương (biển lớn) → khu vực phương Đông."
+        },
+        {
+          "word": "東西",
+          "han_viet": "Đông Tây",
+          "meaning_vi": "đông và tây",
+          "note": "Đông (phía đông) + Tây (phía tây) → hai hướng đông tây."
+        },
+        {
+          "word": "関東",
+          "han_viet": "Quan Đông",
+          "meaning_vi": "vùng Kanto",
+          "note": "Quan (cửa ải) + Đông (phía đông) → vùng đồng bằng phía đông Nhật Bản."
+        }
+      ]
+    },
+    {
+      "character": "西",
+      "han_viet": "TÂY",
+      "meaning_vi": "Hướng tây",
+      "mnemonic": "Bộ Tây (西) giống hình chiếc tổ chim lúc mặt trời lặn, hoặc nét ngang bộ Nhất (一) trên khung bốn góc gợi một trong bốn hướng là hướng tây (TÂY).",
+      "radicals": [
+        {
+          "symbol": "西",
+          "name_vi": "Tây",
+          "meaning_vi": "phương tây",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "四",
+        "酒",
+        "要"
+      ],
+      "compounds": [
+        {
+          "word": "西洋",
+          "han_viet": "Tây Dương",
+          "meaning_vi": "phương Tây",
+          "note": "Tây (phía tây) + Dương (đại dương) → các nước phương Tây."
+        },
+        {
+          "word": "北西",
+          "han_viet": "Bắc Tây",
+          "meaning_vi": "hướng tây bắc",
+          "note": "Bắc (bắc) + Tây (tây) → hướng tây bắc."
+        },
+        {
+          "word": "関西",
+          "han_viet": "Quan Tây",
+          "meaning_vi": "vùng Kansai",
+          "note": "Quan (cửa ải) + Tây (phía tây) → vùng miền tây Nhật Bản gồm Osaka, Kyoto."
+        },
+        {
+          "word": "大西洋",
+          "han_viet": "Đại Tây Dương",
+          "meaning_vi": "Đại Tây Dương",
+          "note": "Đại (lớn) + Tây (phía tây) + Dương (biển) → biển lớn phía tây."
+        }
+      ]
+    },
+    {
+      "character": "南",
+      "han_viet": "NAM",
+      "meaning_vi": "Hướng nam",
+      "mnemonic": "Phía trên là bộ Thập (十) vươn lên từ khung mái bộ Quynh (冂) bao lấy cây cỏ tươi tốt, gợi phương ấm áp đầy nắng là hướng nam (NAM).",
+      "radicals": [
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "mười, cành lá",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冂",
+          "name_vi": "Quynh",
+          "meaning_vi": "khung bao",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "幸",
+        "市",
+        "雨"
+      ],
+      "compounds": [
+        {
+          "word": "南北",
+          "han_viet": "Nam Bắc",
+          "meaning_vi": "nam và bắc",
+          "note": "Nam (phía nam) + Bắc (phía bắc) → hai cực nam và bắc."
+        },
+        {
+          "word": "南極",
+          "han_viet": "Nam cực",
+          "meaning_vi": "Nam Cực",
+          "note": "Nam (phía nam) + Cực (tận cùng) → vùng cực nam Trái Đất."
+        },
+        {
+          "word": "南東",
+          "han_viet": "Nam Đông",
+          "meaning_vi": "hướng đông nam",
+          "note": "Nam (nam) + Đông (đông) → hướng đông nam."
+        },
+        {
+          "word": "南米",
+          "han_viet": "Nam Mễ",
+          "meaning_vi": "Nam Mỹ",
+          "note": "Nam (phía nam) + Mễ (châu Mỹ) → khu vực Nam Mỹ."
+        }
+      ]
+    },
+    {
+      "character": "北",
+      "han_viet": "BẮC",
+      "meaning_vi": "Hướng bắc",
+      "mnemonic": "Hai người quay lưng vào nhau để tránh gió lạnh với bộ Chủy (匕) bên phải, gợi vùng phương bắc giá rét (BẮC).",
+      "radicals": [
+        {
+          "symbol": "匕",
+          "name_vi": "Chủy",
+          "meaning_vi": "cái thìa, người ngồi",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "比",
+        "化",
+        "背"
+      ],
+      "compounds": [
+        {
+          "word": "北海道",
+          "han_viet": "Bắc Hải Đạo",
+          "meaning_vi": "đảo Hokkaido",
+          "note": "Bắc (bắc) + Hải (biển) + Đạo (vùng) → hòn đảo lớn cực bắc Nhật Bản."
+        },
+        {
+          "word": "北極",
+          "han_viet": "Bắc cực",
+          "meaning_vi": "Bắc Cực",
+          "note": "Bắc (phía bắc) + Cực (tận cùng) → vùng cực bắc Trái Đất."
+        },
+        {
+          "word": "北東",
+          "han_viet": "Bắc Đông",
+          "meaning_vi": "hướng đông bắc",
+          "note": "Bắc (bắc) + Đông (đông) → hướng đông bắc."
+        },
+        {
+          "word": "北口",
+          "han_viet": "Bắc khẩu",
+          "meaning_vi": "cửa bắc (nhà ga)",
+          "note": "Bắc (phía bắc) + Khẩu (cửa) → lối ra phía bắc."
+        }
+      ]
+    }
+  ]
+}

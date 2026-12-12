@@ -1,0 +1,917 @@
+{
+  "lesson": {
+    "code": "N3-31",
+    "title": "Bài 31: Tín ngưỡng, Trao đổi & Thiên nhiên",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "申",
+      "han_viet": "THÂN",
+      "meaning_vi": "Trình bày, thưa, nộp đơn",
+      "mnemonic": "Tia chớp thẳng (丨) rạch xuyên qua cánh đồng (田) kéo dài ra, tượng trưng cho lời trình bày, THÂN thưa rõ ràng.",
+      "radicals": [
+        {
+          "symbol": "田",
+          "name_vi": "Điền",
+          "meaning_vi": "Ruộng đồng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丨",
+          "name_vi": "Cổn",
+          "meaning_vi": "Nét sổ thẳng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "由",
+        "甲",
+        "田"
+      ],
+      "compounds": [
+        {
+          "word": "申請",
+          "han_viet": "Thân thỉnh",
+          "meaning_vi": "Đăng ký, nộp đơn xin",
+          "note": "Trình bày (申) và thỉnh cầu (請) lên cơ quan."
+        },
+        {
+          "word": "申請書",
+          "han_viet": "Thân thỉnh thư",
+          "meaning_vi": "Đơn đăng ký, đơn xin",
+          "note": "Văn bản, giấy tờ (書) dùng để nộp đơn (申請)."
+        },
+        {
+          "word": "申告",
+          "han_viet": "Thân cáo",
+          "meaning_vi": "Khai báo, kê khai",
+          "note": "Trình bày (申) và thông báo (告) chính thức."
+        }
+      ]
+    },
+    {
+      "character": "神",
+      "han_viet": "THẦN",
+      "meaning_vi": "Thần linh, tinh thần",
+      "mnemonic": "Trước bàn thờ cúng tế (礻), tia sấm chớp (申) giáng xuống biểu thị quyền năng của THẦN linh.",
+      "radicals": [
+        {
+          "symbol": "礻",
+          "name_vi": "Thị",
+          "meaning_vi": "Bàn thờ, thần linh",
+          "is_primary": true,
+          "variant_of": "示"
+        },
+        {
+          "symbol": "申",
+          "name_vi": "Thân",
+          "meaning_vi": "Sấm sét, trình bày",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "社",
+        "祖",
+        "礼"
+      ],
+      "compounds": [
+        {
+          "word": "神社",
+          "han_viet": "Thần xã",
+          "meaning_vi": "Đền thờ Thần đạo",
+          "note": "Ngôi đền (社) thờ phụng các vị thần (神)."
+        },
+        {
+          "word": "精神",
+          "han_viet": "Tinh thần",
+          "meaning_vi": "Tinh thần",
+          "note": "Tinh túy (精) và thần trí (神) bên trong con người."
+        },
+        {
+          "word": "神経",
+          "han_viet": "Thần kinh",
+          "meaning_vi": "Dây thần kinh",
+          "note": "Đường dẫn truyền (経) cảm giác tinh thần (神)."
+        },
+        {
+          "word": "神話",
+          "han_viet": "Thần thoại",
+          "meaning_vi": "Thần thoại",
+          "note": "Câu chuyện (話) kể về các vị thần (神)."
+        }
+      ]
+    },
+    {
+      "character": "様",
+      "han_viet": "DẠNG",
+      "meaning_vi": "Dáng vẻ, trạng thái, kính xưng (ngài)",
+      "mnemonic": "Khung cảnh có cây (木), đàn cừu (羊) và dòng nước (水) tạo nên hình DẠNG yên bình, trang nhã.",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "Cây gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "羊",
+          "name_vi": "Dương",
+          "meaning_vi": "Con cừu",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "水",
+          "name_vi": "Thủy",
+          "meaning_vi": "Nước",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "洋",
+        "養",
+        "機"
+      ],
+      "compounds": [
+        {
+          "word": "様子",
+          "han_viet": "Dạng tử",
+          "meaning_vi": "Tình hình, dáng vẻ",
+          "note": "Hình dạng (様) và trạng thái nhỏ lẻ (子) bộc lộ ra ngoài."
+        },
+        {
+          "word": "同様",
+          "han_viet": "Đồng dạng",
+          "meaning_vi": "Tương tự, giống nhau",
+          "note": "Cùng chung (同) một kiểu dáng, trạng thái (様)."
+        },
+        {
+          "word": "模様",
+          "han_viet": "Mô dạng",
+          "meaning_vi": "Hoa văn, họa tiết",
+          "note": "Khuôn mẫu (模) và hình dạng (様) trang trí."
+        },
+        {
+          "word": "多様",
+          "han_viet": "Đa dạng",
+          "meaning_vi": "Đa dạng",
+          "note": "Có nhiều (多) kiểu dáng, hình thái (様) khác nhau."
+        }
+      ]
+    },
+    {
+      "character": "信",
+      "han_viet": "TÍN",
+      "meaning_vi": "Tin tưởng, tín hiệu, thư tín",
+      "mnemonic": "Lời nói (言) của một con người (亻) giữ chữ tín sẽ tạo nên lòng tin (TÍN).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân",
+          "meaning_vi": "Con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "言",
+          "name_vi": "Ngôn",
+          "meaning_vi": "Lời nói",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "言",
+        "倍",
+        "借"
+      ],
+      "compounds": [
+        {
+          "word": "信号",
+          "han_viet": "Tín hiệu",
+          "meaning_vi": "Đèn giao thông, tín hiệu",
+          "note": "Ký hiệu (号) truyền tin báo (信)."
+        },
+        {
+          "word": "自信",
+          "han_viet": "Tự tín",
+          "meaning_vi": "Sự tự tin",
+          "note": "Tin tưởng (信) vào chính bản thân mình (自)."
+        },
+        {
+          "word": "信用",
+          "han_viet": "Tín dụng",
+          "meaning_vi": "Sự tin cậy, tín dụng",
+          "note": "Tin tưởng (信) để giao phó và sử dụng (用)."
+        },
+        {
+          "word": "信頼",
+          "han_viet": "Tín lại",
+          "meaning_vi": "Sự tin tưởng, tín nhiệm",
+          "note": "Tin tưởng (信) và nương tựa, nhờ cậy (頼)."
+        }
+      ]
+    },
+    {
+      "character": "調",
+      "han_viet": "ĐIỀU",
+      "meaning_vi": "Điều tra, điều chỉnh, giai điệu",
+      "mnemonic": "Dùng lời nói (言) hỏi han khắp chu vi xung quanh (周) để ĐIỀU tra và điều chỉnh cho hòa hợp.",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Ngôn",
+          "meaning_vi": "Lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "周",
+          "name_vi": "Chu",
+          "meaning_vi": "Xung quanh, chu vi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "週",
+        "談",
+        "説"
+      ],
+      "compounds": [
+        {
+          "word": "調査",
+          "han_viet": "Điều tra",
+          "meaning_vi": "Điều tra, khảo sát",
+          "note": "Tìm hiểu (調) và kiểm tra (査) kỹ lưỡng."
+        },
+        {
+          "word": "調子",
+          "han_viet": "Điều tử",
+          "meaning_vi": "Tình trạng, phong độ, âm điệu",
+          "note": "Nhịp điệu, trạng thái (調) biểu hiện ra (子)."
+        },
+        {
+          "word": "強調",
+          "han_viet": "Cường điều",
+          "meaning_vi": "Nhấn mạnh",
+          "note": "Làm mạnh lên (強) giọng điệu, sắc thái (調)."
+        },
+        {
+          "word": "調味料",
+          "han_viet": "Điều vị liệu",
+          "meaning_vi": "Gia vị",
+          "note": "Nguyên liệu (料) dùng để điều chỉnh (調) hương vị (味)."
+        }
+      ]
+    },
+    {
+      "character": "査",
+      "han_viet": "TRA",
+      "meaning_vi": "Kiểm tra, điều tra",
+      "mnemonic": "Soi xét kỹ từng lớp bệ đá (且) ở ngay dưới gốc cây (木) là hành động kiểm TRA.",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "Cây gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "且",
+          "name_vi": "Thả",
+          "meaning_vi": "Bệ đá, chồng lớp",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "祖",
+        "組",
+        "直"
+      ],
+      "compounds": [
+        {
+          "word": "調査",
+          "han_viet": "Điều tra",
+          "meaning_vi": "Điều tra, khảo sát",
+          "note": "Tìm hiểu cặn kẽ (調) và tra xét (査)."
+        },
+        {
+          "word": "検査",
+          "han_viet": "Kiểm tra",
+          "meaning_vi": "Kiểm tra, xét nghiệm",
+          "note": "Kiểm định (検) và tra xét (査) chất lượng hoặc sức khỏe."
+        },
+        {
+          "word": "審査",
+          "han_viet": "Thẩm tra",
+          "meaning_vi": "Thẩm định, chấm xét",
+          "note": "Xem xét kỹ (審) và kiểm tra (査) hồ sơ hay bài thi."
+        },
+        {
+          "word": "捜査",
+          "han_viet": "Sưu tra",
+          "meaning_vi": "Điều tra hình sự",
+          "note": "Truy tìm (捜) và tra xét (査) dấu vết."
+        }
+      ]
+    },
+    {
+      "character": "相",
+      "han_viet": "TƯƠNG / TƯỚNG",
+      "meaning_vi": "Lẫn nhau, tướng mạo, tể tướng",
+      "mnemonic": "Dùng đôi mắt (目) nhìn kỹ vào cái cây (木) để xem TƯỚNG gỗ và đối diện TƯƠNG tác lẫn nhau.",
+      "radicals": [
+        {
+          "symbol": "目",
+          "name_vi": "Mục",
+          "meaning_vi": "Con mắt",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "Cái cây",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "想",
+        "箱",
+        "植"
+      ],
+      "compounds": [
+        {
+          "word": "相談",
+          "han_viet": "Tương đàm",
+          "meaning_vi": "Bàn bạc, tham khảo ý kiến",
+          "note": "Cùng nhau (相) trò chuyện, trao đổi (談)."
+        },
+        {
+          "word": "相手",
+          "han_viet": "Tương thủ",
+          "meaning_vi": "Đối phương, đối tác",
+          "note": "Bàn tay, người (手) đối diện tương tác với mình (相)."
+        },
+        {
+          "word": "首相",
+          "han_viet": "Thủ tướng",
+          "meaning_vi": "Thủ tướng",
+          "note": "Vị tể tướng (相) đứng đầu (首) chính phủ."
+        },
+        {
+          "word": "相当",
+          "han_viet": "Tương đương",
+          "meaning_vi": "Tương đương, khá là",
+          "note": "Xứng hợp (当) với nhau (相)."
+        }
+      ]
+    },
+    {
+      "character": "談",
+      "han_viet": "ĐÀM",
+      "meaning_vi": "Trò chuyện, bàn bạc",
+      "mnemonic": "Quây quần bên ngọn lửa cháy bập bùng (炎) cùng nói lời (言) chuyện trò, bàn bạc (ĐÀM).",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Ngôn",
+          "meaning_vi": "Lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "炎",
+          "name_vi": "Viêm",
+          "meaning_vi": "Ngọn lửa cháy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "調",
+        "話",
+        "語"
+      ],
+      "compounds": [
+        {
+          "word": "相談",
+          "han_viet": "Tương đàm",
+          "meaning_vi": "Thảo luận, xin tư vấn",
+          "note": "Trao đổi (談) qua lại giữa hai bên (相)."
+        },
+        {
+          "word": "冗談",
+          "han_viet": "Nhũng đàm",
+          "meaning_vi": "Lời nói đùa",
+          "note": "Câu chuyện (談) thừa thãi vui vẻ, không nghiêm túc (冗)."
+        },
+        {
+          "word": "会談",
+          "han_viet": "Hội đàm",
+          "meaning_vi": "Cuộc hội đàm",
+          "note": "Gặp gỡ (会) để đàm phán, trao đổi (談)."
+        },
+        {
+          "word": "雑談",
+          "han_viet": "Tạp đàm",
+          "meaning_vi": "Chuyện phiếm",
+          "note": "Trò chuyện (談) đủ thứ chuyện tạp nham (雑)."
+        }
+      ]
+    },
+    {
+      "character": "案",
+      "han_viet": "ÁN",
+      "meaning_vi": "Phương án, kế hoạch, hướng dẫn",
+      "mnemonic": "Ngồi yên ổn (安) bên chiếc bàn gỗ (木) để suy nghĩ, vạch ra phương ÁN và kế hoạch.",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "Cây gỗ, cái bàn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "安",
+          "name_vi": "An",
+          "meaning_vi": "Yên ổn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "安",
+        "室"
+      ],
+      "compounds": [
+        {
+          "word": "案内",
+          "han_viet": "Án nội",
+          "meaning_vi": "Hướng dẫn, chỉ dẫn",
+          "note": "Đưa kế hoạch, chỉ dẫn (案) vào bên trong (内)."
+        },
+        {
+          "word": "提案",
+          "han_viet": "Đề án",
+          "meaning_vi": "Đề xuất, đề án",
+          "note": "Đưa ra (提) một phương án (案)."
+        },
+        {
+          "word": "案外",
+          "han_viet": "Án ngoại",
+          "meaning_vi": "Ngoài dự kiến, không ngờ",
+          "note": "Nằm bên ngoài (外) dự tính, phương án (案)."
+        },
+        {
+          "word": "答案",
+          "han_viet": "Đáp án",
+          "meaning_vi": "Bài làm, tờ đáp án",
+          "note": "Phương án (案) trả lời (答) trong kỳ thi."
+        }
+      ]
+    },
+    {
+      "character": "内",
+      "han_viet": "NỘI",
+      "meaning_vi": "Bên trong, trong nước",
+      "mnemonic": "Một người (人) bước vào bên trong khung giới hạn (冂) là phía NỘI.",
+      "radicals": [
+        {
+          "symbol": "冂",
+          "name_vi": "Quynh",
+          "meaning_vi": "Biên giới, khung bao quanh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "人",
+          "name_vi": "Nhân",
+          "meaning_vi": "Con người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "肉",
+        "円",
+        "両"
+      ],
+      "compounds": [
+        {
+          "word": "案内",
+          "han_viet": "Án nội",
+          "meaning_vi": "Hướng dẫn, giới thiệu",
+          "note": "Dẫn dắt (案) tìm hiểu bên trong (内)."
+        },
+        {
+          "word": "国内",
+          "han_viet": "Quốc nội",
+          "meaning_vi": "Trong nước, nội địa",
+          "note": "Phạm vi bên trong (内) một quốc gia (国)."
+        },
+        {
+          "word": "内容",
+          "han_viet": "Nội dung",
+          "meaning_vi": "Nội dung",
+          "note": "Những thứ chứa đựng (容) ở bên trong (内)."
+        },
+        {
+          "word": "以内",
+          "han_viet": "Dĩ nội",
+          "meaning_vi": "Trong vòng, không quá",
+          "note": "Lấy mốc (以) giới hạn ở bên trong (内)."
+        }
+      ]
+    },
+    {
+      "character": "君",
+      "han_viet": "QUÂN",
+      "meaning_vi": "Quân chủ, ngài, cậu",
+      "mnemonic": "Bàn tay cầm quyền trượng (尹) cùng cái miệng (口) ban lệnh chính là vị QUÂN vương hay người được tôn xưng.",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "Cái miệng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "尹",
+          "name_vi": "Doãn",
+          "meaning_vi": "Tay cầm quyền trượng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "若",
+        "苦",
+        "群"
+      ],
+      "compounds": [
+        {
+          "word": "君主",
+          "han_viet": "Quân chủ",
+          "meaning_vi": "Vua, quân chủ",
+          "note": "Vị vua (君) làm chủ (主) đất nước."
+        },
+        {
+          "word": "諸君",
+          "han_viet": "Chư quân",
+          "meaning_vi": "Các bạn, quý vị",
+          "note": "Các (諸) vị, anh em (君) khi gọi tập thể."
+        },
+        {
+          "word": "細君",
+          "han_viet": "Tế quân",
+          "meaning_vi": "Vợ (cách gọi khiêm nhường)",
+          "note": "Người vợ (君) nhỏ bé, hiền thục (細)."
+        }
+      ]
+    },
+    {
+      "character": "達",
+      "han_viet": "ĐẠT",
+      "meaning_vi": "Đạt tới, thành thạo, nhóm người",
+      "mnemonic": "Chú cừu (羊) mang đất (土) kiên trì bước đi trên đường (辶) cuối cùng cũng ĐẠT tới đích.",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Sước",
+          "meaning_vi": "Bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "Đất",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "羊",
+          "name_vi": "Dương",
+          "meaning_vi": "Con cừu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "遅",
+        "遠",
+        "違"
+      ],
+      "compounds": [
+        {
+          "word": "友達",
+          "han_viet": "Hữu đạt",
+          "meaning_vi": "Bạn bè",
+          "note": "Những người (達) bạn hữu (友)."
+        },
+        {
+          "word": "配達",
+          "han_viet": "Phối đạt",
+          "meaning_vi": "Giao hàng, phân phát",
+          "note": "Phân phối (配) và chuyển đạt tới (達) tận nơi."
+        },
+        {
+          "word": "上達",
+          "han_viet": "Thượng đạt",
+          "meaning_vi": "Tiến bộ, thành thạo hơn",
+          "note": "Đạt đến (達) trình độ cao hơn (上)."
+        },
+        {
+          "word": "発達",
+          "han_viet": "Phát đạt",
+          "meaning_vi": "Phát triển",
+          "note": "Phát sinh (発) và đạt tới (達) độ trưởng thành."
+        }
+      ]
+    },
+    {
+      "character": "星",
+      "han_viet": "TINH",
+      "meaning_vi": "Ngôi sao, hành tinh",
+      "mnemonic": "Những tinh cầu được sinh ra (生) và tỏa sáng như mặt trời (日) trên bầu trời đêm là ngôi sao (TINH).",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "Mặt trời",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "生",
+          "name_vi": "Sinh",
+          "meaning_vi": "Sinh ra",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "早",
+        "昇",
+        "晴"
+      ],
+      "compounds": [
+        {
+          "word": "星座",
+          "han_viet": "Tinh tọa",
+          "meaning_vi": "Chòm sao",
+          "note": "Cụm vị trí (座) của các ngôi sao (星)."
+        },
+        {
+          "word": "衛星",
+          "han_viet": "Vệ tinh",
+          "meaning_vi": "Vệ tinh",
+          "note": "Ngôi sao (星) quay quanh bảo vệ (衛) một hành tinh."
+        },
+        {
+          "word": "火星",
+          "han_viet": "Hỏa tinh",
+          "meaning_vi": "Sao Hỏa",
+          "note": "Hành tinh (星) mang sắc đỏ của lửa (火)."
+        },
+        {
+          "word": "惑星",
+          "han_viet": "Hoặc tinh",
+          "meaning_vi": "Hành tinh",
+          "note": "Ngôi sao (星) di chuyển thay đổi vị trí gây bối rối (惑)."
+        }
+      ]
+    },
+    {
+      "character": "雪",
+      "han_viet": "TUYẾT",
+      "meaning_vi": "Tuyết",
+      "mnemonic": "Thứ rơi từ trời xuống như mưa (雨) nhưng có thể dùng tay quét (彐) gọn lại được chính là TUYẾT.",
+      "radicals": [
+        {
+          "symbol": "雨",
+          "name_vi": "Vũ",
+          "meaning_vi": "Mưa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "彐",
+          "name_vi": "Kệ",
+          "meaning_vi": "Bàn tay quét",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "電",
+        "雲",
+        "雷"
+      ],
+      "compounds": [
+        {
+          "word": "大雪",
+          "han_viet": "Đại tuyết",
+          "meaning_vi": "Tuyết rơi dày, tuyết lớn",
+          "note": "Lượng tuyết (雪) rơi rất lớn (大)."
+        },
+        {
+          "word": "新雪",
+          "han_viet": "Tân tuyết",
+          "meaning_vi": "Tuyết mới rơi",
+          "note": "Lớp tuyết (雪) vừa mới (新) phủ xuống."
+        },
+        {
+          "word": "降雪",
+          "han_viet": "Giáng tuyết",
+          "meaning_vi": "Tuyết rơi",
+          "note": "Hiện tượng tuyết (雪) rơi xuống (降)."
+        },
+        {
+          "word": "吹雪",
+          "han_viet": "Xuy tuyết",
+          "meaning_vi": "Bão tuyết",
+          "note": "Gió thổi mạnh (吹) cuốn theo tuyết (雪)."
+        }
+      ]
+    },
+    {
+      "character": "降",
+      "han_viet": "GIÁNG / HÀNG",
+      "meaning_vi": "Rơi xuống, xuống xe, đầu hàng",
+      "mnemonic": "Đôi chân bước chậm xuống (夂) từ gò đất, bậc thang cao (阝) diễn tả sự hạ xuống (GIÁNG) hay khuất phục (HÀNG).",
+      "radicals": [
+        {
+          "symbol": "阝",
+          "name_vi": "Phụ",
+          "meaning_vi": "Gò đất, bậc thang",
+          "is_primary": true,
+          "variant_of": "阜"
+        },
+        {
+          "symbol": "夂",
+          "name_vi": "Trĩ",
+          "meaning_vi": "Bước chân đi xuống",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "陸",
+        "階",
+        "険"
+      ],
+      "compounds": [
+        {
+          "word": "以降",
+          "han_viet": "Dĩ giáng",
+          "meaning_vi": "Từ đó trở đi",
+          "note": "Tính từ mốc đó (以) đổ xuống về sau (降)."
+        },
+        {
+          "word": "下降",
+          "han_viet": "Hạ giáng",
+          "meaning_vi": "Đi xuống, giảm xuống",
+          "note": "Hạ thấp (下) và rơi xuống (降)."
+        },
+        {
+          "word": "降水量",
+          "han_viet": "Giáng thủy lượng",
+          "meaning_vi": "Lượng mưa",
+          "note": "Lượng (量) nước (水) rơi xuống (降) từ trời."
+        },
+        {
+          "word": "降雪",
+          "han_viet": "Giáng tuyết",
+          "meaning_vi": "Tuyết rơi",
+          "note": "Tuyết (雪) rơi xuống (降)."
+        }
+      ]
+    },
+    {
+      "character": "直",
+      "han_viet": "TRỰC",
+      "meaning_vi": "Thẳng, sửa chữa, trực tiếp",
+      "mnemonic": "Mười (十) con mắt (目) cùng soi thẳng vào đường kẻ để kiểm tra sự ngay thẳng (TRỰC) và sửa lại cho đúng.",
+      "radicals": [
+        {
+          "symbol": "目",
+          "name_vi": "Mục",
+          "meaning_vi": "Con mắt",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "Số mười",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "真",
+        "置",
+        "値"
+      ],
+      "compounds": [
+        {
+          "word": "直接",
+          "han_viet": "Trực tiếp",
+          "meaning_vi": "Trực tiếp",
+          "note": "Tiếp xúc (接) thẳng (直) không qua trung gian."
+        },
+        {
+          "word": "正直",
+          "han_viet": "Chính trực",
+          "meaning_vi": "Trung thực, thật thà",
+          "note": "Đúng đắn (正) và ngay thẳng (直)."
+        },
+        {
+          "word": "直線",
+          "han_viet": "Trực tuyến",
+          "meaning_vi": "Đường thẳng",
+          "note": "Đường kẻ (線) kéo thẳng tắp (直)."
+        },
+        {
+          "word": "素直",
+          "han_viet": "Tố trực",
+          "meaning_vi": "Ngoan ngoãn, chân thành",
+          "note": "Mộc mạc (素) và ngay thẳng (直)."
+        }
+      ]
+    }
+  ]
+}

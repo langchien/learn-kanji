@@ -1,0 +1,904 @@
+{
+  "lesson": {
+    "code": "N4-16",
+    "title": "Bài 16: Vận động, Thao tác & Tư duy",
+    "jlpt_level": "N4"
+  },
+  "kanjis": [
+    {
+      "character": "運",
+      "han_viet": "VẬN",
+      "meaning_vi": "vận chuyển, vận động, vận mệnh",
+      "mnemonic": "Đoàn xe quân đội (軍) lăn bánh trên con đường (辶) để chuyển lương thực và hành quân — đó là vận chuyển, vận động (VẬN).",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Bộ Sước",
+          "meaning_vi": "con đường, bước đi",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "軍",
+          "name_vi": "Chữ Quân",
+          "meaning_vi": "quân đội, đoàn xe",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "連",
+        "軍",
+        "転"
+      ],
+      "compounds": [
+        {
+          "word": "運転",
+          "han_viet": "Vận chuyển",
+          "meaning_vi": "lái xe, vận hành",
+          "note": "運 (chuyển động) + 転 (xoay, lăn bánh) = điều khiển xe chạy"
+        },
+        {
+          "word": "運動",
+          "han_viet": "Vận động",
+          "meaning_vi": "tập thể dục, vận động",
+          "note": "運 (di chuyển) + 動 (chuyển động) = hoạt động rèn luyện thân thể"
+        },
+        {
+          "word": "運命",
+          "han_viet": "Vận mệnh",
+          "meaning_vi": "số phận, vận mệnh",
+          "note": "運 (vòng xoay số phận) + 命 (sinh mệnh) = định mệnh của đời người"
+        },
+        {
+          "word": "運賃",
+          "han_viet": "Vận nhẫm",
+          "meaning_vi": "tiền vé xe, cước vận chuyển",
+          "note": "運 (chuyên chở) + 賃 (tiền công, phí) = phí đi lại hoặc chở hàng"
+        }
+      ]
+    },
+    {
+      "character": "動",
+      "han_viet": "ĐỘNG",
+      "meaning_vi": "chuyển động, cử động",
+      "mnemonic": "Dùng sức lực (力) để đẩy một vật nặng (重) dịch chuyển khỏi vị trí cũ — đó là chuyển động (ĐỘNG).",
+      "radicals": [
+        {
+          "symbol": "力",
+          "name_vi": "Bộ Lực",
+          "meaning_vi": "sức lực",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "重",
+          "name_vi": "Chữ Trọng",
+          "meaning_vi": "nặng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "働",
+        "重",
+        "助"
+      ],
+      "compounds": [
+        {
+          "word": "運動",
+          "han_viet": "Vận động",
+          "meaning_vi": "thể dục, vận động",
+          "note": "運 (di chuyển) + 動 (chuyển động) = hoạt động thể chất"
+        },
+        {
+          "word": "自動車",
+          "han_viet": "Tự động xa",
+          "meaning_vi": "xe ô tô",
+          "note": "自 (tự mình) + 動 (chuyển động) + 車 (xe) = xe tự chạy bằng động cơ"
+        },
+        {
+          "word": "動物",
+          "han_viet": "Động vật",
+          "meaning_vi": "động vật",
+          "note": "動 (di chuyển) + 物 (sinh vật) = sinh vật có khả năng di chuyển"
+        },
+        {
+          "word": "活動",
+          "han_viet": "Hoạt động",
+          "meaning_vi": "hoạt động",
+          "note": "活 (sống động) + 動 (chuyển động) = các hoạt động tích cực"
+        }
+      ]
+    },
+    {
+      "character": "止",
+      "han_viet": "CHỈ",
+      "meaning_vi": "dừng lại, ngăn chặn",
+      "mnemonic": "Bộ Chỉ (止) vốn là hình bàn chân đặt đứng yên trên mặt đất, không bước tiếp nữa — nghĩa là dừng lại (CHỈ).",
+      "radicals": [
+        {
+          "symbol": "止",
+          "name_vi": "Bộ Chỉ",
+          "meaning_vi": "bàn chân dừng lại",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "正",
+        "上",
+        "歩"
+      ],
+      "compounds": [
+        {
+          "word": "中止",
+          "han_viet": "Trung chỉ",
+          "meaning_vi": "hủy bỏ, đình chỉ",
+          "note": "中 (giữa chừng) + 止 (dừng lại) = dừng hẳn kế hoạch hay sự kiện"
+        },
+        {
+          "word": "禁止",
+          "han_viet": "Cấm chỉ",
+          "meaning_vi": "nghiêm cấm",
+          "note": "禁 (cấm đoán) + 止 (ngăn lại) = không cho phép làm"
+        },
+        {
+          "word": "停止",
+          "han_viet": "Đình chỉ",
+          "meaning_vi": "tạm dừng, ngừng chạy",
+          "note": "停 (ngừng) + 止 (dừng) = dừng hoạt động của máy móc hoặc giao thông"
+        },
+        {
+          "word": "防止",
+          "han_viet": "Phòng chỉ",
+          "meaning_vi": "phòng ngừa, ngăn chặn",
+          "note": "防 (phòng bị) + 止 (ngăn lại) = ngăn chặn điều xấu xảy ra"
+        }
+      ]
+    },
+    {
+      "character": "歩",
+      "han_viet": "BỘ",
+      "meaning_vi": "đi bộ, bước đi",
+      "mnemonic": "Bàn chân dừng lại (止) một chút (少) rồi lại nhấc bước tiếp theo — nhịp nhàng đi bộ từng bước (BỘ).",
+      "radicals": [
+        {
+          "symbol": "止",
+          "name_vi": "Bộ Chỉ",
+          "meaning_vi": "bàn chân, dừng lại",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "少",
+          "name_vi": "Chữ Thiểu",
+          "meaning_vi": "một chút, ít",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "止",
+        "走",
+        "足"
+      ],
+      "compounds": [
+        {
+          "word": "散歩",
+          "han_viet": "Tản bộ",
+          "meaning_vi": "đi dạo",
+          "note": "散 (thư thả) + 歩 (bước đi) = đi bộ thư giãn ngắm cảnh"
+        },
+        {
+          "word": "一歩",
+          "han_viet": "Nhất bộ",
+          "meaning_vi": "một bước chân",
+          "note": "一 (một) + 歩 (bước) = bước đi đầu tiên hoặc một bước chân"
+        },
+        {
+          "word": "進歩",
+          "han_viet": "Tiến bộ",
+          "meaning_vi": "tiến bộ",
+          "note": "進 (tiến lên) + 歩 (bước đi) = bước tiến phát triển tốt hơn"
+        },
+        {
+          "word": "歩道",
+          "han_viet": "Bộ đạo",
+          "meaning_vi": "vỉa hè, lối đi bộ",
+          "note": "歩 (đi bộ) + 道 (con đường) = phần đường dành cho người đi bộ"
+        }
+      ]
+    },
+    {
+      "character": "使",
+      "han_viet": "SỬ / SỨ",
+      "meaning_vi": "sử dụng, sai khiến, sứ giả",
+      "mnemonic": "Con người (亻) phái vị quan lại (吏) đi làm việc hoặc dùng công cụ phục vụ mình — đó là sử dụng, sứ mệnh (SỬ / SỨ).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Bộ Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "吏",
+          "name_vi": "Chữ Lại",
+          "meaning_vi": "quan lại, người thi hành",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "便",
+        "仕",
+        "史"
+      ],
+      "compounds": [
+        {
+          "word": "大使館",
+          "han_viet": "Đại sứ quán",
+          "meaning_vi": "đại sứ quán",
+          "note": "大使 (đại sứ) + 館 (tòa nhà) = cơ quan đại diện ngoại giao của một nước"
+        },
+        {
+          "word": "使用",
+          "han_viet": "Sử dụng",
+          "meaning_vi": "sử dụng",
+          "note": "使 (dùng) + 用 (dụng) = đưa vào sử dụng"
+        },
+        {
+          "word": "使命",
+          "han_viet": "Sứ mệnh",
+          "meaning_vi": "sứ mệnh",
+          "note": "使 (sai phái) + 命 (mệnh lệnh) = nhiệm vụ cao cả được giao phó"
+        },
+        {
+          "word": "天使",
+          "han_viet": "Thiên sứ",
+          "meaning_vi": "thiên thần",
+          "note": "天 (trời) + 使 (sứ giả) = sứ giả từ thiên đường"
+        }
+      ]
+    },
+    {
+      "character": "送",
+      "han_viet": "TỐNG",
+      "meaning_vi": "gửi đi, tiễn đưa",
+      "mnemonic": "Hai tay nâng món quà (天) đi dọc theo con đường (辶) để trao gửi, tiễn đưa tận nơi — gọi là gửi, tiễn (TỐNG).",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Bộ Sước",
+          "meaning_vi": "con đường, bước đi",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "天",
+          "name_vi": "Chữ Thiên",
+          "meaning_vi": "vật dâng lên",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "近",
+        "返",
+        "関"
+      ],
+      "compounds": [
+        {
+          "word": "放送",
+          "han_viet": "Phóng tống",
+          "meaning_vi": "phát sóng",
+          "note": "放 (phát ra) + 送 (gửi đi) = truyền phát chương trình truyền hình, phát thanh"
+        },
+        {
+          "word": "郵送",
+          "han_viet": "Bưu tống",
+          "meaning_vi": "gửi qua bưu điện",
+          "note": "郵 (bưu điện) + 送 (gửi) = chuyển phát thư từ, hàng hóa qua bưu điện"
+        },
+        {
+          "word": "送料",
+          "han_viet": "Tống liệu",
+          "meaning_vi": "phí vận chuyển",
+          "note": "送 (gửi hàng) + 料 (chi phí) = cước phí giao hàng"
+        },
+        {
+          "word": "送信",
+          "han_viet": "Tống tín",
+          "meaning_vi": "gửi tin nhắn, gửi thư điện tử",
+          "note": "送 (gửi) + 信 (thông tin, thư tín) = phát đi thông điệp"
+        }
+      ]
+    },
+    {
+      "character": "洗",
+      "han_viet": "TẨY",
+      "meaning_vi": "rửa, giặt giũ",
+      "mnemonic": "Trước tiên (先) phải lấy nước (氵) để rửa tay, giặt sạch bụi bẩn — hành động tẩy rửa (TẨY).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Bộ Thủy (3 chấm)",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "先",
+          "name_vi": "Chữ Tiên",
+          "meaning_vi": "trước tiên",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "先",
+        "流",
+        "濯"
+      ],
+      "compounds": [
+        {
+          "word": "洗濯",
+          "han_viet": "Tẩy trạc",
+          "meaning_vi": "giặt giũ",
+          "note": "洗 (rửa, giặt) + 濯 (giũ sạch) = giặt quần áo"
+        },
+        {
+          "word": "洗剤",
+          "han_viet": "Tẩy tễ",
+          "meaning_vi": "chất tẩy rửa, bột giặt",
+          "note": "洗 (rửa) + 剤 (chế phẩm, thuốc) = dung dịch hoặc bột dùng để tẩy rửa"
+        },
+        {
+          "word": "洗顔",
+          "han_viet": "Tẩy nhan",
+          "meaning_vi": "rửa mặt",
+          "note": "洗 (rửa) + 顔 (khuôn mặt) = làm sạch da mặt"
+        },
+        {
+          "word": "洗髪",
+          "han_viet": "Tẩy phát",
+          "meaning_vi": "gội đầu",
+          "note": "洗 (rửa) + 髪 (tóc) = làm sạch tóc, gội đầu"
+        }
+      ]
+    },
+    {
+      "character": "急",
+      "han_viet": "CẤP",
+      "meaning_vi": "gấp gáp, khẩn cấp, đột ngột",
+      "mnemonic": "Bàn tay (彐) nắm vội lấy việc khiến trái tim (心) đập thình thịch không yên — cảm giác gấp gáp, khẩn cấp (CẤP).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Bộ Tâm",
+          "meaning_vi": "trái tim",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "彐",
+          "name_vi": "Bộ Kệ",
+          "meaning_vi": "bàn tay nắm lấy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "念",
+        "忘",
+        "悪"
+      ],
+      "compounds": [
+        {
+          "word": "急行",
+          "han_viet": "Cấp hành",
+          "meaning_vi": "tàu tốc hành",
+          "note": "急 (nhanh, gấp) + 行 (đi, chạy) = chuyến tàu chạy nhanh ít dừng trạm"
+        },
+        {
+          "word": "特急",
+          "han_viet": "Đặc cấp",
+          "meaning_vi": "tàu siêu tốc",
+          "note": "特 (đặc biệt) + 急 (nhanh) = tàu tốc hành đặc biệt nhanh nhất"
+        },
+        {
+          "word": "緊急",
+          "han_viet": "Khẩn cấp",
+          "meaning_vi": "khẩn cấp",
+          "note": "緊 (căng thẳng, sát sao) + 急 (gấp) = tình huống cần xử lý ngay lập tức"
+        },
+        {
+          "word": "救急車",
+          "han_viet": "Cứu cấp xa",
+          "meaning_vi": "xe cứu thương",
+          "note": "救 (cứu) + 急 (khẩn cấp) + 車 (xe) = xe chuyên chở người đi cấp cứu"
+        }
+      ]
+    },
+    {
+      "character": "開",
+      "han_viet": "KHAI",
+      "meaning_vi": "mở ra, bắt đầu",
+      "mnemonic": "Dùng hai tay (廾) nhấc thanh chốt ngang (一) để đẩy rộng hai cánh cổng (門) — đó là mở ra, khai mở (KHAI).",
+      "radicals": [
+        {
+          "symbol": "門",
+          "name_vi": "Bộ Môn",
+          "meaning_vi": "cánh cổng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "廾",
+          "name_vi": "Bộ Củng",
+          "meaning_vi": "hai bàn tay",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Bộ Nhất",
+          "meaning_vi": "thanh chốt ngang",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "閉",
+        "関",
+        "間"
+      ],
+      "compounds": [
+        {
+          "word": "開始",
+          "han_viet": "Khai thủy",
+          "meaning_vi": "bắt đầu, khởi đầu",
+          "note": "開 (mở ra) + 始 (bắt đầu) = chính thức bắt đầu sự kiện hay công việc"
+        },
+        {
+          "word": "開店",
+          "han_viet": "Khai điếm",
+          "meaning_vi": "mở cửa hàng, khai trương",
+          "note": "開 (mở) + 店 (cửa hàng) = mở cửa đón khách hoặc khai trương tiệm mới"
+        },
+        {
+          "word": "公開",
+          "han_viet": "Công khai",
+          "meaning_vi": "công khai, ra mắt công chúng",
+          "note": "公 (công cộng) + 開 (mở ra) = mở rộng cho mọi người cùng xem, biết"
+        },
+        {
+          "word": "開会式",
+          "han_viet": "Khai hội thức",
+          "meaning_vi": "lễ khai mạc",
+          "note": "開 (mở) + 会 (đại hội) + 式 (nghi lễ) = buổi lễ mở màn đại hội"
+        }
+      ]
+    },
+    {
+      "character": "閉",
+      "han_viet": "BẾ",
+      "meaning_vi": "đóng lại, khép kín",
+      "mnemonic": "Cài chặt thanh chốt gỗ (才) giữ kín hai cánh cổng (門) lại — hành động đóng cửa, bế mạc (BẾ).",
+      "radicals": [
+        {
+          "symbol": "門",
+          "name_vi": "Bộ Môn",
+          "meaning_vi": "cánh cổng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "才",
+          "name_vi": "Chữ Tài",
+          "meaning_vi": "thanh chốt cửa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "開",
+        "関",
+        "問"
+      ],
+      "compounds": [
+        {
+          "word": "閉店",
+          "han_viet": "Bế điếm",
+          "meaning_vi": "đóng cửa hàng",
+          "note": "閉 (đóng) + 店 (cửa hàng) = đóng cửa hết giờ hoặc ngừng kinh doanh"
+        },
+        {
+          "word": "閉会式",
+          "han_viet": "Bế hội thức",
+          "meaning_vi": "lễ bế mạc",
+          "note": "閉 (đóng lại) + 会 (đại hội) + 式 (nghi lễ) = buổi lễ kết thúc đại hội"
+        },
+        {
+          "word": "閉鎖",
+          "han_viet": "Bế tỏa",
+          "meaning_vi": "đóng cửa, phong tỏa",
+          "note": "閉 (đóng) + 鎖 (khóa chặt) = đóng kín không cho qua lại hay hoạt động"
+        },
+        {
+          "word": "閉口",
+          "han_viet": "Bế khẩu",
+          "meaning_vi": "câm nín, ngán ngẩm không nói nên lời",
+          "note": "閉 (ngậm lại) + 口 (miệng) = đóng miệng lại vì bó tay hay chán nản"
+        }
+      ]
+    },
+    {
+      "character": "押",
+      "han_viet": "ÁP",
+      "meaning_vi": "ấn, đẩy, đè xuống",
+      "mnemonic": "Dùng bàn tay (扌) ấn mạnh xuống chiếc mai rùa, tấm bảng (甲) — hành động đẩy, ấn xuống (ÁP).",
+      "radicals": [
+        {
+          "symbol": "扌",
+          "name_vi": "Bộ Thủ (gảy)",
+          "meaning_vi": "bàn tay",
+          "is_primary": true,
+          "variant_of": "手"
+        },
+        {
+          "symbol": "甲",
+          "name_vi": "Chữ Giáp",
+          "meaning_vi": "mai rùa, tấm biển",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "持",
+        "投",
+        "払"
+      ],
+      "compounds": [
+        {
+          "word": "押収",
+          "han_viet": "Áp thu",
+          "meaning_vi": "tịch thu, thu giữ",
+          "note": "押 (giữ chặt) + 収 (thu về) = cơ quan chức năng tạm giữ tang vật"
+        },
+        {
+          "word": "押印",
+          "han_viet": "Áp ấn",
+          "meaning_vi": "đóng dấu",
+          "note": "押 (ấn xuống) + 印 (con dấu) = ấn con dấu lên giấy tờ"
+        },
+        {
+          "word": "押韻",
+          "han_viet": "Áp vận",
+          "meaning_vi": "gieo vần",
+          "note": "押 (đặt khớp) + 韻 (vần điệu) = đặt vần hài hòa trong thơ ca"
+        }
+      ]
+    },
+    {
+      "character": "引",
+      "han_viet": "DẪN",
+      "meaning_vi": "kéo, lôi, dẫn dắt",
+      "mnemonic": "Kéo căng dây thẳng (丨) của chiếc cung (弓) về phía mình — đó là hành động kéo, dẫn (DẪN).",
+      "radicals": [
+        {
+          "symbol": "弓",
+          "name_vi": "Bộ Cung",
+          "meaning_vi": "cái cung",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丨",
+          "name_vi": "Bộ Cổn",
+          "meaning_vi": "nét sổ thẳng, dây cung",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "弓",
+        "弟",
+        "強"
+      ],
+      "compounds": [
+        {
+          "word": "引用",
+          "han_viet": "Dẫn dụng",
+          "meaning_vi": "trích dẫn",
+          "note": "引 (kéo, dẫn ra) + 用 (dùng) = lấy lại câu chữ từ nguồn khác để dùng"
+        },
+        {
+          "word": "引力",
+          "han_viet": "Dẫn lực",
+          "meaning_vi": "lực hút, trọng lực",
+          "note": "引 (kéo về phía mình) + 力 (lực) = lực hút giữa các vật thể"
+        },
+        {
+          "word": "割引",
+          "han_viet": "Cát dẫn",
+          "meaning_vi": "giảm giá, chiết khấu",
+          "note": "割 (chia, cắt bớt) + 引 (trừ đi) = bớt một phần giá tiền"
+        },
+        {
+          "word": "引退",
+          "han_viet": "Dẫn thoái",
+          "meaning_vi": "giải nghệ, rút lui",
+          "note": "引 (rút về) + 退 (lui lại) = rút khỏi sân chơi hoặc nghề nghiệp"
+        }
+      ]
+    },
+    {
+      "character": "思",
+      "han_viet": "TƯ",
+      "meaning_vi": "nghĩ, suy nghĩ, tưởng nhớ",
+      "mnemonic": "Trái tim (心) luôn hướng về cánh đồng (田) quê hương hoặc người thương — đó là nỗi niềm suy nghĩ, nhớ nhung (TƯ).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Bộ Tâm",
+          "meaning_vi": "trái tim, tâm trí",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "田",
+          "name_vi": "Bộ Điền",
+          "meaning_vi": "ruộng đồng, bộ não",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "息",
+        "悪",
+        "意"
+      ],
+      "compounds": [
+        {
+          "word": "思想",
+          "han_viet": "Tư tưởng",
+          "meaning_vi": "tư tưởng",
+          "note": "思 (suy nghĩ) + 想 (hình dung) = hệ thống quan điểm, tư duy sâu sắc"
+        },
+        {
+          "word": "意思",
+          "han_viet": "Ý tư",
+          "meaning_vi": "ý định, ý muốn",
+          "note": "意 (ý hướng) + 思 (suy nghĩ) = dự định trong tâm trí"
+        },
+        {
+          "word": "思考",
+          "han_viet": "Tư khảo",
+          "meaning_vi": "tư duy, suy luận",
+          "note": "思 (nghĩ) + 考 (xem xét) = quá trình suy nghĩ logic"
+        },
+        {
+          "word": "不思議",
+          "han_viet": "Bất tư nghị",
+          "meaning_vi": "kỳ lạ, khó lý giải",
+          "note": "不 (không) + 思 (nghĩ) + 議 (bàn luận) = điều kỳ diệu không thể nghĩ bàn"
+        }
+      ]
+    },
+    {
+      "character": "知",
+      "han_viet": "TRI",
+      "meaning_vi": "biết, tri thức",
+      "mnemonic": "Lời nói từ miệng (口) thốt ra nhanh và chính xác như mũi tên (矢) bắn trúng đích — chứng tỏ người đó hiểu biết sâu rộng (TRI).",
+      "radicals": [
+        {
+          "symbol": "矢",
+          "name_vi": "Bộ Thỉ",
+          "meaning_vi": "mũi tên",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cái miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "和",
+        "短",
+        "医"
+      ],
+      "compounds": [
+        {
+          "word": "知識",
+          "han_viet": "Tri thức",
+          "meaning_vi": "kiến thức, tri thức",
+          "note": "知 (biết) + 識 (hiểu rõ) = hiểu biết tích lũy được"
+        },
+        {
+          "word": "知人",
+          "han_viet": "Tri nhân",
+          "meaning_vi": "người quen",
+          "note": "知 (quen biết) + 人 (người) = người mình có quen biết"
+        },
+        {
+          "word": "承知",
+          "han_viet": "Thừa tri",
+          "meaning_vi": "đồng ý, tiếp nhận, đã rõ",
+          "note": "承 (tiếp nhận) + 知 (biết rõ) = hiểu rõ và chấp thuận yêu cầu"
+        },
+        {
+          "word": "知事",
+          "han_viet": "Tri sự",
+          "meaning_vi": "tỉnh trưởng, thống đốc",
+          "note": "知 (quản lý, nắm rõ) + 事 (công việc) = người đứng đầu hành chính cấp tỉnh"
+        }
+      ]
+    },
+    {
+      "character": "考",
+      "han_viet": "KHẢO",
+      "meaning_vi": "suy nghĩ, cân nhắc, khảo sát",
+      "mnemonic": "Người lớn tuổi (耂) chống gậy suy tư sâu sắc, cân nhắc kỹ lưỡng mọi lẽ — đó là suy xét, khảo cứu (KHẢO).",
+      "radicals": [
+        {
+          "symbol": "耂",
+          "name_vi": "Bộ Lão",
+          "meaning_vi": "người già, từng trải",
+          "is_primary": true,
+          "variant_of": "老"
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "老",
+        "者",
+        "教"
+      ],
+      "compounds": [
+        {
+          "word": "参考",
+          "han_viet": "Tham khảo",
+          "meaning_vi": "tham khảo",
+          "note": "参 (đối chiếu) + 考 (xem xét) = xem thêm tài liệu để cân nhắc"
+        },
+        {
+          "word": "考慮",
+          "han_viet": "Khảo lự",
+          "meaning_vi": "cân nhắc, xem xét",
+          "note": "考 (suy nghĩ) + 慮 (lo tính) = suy tính kỹ càng mọi yếu tố"
+        },
+        {
+          "word": "考古学",
+          "han_viet": "Khảo cổ học",
+          "meaning_vi": "khảo cổ học",
+          "note": "考 (nghiên cứu) + 古 (xưa cũ) + 学 (ngành học) = khoa học nghiên cứu di vật cổ đại"
+        },
+        {
+          "word": "思考",
+          "han_viet": "Tư khảo",
+          "meaning_vi": "tư duy, suy ngẫm",
+          "note": "思 (nghĩ) + 考 (xét đoán) = hoạt động tư duy trí óc"
+        }
+      ]
+    },
+    {
+      "character": "死",
+      "han_viet": "TỬ",
+      "meaning_vi": "chết, cái chết",
+      "mnemonic": "Người ngồi gục xuống (匕) bên cạnh bộ xương tàn (歹) — biểu tượng cho sự kết thúc sự sống, cái chết (TỬ).",
+      "radicals": [
+        {
+          "symbol": "歹",
+          "name_vi": "Bộ Ngạt",
+          "meaning_vi": "xương tàn, chết chóc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "匕",
+          "name_vi": "Bộ Chủy",
+          "meaning_vi": "người ngồi gục, cái thìa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "残",
+        "列",
+        "夕"
+      ],
+      "compounds": [
+        {
+          "word": "死亡",
+          "han_viet": "Tử vong",
+          "meaning_vi": "tử vong, qua đời",
+          "note": "死 (chết) + 亡 (mất đi) = chấm dứt sự sống"
+        },
+        {
+          "word": "必死",
+          "han_viet": "Tất tử",
+          "meaning_vi": "liều mạng, hết sức mình",
+          "note": "必 (nhất định) + 死 (chết) = cố gắng đến cùng như đánh cược mạng sống"
+        },
+        {
+          "word": "死体",
+          "han_viet": "Tử thể",
+          "meaning_vi": "thi thể, xác chết",
+          "note": "死 (chết) + 体 (cơ thể) = thân xác người đã khuất"
+        },
+        {
+          "word": "死者",
+          "han_viet": "Tử giả",
+          "meaning_vi": "người chết, nạn nhân tử vong",
+          "note": "死 (chết) + 者 (người) = người đã thiệt mạng"
+        }
+      ]
+    }
+  ]
+}

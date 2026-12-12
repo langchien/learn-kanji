@@ -1,0 +1,898 @@
+{
+  "lesson": {
+    "code": "N4-19",
+    "title": "Bài 19: Ngoại hình, Giao tiếp & Đánh giá",
+    "jlpt_level": "N4"
+  },
+  "kanjis": [
+    {
+      "character": "頭",
+      "han_viet": "ĐẦU",
+      "meaning_vi": "cái đầu, đứng đầu",
+      "mnemonic": "Phần đầu mặt (頁) tròn trịa giống chiếc chén đựng đậu (豆) — đó là cái đầu (ĐẦU).",
+      "radicals": [
+        {
+          "symbol": "頁",
+          "name_vi": "Bộ Hiệt",
+          "meaning_vi": "cái đầu, khuôn mặt",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "豆",
+          "name_vi": "Bộ Đậu",
+          "meaning_vi": "hạt đậu, bát lễ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "顔",
+        "題",
+        "豆"
+      ],
+      "compounds": [
+        {
+          "word": "頭痛",
+          "han_viet": "Đầu thống",
+          "meaning_vi": "đau đầu",
+          "note": "頭 (đầu) + 痛 (đau) = chứng nhức đầu."
+        },
+        {
+          "word": "先頭",
+          "han_viet": "Tiên đầu",
+          "meaning_vi": "hàng đầu, vị trí dẫn đầu",
+          "note": "先 (trước) + 頭 (đầu) = vị trí đứng trước hết."
+        },
+        {
+          "word": "頭脳",
+          "han_viet": "Đầu não",
+          "meaning_vi": "đầu óc, trí tuệ",
+          "note": "頭 (đầu) + 脳 (não bộ) = năng lực tư duy, trí óc."
+        },
+        {
+          "word": "店頭",
+          "han_viet": "Điếm đầu",
+          "meaning_vi": "quầy hàng, mặt tiền cửa hiệu",
+          "note": "店 (cửa hàng) + 頭 (phần đầu) = khu vực bày bán phía trước cửa hàng."
+        }
+      ]
+    },
+    {
+      "character": "顔",
+      "han_viet": "NHAN",
+      "meaning_vi": "khuôn mặt, sắc mặt",
+      "mnemonic": "Nét thanh tú trang nhã (彦) hiện lên trên phần đầu (頁) — chính là khuôn mặt (NHAN).",
+      "radicals": [
+        {
+          "symbol": "頁",
+          "name_vi": "Bộ Hiệt",
+          "meaning_vi": "cái đầu, khuôn mặt",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "彦",
+          "name_vi": "Chữ Ngạn",
+          "meaning_vi": "người tài tuấn, vẻ đẹp",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "頭",
+        "題",
+        "産"
+      ],
+      "compounds": [
+        {
+          "word": "笑顔",
+          "han_viet": "Tiếu nhan",
+          "meaning_vi": "gương mặt tươi cười, nụ cười",
+          "note": "笑 (cười) + 顔 (khuôn mặt) = khuôn mặt rạng rỡ nụ cười."
+        },
+        {
+          "word": "洗顔",
+          "han_viet": "Tẩy nhan",
+          "meaning_vi": "việc rửa mặt",
+          "note": "洗 (rửa) + 顔 (mặt) = hành động làm sạch khuôn mặt."
+        },
+        {
+          "word": "顔色",
+          "han_viet": "Nhan sắc",
+          "meaning_vi": "sắc mặt, nét mặt",
+          "note": "顔 (mặt) + 色 (màu sắc) = biểu hiện sắc thái trên khuôn mặt."
+        }
+      ]
+    },
+    {
+      "character": "声",
+      "han_viet": "THANH",
+      "meaning_vi": "giọng nói, tiếng nói, âm thanh",
+      "mnemonic": "Người võ sĩ (士) đứng bên khung cửa (尸) cất vang giọng nói — biểu thị tiếng nói, âm thanh (THANH).",
+      "radicals": [
+        {
+          "symbol": "士",
+          "name_vi": "Bộ Sĩ",
+          "meaning_vi": "võ sĩ, kẻ sĩ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "尸",
+          "name_vi": "Bộ Thi",
+          "meaning_vi": "mái cửa, thân người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "売",
+        "戸",
+        "音"
+      ],
+      "compounds": [
+        {
+          "word": "音声",
+          "han_viet": "Âm thanh",
+          "meaning_vi": "âm thanh, giọng nói",
+          "note": "音 (âm) + 声 (tiếng) = âm thanh phát ra từ giọng nói hay thiết bị."
+        },
+        {
+          "word": "声優",
+          "han_viet": "Thanh ưu",
+          "meaning_vi": "diễn viên lồng tiếng",
+          "note": "声 (giọng nói) + 優 (diễn viên) = nghệ sĩ diễn xuất bằng giọng nói."
+        },
+        {
+          "word": "大声",
+          "han_viet": "Đại thanh",
+          "meaning_vi": "giọng nói to, tiếng lớn",
+          "note": "大 (to lớn) + 声 (giọng nói) = âm lượng giọng nói lớn."
+        }
+      ]
+    },
+    {
+      "character": "特",
+      "han_viet": "ĐẶC",
+      "meaning_vi": "đặc biệt, riêng biệt",
+      "mnemonic": "Con bò (牜) được nuôi riêng ở ngôi chùa (寺) làm vật lễ — tượng trưng cho điều đặc biệt, nổi trội (ĐẶC).",
+      "radicals": [
+        {
+          "symbol": "牜",
+          "name_vi": "Bộ Ngưu",
+          "meaning_vi": "con trâu, con bò",
+          "is_primary": true,
+          "variant_of": "牛"
+        },
+        {
+          "symbol": "寺",
+          "name_vi": "Chữ Tự",
+          "meaning_vi": "ngôi chùa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "待",
+        "持",
+        "時",
+        "物"
+      ],
+      "compounds": [
+        {
+          "word": "特別",
+          "han_viet": "Đặc biệt",
+          "meaning_vi": "đặc biệt",
+          "note": "特 (riêng biệt) + 別 (khác) = nổi bật khác hẳn thông thường."
+        },
+        {
+          "word": "特急",
+          "han_viet": "Đặc cấp",
+          "meaning_vi": "tàu tốc hành đặc biệt",
+          "note": "特 (đặc biệt) + 急 (nhanh, gấp) = chuyến tàu chạy cực nhanh."
+        },
+        {
+          "word": "特徴",
+          "han_viet": "Đặc trưng",
+          "meaning_vi": "đặc điểm nổi bật, đặc trưng",
+          "note": "特 (riêng) + 徴 (dấu hiệu) = nét riêng dễ nhận diện."
+        },
+        {
+          "word": "特色",
+          "han_viet": "Đặc sắc",
+          "meaning_vi": "nét đặc sắc, bản sắc riêng",
+          "note": "特 (đặc biệt) + 色 (màu sắc) = điểm độc đáo riêng có."
+        }
+      ]
+    },
+    {
+      "character": "別",
+      "han_viet": "BIỆT",
+      "meaning_vi": "chia tách, khác biệt, từ biệt",
+      "mnemonic": "Dùng con dao (刂) sắc bén chia nhỏ thành từng phần (另) rạch ròi — mang nghĩa phân tách, khác biệt (BIỆT).",
+      "radicals": [
+        {
+          "symbol": "刂",
+          "name_vi": "Bộ Đao đứng",
+          "meaning_vi": "con dao",
+          "is_primary": true,
+          "variant_of": "刀"
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "miệng, phần nhỏ",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "力",
+          "name_vi": "Bộ Lực",
+          "meaning_vi": "sức lực",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "利",
+        "前",
+        "側"
+      ],
+      "compounds": [
+        {
+          "word": "特別",
+          "han_viet": "Đặc biệt",
+          "meaning_vi": "đặc biệt",
+          "note": "特 (riêng) + 別 (khác) = khác biệt nổi trội so với số đông."
+        },
+        {
+          "word": "区別",
+          "han_viet": "Khu biệt",
+          "meaning_vi": "phân biệt",
+          "note": "区 (chia khu) + 別 (tách riêng) = nhận ra sự khác nhau giữa các đối tượng."
+        },
+        {
+          "word": "性別",
+          "han_viet": "Giới biệt",
+          "meaning_vi": "giới tính",
+          "note": "性 (giới tính) + 別 (phân biệt) = phân loại nam và nữ."
+        },
+        {
+          "word": "差別",
+          "han_viet": "Sai biệt",
+          "meaning_vi": "sự phân biệt đối xử, chênh lệch",
+          "note": "差 (chênh lệch) + 別 (tách biệt) = đối xử không công bằng."
+        }
+      ]
+    },
+    {
+      "character": "竹",
+      "han_viet": "TRÚC",
+      "meaning_vi": "cây tre, cây trúc",
+      "mnemonic": "Hai thân cây vươn thẳng cùng cành lá rủ xuống đối xứng nhau — hình vẽ trực quan của khóm tre trúc (TRÚC).",
+      "radicals": [
+        {
+          "symbol": "竹",
+          "name_vi": "Bộ Trúc",
+          "meaning_vi": "tre, trúc",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "林",
+        "行",
+        "答"
+      ],
+      "compounds": [
+        {
+          "word": "竹林",
+          "han_viet": "Trúc lâm",
+          "meaning_vi": "rừng trúc, rặng tre",
+          "note": "竹 (tre trúc) + 林 (rừng cây) = khu rừng mọc nhiều tre trúc."
+        },
+        {
+          "word": "爆竹",
+          "han_viet": "Bạo trúc",
+          "meaning_vi": "pháo nổ, pháo trúc",
+          "note": "爆 (nổ tung) + 竹 (tre trúc) = pháo nổ truyền thống (xưa đốt ống tre)."
+        }
+      ]
+    },
+    {
+      "character": "合",
+      "han_viet": "HỢP",
+      "meaning_vi": "hợp lại, vừa vặn, phù hợp",
+      "mnemonic": "Nắp đậy (亼) khớp kín hoàn toàn với miệng hộp (口) — biểu thị sự khớp nhau, hòa hợp (HỢP).",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "miệng, miệng hộp",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "人",
+          "name_vi": "Bộ Nhân",
+          "meaning_vi": "nắp đậy, tụ họp",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Bộ Nhất",
+          "meaning_vi": "một, khớp nối",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "会",
+        "台",
+        "答"
+      ],
+      "compounds": [
+        {
+          "word": "試合",
+          "han_viet": "Thí hợp",
+          "meaning_vi": "trận đấu, cuộc thi đấu",
+          "note": "試 (thử sức) + 合 (gặp nhau, đọ sức) = trận tranh tài thể thao."
+        },
+        {
+          "word": "都合",
+          "han_viet": "Đô hợp",
+          "meaning_vi": "sự thuận tiện, hoàn cảnh",
+          "note": "都 (toàn bộ) + 合 (phù hợp) = điều kiện thời gian hay tình huống thuận lợi."
+        },
+        {
+          "word": "場合",
+          "han_viet": "Trường hợp",
+          "meaning_vi": "trường hợp, tình huống",
+          "note": "場 (bối cảnh) + 合 (hội tụ) = hoàn cảnh, tình huống cụ thể."
+        },
+        {
+          "word": "合計",
+          "han_viet": "Hợp kế",
+          "meaning_vi": "tổng cộng",
+          "note": "合 (gộp lại) + 計 (tính toán) = con số cộng dồn tất cả."
+        }
+      ]
+    },
+    {
+      "character": "答",
+      "han_viet": "ĐÁP",
+      "meaning_vi": "trả lời, giải đáp, đáp án",
+      "mnemonic": "Câu trả lời vừa khớp (合) như chiếc hộp tre (竹) đậy vừa khít nắp — mang nghĩa trả lời, đáp án (ĐÁP).",
+      "radicals": [
+        {
+          "symbol": "竹",
+          "name_vi": "Bộ Trúc",
+          "meaning_vi": "tre, trúc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "合",
+          "name_vi": "Chữ Hợp",
+          "meaning_vi": "vừa khớp, hợp lại",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "合",
+        "笑",
+        "第"
+      ],
+      "compounds": [
+        {
+          "word": "回答",
+          "han_viet": "Hồi đáp",
+          "meaning_vi": "câu trả lời, sự hồi đáp",
+          "note": "回 (quay lại) + 答 (trả lời) = trả lời câu hỏi hoặc thư từ."
+        },
+        {
+          "word": "解答",
+          "han_viet": "Giải đáp",
+          "meaning_vi": "lời giải, đáp án bài tập",
+          "note": "解 (giải quyết) + 答 (đáp án) = lời giải cho đề thi, bài toán."
+        },
+        {
+          "word": "答案",
+          "han_viet": "Đáp án",
+          "meaning_vi": "bài làm, phiếu trả lời thi",
+          "note": "答 (trả lời) + 案 (bản ghi) = bài thi có ghi câu trả lời."
+        },
+        {
+          "word": "返答",
+          "han_viet": "Phản đáp",
+          "meaning_vi": "lời đáp lại",
+          "note": "返 (đáp trả) + 答 (trả lời) = câu trả lời lại cho đối phương."
+        }
+      ]
+    },
+    {
+      "character": "正",
+      "han_viet": "CHÍNH / CHÁNH",
+      "meaning_vi": "đúng đắn, chính xác, ngay thẳng",
+      "mnemonic": "Biết dừng lại (止) đúng vạch kẻ (一) trước đèn đỏ — đó là hành động đúng đắn, ngay thẳng (CHÍNH).",
+      "radicals": [
+        {
+          "symbol": "止",
+          "name_vi": "Bộ Chỉ",
+          "meaning_vi": "dừng lại",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Bộ Nhất",
+          "meaning_vi": "vạch chuẩn mực",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "止",
+        "政",
+        "証"
+      ],
+      "compounds": [
+        {
+          "word": "正月",
+          "han_viet": "Chính nguyệt",
+          "meaning_vi": "Tết Nguyên Đán, tháng Giêng",
+          "note": "正 (đầu tiên, ngay chính) + 月 (tháng) = dịp đầu năm mới."
+        },
+        {
+          "word": "正午",
+          "han_viet": "Chính ngọ",
+          "meaning_vi": "12 giờ trưa, đúng trưa",
+          "note": "正 (đúng) + 午 (giờ Ngọ, buổi trưa) = đúng 12 giờ trưa."
+        },
+        {
+          "word": "正確",
+          "han_viet": "Chính xác",
+          "meaning_vi": "chính xác",
+          "note": "正 (đúng) + 確 (chắc chắn) = đúng chuẩn không sai lệch."
+        },
+        {
+          "word": "正解",
+          "han_viet": "Chính giải",
+          "meaning_vi": "đáp án đúng",
+          "note": "正 (đúng) + 解 (lời giải) = câu trả lời chính xác."
+        }
+      ]
+    },
+    {
+      "character": "同",
+      "han_viet": "ĐỒNG",
+      "meaning_vi": "giống nhau, cùng nhau",
+      "mnemonic": "Mọi người tụ họp dưới một mái che (冂) và nói chung một (一) tiếng nói (口) — biểu thị sự giống nhau, đồng nhất (ĐỒNG).",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "miệng, tiếng nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冂",
+          "name_vi": "Bộ Quynh",
+          "meaning_vi": "vùng bao quanh, mái che",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Bộ Nhất",
+          "meaning_vi": "một, thống nhất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "周",
+        "向",
+        "回"
+      ],
+      "compounds": [
+        {
+          "word": "同時",
+          "han_viet": "Đồng thời",
+          "meaning_vi": "cùng lúc, đồng thời",
+          "note": "同 (cùng) + 時 (thời điểm) = diễn ra tại cùng một thời điểm."
+        },
+        {
+          "word": "同僚",
+          "han_viet": "Đồng liêu",
+          "meaning_vi": "đồng nghiệp",
+          "note": "同 (cùng) + 僚 (người làm quan/công việc) = người làm chung cơ quan."
+        },
+        {
+          "word": "共同",
+          "han_viet": "Cộng đồng",
+          "meaning_vi": "chung, hợp tác cùng nhau",
+          "note": "共 (cùng nhau) + 同 (giống nhau) = cùng chung sức thực hiện."
+        },
+        {
+          "word": "同級生",
+          "han_viet": "Đồng cấp sinh",
+          "meaning_vi": "bạn cùng lớp, bạn đồng khóa",
+          "note": "同 (cùng) + 級 (lớp, cấp) + 生 (học sinh) = học sinh học cùng khối lớp."
+        }
+      ]
+    },
+    {
+      "character": "計",
+      "han_viet": "KẾ",
+      "meaning_vi": "tính toán, đo lường, kế hoạch",
+      "mnemonic": "Dùng lời nói (言) đếm rõ ràng từ một đến mười (十) — mang nghĩa đo đếm, tính toán và lập kế hoạch (KẾ).",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Bộ Ngôn",
+          "meaning_vi": "lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Bộ Thập",
+          "meaning_vi": "số mười, đếm số",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "話",
+        "記",
+        "許"
+      ],
+      "compounds": [
+        {
+          "word": "時計",
+          "han_viet": "Thời kế",
+          "meaning_vi": "đồng hồ",
+          "note": "時 (thời gian) + 計 (đo đếm) = thiết bị đo thời gian."
+        },
+        {
+          "word": "計画",
+          "han_viet": "Kế hoạch",
+          "meaning_vi": "kế hoạch",
+          "note": "計 (tính toán) + 画 (vạch ra) = dự tính phương án hành động trước."
+        },
+        {
+          "word": "計算",
+          "han_viet": "Kế toán",
+          "meaning_vi": "tính toán",
+          "note": "計 (đếm) + 算 (tính) = thực hiện các phép tính số học."
+        },
+        {
+          "word": "会計",
+          "han_viet": "Hội kế",
+          "meaning_vi": "kế toán, thanh toán tiền",
+          "note": "会 (tổng hợp) + 計 (tính toán) = quản lý thu chi hoặc tính tiền."
+        }
+      ]
+    },
+    {
+      "character": "京",
+      "han_viet": "KINH",
+      "meaning_vi": "kinh đô, thủ đô",
+      "mnemonic": "Tòa lầu cao có mái đỉnh (亠) và khung cửa (口) tọa lạc trên gò đất nhỏ (小) — biểu tượng của kinh đô (KINH).",
+      "radicals": [
+        {
+          "symbol": "亠",
+          "name_vi": "Bộ Đầu",
+          "meaning_vi": "nóc nhà, đỉnh cao",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cửa lầu",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "小",
+          "name_vi": "Bộ Tiểu",
+          "meaning_vi": "nhỏ, nền đồi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "高",
+        "景",
+        "涼"
+      ],
+      "compounds": [
+        {
+          "word": "東京",
+          "han_viet": "Đông Kinh",
+          "meaning_vi": "thủ đô Tokyo",
+          "note": "東 (phía Đông) + 京 (kinh đô) = kinh đô ở phía Đông nước Nhật."
+        },
+        {
+          "word": "京都",
+          "han_viet": "Kinh Đô",
+          "meaning_vi": "cố đô Kyoto",
+          "note": "京 (kinh thành) + 都 (đô thị) = cố đô lịch sử của Nhật Bản."
+        },
+        {
+          "word": "上京",
+          "han_viet": "Thượng kinh",
+          "meaning_vi": "lên thủ đô Tokyo",
+          "note": "上 (đi lên) + 京 (kinh đô) = di chuyển từ địa phương lên thủ đô."
+        }
+      ]
+    },
+    {
+      "character": "集",
+      "han_viet": "TẬP",
+      "meaning_vi": "tập hợp, thu thập, tụ tập",
+      "mnemonic": "Đàn chim đuôi ngắn (隹) bay về đậu kín trên một cành cây (木) — hình ảnh tụ họp, tập trung lại (TẬP).",
+      "radicals": [
+        {
+          "symbol": "隹",
+          "name_vi": "Bộ Chuy",
+          "meaning_vi": "chim đuôi ngắn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "木",
+          "name_vi": "Bộ Mộc",
+          "meaning_vi": "cái cây",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "進",
+        "雑",
+        "焦"
+      ],
+      "compounds": [
+        {
+          "word": "集中",
+          "han_viet": "Tập trung",
+          "meaning_vi": "tập trung",
+          "note": "集 (gom lại) + 中 (giữa, tâm điểm) = dồn sức hoặc gom về một điểm."
+        },
+        {
+          "word": "募集",
+          "han_viet": "Mộ tập",
+          "meaning_vi": "tuyển dụng, chiêu mộ",
+          "note": "募 (kêu gọi) + 集 (tập hợp) = thông báo tuyển người tham gia."
+        },
+        {
+          "word": "集会",
+          "han_viet": "Tập hội",
+          "meaning_vi": "buổi họp mặt, hội nghị",
+          "note": "集 (tụ họp) + 会 (cuộc gặp) = buổi tập trung đông người."
+        },
+        {
+          "word": "集団",
+          "han_viet": "Tập đoàn",
+          "meaning_vi": "nhóm người, tập thể",
+          "note": "集 (tụ lại) + 団 (đoàn thể) = một nhóm đông người cùng chung hoạt động."
+        }
+      ]
+    },
+    {
+      "character": "不",
+      "han_viet": "BẤT",
+      "meaning_vi": "không, chẳng, phủ định",
+      "mnemonic": "Hạt mầm bị chặn dưới đường ngang (一) không thể vươn lên trời — biểu thị sự phủ định, không (BẤT).",
+      "radicals": [
+        {
+          "symbol": "一",
+          "name_vi": "Bộ Nhất",
+          "meaning_vi": "nét ngang ngăn cản",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "小",
+          "name_vi": "Bộ Tiểu",
+          "meaning_vi": "nhánh nhỏ phía dưới",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "下",
+        "木",
+        "本"
+      ],
+      "compounds": [
+        {
+          "word": "不便",
+          "han_viet": "Bất tiện",
+          "meaning_vi": "bất tiện",
+          "note": "不 (không) + 便 (thuận tiện) = gây khó khăn, không tiện lợi."
+        },
+        {
+          "word": "不安",
+          "han_viet": "Bất an",
+          "meaning_vi": "lo lắng, bất an",
+          "note": "不 (không) + 安 (yên tâm) = cảm giác lo âu, không yên lòng."
+        },
+        {
+          "word": "不幸",
+          "han_viet": "Bất hạnh",
+          "meaning_vi": "bất hạnh, không may",
+          "note": "不 (không) + 幸 (may mắn) = điều xui xẻo, không hạnh phúc."
+        },
+        {
+          "word": "不可能",
+          "han_viet": "Bất khả năng",
+          "meaning_vi": "bất khả thi, không thể",
+          "note": "不 (không) + 可能 (có thể) = điều không thể thực hiện được."
+        }
+      ]
+    },
+    {
+      "character": "便",
+      "han_viet": "TIỆN / BIỆN",
+      "meaning_vi": "thuận tiện, thư tín, chuyến thư/bay",
+      "mnemonic": "Con người (亻) thay đổi cải tiến (更) mọi thứ cho hợp lý hơn — tạo nên sự thuận tiện, tiện lợi (TIỆN).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Bộ Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "更",
+          "name_vi": "Chữ Canh",
+          "meaning_vi": "đổi mới, cải thiện",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "使",
+        "更",
+        "硬"
+      ],
+      "compounds": [
+        {
+          "word": "便利",
+          "han_viet": "Tiện lợi",
+          "meaning_vi": "tiện lợi, thuận tiện",
+          "note": "便 (tiện) + 利 (lợi ích) = dễ dàng và có ích khi sử dụng."
+        },
+        {
+          "word": "郵便局",
+          "han_viet": "Bưu tiện cục",
+          "meaning_vi": "bưu điện",
+          "note": "郵便 (bưu chính, thư từ) + 局 (cơ quan) = cơ sở gửi nhận thư và bưu phẩm."
+        },
+        {
+          "word": "航空便",
+          "han_viet": "Hàng không tiện",
+          "meaning_vi": "thư gửi đường hàng không",
+          "note": "航空 (hàng không) + 便 (chuyến thư) = dịch vụ chuyển phát bằng máy bay."
+        },
+        {
+          "word": "船便",
+          "han_viet": "Thuyền tiện",
+          "meaning_vi": "thư gửi đường biển",
+          "note": "船 (tàu thủy) + 便 (chuyến thư) = chuyển phát hàng hóa bằng tàu biển."
+        }
+      ]
+    },
+    {
+      "character": "以",
+      "han_viet": "DĨ",
+      "meaning_vi": "lấy làm mốc, từ đó trở đi/lại",
+      "mnemonic": "Người (人) đứng cạnh vạch xuất phát và dụng cụ cày đất làm điểm mốc — biểu thị mốc giới hạn (DĨ).",
+      "radicals": [
+        {
+          "symbol": "人",
+          "name_vi": "Bộ Nhân",
+          "meaning_vi": "con người",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "似",
+        "収",
+        "人"
+      ],
+      "compounds": [
+        {
+          "word": "以上",
+          "han_viet": "Dĩ thượng",
+          "meaning_vi": "trở lên, từ mức đó trở lên",
+          "note": "以 (lấy mốc) + 上 (trên) = bằng hoặc lớn hơn mức đã nêu."
+        },
+        {
+          "word": "以下",
+          "han_viet": "Dĩ hạ",
+          "meaning_vi": "trở xuống, từ mức đó trở xuống",
+          "note": "以 (lấy mốc) + 下 (dưới) = bằng hoặc nhỏ hơn mức đã nêu."
+        },
+        {
+          "word": "以外",
+          "han_viet": "Dĩ ngoại",
+          "meaning_vi": "ngoài ra, ngoại trừ",
+          "note": "以 (lấy mốc) + 外 (bên ngoài) = những đối tượng nằm ngoài phạm vi nêu ra."
+        },
+        {
+          "word": "以前",
+          "han_viet": "Dĩ tiền",
+          "meaning_vi": "trước đây, trước đó",
+          "note": "以 (lấy mốc) + 前 (phía trước) = khoảng thời gian trước một mốc."
+        }
+      ]
+    }
+  ]
+}

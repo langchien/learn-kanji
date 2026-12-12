@@ -1,0 +1,880 @@
+{
+  "lesson": {
+    "code": "N4-20",
+    "title": "Bài 20: Địa danh, Kiến trúc & Du lịch",
+    "jlpt_level": "N4"
+  },
+  "kanjis": [
+    {
+      "character": "場",
+      "han_viet": "TRƯỜNG / TRÀNG",
+      "meaning_vi": "nơi chốn, địa điểm, bãi, sân",
+      "mnemonic": "Mảnh đất (土) rộng rãi đón ánh mặt trời (日) chiếu rọi (昜) — rất thích hợp làm địa điểm, sân bãi (TRƯỜNG).",
+      "radicals": [
+        {
+          "symbol": "土",
+          "name_vi": "Bộ Thổ",
+          "meaning_vi": "đất",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "昜",
+          "name_vi": "Thành phần Dương",
+          "meaning_vi": "ánh nắng chiếu rọi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "湯",
+        "陽",
+        "揚"
+      ],
+      "compounds": [
+        {
+          "word": "場所",
+          "han_viet": "Trường sở",
+          "meaning_vi": "địa điểm, nơi chốn",
+          "note": "場 (nơi) + 所 (chỗ) = vị trí, địa điểm cụ thể."
+        },
+        {
+          "word": "会場",
+          "han_viet": "Hội trường",
+          "meaning_vi": "hội trường, địa điểm tổ chức",
+          "note": "会 (cuộc họp, sự kiện) + 場 (nơi chốn) = nơi diễn ra sự kiện."
+        },
+        {
+          "word": "工場",
+          "han_viet": "Công trường",
+          "meaning_vi": "nhà máy, công xưởng",
+          "note": "工 (chế tạo) + 場 (khu đất, xưởng) = cơ sở sản xuất công nghiệp."
+        },
+        {
+          "word": "駐車場",
+          "han_viet": "Trú xa trường",
+          "meaning_vi": "bãi đỗ xe",
+          "note": "駐車 (đỗ xe) + 場 (bãi) = khu vực dành để đậu xe."
+        }
+      ]
+    },
+    {
+      "character": "戸",
+      "han_viet": "HỘ",
+      "meaning_vi": "cửa một cánh, hộ gia đình",
+      "mnemonic": "Hình vẽ một cánh cửa đơn có khung trên và bản lề bên trái — vừa chỉ cánh cửa vừa chỉ một hộ gia đình (HỘ).",
+      "radicals": [
+        {
+          "symbol": "戸",
+          "name_vi": "Bộ Hộ",
+          "meaning_vi": "cửa một cánh, nhà cửa",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "尸",
+        "所",
+        "戻"
+      ],
+      "compounds": [
+        {
+          "word": "戸籍",
+          "han_viet": "Hộ tịch",
+          "meaning_vi": "sổ hộ khẩu, hộ tịch",
+          "note": "戸 (hộ gia đình) + 籍 (sổ sách ghi chép) = hồ sơ đăng ký gia đình."
+        },
+        {
+          "word": "江戸",
+          "han_viet": "Giang Hộ",
+          "meaning_vi": "thành Edo (tên cũ của Tokyo)",
+          "note": "江 (cửa sông) + 戸 (cửa ngõ) = tên lịch sử của vùng Tokyo."
+        },
+        {
+          "word": "井戸",
+          "han_viet": "Tỉnh hộ",
+          "meaning_vi": "cái giếng nước",
+          "note": "井 (giếng) + 戸 (cửa, miệng giếng) = giếng đào lấy nước."
+        }
+      ]
+    },
+    {
+      "character": "所",
+      "han_viet": "SỞ",
+      "meaning_vi": "nơi, chỗ, trụ sở",
+      "mnemonic": "Dùng chiếc rìu (斤) đẽo gỗ dựng khung cửa (戸) — đánh dấu dựng nên một nơi chốn, trụ sở (SỞ).",
+      "radicals": [
+        {
+          "symbol": "戸",
+          "name_vi": "Bộ Hộ",
+          "meaning_vi": "cánh cửa, nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "斤",
+          "name_vi": "Bộ Cân",
+          "meaning_vi": "cái rìu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "戸",
+        "近",
+        "折"
+      ],
+      "compounds": [
+        {
+          "word": "住所",
+          "han_viet": "Trú sở",
+          "meaning_vi": "địa chỉ nhà ở",
+          "note": "住 (sinh sống) + 所 (nơi chốn) = nơi cư trú cụ thể."
+        },
+        {
+          "word": "近所",
+          "han_viet": "Cận sở",
+          "meaning_vi": "khu vực lân cận, hàng xóm",
+          "note": "近 (gần) + 所 (chỗ) = vùng xung quanh ngay gần nhà."
+        },
+        {
+          "word": "台所",
+          "han_viet": "Đài sở",
+          "meaning_vi": "nhà bếp",
+          "note": "台 (bàn, bệ nấu) + 所 (nơi) = gian phòng dùng để nấu nướng."
+        },
+        {
+          "word": "市役所",
+          "han_viet": "Thị dịch sở",
+          "meaning_vi": "tòa thị chính, ủy ban thành phố",
+          "note": "市 (thành phố) + 役 (công vụ) + 所 (trụ sở) = cơ quan hành chính thành phố."
+        }
+      ]
+    },
+    {
+      "character": "屋",
+      "han_viet": "ỐC",
+      "meaning_vi": "mái nhà, gian nhà, cửa tiệm",
+      "mnemonic": "Nơi con người đi đến (至) dừng chân nghỉ ngơi dưới mái nhà che chắn (尸) — chỉ ngôi nhà, cửa hàng (ỐC).",
+      "radicals": [
+        {
+          "symbol": "尸",
+          "name_vi": "Bộ Thi",
+          "meaning_vi": "mái nhà, thân thể",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "至",
+          "name_vi": "Bộ Chí",
+          "meaning_vi": "đi đến, đạt tới",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "室",
+        "届",
+        "局"
+      ],
+      "compounds": [
+        {
+          "word": "部屋",
+          "han_viet": "Bộ ốc",
+          "meaning_vi": "căn phòng",
+          "note": "部 (phần ngăn ra) + 屋 (nhà) = một gian phòng trong nhà."
+        },
+        {
+          "word": "本屋",
+          "han_viet": "Bản ốc",
+          "meaning_vi": "hiệu sách",
+          "note": "本 (sách) + 屋 (cửa tiệm) = cửa hàng bán sách."
+        },
+        {
+          "word": "屋上",
+          "han_viet": "Ốc thượng",
+          "meaning_vi": "sân thượng",
+          "note": "屋 (mái nhà) + 上 (phía trên) = mặt bằng trên cùng của tòa nhà."
+        },
+        {
+          "word": "屋根",
+          "han_viet": "Ốc căn",
+          "meaning_vi": "mái nhà",
+          "note": "屋 (nhà) + 根 (phần kết cấu) = phần mái che phía trên ngôi nhà."
+        }
+      ]
+    },
+    {
+      "character": "堂",
+      "han_viet": "ĐƯỜNG",
+      "meaning_vi": "đại sảnh, hội đường, nhà lớn",
+      "mnemonic": "Tòa nhà cao lớn có nóc trang trí (尚) dựng vững chãi trên nền đất (土) — chỉ gian đại sảnh, hội trường (ĐƯỜNG).",
+      "radicals": [
+        {
+          "symbol": "土",
+          "name_vi": "Bộ Thổ",
+          "meaning_vi": "đất, nền đất",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "尚",
+          "name_vi": "Chữ Thượng",
+          "meaning_vi": "cao quý, nóc nhà",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "党",
+        "常",
+        "当"
+      ],
+      "compounds": [
+        {
+          "word": "食堂",
+          "han_viet": "Thực đường",
+          "meaning_vi": "nhà ăn, căng tin",
+          "note": "食 (ăn uống) + 堂 (nhà lớn) = khu nhà ăn chung."
+        },
+        {
+          "word": "講堂",
+          "han_viet": "Giảng đường",
+          "meaning_vi": "giảng đường, hội trường",
+          "note": "講 (giảng bài) + 堂 (đại sảnh) = phòng lớn để giảng dạy hoặc diễn thuyết."
+        },
+        {
+          "word": "公会堂",
+          "han_viet": "Công hội đường",
+          "meaning_vi": "nhà văn hóa, hội trường công cộng",
+          "note": "公 (công cộng) + 会 (hội họp) + 堂 (đại sảnh) = tòa nhà tổ chức sinh hoạt cộng đồng."
+        }
+      ]
+    },
+    {
+      "character": "都",
+      "han_viet": "ĐÔ",
+      "meaning_vi": "đô thị, thủ đô, kinh thành",
+      "mnemonic": "Nơi quy tụ đông đảo cư dân (者) sinh sống trong vùng thành thị (阝) — đó là kinh đô, đô thị lớn (ĐÔ).",
+      "radicals": [
+        {
+          "symbol": "阝",
+          "name_vi": "Bộ Ấp",
+          "meaning_vi": "vùng đất, thành thị",
+          "is_primary": true,
+          "variant_of": "邑"
+        },
+        {
+          "symbol": "者",
+          "name_vi": "Chữ Giả",
+          "meaning_vi": "người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "部",
+        "者",
+        "暑"
+      ],
+      "compounds": [
+        {
+          "word": "首都",
+          "han_viet": "Thủ đô",
+          "meaning_vi": "thủ đô",
+          "note": "首 (đứng đầu) + 都 (kinh đô) = thành phố trung tâm đầu não của quốc gia."
+        },
+        {
+          "word": "都会",
+          "han_viet": "Đô hội",
+          "meaning_vi": "thành thị, đô thị lớn",
+          "note": "都 (đô thị) + 会 (tụ họp) = thành phố sầm uất, đông đúc."
+        },
+        {
+          "word": "都心",
+          "han_viet": "Đô tâm",
+          "meaning_vi": "trung tâm thành phố",
+          "note": "都 (đô thị) + 心 (trung tâm) = khu vực lõi giữa thành phố."
+        },
+        {
+          "word": "東京都",
+          "han_viet": "Đông Kinh Đô",
+          "meaning_vi": "Thủ đô Tokyo",
+          "note": "東京 (Tokyo) + 都 (đô thị cấp hành chính đặc biệt) = đơn vị hành chính thủ đô Tokyo."
+        }
+      ]
+    },
+    {
+      "character": "県",
+      "han_viet": "HUYỆN",
+      "meaning_vi": "tỉnh (đơn vị hành chính Nhật Bản)",
+      "mnemonic": "Chính quyền dùng đôi mắt (目) đặt trên bệ nhỏ (小) để quan sát, quản lý từng địa phương — chỉ đơn vị hành chính tỉnh (HUYỆN).",
+      "radicals": [
+        {
+          "symbol": "目",
+          "name_vi": "Bộ Mục",
+          "meaning_vi": "con mắt, quan sát",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "小",
+          "name_vi": "Bộ Tiểu",
+          "meaning_vi": "nhỏ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "見",
+        "具",
+        "真"
+      ],
+      "compounds": [
+        {
+          "word": "県庁",
+          "han_viet": "Huyện sảnh",
+          "meaning_vi": "tòa nhà hành chính tỉnh",
+          "note": "県 (tỉnh) + 庁 (trụ sở) = ủy ban nhân dân tỉnh."
+        },
+        {
+          "word": "県知事",
+          "han_viet": "Huyện tri sự",
+          "meaning_vi": "thống đốc tỉnh",
+          "note": "県 (tỉnh) + 知事 (người đứng đầu cai quản) = lãnh đạo cao nhất của tỉnh."
+        },
+        {
+          "word": "県立",
+          "han_viet": "Huyện lập",
+          "meaning_vi": "công lập cấp tỉnh",
+          "note": "県 (tỉnh) + 立 (thành lập) = cơ sở do chính quyền tỉnh xây dựng."
+        },
+        {
+          "word": "都道府県",
+          "han_viet": "Đô Đạo Phủ Huyện",
+          "meaning_vi": "các tỉnh thành của Nhật Bản",
+          "note": "都 + 道 + 府 + 県 = 4 cấp hành chính địa phương của Nhật Bản."
+        }
+      ]
+    },
+    {
+      "character": "区",
+      "han_viet": "KHU",
+      "meaning_vi": "khu vực, quận",
+      "mnemonic": "Ba bức tường bao bọc (匚) chia cắt bên trong bằng dấu giao chéo (乂) — hình ảnh phân chia thành từng khu vực, quận (KHU).",
+      "radicals": [
+        {
+          "symbol": "匚",
+          "name_vi": "Bộ Phương",
+          "meaning_vi": "khung vây ba mặt",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "乂",
+          "name_vi": "Thành phần Nghệ",
+          "meaning_vi": "giao cắt, phân chia",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "図",
+        "医",
+        "匹"
+      ],
+      "compounds": [
+        {
+          "word": "地区",
+          "han_viet": "Địa khu",
+          "meaning_vi": "khu vực, địa bàn",
+          "note": "地 (vùng đất) + 区 (khu) = một khu vực địa lý xác định."
+        },
+        {
+          "word": "区域",
+          "han_viet": "Khu vực",
+          "meaning_vi": "khu vực, phạm vi",
+          "note": "区 (khu) + 域 (vùng ranh giới) = phạm vi lãnh thổ được phân định."
+        },
+        {
+          "word": "区間",
+          "han_viet": "Khu gian",
+          "meaning_vi": "đoạn đường, chặng (tàu/xe)",
+          "note": "区 (phân đoạn) + 間 (khoảng giữa) = quãng đường giữa hai trạm."
+        },
+        {
+          "word": "区役所",
+          "han_viet": "Khu dịch sở",
+          "meaning_vi": "ủy ban quận",
+          "note": "区 (quận) + 役所 (cơ quan hành chính) = trụ sở hành chính cấp quận."
+        }
+      ]
+    },
+    {
+      "character": "池",
+      "han_viet": "TRÌ",
+      "meaning_vi": "ao, hồ nhỏ, bể chứa",
+      "mnemonic": "Nước (氵) đọng lại trên mặt đất trũng uốn lượn (也) — tạo thành cái ao, hồ nước (TRÌ).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Bộ Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "也",
+          "name_vi": "Chữ Dã",
+          "meaning_vi": "uốn lượn, cũng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "地",
+        "他",
+        "海"
+      ],
+      "compounds": [
+        {
+          "word": "電池",
+          "han_viet": "Điện trì",
+          "meaning_vi": "cục pin, ắc quy",
+          "note": "電 (điện) + 池 (bể chứa) = thiết bị tích trữ năng lượng điện."
+        },
+        {
+          "word": "貯水池",
+          "han_viet": "Trữ thủy trì",
+          "meaning_vi": "hồ chứa nước",
+          "note": "貯 (tích trữ) + 水 (nước) + 池 (ao hồ) = hồ dự trữ nguồn nước."
+        },
+        {
+          "word": "用水池",
+          "han_viet": "Dụng thủy trì",
+          "meaning_vi": "ao hồ trữ nước tưới tiêu",
+          "note": "用水 (nước sử dụng) + 池 (ao hồ) = hồ chứa nước phục vụ nông nghiệp."
+        }
+      ]
+    },
+    {
+      "character": "発",
+      "han_viet": "PHÁT",
+      "meaning_vi": "xuất phát, phát ra, phát hiện",
+      "mnemonic": "Đôi bàn chân (癶) bước mạnh trên hai chân (儿) phóng ra phía trước — biểu thị sự khởi hành, phát ra (PHÁT).",
+      "radicals": [
+        {
+          "symbol": "癶",
+          "name_vi": "Bộ Bát",
+          "meaning_vi": "hai bàn chân bước ra",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "儿",
+          "name_vi": "Bộ Nhân đi",
+          "meaning_vi": "đôi chân người",
+          "is_primary": false,
+          "variant_of": "人"
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "登",
+        "廃",
+        "元"
+      ],
+      "compounds": [
+        {
+          "word": "出発",
+          "han_viet": "Xuất phát",
+          "meaning_vi": "khởi hành, xuất phát",
+          "note": "出 (ra đi) + 発 (bắt đầu phóng đi) = bắt đầu chuyến đi."
+        },
+        {
+          "word": "発表",
+          "han_viet": "Phát biểu",
+          "meaning_vi": "phát biểu, công bố, thuyết trình",
+          "note": "発 (phát ra) + 表 (bày tỏ) = trình bày công khai trước mọi người."
+        },
+        {
+          "word": "発音",
+          "han_viet": "Phát âm",
+          "meaning_vi": "phát âm",
+          "note": "発 (phát ra) + 音 (âm thanh) = cách đọc phát ra tiếng."
+        },
+        {
+          "word": "発見",
+          "han_viet": "Phát kiến",
+          "meaning_vi": "phát hiện",
+          "note": "発 (mở ra) + 見 (nhìn thấy) = tìm ra điều trước đó chưa biết."
+        }
+      ]
+    },
+    {
+      "character": "建",
+      "han_viet": "KIẾN",
+      "meaning_vi": "xây dựng, kiến thiết",
+      "mnemonic": "Cầm cây bút (聿) vẽ bản thiết kế rồi bước dài (廴) thi công công trình — đó là hành động xây dựng (KIẾN).",
+      "radicals": [
+        {
+          "symbol": "廴",
+          "name_vi": "Bộ Dẫn",
+          "meaning_vi": "bước dài, kéo dài",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "聿",
+          "name_vi": "Bộ Duật",
+          "meaning_vi": "cây bút",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "健",
+        "律",
+        "書"
+      ],
+      "compounds": [
+        {
+          "word": "建物",
+          "han_viet": "Kiến vật",
+          "meaning_vi": "tòa nhà, công trình kiến trúc",
+          "note": "建 (xây dựng) + 物 (vật thể) = công trình nhà cửa được xây lên."
+        },
+        {
+          "word": "建設",
+          "han_viet": "Kiến thiết",
+          "meaning_vi": "xây dựng, kiến thiết",
+          "note": "建 (dựng lên) + 設 (thiết lập) = xây dựng hạ tầng, công trình lớn."
+        },
+        {
+          "word": "建築",
+          "han_viet": "Kiến trúc",
+          "meaning_vi": "kiến trúc, xây dựng nhà cửa",
+          "note": "建 (xây) + 築 (đắp, dựng) = nghệ thuật và kỹ thuật thiết kế xây dựng."
+        },
+        {
+          "word": "建国",
+          "han_viet": "Kiến quốc",
+          "meaning_vi": "lập quốc, dựng nước",
+          "note": "建 (xây dựng) + 国 (đất nước) = thành lập một quốc gia."
+        }
+      ]
+    },
+    {
+      "character": "物",
+      "han_viet": "VẬT",
+      "meaning_vi": "đồ vật, sự vật, sinh vật",
+      "mnemonic": "Con bò (牜) với nhiều màu sắc sọc vằn (勿) tượng trưng cho muôn loài, vạn vật (VẬT) trong tự nhiên.",
+      "radicals": [
+        {
+          "symbol": "牜",
+          "name_vi": "Bộ Ngưu",
+          "meaning_vi": "con trâu, con bò",
+          "is_primary": true,
+          "variant_of": "牛"
+        },
+        {
+          "symbol": "勿",
+          "name_vi": "Chữ Vật",
+          "meaning_vi": "cờ nhiều màu, chớ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "特",
+        "牧",
+        "場"
+      ],
+      "compounds": [
+        {
+          "word": "動物",
+          "han_viet": "Động vật",
+          "meaning_vi": "động vật",
+          "note": "動 (chuyển động) + 物 (sinh vật) = loài sinh vật có thể di chuyển."
+        },
+        {
+          "word": "荷物",
+          "han_viet": "Hà vật",
+          "meaning_vi": "hành lý, bưu kiện",
+          "note": "荷 (gánh vác) + 物 (đồ đạc) = hành lý mang theo hoặc hàng gửi."
+        },
+        {
+          "word": "着物",
+          "han_viet": "Trứ vật",
+          "meaning_vi": "trang phục truyền thống Nhật Bản",
+          "note": "着 (mặc) + 物 (đồ) = bộ trang phục mặc truyền thống."
+        },
+        {
+          "word": "果物",
+          "han_viet": "Quả vật",
+          "meaning_vi": "trái cây, hoa quả",
+          "note": "果 (quả) + 物 (vật) = các loại trái cây ăn được."
+        }
+      ]
+    },
+    {
+      "character": "品",
+      "han_viet": "PHẨM",
+      "meaning_vi": "hàng hóa, sản phẩm, phẩm chất",
+      "mnemonic": "Ba chiếc hộp vuông (口) xếp ngay ngắn cạnh nhau — hình ảnh trưng bày nhiều món hàng hóa, sản phẩm (PHẨM).",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "miệng, hộp hàng",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "晶",
+        "森",
+        "呂"
+      ],
+      "compounds": [
+        {
+          "word": "品物",
+          "han_viet": "Phẩm vật",
+          "meaning_vi": "hàng hóa, đồ vật",
+          "note": "品 (sản phẩm) + 物 (đồ vật) = các mặt hàng nói chung."
+        },
+        {
+          "word": "製品",
+          "han_viet": "Chế phẩm",
+          "meaning_vi": "sản phẩm chế tạo",
+          "note": "製 (chế tạo) + 品 (hàng hóa) = thành phẩm do nhà máy sản xuất."
+        },
+        {
+          "word": "作品",
+          "han_viet": "Tác phẩm",
+          "meaning_vi": "tác phẩm nghệ thuật, văn học",
+          "note": "作 (sáng tác) + 品 (sản phẩm) = công trình sáng tạo của nghệ sĩ."
+        },
+        {
+          "word": "食料品",
+          "han_viet": "Thực liệu phẩm",
+          "meaning_vi": "thực phẩm, đồ ăn thức uống",
+          "note": "食料 (lương thực) + 品 (hàng hóa) = các mặt hàng ăn uống."
+        }
+      ]
+    },
+    {
+      "character": "旅",
+      "han_viet": "LỮ",
+      "meaning_vi": "du lịch, chuyến đi xa",
+      "mnemonic": "Đoàn người (人) đi theo ngọn cờ dẫn đường (方) khám phá phương xa — đó là chuyến du lịch, lữ hành (LỮ).",
+      "radicals": [
+        {
+          "symbol": "方",
+          "name_vi": "Bộ Phương",
+          "meaning_vi": "phương hướng, lá cờ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "人",
+          "name_vi": "Bộ Nhân",
+          "meaning_vi": "con người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "族",
+        "放",
+        "遊"
+      ],
+      "compounds": [
+        {
+          "word": "旅行",
+          "han_viet": "Lữ hành",
+          "meaning_vi": "du lịch",
+          "note": "旅 (đi xa) + 行 (đi lại) = chuyến đi du lịch."
+        },
+        {
+          "word": "旅館",
+          "han_viet": "Lữ quán",
+          "meaning_vi": "nhà trọ kiểu Nhật, lữ quán",
+          "note": "旅 (du lịch) + 館 (tòa nhà) = nơi nghỉ ngơi truyền thống cho du khách."
+        },
+        {
+          "word": "旅券",
+          "han_viet": "Lữ khoán",
+          "meaning_vi": "hộ chiếu",
+          "note": "旅 (du lịch) + 券 (giấy thông hành) = giấy tờ xuất nhập cảnh."
+        },
+        {
+          "word": "旅費",
+          "han_viet": "Lữ phí",
+          "meaning_vi": "chi phí du lịch, công tác phí",
+          "note": "旅 (chuyến đi) + 費 (chi phí) = tiền trang trải cho chuyến đi."
+        }
+      ]
+    },
+    {
+      "character": "通",
+      "han_viet": "THÔNG",
+      "meaning_vi": "đi qua, thông suốt, đi lại hàng ngày",
+      "mnemonic": "Bước đi trên con đường (辶) xuyên qua khung rào (用) không bị cản trở — mang nghĩa thông suốt, đi qua (THÔNG).",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Bộ Sước",
+          "meaning_vi": "bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "用",
+          "name_vi": "Bộ Dụng",
+          "meaning_vi": "khung, sử dụng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "痛",
+        "道",
+        "週"
+      ],
+      "compounds": [
+        {
+          "word": "交通",
+          "han_viet": "Giao thông",
+          "meaning_vi": "giao thông",
+          "note": "交 (giao nhau) + 通 (đi lại) = hoạt động đi lại, vận tải."
+        },
+        {
+          "word": "普通",
+          "han_viet": "Phổ thông",
+          "meaning_vi": "bình thường, thông thường",
+          "note": "普 (rộng khắp) + 通 (thông dụng) = mức phổ biến, bình thường."
+        },
+        {
+          "word": "通学",
+          "han_viet": "Thông học",
+          "meaning_vi": "đi học hàng ngày",
+          "note": "通 (đi lại đều đặn) + 学 (trường học) = việc đi tới trường mỗi ngày."
+        },
+        {
+          "word": "通勤",
+          "han_viet": "Thông cần",
+          "meaning_vi": "đi làm hàng ngày",
+          "note": "通 (đi lại đều đặn) + 勤 (làm việc) = việc đi tới công sở mỗi ngày."
+        }
+      ]
+    },
+    {
+      "character": "進",
+      "han_viet": "TIẾN",
+      "meaning_vi": "tiến lên, tiến bộ, đi tới",
+      "mnemonic": "Con chim (隹) sải bước trên con đường (辶) thẳng tiến về phía trước chứ không lùi lại — đó là tiến lên (TIẾN).",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Bộ Sước",
+          "meaning_vi": "bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "隹",
+          "name_vi": "Bộ Chuy",
+          "meaning_vi": "chim đuôi ngắn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "集",
+        "連",
+        "運"
+      ],
+      "compounds": [
+        {
+          "word": "進歩",
+          "han_viet": "Tiến bộ",
+          "meaning_vi": "tiến bộ",
+          "note": "進 (tiến lên) + 歩 (bước đi) = bước phát triển tốt hơn trước."
+        },
+        {
+          "word": "進学",
+          "han_viet": "Tiến học",
+          "meaning_vi": "học lên bậc cao hơn",
+          "note": "進 (tiến lên) + 学 (học tập) = tiếp tục học lên cấp cao hơn."
+        },
+        {
+          "word": "進化",
+          "han_viet": "Tiến hóa",
+          "meaning_vi": "tiến hóa",
+          "note": "進 (tiến lên) + 化 (biến đổi) = quá trình phát triển hoàn thiện dần."
+        },
+        {
+          "word": "先進国",
+          "han_viet": "Tiên tiến quốc",
+          "meaning_vi": "nước phát triển",
+          "note": "先 (đi trước) + 進 (tiến bộ) + 国 (quốc gia) = quốc gia có nền kinh tế phát triển hàng đầu."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,828 @@
+{
+  "lesson": {
+    "code": "N5-02",
+    "title": "Bài 2: Ngũ hành, Thứ ngày & Thời gian",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "日",
+      "han_viet": "NHẬT",
+      "meaning_vi": "Mặt trời; ngày",
+      "mnemonic": "Chữ tượng hình bộ Nhật (日) vẽ vầng mặt trời tròn có chấm tâm ở giữa được vuông hóa, chỉ mặt trời và ngày (NHẬT).",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời, ngày",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "目",
+        "白",
+        "口"
+      ],
+      "compounds": [
+        {
+          "word": "日本",
+          "han_viet": "Nhật Bản",
+          "meaning_vi": "Nhật Bản",
+          "note": "Nhật (mặt trời) + Bản (gốc) → xứ sở mặt trời mọc."
+        },
+        {
+          "word": "毎日",
+          "han_viet": "Mỗi nhật",
+          "meaning_vi": "mỗi ngày, hằng ngày",
+          "note": "Mỗi (mỗi) + Nhật (ngày) → tất cả các ngày."
+        },
+        {
+          "word": "休日",
+          "han_viet": "Hưu nhật",
+          "meaning_vi": "ngày nghỉ",
+          "note": "Hưu (nghỉ ngơi) + Nhật (ngày) → ngày được nghỉ."
+        },
+        {
+          "word": "日記",
+          "han_viet": "Nhật ký",
+          "meaning_vi": "nhật ký",
+          "note": "Nhật (ngày) + Ký (ghi chép) → sổ ghi chép chuyện hằng ngày."
+        }
+      ]
+    },
+    {
+      "character": "月",
+      "han_viet": "NGUYỆT",
+      "meaning_vi": "Mặt trăng; tháng",
+      "mnemonic": "Chữ tượng hình bộ Nguyệt (月) mô phỏng vầng trăng khuyết trên bầu trời đêm, dùng để chỉ mặt trăng và chu kỳ tháng (NGUYỆT).",
+      "radicals": [
+        {
+          "symbol": "月",
+          "name_vi": "Nguyệt",
+          "meaning_vi": "mặt trăng, tháng",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "用",
+        "目",
+        "日"
+      ],
+      "compounds": [
+        {
+          "word": "今月",
+          "han_viet": "Kim nguyệt",
+          "meaning_vi": "tháng này",
+          "note": "Kim (nay) + Nguyệt (tháng) → tháng hiện tại."
+        },
+        {
+          "word": "来月",
+          "han_viet": "Lai nguyệt",
+          "meaning_vi": "tháng sau",
+          "note": "Lai (tới) + Nguyệt (tháng) → tháng kế tiếp."
+        },
+        {
+          "word": "毎月",
+          "han_viet": "Mỗi nguyệt",
+          "meaning_vi": "mỗi tháng, hằng tháng",
+          "note": "Mỗi (mỗi) + Nguyệt (tháng) → đều đặn từng tháng."
+        },
+        {
+          "word": "月曜日",
+          "han_viet": "Nguyệt diệu nhật",
+          "meaning_vi": "thứ Hai",
+          "note": "Nguyệt (mặt trăng) + Diệu nhật (ngày trong tuần) → ngày thứ Hai."
+        }
+      ]
+    },
+    {
+      "character": "火",
+      "han_viet": "HỎA",
+      "meaning_vi": "Lửa",
+      "mnemonic": "Chữ tượng hình bộ Hỏa (火) vẽ ngọn lửa đang bùng cháy với hai tia lửa bắn ra hai bên, nghĩa là lửa (HỎA).",
+      "radicals": [
+        {
+          "symbol": "火",
+          "name_vi": "Hỏa",
+          "meaning_vi": "lửa",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "人",
+        "大",
+        "水"
+      ],
+      "compounds": [
+        {
+          "word": "火事",
+          "han_viet": "Hỏa sự",
+          "meaning_vi": "hỏa hoạn, vụ cháy",
+          "note": "Hỏa (lửa) + Sự (sự việc) → sự cố cháy nổ."
+        },
+        {
+          "word": "火山",
+          "han_viet": "Hỏa sơn",
+          "meaning_vi": "núi lửa",
+          "note": "Hỏa (lửa) + Sơn (núi) → ngọn núi phun ra lửa."
+        },
+        {
+          "word": "花火",
+          "han_viet": "Hoa hỏa",
+          "meaning_vi": "pháo hoa",
+          "note": "Hoa (bông hoa) + Hỏa (lửa) → tia lửa nở như hoa trên trời."
+        },
+        {
+          "word": "火曜日",
+          "han_viet": "Hỏa diệu nhật",
+          "meaning_vi": "thứ Ba",
+          "note": "Hỏa (lửa) + Diệu nhật (ngày trong tuần) → ngày thứ Ba."
+        }
+      ]
+    },
+    {
+      "character": "水",
+      "han_viet": "THỦY",
+      "meaning_vi": "Nước",
+      "mnemonic": "Chữ tượng hình bộ Thủy (水) vẽ dòng suối chảy ở giữa cùng các tia nước bắn sang hai bên, nghĩa là nước (THỦY).",
+      "radicals": [
+        {
+          "symbol": "水",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "氷",
+        "木",
+        "火"
+      ],
+      "compounds": [
+        {
+          "word": "水泳",
+          "han_viet": "Thủy vịnh",
+          "meaning_vi": "bơi lội",
+          "note": "Thủy (nước) + Vịnh (bơi) → môn bơi lội dưới nước."
+        },
+        {
+          "word": "水道",
+          "han_viet": "Thủy đạo",
+          "meaning_vi": "nước máy, đường ống nước",
+          "note": "Thủy (nước) + Đạo (đường dẫn) → hệ thống dẫn nước sinh hoạt."
+        },
+        {
+          "word": "水曜日",
+          "han_viet": "Thủy diệu nhật",
+          "meaning_vi": "thứ Tư",
+          "note": "Thủy (nước) + Diệu nhật (ngày trong tuần) → ngày thứ Tư."
+        },
+        {
+          "word": "香水",
+          "han_viet": "Hương thủy",
+          "meaning_vi": "nước hoa",
+          "note": "Hương (thơm) + Thủy (nước) → nước có mùi thơm."
+        }
+      ]
+    },
+    {
+      "character": "木",
+      "han_viet": "MỘC",
+      "meaning_vi": "Cây, gỗ",
+      "mnemonic": "Chữ tượng hình bộ Mộc (木) vẽ thân cây thẳng đứng, tán cành vươn ngang và rễ tỏa hai bên, chỉ cây cối và gỗ (MỘC).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây, gỗ",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "本",
+        "不",
+        "未",
+        "末"
+      ],
+      "compounds": [
+        {
+          "word": "木曜日",
+          "han_viet": "Mộc diệu nhật",
+          "meaning_vi": "thứ Năm",
+          "note": "Mộc (cây) + Diệu nhật (ngày trong tuần) → ngày thứ Năm."
+        },
+        {
+          "word": "材木",
+          "han_viet": "Tài mộc",
+          "meaning_vi": "gỗ xây dựng",
+          "note": "Tài (vật liệu) + Mộc (gỗ) → gỗ dùng làm vật liệu."
+        },
+        {
+          "word": "大木",
+          "han_viet": "Đại mộc",
+          "meaning_vi": "cây cổ thụ, cây to",
+          "note": "Đại (lớn) + Mộc (cây) → cây thân lớn."
+        }
+      ]
+    },
+    {
+      "character": "金",
+      "han_viet": "KIM",
+      "meaning_vi": "Vàng, kim loại; tiền bạc",
+      "mnemonic": "Bộ Kim (金) có mái che phía trên lòng đất chứa bộ Thổ (土) cùng hai hạt kim loại lấp lánh bên dưới, chỉ vàng và tiền (KIM).",
+      "radicals": [
+        {
+          "symbol": "金",
+          "name_vi": "Kim",
+          "meaning_vi": "vàng, kim loại",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "全",
+        "今",
+        "会"
+      ],
+      "compounds": [
+        {
+          "word": "現金",
+          "han_viet": "Hiện kim",
+          "meaning_vi": "tiền mặt",
+          "note": "Hiện (có sẵn ngay) + Kim (tiền) → tiền mặt cầm tay."
+        },
+        {
+          "word": "料金",
+          "han_viet": "Liệu kim",
+          "meaning_vi": "phí, cước phí",
+          "note": "Liệu (tính toán, phí) + Kim (tiền) → khoản tiền phí phải trả."
+        },
+        {
+          "word": "税金",
+          "han_viet": "Thuế kim",
+          "meaning_vi": "tiền thuế",
+          "note": "Thuế (thuế) + Kim (tiền) → khoản tiền nộp thuế."
+        },
+        {
+          "word": "金曜日",
+          "han_viet": "Kim diệu nhật",
+          "meaning_vi": "thứ Sáu",
+          "note": "Kim (vàng) + Diệu nhật (ngày trong tuần) → ngày thứ Sáu."
+        }
+      ]
+    },
+    {
+      "character": "土",
+      "han_viet": "THỔ",
+      "meaning_vi": "Đất",
+      "mnemonic": "Bộ Thổ (土) vẽ mầm cây đội mặt đất (nét ngang dưới dài hơn nét trên) vươn lên, tượng trưng cho đất đai (THỔ).",
+      "radicals": [
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "士",
+        "上",
+        "工"
+      ],
+      "compounds": [
+        {
+          "word": "土地",
+          "han_viet": "Thổ địa",
+          "meaning_vi": "đất đai, mảnh đất",
+          "note": "Thổ (đất) + Địa (mặt đất) → đất đai nói chung."
+        },
+        {
+          "word": "土曜日",
+          "han_viet": "Thổ diệu nhật",
+          "meaning_vi": "thứ Bảy",
+          "note": "Thổ (đất) + Diệu nhật (ngày trong tuần) → ngày thứ Bảy."
+        },
+        {
+          "word": "粘土",
+          "han_viet": "Niêm thổ",
+          "meaning_vi": "đất sét",
+          "note": "Niêm (dính) + Thổ (đất) → loại đất dẻo dính."
+        }
+      ]
+    },
+    {
+      "character": "曜",
+      "han_viet": "DIỆU",
+      "meaning_vi": "Ngày trong tuần; tỏa sáng",
+      "mnemonic": "Bên trái là mặt trời bộ Nhật (日), bên phải là cánh chim bộ Vũ (羽) và chim bộ Truy (隹) vỗ cánh đón nắng sớm mở đầu ngày trong tuần (DIỆU).",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời, ngày",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "羽",
+          "name_vi": "Vũ",
+          "meaning_vi": "lông vũ, đôi cánh",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "隹",
+          "name_vi": "Truy",
+          "meaning_vi": "chim đuôi ngắn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "濯",
+        "躍"
+      ],
+      "compounds": [
+        {
+          "word": "曜日",
+          "han_viet": "Diệu nhật",
+          "meaning_vi": "thứ trong tuần",
+          "note": "Diệu (ánh sáng, thứ) + Nhật (ngày) → ngày thứ trong tuần."
+        },
+        {
+          "word": "日曜日",
+          "han_viet": "Nhật diệu nhật",
+          "meaning_vi": "Chủ nhật",
+          "note": "Nhật (mặt trời) + Diệu nhật (thứ) → ngày Chủ nhật."
+        },
+        {
+          "word": "月曜日",
+          "han_viet": "Nguyệt diệu nhật",
+          "meaning_vi": "thứ Hai",
+          "note": "Nguyệt (mặt trăng) + Diệu nhật (thứ) → ngày thứ Hai."
+        }
+      ]
+    },
+    {
+      "character": "本",
+      "han_viet": "BẢN / BỔN",
+      "meaning_vi": "Gốc rễ; sách; chính",
+      "mnemonic": "Đánh dấu một nét ngang bộ Nhất (一) ngay phần gốc của cây bộ Mộc (木) để chỉ gốc rễ, nguồn cội và quyển sách (BẢN).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây, gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "木",
+        "体",
+        "未",
+        "末"
+      ],
+      "compounds": [
+        {
+          "word": "日本",
+          "han_viet": "Nhật Bản",
+          "meaning_vi": "Nhật Bản",
+          "note": "Nhật (mặt trời) + Bản (gốc) → đất nước Nhật Bản."
+        },
+        {
+          "word": "本屋",
+          "han_viet": "Bản ốc",
+          "meaning_vi": "hiệu sách",
+          "note": "Bản (sách) + Ốc (cửa tiệm) → tiệm bán sách."
+        },
+        {
+          "word": "日本語",
+          "han_viet": "Nhật Bản ngữ",
+          "meaning_vi": "tiếng Nhật",
+          "note": "Nhật Bản + Ngữ (ngôn ngữ) → ngôn ngữ của Nhật Bản."
+        },
+        {
+          "word": "本店",
+          "han_viet": "Bản điếm",
+          "meaning_vi": "cửa hàng chính, trụ sở chính",
+          "note": "Bản (gốc, chính) + Điếm (cửa hàng) → cửa hàng trụ sở chính."
+        }
+      ]
+    },
+    {
+      "character": "人",
+      "han_viet": "NHÂN",
+      "meaning_vi": "Người",
+      "mnemonic": "Bộ Nhân (人) vẽ dáng người đang bước đi vững vàng bằng hai chân nương tựa vào nhau, nghĩa là con người (NHÂN).",
+      "radicals": [
+        {
+          "symbol": "人",
+          "name_vi": "Nhân",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "入",
+        "八",
+        "大"
+      ],
+      "compounds": [
+        {
+          "word": "日本人",
+          "han_viet": "Nhật Bản nhân",
+          "meaning_vi": "người Nhật",
+          "note": "Nhật Bản + Nhân (người) → người quốc tịch Nhật Bản."
+        },
+        {
+          "word": "大人",
+          "han_viet": "Đại nhân",
+          "meaning_vi": "người lớn",
+          "note": "Đại (lớn) + Nhân (người) → người trưởng thành."
+        },
+        {
+          "word": "人間",
+          "han_viet": "Nhân gian",
+          "meaning_vi": "con người, nhân loại",
+          "note": "Nhân (người) + Gian (giữa) → con người sống giữa xã hội."
+        },
+        {
+          "word": "外国人",
+          "han_viet": "Ngoại quốc nhân",
+          "meaning_vi": "người nước ngoài",
+          "note": "Ngoại quốc (nước ngoài) + Nhân (người) → người đến từ nước khác."
+        }
+      ]
+    },
+    {
+      "character": "今",
+      "han_viet": "KIM",
+      "meaning_vi": "Bây giờ, hiện nay",
+      "mnemonic": "Dưới mái che mở rộng giống chữ Nhân (人) là một nét chấm và nét gập như miệng cất lời ngay lúc này, chỉ hiện tại (KIM).",
+      "radicals": [
+        {
+          "symbol": "人",
+          "name_vi": "Nhân",
+          "meaning_vi": "người, mái che",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "会",
+        "金",
+        "合",
+        "令"
+      ],
+      "compounds": [
+        {
+          "word": "今日",
+          "han_viet": "Kim nhật",
+          "meaning_vi": "hôm nay",
+          "note": "Kim (nay) + Nhật (ngày) → ngày hôm nay."
+        },
+        {
+          "word": "今年",
+          "han_viet": "Kim niên",
+          "meaning_vi": "năm nay",
+          "note": "Kim (nay) + Niên (năm) → năm hiện tại."
+        },
+        {
+          "word": "今週",
+          "han_viet": "Kim chu",
+          "meaning_vi": "tuần này",
+          "note": "Kim (nay) + Chu (tuần) → tuần lễ hiện tại."
+        },
+        {
+          "word": "今晩",
+          "han_viet": "Kim vãn",
+          "meaning_vi": "tối nay",
+          "note": "Kim (nay) + Vãn (buổi tối) → buổi tối hôm nay."
+        }
+      ]
+    },
+    {
+      "character": "寺",
+      "han_viet": "TỰ",
+      "meaning_vi": "Chùa",
+      "mnemonic": "Trên mặt đất bộ Thổ (土) có phép tắc chuẩn mực của bộ Thốn (寸), chỉ nơi trang nghiêm tu hành là ngôi chùa (TỰ).",
+      "radicals": [
+        {
+          "symbol": "寸",
+          "name_vi": "Thốn",
+          "meaning_vi": "tấc, quy tắc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "時",
+        "持",
+        "待",
+        "特"
+      ],
+      "compounds": [
+        {
+          "word": "寺院",
+          "han_viet": "Tự viện",
+          "meaning_vi": "chùa chiền, tự viện",
+          "note": "Tự (chùa) + Viện (khuôn viên lớn) → ngôi chùa Phật giáo."
+        },
+        {
+          "word": "山寺",
+          "han_viet": "Sơn tự",
+          "meaning_vi": "chùa trên núi",
+          "note": "Sơn (núi) + Tự (chùa) → ngôi chùa dựng trên núi."
+        },
+        {
+          "word": "金閣寺",
+          "han_viet": "Kim Các Tự",
+          "meaning_vi": "chùa Vàng Kinkakuji",
+          "note": "Kim (vàng) + Các (gác) + Tự (chùa) → ngôi chùa nổi tiếng ở Kyoto."
+        }
+      ]
+    },
+    {
+      "character": "時",
+      "han_viet": "THỜI",
+      "meaning_vi": "Thời gian, giờ, lúc",
+      "mnemonic": "Ngôi chùa (寺) đánh chuông theo nhịp lên xuống của mặt trời bộ Nhật (日) để báo giờ giấc, biểu thị thời gian (THỜI).",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời, ngày",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "寺",
+          "name_vi": "Tự",
+          "meaning_vi": "chùa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "寺",
+        "待",
+        "持",
+        "特"
+      ],
+      "compounds": [
+        {
+          "word": "時間",
+          "han_viet": "Thời gian",
+          "meaning_vi": "thời gian; tiếng đồng hồ",
+          "note": "Thời (giờ) + Gian (khoảng) → khoảng thời gian."
+        },
+        {
+          "word": "時計",
+          "han_viet": "Thời kế",
+          "meaning_vi": "đồng hồ",
+          "note": "Thời (giờ) + Kế (đo đếm) → dụng cụ đo thời gian."
+        },
+        {
+          "word": "時代",
+          "han_viet": "Thời đại",
+          "meaning_vi": "thời đại",
+          "note": "Thời (lúc) + Đại (đời, kỷ nguyên) → một giai đoạn lịch sử."
+        },
+        {
+          "word": "時々",
+          "han_viet": "Thời thời",
+          "meaning_vi": "thỉnh thoảng",
+          "note": "Thời (lúc) lặp lại → lúc này lúc kia, thỉnh thoảng."
+        }
+      ]
+    },
+    {
+      "character": "半",
+      "han_viet": "BÁN",
+      "meaning_vi": "Một nửa",
+      "mnemonic": "Phía trên là bộ Bát (八) tách đôi, phía dưới là nét chia đôi của bộ Thập (十) và nét ngang, biểu thị việc cắt làm một nửa (BÁN).",
+      "radicals": [
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "mười, đường cắt",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "八",
+          "name_vi": "Bát",
+          "meaning_vi": "tách đôi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "羊",
+        "平",
+        "牛"
+      ],
+      "compounds": [
+        {
+          "word": "半分",
+          "han_viet": "Bán phân",
+          "meaning_vi": "một nửa",
+          "note": "Bán (nửa) + Phân (chia phần) → chia đôi lấy một nửa."
+        },
+        {
+          "word": "半年",
+          "han_viet": "Bán niên",
+          "meaning_vi": "nửa năm",
+          "note": "Bán (nửa) + Niên (năm) → sáu tháng, nửa năm."
+        },
+        {
+          "word": "半額",
+          "han_viet": "Bán ngạch",
+          "meaning_vi": "nửa giá, giảm 50%",
+          "note": "Bán (nửa) + Ngạch (mức tiền) → một nửa số tiền ban đầu."
+        },
+        {
+          "word": "半島",
+          "han_viet": "Bán đảo",
+          "meaning_vi": "bán đảo",
+          "note": "Bán (nửa) + Đảo (hòn đảo) → dải đất ba mặt giáp biển."
+        }
+      ]
+    },
+    {
+      "character": "刀",
+      "han_viet": "ĐAO",
+      "meaning_vi": "Con dao, thanh kiếm",
+      "mnemonic": "Chữ tượng hình bộ Đao (刀) vẽ hình lưỡi dao cong sắc bén, biểu thị con dao hoặc thanh kiếm (ĐAO).",
+      "radicals": [
+        {
+          "symbol": "刀",
+          "name_vi": "Đao",
+          "meaning_vi": "dao, kiếm",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "力",
+        "万",
+        "刃"
+      ],
+      "compounds": [
+        {
+          "word": "日本刀",
+          "han_viet": "Nhật Bản đao",
+          "meaning_vi": "kiếm Nhật",
+          "note": "Nhật Bản + Đao (kiếm) → thanh kiếm truyền thống của Nhật Bản."
+        },
+        {
+          "word": "短刀",
+          "han_viet": "Đoản đao",
+          "meaning_vi": "dao găm",
+          "note": "Đoản (ngắn) + Đao (dao, kiếm) → con dao ngắn."
+        },
+        {
+          "word": "名刀",
+          "han_viet": "Danh đao",
+          "meaning_vi": "thanh kiếm lừng danh",
+          "note": "Danh (nổi tiếng) + Đao (kiếm) → thanh bảo kiếm có tiếng."
+        }
+      ]
+    },
+    {
+      "character": "分",
+      "han_viet": "PHÂN / PHẬN",
+      "meaning_vi": "Chia ra; phút; hiểu",
+      "mnemonic": "Dùng con dao bộ Đao (刀) để tách đôi ra hai phía như bộ Bát (八), từ nghĩa chia tách thành phần nhỏ suy ra phút và sự phân định (PHÂN).",
+      "radicals": [
+        {
+          "symbol": "刀",
+          "name_vi": "Đao",
+          "meaning_vi": "dao, kiếm",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "八",
+          "name_vi": "Bát",
+          "meaning_vi": "tách đôi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "公",
+        "切",
+        "刀"
+      ],
+      "compounds": [
+        {
+          "word": "自分",
+          "han_viet": "Tự phân",
+          "meaning_vi": "bản thân mình",
+          "note": "Tự (tự mình) + Phân (phần riêng) → chính bản thân mình."
+        },
+        {
+          "word": "気分",
+          "han_viet": "Khí phân",
+          "meaning_vi": "tâm trạng, cảm giác trong người",
+          "note": "Khí (khí sắc) + Phân (phần, trạng thái) → tâm trạng, tinh thần."
+        },
+        {
+          "word": "十分",
+          "han_viet": "Thập phân",
+          "meaning_vi": "đầy đủ; mười phút",
+          "note": "Thập (mười) + Phân (phần, phút) → đủ đầy hoặc mười phút."
+        },
+        {
+          "word": "半分",
+          "han_viet": "Bán phân",
+          "meaning_vi": "một nửa",
+          "note": "Bán (nửa) + Phân (phần) → một nửa."
+        }
+      ]
+    }
+  ]
+}

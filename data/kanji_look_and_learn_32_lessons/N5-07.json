@@ -1,0 +1,874 @@
+{
+  "lesson": {
+    "code": "N5-07",
+    "title": "Bài 7: Giao thông, Địa điểm & Đời sống",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "入",
+      "han_viet": "NHẬP",
+      "meaning_vi": "vào, đi vào, cho vào",
+      "mnemonic": "Hai nét chụm đỉnh hướng mũi nhọn chui vào trong như người bước vào cửa lều (入) — đó là NHẬP.",
+      "radicals": [
+        {
+          "symbol": "入",
+          "name_vi": "Bộ Nhập",
+          "meaning_vi": "vào trong",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "人",
+        "八"
+      ],
+      "compounds": [
+        {
+          "word": "入口",
+          "han_viet": "Nhập khẩu",
+          "meaning_vi": "lối vào, cửa vào",
+          "note": "入 (vào) + 口 (cửa, miệng) = lối đi vào."
+        },
+        {
+          "word": "入学",
+          "han_viet": "Nhập học",
+          "meaning_vi": "nhập học",
+          "note": "入 (vào) + 学 (trường học) = bắt đầu vào học."
+        },
+        {
+          "word": "入院",
+          "han_viet": "Nhập viện",
+          "meaning_vi": "nhập viện",
+          "note": "入 (vào) + 院 (bệnh viện) = vào viện điều trị."
+        },
+        {
+          "word": "収入",
+          "han_viet": "Thu nhập",
+          "meaning_vi": "thu nhập",
+          "note": "収 (thu về) + 入 (vào) = khoản tiền thu vào."
+        }
+      ]
+    },
+    {
+      "character": "出",
+      "han_viet": "XUẤT",
+      "meaning_vi": "ra, đi ra, đưa ra",
+      "mnemonic": "Ngọn núi (山) nhô vọt lên từ khung hố mở phía dưới (凵) như mầm non trồi ra khỏi mặt đất — đó là XUẤT.",
+      "radicals": [
+        {
+          "symbol": "凵",
+          "name_vi": "Bộ Khảm",
+          "meaning_vi": "hố, khung mở lên",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "山",
+          "name_vi": "Bộ Sơn",
+          "meaning_vi": "ngọn núi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "山",
+        "世"
+      ],
+      "compounds": [
+        {
+          "word": "出口",
+          "han_viet": "Xuất khẩu",
+          "meaning_vi": "lối ra, cửa ra",
+          "note": "出 (ra) + 口 (cửa) = lối đi ra."
+        },
+        {
+          "word": "出席",
+          "han_viet": "Xuất tịch",
+          "meaning_vi": "có mặt, tham dự",
+          "note": "出 (ra, hiện diện) + 席 (chỗ ngồi) = có mặt tại buổi họp, lớp học."
+        },
+        {
+          "word": "出発",
+          "han_viet": "Xuất phát",
+          "meaning_vi": "khởi hành, xuất phát",
+          "note": "出 (đi ra) + 発 (khởi đầu) = bắt đầu lên đường."
+        },
+        {
+          "word": "輸出",
+          "han_viet": "Du xuất",
+          "meaning_vi": "xuất khẩu hàng hóa",
+          "note": "輸 (vận chuyển) + 出 (ra ngoài) = bán hàng ra nước ngoài."
+        }
+      ]
+    },
+    {
+      "character": "市",
+      "han_viet": "THỊ",
+      "meaning_vi": "thành phố, chợ",
+      "mnemonic": "Dưới mái lều có chóp (亠) treo tấm vải bảng hiệu (巾) là nơi họp chợ sầm uất rồi phát triển thành thành phố — đó là THỊ.",
+      "radicals": [
+        {
+          "symbol": "巾",
+          "name_vi": "Bộ Cân",
+          "meaning_vi": "tấm vải, khăn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "亠",
+          "name_vi": "Bộ Đầu",
+          "meaning_vi": "mái che trên",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "布",
+        "姉",
+        "席"
+      ],
+      "compounds": [
+        {
+          "word": "市民",
+          "han_viet": "Thị dân",
+          "meaning_vi": "công dân thành phố",
+          "note": "市 (thành phố) + 民 (người dân) = cư dân thành phố."
+        },
+        {
+          "word": "市長",
+          "han_viet": "Thị trưởng",
+          "meaning_vi": "thị trưởng",
+          "note": "市 (thành phố) + 長 (người đứng đầu) = người đứng đầu thành phố."
+        },
+        {
+          "word": "市場",
+          "han_viet": "Thị trường",
+          "meaning_vi": "chợ, thị trường",
+          "note": "市 (chợ) + 場 (nơi chốn) = khu chợ, thị trường giao dịch."
+        },
+        {
+          "word": "都市",
+          "han_viet": "Đô thị",
+          "meaning_vi": "đô thị, thành phố lớn",
+          "note": "都 (kinh đô) + 市 (thành phố) = thành phố lớn."
+        }
+      ]
+    },
+    {
+      "character": "町",
+      "han_viet": "ĐINH",
+      "meaning_vi": "thị trấn, khu phố",
+      "mnemonic": "Bên cạnh cánh đồng ruộng (田) có con đường phân lô hình chữ Đinh (丁) tạo thành khu phố, thị trấn — âm ĐINH.",
+      "radicals": [
+        {
+          "symbol": "田",
+          "name_vi": "Bộ Điền",
+          "meaning_vi": "ruộng lúa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丁",
+          "name_vi": "Chữ Đinh",
+          "meaning_vi": "ngã ba đường, khu phố",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "田",
+        "村",
+        "打"
+      ],
+      "compounds": [
+        {
+          "word": "町長",
+          "han_viet": "Đinh trưởng",
+          "meaning_vi": "trưởng thị trấn",
+          "note": "町 (thị trấn) + 長 (người đứng đầu) = người đứng đầu thị trấn."
+        },
+        {
+          "word": "町民",
+          "han_viet": "Đinh dân",
+          "meaning_vi": "cư dân thị trấn",
+          "note": "町 (thị trấn) + 民 (người dân) = người sống ở thị trấn."
+        },
+        {
+          "word": "港町",
+          "han_viet": "Cảng đinh",
+          "meaning_vi": "thị trấn cảng",
+          "note": "港 (bến cảng) + 町 (thị trấn) = phố cảng."
+        }
+      ]
+    },
+    {
+      "character": "村",
+      "han_viet": "THÔN",
+      "meaning_vi": "làng, thôn xóm",
+      "mnemonic": "Bên cạnh rặng cây (木) là ranh giới đo bằng tấc đất (寸) nơi cư dân dựng nhà lập làng — đó là THÔN.",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Bộ Mộc",
+          "meaning_vi": "cây cối",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "寸",
+          "name_vi": "Bộ Thốn",
+          "meaning_vi": "tấc, đơn vị đo",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "付",
+        "林",
+        "材"
+      ],
+      "compounds": [
+        {
+          "word": "村長",
+          "han_viet": "Thôn trưởng",
+          "meaning_vi": "trưởng thôn, trưởng làng",
+          "note": "村 (làng) + 長 (người đứng đầu) = trưởng thôn."
+        },
+        {
+          "word": "村民",
+          "han_viet": "Thôn dân",
+          "meaning_vi": "dân làng",
+          "note": "村 (làng) + 民 (người dân) = người dân trong làng."
+        },
+        {
+          "word": "農村",
+          "han_viet": "Nông thôn",
+          "meaning_vi": "nông thôn, làng quê",
+          "note": "農 (nông nghiệp) + 村 (làng) = vùng quê làm nông."
+        },
+        {
+          "word": "市町村",
+          "han_viet": "Thị đinh thôn",
+          "meaning_vi": "đơn vị hành chính cấp cơ sở",
+          "note": "市 (thành phố) + 町 (thị trấn) + 村 (làng) = các đơn vị hành chính địa phương."
+        }
+      ]
+    },
+    {
+      "character": "雨",
+      "han_viet": "VŨ",
+      "meaning_vi": "mưa, cơn mưa",
+      "mnemonic": "Dưới bầu trời giăng mây khung rộng (雨) có bốn giọt nước rơi tí tách xuống mặt đất — đó là VŨ.",
+      "radicals": [
+        {
+          "symbol": "雨",
+          "name_vi": "Bộ Vũ",
+          "meaning_vi": "mưa",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "雪",
+        "電",
+        "両"
+      ],
+      "compounds": [
+        {
+          "word": "大雨",
+          "han_viet": "Đại vũ",
+          "meaning_vi": "mưa lớn, mưa to",
+          "note": "大 (lớn) + 雨 (mưa) = cơn mưa rất to."
+        },
+        {
+          "word": "梅雨",
+          "han_viet": "Mai vũ",
+          "meaning_vi": "mùa mưa đầu hạ",
+          "note": "梅 (hoa mơ chín) + 雨 (mưa) = mùa mưa tháng 6 ở Nhật."
+        },
+        {
+          "word": "雨季",
+          "han_viet": "Vũ quý",
+          "meaning_vi": "mùa mưa",
+          "note": "雨 (mưa) + 季 (mùa) = mùa mưa."
+        },
+        {
+          "word": "雨水",
+          "han_viet": "Vũ thủy",
+          "meaning_vi": "nước mưa",
+          "note": "雨 (mưa) + 水 (nước) = nước mưa."
+        }
+      ]
+    },
+    {
+      "character": "電",
+      "han_viet": "ĐIỆN",
+      "meaning_vi": "điện, tia chớp",
+      "mnemonic": "Trong cơn mưa (雨) tia sét ngoằn ngoèo đánh xuống cánh đồng (田) tạo thành dòng điện sáng lòa — đó là ĐIỆN.",
+      "radicals": [
+        {
+          "symbol": "雨",
+          "name_vi": "Bộ Vũ",
+          "meaning_vi": "mưa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "田",
+          "name_vi": "Bộ Điền",
+          "meaning_vi": "ruộng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "雨",
+        "雪",
+        "雷"
+      ],
+      "compounds": [
+        {
+          "word": "電車",
+          "han_viet": "Điện xa",
+          "meaning_vi": "tàu điện",
+          "note": "電 (điện) + 車 (xe) = tàu chạy bằng điện."
+        },
+        {
+          "word": "電気",
+          "han_viet": "Điện khí",
+          "meaning_vi": "điện, đèn điện",
+          "note": "電 (điện) + 気 (khí lực) = nguồn điện."
+        },
+        {
+          "word": "電話",
+          "han_viet": "Điện thoại",
+          "meaning_vi": "điện thoại",
+          "note": "電 (điện) + 話 (nói chuyện) = thiết bị liên lạc bằng điện."
+        },
+        {
+          "word": "電池",
+          "han_viet": "Điện trì",
+          "meaning_vi": "cục pin, ắc quy",
+          "note": "電 (điện) + 池 (ao, bể chứa) = vật tích trữ điện."
+        }
+      ]
+    },
+    {
+      "character": "車",
+      "han_viet": "XA",
+      "meaning_vi": "xe cộ, bánh xe",
+      "mnemonic": "Nhìn từ trên xuống thấy thùng xe ở giữa và hai bánh xe nối nhau qua một trục thẳng xuyên tâm (車) — đó là XA.",
+      "radicals": [
+        {
+          "symbol": "車",
+          "name_vi": "Bộ Xa",
+          "meaning_vi": "xe cộ",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "東",
+        "軍",
+        "重"
+      ],
+      "compounds": [
+        {
+          "word": "電車",
+          "han_viet": "Điện xa",
+          "meaning_vi": "tàu điện",
+          "note": "電 (điện) + 車 (xe) = tàu điện."
+        },
+        {
+          "word": "自転車",
+          "han_viet": "Tự chuyển xa",
+          "meaning_vi": "xe đạp",
+          "note": "自 (tự mình) + 転 (lăn bánh) + 車 (xe) = xe tự đạp quay bánh."
+        },
+        {
+          "word": "自動車",
+          "han_viet": "Tự động xa",
+          "meaning_vi": "xe ô tô",
+          "note": "自 (tự) + 動 (chuyển động) + 車 (xe) = xe chạy bằng động cơ."
+        },
+        {
+          "word": "駐車場",
+          "han_viet": "Trú xa trường",
+          "meaning_vi": "bãi đỗ xe",
+          "note": "駐 (đỗ lại) + 車 (xe) + 場 (bãi) = nơi đỗ xe."
+        }
+      ]
+    },
+    {
+      "character": "馬",
+      "han_viet": "MÃ",
+      "meaning_vi": "con ngựa",
+      "mnemonic": "Đầu và bờm ngựa dựng phía trên cùng bốn chấm nhỏ (灬) tượng trưng cho bốn vó ngựa phi nước đại — đó là MÃ.",
+      "radicals": [
+        {
+          "symbol": "馬",
+          "name_vi": "Bộ Mã",
+          "meaning_vi": "con ngựa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "灬",
+          "name_vi": "Bộ Hỏa nằm",
+          "meaning_vi": "bốn vó ngựa",
+          "is_primary": false,
+          "variant_of": "火"
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "鳥",
+        "駅",
+        "魚"
+      ],
+      "compounds": [
+        {
+          "word": "馬車",
+          "han_viet": "Mã xa",
+          "meaning_vi": "xe ngựa",
+          "note": "馬 (ngựa) + 車 (xe) = xe do ngựa kéo."
+        },
+        {
+          "word": "乗馬",
+          "han_viet": "Thừa mã",
+          "meaning_vi": "cưỡi ngựa",
+          "note": "乗 (lên, cưỡi) + 馬 (ngựa) = môn cưỡi ngựa."
+        },
+        {
+          "word": "競馬",
+          "han_viet": "Cạnh mã",
+          "meaning_vi": "đua ngựa",
+          "note": "競 (thi đua) + 馬 (ngựa) = cuộc đua ngựa."
+        }
+      ]
+    },
+    {
+      "character": "駅",
+      "han_viet": "DỊCH",
+      "meaning_vi": "nhà ga, trạm dừng",
+      "mnemonic": "Xưa kia trạm dừng là nơi đổi ngựa (馬) cách nhau từng chặng đo bằng thước (尺), nay trở thành nhà ga tàu — đó là DỊCH.",
+      "radicals": [
+        {
+          "symbol": "馬",
+          "name_vi": "Bộ Mã",
+          "meaning_vi": "con ngựa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "尺",
+          "name_vi": "Chữ Xích",
+          "meaning_vi": "thước đo",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "験",
+        "駐",
+        "馬"
+      ],
+      "compounds": [
+        {
+          "word": "駅員",
+          "han_viet": "Dịch viên",
+          "meaning_vi": "nhân viên nhà ga",
+          "note": "駅 (nhà ga) + 員 (nhân viên) = nhân viên làm việc ở ga."
+        },
+        {
+          "word": "駅前",
+          "han_viet": "Dịch tiền",
+          "meaning_vi": "khu vực trước nhà ga",
+          "note": "駅 (nhà ga) + 前 (phía trước) = khu phố trước ga."
+        },
+        {
+          "word": "東京駅",
+          "han_viet": "Đông Kinh dịch",
+          "meaning_vi": "ga Tokyo",
+          "note": "東京 (Tokyo) + 駅 (nhà ga) = nhà ga Tokyo."
+        }
+      ]
+    },
+    {
+      "character": "社",
+      "han_viet": "XÃ",
+      "meaning_vi": "công ty, xã hội, đền thờ",
+      "mnemonic": "Bàn thờ tế lễ (礻) đặt ngay trên mảnh đất (土) để thờ thần đất rồi mở rộng thành cộng đồng, công ty — đó là XÃ.",
+      "radicals": [
+        {
+          "symbol": "礻",
+          "name_vi": "Bộ Thị",
+          "meaning_vi": "tế lễ, thần linh",
+          "is_primary": true,
+          "variant_of": "示"
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Bộ Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "仕",
+        "神",
+        "祖"
+      ],
+      "compounds": [
+        {
+          "word": "会社",
+          "han_viet": "Hội xã",
+          "meaning_vi": "công ty",
+          "note": "会 (hội tụ) + 社 (tổ chức) = công ty."
+        },
+        {
+          "word": "社会",
+          "han_viet": "Xã hội",
+          "meaning_vi": "xã hội",
+          "note": "社 (cộng đồng) + 会 (hội tụ) = xã hội loài người."
+        },
+        {
+          "word": "社長",
+          "han_viet": "Xã trưởng",
+          "meaning_vi": "giám đốc công ty",
+          "note": "社 (công ty) + 長 (trưởng) = người đứng đầu công ty."
+        },
+        {
+          "word": "神社",
+          "han_viet": "Thần xã",
+          "meaning_vi": "đền Thần đạo",
+          "note": "神 (thần linh) + 社 (đền thờ) = đền thờ Thần đạo Nhật Bản."
+        }
+      ]
+    },
+    {
+      "character": "校",
+      "han_viet": "HIỆU",
+      "meaning_vi": "trường học; hiệu đính",
+      "mnemonic": "Ngôi nhà dựng bằng gỗ (木) là nơi thầy trò giao lưu (交) truyền thụ kiến thức — đó là HIỆU (trường học).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Bộ Mộc",
+          "meaning_vi": "cây, gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "交",
+          "name_vi": "Chữ Giao",
+          "meaning_vi": "giao lưu, gặp gỡ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "村",
+        "林",
+        "枚"
+      ],
+      "compounds": [
+        {
+          "word": "学校",
+          "han_viet": "Học hiệu",
+          "meaning_vi": "trường học",
+          "note": "学 (học) + 校 (trường) = trường học."
+        },
+        {
+          "word": "中学校",
+          "han_viet": "Trung học hiệu",
+          "meaning_vi": "trường trung học cơ sở",
+          "note": "中 (giữa, cấp hai) + 学校 (trường học) = trường cấp 2."
+        },
+        {
+          "word": "校長",
+          "han_viet": "Hiệu trưởng",
+          "meaning_vi": "hiệu trưởng",
+          "note": "校 (trường học) + 長 (người đứng đầu) = hiệu trưởng."
+        },
+        {
+          "word": "校舎",
+          "han_viet": "Hiệu xá",
+          "meaning_vi": "tòa nhà trường học",
+          "note": "校 (trường) + 舎 (ngôi nhà) = khu nhà học."
+        }
+      ]
+    },
+    {
+      "character": "店",
+      "han_viet": "ĐIẾM",
+      "meaning_vi": "cửa hàng, cửa tiệm",
+      "mnemonic": "Dưới mái hiên rộng (广) bày hàng chiếm chỗ (占) để mời khách ghé mua bán — đó là ĐIẾM.",
+      "radicals": [
+        {
+          "symbol": "广",
+          "name_vi": "Bộ Nghiễm",
+          "meaning_vi": "mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "占",
+          "name_vi": "Chữ Chiếm",
+          "meaning_vi": "chiếm chỗ, quầy hàng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "広",
+        "度",
+        "点"
+      ],
+      "compounds": [
+        {
+          "word": "店員",
+          "han_viet": "Điếm viên",
+          "meaning_vi": "nhân viên cửa hàng",
+          "note": "店 (cửa hàng) + 員 (nhân viên) = người bán hàng."
+        },
+        {
+          "word": "喫茶店",
+          "han_viet": "Khiết trà điếm",
+          "meaning_vi": "quán cà phê, quán trà",
+          "note": "喫 (uống) + 茶 (trà) + 店 (tiệm) = quán cà phê."
+        },
+        {
+          "word": "書店",
+          "han_viet": "Thư điếm",
+          "meaning_vi": "hiệu sách",
+          "note": "書 (sách) + 店 (cửa hàng) = cửa hàng bán sách."
+        },
+        {
+          "word": "店長",
+          "han_viet": "Điếm trưởng",
+          "meaning_vi": "cửa hàng trưởng",
+          "note": "店 (cửa hàng) + 長 (trưởng) = người quản lý cửa hàng."
+        }
+      ]
+    },
+    {
+      "character": "銀",
+      "han_viet": "NGÂN",
+      "meaning_vi": "bạc, kim loại bạc",
+      "mnemonic": "Kim loại quý (金) có độ bền chắc tốt lành (艮) chỉ đứng sau vàng — đó là NGÂN (bạc).",
+      "radicals": [
+        {
+          "symbol": "金",
+          "name_vi": "Bộ Kim",
+          "meaning_vi": "kim loại, vàng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "艮",
+          "name_vi": "Bộ Cấn",
+          "meaning_vi": "bền vững",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "鉄",
+        "金",
+        "良"
+      ],
+      "compounds": [
+        {
+          "word": "銀行",
+          "han_viet": "Ngân hàng",
+          "meaning_vi": "ngân hàng",
+          "note": "銀 (bạc, tiền tệ) + 行 (cơ sở giao dịch) = ngân hàng."
+        },
+        {
+          "word": "銀行員",
+          "han_viet": "Ngân hàng viên",
+          "meaning_vi": "nhân viên ngân hàng",
+          "note": "銀行 (ngân hàng) + 員 (nhân viên) = nhân viên làm ở ngân hàng."
+        },
+        {
+          "word": "銀色",
+          "han_viet": "Ngân sắc",
+          "meaning_vi": "màu bạc",
+          "note": "銀 (bạc) + 色 (màu sắc) = màu ánh bạc."
+        },
+        {
+          "word": "水銀",
+          "han_viet": "Thủy ngân",
+          "meaning_vi": "thủy ngân",
+          "note": "水 (nước, thể lỏng) + 銀 (bạc) = kim loại lỏng màu bạc."
+        }
+      ]
+    },
+    {
+      "character": "病",
+      "han_viet": "BỆNH",
+      "meaning_vi": "bệnh tật, ốm đau",
+      "mnemonic": "Người nằm trên giường bệnh (疒) bị cơn sốt nóng như lửa (丙) hành hạ — đó là BỆNH.",
+      "radicals": [
+        {
+          "symbol": "疒",
+          "name_vi": "Bộ Nạch",
+          "meaning_vi": "bệnh tật, giường bệnh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丙",
+          "name_vi": "Chữ Bính",
+          "meaning_vi": "ngọn lửa, thứ ba",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "痛",
+        "疲",
+        "店"
+      ],
+      "compounds": [
+        {
+          "word": "病気",
+          "han_viet": "Bệnh khí",
+          "meaning_vi": "bệnh tật, sự ốm đau",
+          "note": "病 (bệnh) + 気 (khí sắc, trạng thái) = trạng thái ốm bệnh."
+        },
+        {
+          "word": "病院",
+          "han_viet": "Bệnh viện",
+          "meaning_vi": "bệnh viện",
+          "note": "病 (bệnh) + 院 (cơ sở, viện) = nơi khám chữa bệnh."
+        },
+        {
+          "word": "急病",
+          "han_viet": "Cấp bệnh",
+          "meaning_vi": "bệnh cấp tính, phát bệnh đột ngột",
+          "note": "急 (gấp, đột ngột) + 病 (bệnh) = bệnh phát sinh bất ngờ."
+        },
+        {
+          "word": "重病",
+          "han_viet": "Trọng bệnh",
+          "meaning_vi": "bệnh nặng",
+          "note": "重 (nặng) + 病 (bệnh) = căn bệnh nghiêm trọng."
+        }
+      ]
+    },
+    {
+      "character": "院",
+      "han_viet": "VIỆN",
+      "meaning_vi": "viện, cơ sở công cộng",
+      "mnemonic": "Khu nhà có tường bao vững chắc (阝) và mái nhà hoàn chỉnh (完) để làm cơ sở công cộng như bệnh viện, học viện — đó là VIỆN.",
+      "radicals": [
+        {
+          "symbol": "阝",
+          "name_vi": "Bộ Phụ",
+          "meaning_vi": "gò đất, tường bao",
+          "is_primary": true,
+          "variant_of": "阜"
+        },
+        {
+          "symbol": "完",
+          "name_vi": "Chữ Hoàn",
+          "meaning_vi": "hoàn chỉnh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "完",
+        "階",
+        "降"
+      ],
+      "compounds": [
+        {
+          "word": "病院",
+          "han_viet": "Bệnh viện",
+          "meaning_vi": "bệnh viện",
+          "note": "病 (bệnh) + 院 (viện) = bệnh viện."
+        },
+        {
+          "word": "大学院",
+          "han_viet": "Đại học viện",
+          "meaning_vi": "cao học, viện sau đại học",
+          "note": "大学 (đại học) + 院 (học viện) = bậc đào tạo sau đại học."
+        },
+        {
+          "word": "退院",
+          "han_viet": "Thoái viện",
+          "meaning_vi": "xuất viện",
+          "note": "退 (rút lui, rời đi) + 院 (bệnh viện) = ra viện."
+        },
+        {
+          "word": "美容院",
+          "han_viet": "Mỹ dung viện",
+          "meaning_vi": "thẩm mỹ viện, tiệm làm tóc",
+          "note": "美 (đẹp) + 容 (dung mạo) + 院 (cơ sở) = tiệm làm đẹp."
+        }
+      ]
+    }
+  ]
+}

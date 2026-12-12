@@ -1,0 +1,884 @@
+{
+  "lesson": {
+    "code": "N3-32",
+    "title": "Bài 32: An toàn, Hành động & Biến đổi",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "危",
+      "han_viet": "NGUY",
+      "meaning_vi": "Nguy hiểm, nguy cấp",
+      "mnemonic": "Người quỳ co ro (卩) ngay dưới vách đá cheo leo (厂) đang đối mặt với tình thế NGUY hiểm.",
+      "radicals": [
+        {
+          "symbol": "卩",
+          "name_vi": "Tiết",
+          "meaning_vi": "Người quỳ gối",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "厂",
+          "name_vi": "Hán",
+          "meaning_vi": "Vách đá cheo leo",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "厄",
+        "急",
+        "色"
+      ],
+      "compounds": [
+        {
+          "word": "危険",
+          "han_viet": "Nguy hiểm",
+          "meaning_vi": "Nguy hiểm",
+          "note": "Nguy cấp (危) và hiểm trở (険)."
+        },
+        {
+          "word": "危機",
+          "han_viet": "Nguy cơ",
+          "meaning_vi": "Khủng hoảng, nguy cơ",
+          "note": "Thời điểm then chốt (機) đầy nguy hiểm (危)."
+        },
+        {
+          "word": "危害",
+          "han_viet": "Nguy hại",
+          "meaning_vi": "Sự nguy hại, tổn hại",
+          "note": "Gây nguy hiểm (危) và tổn hại (害)."
+        },
+        {
+          "word": "危篤",
+          "han_viet": "Nguy đốc",
+          "meaning_vi": "Nguy kịch (bệnh tình)",
+          "note": "Tình trạng nguy hiểm (危) và bệnh nặng (篤)."
+        }
+      ]
+    },
+    {
+      "character": "険",
+      "han_viet": "HIỂM",
+      "meaning_vi": "Hiểm trở, nguy hiểm",
+      "mnemonic": "Người (人) đứng trước vách núi dốc (阝) phải há miệng (口) kinh hãi vì địa hình quá HIỂM trở.",
+      "radicals": [
+        {
+          "symbol": "阝",
+          "name_vi": "Phụ",
+          "meaning_vi": "Gò đất, sườn núi",
+          "is_primary": true,
+          "variant_of": "阜"
+        },
+        {
+          "symbol": "人",
+          "name_vi": "Nhân",
+          "meaning_vi": "Con người",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "Cái miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "験",
+        "検",
+        "陸"
+      ],
+      "compounds": [
+        {
+          "word": "危険",
+          "han_viet": "Nguy hiểm",
+          "meaning_vi": "Nguy hiểm",
+          "note": "Tình thế nguy nan (危) và hiểm trở (険)."
+        },
+        {
+          "word": "保険",
+          "han_viet": "Bảo hiểm",
+          "meaning_vi": "Bảo hiểm",
+          "note": "Bảo vệ (保) trước những rủi ro, hiểm họa (険)."
+        },
+        {
+          "word": "冒険",
+          "han_viet": "Mạo hiểm",
+          "meaning_vi": "Cuộc phiêu lưu, mạo hiểm",
+          "note": "Dấn thân (冒) vào nơi hiểm trở (険)."
+        },
+        {
+          "word": "険悪",
+          "han_viet": "Hiểm ác",
+          "meaning_vi": "Căng thẳng, xấu đi, hiểm ác",
+          "note": "Hiểm trở (険) và xấu ác (悪)."
+        }
+      ]
+    },
+    {
+      "character": "拾",
+      "han_viet": "THẬP",
+      "meaning_vi": "Nhặt lên, thu gom",
+      "mnemonic": "Dùng bàn tay (扌) gom hợp (合) những vật rơi vãi lại là nhặt lên, thu THẬP.",
+      "radicals": [
+        {
+          "symbol": "扌",
+          "name_vi": "Thủ",
+          "meaning_vi": "Bàn tay",
+          "is_primary": true,
+          "variant_of": "手"
+        },
+        {
+          "symbol": "合",
+          "name_vi": "Hợp",
+          "meaning_vi": "Gom lại, vừa khớp",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "捨",
+        "給",
+        "拍"
+      ],
+      "compounds": [
+        {
+          "word": "拾得",
+          "han_viet": "Thập đắc",
+          "meaning_vi": "Nhặt được",
+          "note": "Nhặt lên (拾) và có được (得) đồ vật bị đánh rơi."
+        },
+        {
+          "word": "拾得物",
+          "han_viet": "Thập đắc vật",
+          "meaning_vi": "Đồ vật nhặt được",
+          "note": "Vật (物) được người khác nhặt lấy (拾得)."
+        },
+        {
+          "word": "収拾",
+          "han_viet": "Thu thập",
+          "meaning_vi": "Thu xếp, giải quyết ổn thỏa",
+          "note": "Thu gom (収) và nhặt lại (拾) tình hình hỗn loạn."
+        }
+      ]
+    },
+    {
+      "character": "捨",
+      "han_viet": "XẢ",
+      "meaning_vi": "Vứt bỏ, từ bỏ",
+      "mnemonic": "Dùng tay (扌) ném đồ cũ ra khỏi căn nhà (舎) chính là vứt bỏ, XẢ bỏ.",
+      "radicals": [
+        {
+          "symbol": "扌",
+          "name_vi": "Thủ",
+          "meaning_vi": "Bàn tay",
+          "is_primary": true,
+          "variant_of": "手"
+        },
+        {
+          "symbol": "舎",
+          "name_vi": "Xá",
+          "meaning_vi": "Ngôi nhà, chỗ ở",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "拾",
+        "推",
+        "押"
+      ],
+      "compounds": [
+        {
+          "word": "取捨選択",
+          "han_viet": "Thủ xả tuyển trạch",
+          "meaning_vi": "Chọn lọc, giữ cái tốt bỏ cái xấu",
+          "note": "Lấy cái cần (取), bỏ cái thừa (捨) để lựa chọn (選択)."
+        },
+        {
+          "word": "四捨五入",
+          "han_viet": "Tứ xả ngũ nhập",
+          "meaning_vi": "Làm tròn số",
+          "note": "Từ bốn trở xuống thì bỏ (四捨), từ năm trở lên thì cộng vào (五入)."
+        },
+        {
+          "word": "捨身",
+          "han_viet": "Xả thân",
+          "meaning_vi": "Xả thân, quên mình",
+          "note": "Từ bỏ (捨) sự an toàn của bản thân (身)."
+        }
+      ]
+    },
+    {
+      "character": "戻",
+      "han_viet": "LỆ",
+      "meaning_vi": "Quay trở lại, hoàn trả",
+      "mnemonic": "Người trưởng thành lớn lên (大) lại quay trở về đứng trước cánh cửa (戸) nhà cũ (LỆ).",
+      "radicals": [
+        {
+          "symbol": "戸",
+          "name_vi": "Hộ",
+          "meaning_vi": "Cánh cửa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "大",
+          "name_vi": "Đại",
+          "meaning_vi": "To lớn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "涙",
+        "所",
+        "房"
+      ],
+      "compounds": [
+        {
+          "word": "返戻",
+          "han_viet": "Phản lệ",
+          "meaning_vi": "Sự hoàn trả",
+          "note": "Trả về (返) và đưa trở lại (戻) cho chủ cũ."
+        },
+        {
+          "word": "返戻金",
+          "han_viet": "Phản lệ kim",
+          "meaning_vi": "Tiền hoàn lại",
+          "note": "Khoản tiền (金) được hoàn trả lại (返戻)."
+        }
+      ]
+    },
+    {
+      "character": "吸",
+      "han_viet": "HẤP",
+      "meaning_vi": "Hít vào, hút, hấp thụ",
+      "mnemonic": "Cái miệng (口) vươn tới (及) kéo luồng khí vào trong là hít thở, HẤP thu.",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "Cái miệng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "及",
+          "name_vi": "Cập",
+          "meaning_vi": "Vươn tới, kịp đến",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "吹",
+        "呼",
+        "級"
+      ],
+      "compounds": [
+        {
+          "word": "呼吸",
+          "han_viet": "Hô hấp",
+          "meaning_vi": "Hô hấp, sự thở",
+          "note": "Thở ra (呼) và hít vào (吸)."
+        },
+        {
+          "word": "吸収",
+          "han_viet": "Hấp thu",
+          "meaning_vi": "Hấp thụ",
+          "note": "Hút vào (吸) và thu nhận (収) dưỡng chất hoặc kiến thức."
+        },
+        {
+          "word": "吸入",
+          "han_viet": "Hấp nhập",
+          "meaning_vi": "Hít vào",
+          "note": "Hút (吸) đưa vào bên trong (入)."
+        }
+      ]
+    },
+    {
+      "character": "放",
+      "han_viet": "PHÓNG",
+      "meaning_vi": "Thả ra, phát sóng, phóng thích",
+      "mnemonic": "Dùng tay tác động (攵) dưới lá cờ chỉ phương hướng (方) để thả tự do, PHÓNG đi khắp nơi.",
+      "radicals": [
+        {
+          "symbol": "攵",
+          "name_vi": "Phộc",
+          "meaning_vi": "Đánh khẽ, tác động",
+          "is_primary": true,
+          "variant_of": "攴"
+        },
+        {
+          "symbol": "方",
+          "name_vi": "Phương",
+          "meaning_vi": "Phương hướng, lá cờ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "族",
+        "旅",
+        "故"
+      ],
+      "compounds": [
+        {
+          "word": "放送",
+          "han_viet": "Phóng tống",
+          "meaning_vi": "Phát sóng truyền hình, phát thanh",
+          "note": "Phát thả (放) và truyền gửi (送) tín hiệu đi xa."
+        },
+        {
+          "word": "開放",
+          "han_viet": "Khai phóng",
+          "meaning_vi": "Mở cửa tự do",
+          "note": "Mở ra (開) và thả rộng (放) cho mọi người vào."
+        },
+        {
+          "word": "解放",
+          "han_viet": "Giải phóng",
+          "meaning_vi": "Giải phóng, trả tự do",
+          "note": "Cởi trói (解) và thả ra (放)."
+        },
+        {
+          "word": "放火",
+          "han_viet": "Phóng hỏa",
+          "meaning_vi": "Đốt phá, phóng hỏa",
+          "note": "Cố ý thả (放) ngọn lửa (火) gây cháy."
+        }
+      ]
+    },
+    {
+      "character": "変",
+      "han_viet": "BIẾN",
+      "meaning_vi": "Thay đổi, kỳ lạ, biến cố",
+      "mnemonic": "Từ đầu (亠) đến bước chân (夂) đều khác thường, biểu thị sự thay đổi, BIẾN hóa.",
+      "radicals": [
+        {
+          "symbol": "夂",
+          "name_vi": "Trĩ",
+          "meaning_vi": "Bước chân, hành động",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "亠",
+          "name_vi": "Đầu",
+          "meaning_vi": "Nắp trên, phần đầu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "恋",
+        "赤",
+        "湾"
+      ],
+      "compounds": [
+        {
+          "word": "大変",
+          "han_viet": "Đại biến",
+          "meaning_vi": "Vất vả, nghiêm trọng, rất",
+          "note": "Sự biến động (変) to lớn (大)."
+        },
+        {
+          "word": "変化",
+          "han_viet": "Biến hóa",
+          "meaning_vi": "Sự thay đổi, biến đổi",
+          "note": "Thay đổi (変) và chuyển hóa (化) sang trạng thái khác."
+        },
+        {
+          "word": "変更",
+          "han_viet": "Biến canh",
+          "meaning_vi": "Thay đổi, chỉnh sửa kế hoạch",
+          "note": "Biến đổi (変) và thay mới (更)."
+        },
+        {
+          "word": "異変",
+          "han_viet": "Dị biến",
+          "meaning_vi": "Biến cố bất thường",
+          "note": "Sự biến đổi (変) khác lạ (異)."
+        }
+      ]
+    },
+    {
+      "character": "歯",
+      "han_viet": "XỈ",
+      "meaning_vi": "Răng",
+      "mnemonic": "Dừng (止) nói chuyện lại để hàm răng (歯) nhai kỹ từng hạt gạo (米) (XỈ).",
+      "radicals": [
+        {
+          "symbol": "歯",
+          "name_vi": "Xỉ",
+          "meaning_vi": "Răng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "止",
+          "name_vi": "Chỉ",
+          "meaning_vi": "Dừng lại",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "米",
+          "name_vi": "Mễ",
+          "meaning_vi": "Hạt gạo",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "画",
+        "歳",
+        "歩"
+      ],
+      "compounds": [
+        {
+          "word": "歯科",
+          "han_viet": "Xỉ khoa",
+          "meaning_vi": "Nha khoa",
+          "note": "Chuyên khoa (科) khám chữa về răng (歯)."
+        },
+        {
+          "word": "虫歯",
+          "han_viet": "Trùng xỉ",
+          "meaning_vi": "Răng sâu",
+          "note": "Chiếc răng (歯) bị sâu (虫) ăn mòn."
+        },
+        {
+          "word": "歯医者",
+          "han_viet": "Xỉ y giả",
+          "meaning_vi": "Nha sĩ",
+          "note": "Bác sĩ (医者) chuyên chữa răng (歯)."
+        },
+        {
+          "word": "奥歯",
+          "han_viet": "Áo xỉ",
+          "meaning_vi": "Răng hàm",
+          "note": "Chiếc răng (歯) nằm ở phía sâu bên trong (奥)."
+        }
+      ]
+    },
+    {
+      "character": "髪",
+      "han_viet": "PHÁT",
+      "meaning_vi": "Mái tóc",
+      "mnemonic": "Mái tóc dài bay phất phơ (髟) của người bạn (友) chính là chữ PHÁT (tóc).",
+      "radicals": [
+        {
+          "symbol": "髟",
+          "name_vi": "Tiêu",
+          "meaning_vi": "Tóc dài",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "友",
+          "name_vi": "Hữu",
+          "meaning_vi": "Bạn bè",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "長",
+        "友",
+        "発"
+      ],
+      "compounds": [
+        {
+          "word": "洗髪",
+          "han_viet": "Tẩy phát",
+          "meaning_vi": "Gội đầu",
+          "note": "Rửa sạch (洗) mái tóc (髪)."
+        },
+        {
+          "word": "散髪",
+          "han_viet": "Tán phát",
+          "meaning_vi": "Cắt tóc",
+          "note": "Cắt tỉa cho rời ra (散) phần tóc dài (髪)."
+        },
+        {
+          "word": "黒髪",
+          "han_viet": "Hắc phát",
+          "meaning_vi": "Tóc đen",
+          "note": "Mái tóc (髪) màu đen (黒)."
+        },
+        {
+          "word": "白髪",
+          "han_viet": "Bạch phát",
+          "meaning_vi": "Tóc bạc",
+          "note": "Mái tóc (髪) ngả màu trắng (白)."
+        }
+      ]
+    },
+    {
+      "character": "絵",
+      "han_viet": "HỘI",
+      "meaning_vi": "Bức tranh, hội họa",
+      "mnemonic": "Mọi người gặp gỡ (会) cùng thêu những sợi tơ (糸) nhiều màu thành bức tranh HỘI họa.",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Mịch",
+          "meaning_vi": "Sợi tơ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "会",
+          "name_vi": "Hội",
+          "meaning_vi": "Gặp gỡ, tụ họp",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "結",
+        "給",
+        "細"
+      ],
+      "compounds": [
+        {
+          "word": "絵画",
+          "han_viet": "Hội họa",
+          "meaning_vi": "Hội họa, tranh vẽ",
+          "note": "Tranh màu (絵) và nét vẽ (画)."
+        },
+        {
+          "word": "絵本",
+          "han_viet": "Hội bổn",
+          "meaning_vi": "Sách tranh",
+          "note": "Quyển sách (本) chứa nhiều tranh vẽ (絵)."
+        },
+        {
+          "word": "油絵",
+          "han_viet": "Du hội",
+          "meaning_vi": "Tranh sơn dầu",
+          "note": "Bức tranh (絵) vẽ bằng màu dầu (油)."
+        },
+        {
+          "word": "似顔絵",
+          "han_viet": "Tự nhan hội",
+          "meaning_vi": "Tranh chân dung",
+          "note": "Bức tranh (絵) vẽ khuôn mặt (顔) giống thật (似)."
+        }
+      ]
+    },
+    {
+      "character": "横",
+      "han_viet": "HOÀNH",
+      "meaning_vi": "Chiều ngang, bên cạnh",
+      "mnemonic": "Thanh gỗ (木) sơn màu vàng (黄) đặt chắn ngang lối đi biểu thị chiều ngang (HOÀNH).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "Cây gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "黄",
+          "name_vi": "Hoàng",
+          "meaning_vi": "Màu vàng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "構",
+        "橋",
+        "黄"
+      ],
+      "compounds": [
+        {
+          "word": "横断",
+          "han_viet": "Hoành đoạn",
+          "meaning_vi": "Băng qua, cắt ngang",
+          "note": "Đi cắt (断) theo chiều ngang (横)."
+        },
+        {
+          "word": "横断歩道",
+          "han_viet": "Hoành đoạn bộ đạo",
+          "meaning_vi": "Vạch sang đường cho người đi bộ",
+          "note": "Lối đi bộ (歩道) dùng để băng ngang (横断) đường."
+        },
+        {
+          "word": "横綱",
+          "han_viet": "Hoành cương",
+          "meaning_vi": "Đẳng cấp cao nhất trong đấu vật truyền thống Nhật",
+          "note": "Sợi dây thừng lớn (綱) thắt ngang hông (横) biểu trưng cho nhà vô địch."
+        }
+      ]
+    },
+    {
+      "character": "当",
+      "han_viet": "ĐƯƠNG / ĐÁNG",
+      "meaning_vi": "Trúng, thích đáng, đương thời",
+      "mnemonic": "Ba tia nhỏ (小) bắn trúng ngay tâm bàn tay đón (彐) là trúng đích, đúng lúc (ĐƯƠNG) và xứng ĐÁNG.",
+      "radicals": [
+        {
+          "symbol": "小",
+          "name_vi": "Tiểu",
+          "meaning_vi": "Nhỏ bé",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "彐",
+          "name_vi": "Kệ",
+          "meaning_vi": "Bàn tay đón, tấm bia",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "雪",
+        "堂",
+        "光"
+      ],
+      "compounds": [
+        {
+          "word": "本当",
+          "han_viet": "Bổn đương",
+          "meaning_vi": "Sự thật, thật sự",
+          "note": "Đúng với (当) gốc rễ, bản chất (本)."
+        },
+        {
+          "word": "適当",
+          "han_viet": "Thích đương",
+          "meaning_vi": "Thích hợp, vừa phải",
+          "note": "Phù hợp (適) và thỏa đáng (当)."
+        },
+        {
+          "word": "当時",
+          "han_viet": "Đương thời",
+          "meaning_vi": "Lúc đó, đương thời",
+          "note": "Đúng vào (当) thời điểm (時) ấy."
+        },
+        {
+          "word": "担当",
+          "han_viet": "Đảm đương",
+          "meaning_vi": "Phụ trách, đảm nhận",
+          "note": "Gánh vác (担) và đảm đương (当) công việc."
+        }
+      ]
+    },
+    {
+      "character": "伝",
+      "han_viet": "TRUYỀN",
+      "meaning_vi": "Truyền đạt, truyền thống, tiểu sử",
+      "mnemonic": "Người (亻) kể lời nói (云) từ đời này sang đời khác chính là TRUYỀN đạt.",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân",
+          "meaning_vi": "Con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "云",
+          "name_vi": "Vân",
+          "meaning_vi": "Nói rằng, đám mây",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "転",
+        "会",
+        "位"
+      ],
+      "compounds": [
+        {
+          "word": "伝統",
+          "han_viet": "Truyền thống",
+          "meaning_vi": "Truyền thống",
+          "note": "Mạch nối (統) được lưu truyền (伝) qua nhiều thế hệ."
+        },
+        {
+          "word": "宣伝",
+          "han_viet": "Tuyên truyền",
+          "meaning_vi": "Quảng cáo, tuyên truyền",
+          "note": "Công bố rộng (宣) và truyền đạt (伝) thông tin."
+        },
+        {
+          "word": "伝言",
+          "han_viet": "Truyền ngôn",
+          "meaning_vi": "Lời nhắn",
+          "note": "Lời nói (言) nhờ chuyển truyền lại (伝)."
+        },
+        {
+          "word": "伝記",
+          "han_viet": "Truyền ký",
+          "meaning_vi": "Tiểu sử",
+          "note": "Ghi chép (記) lại cuộc đời để lưu truyền (伝)."
+        }
+      ]
+    },
+    {
+      "character": "細",
+      "han_viet": "TẾ",
+      "meaning_vi": "Nhỏ, mảnh, chi tiết",
+      "mnemonic": "Lúa mạ trên ruộng (田) mảnh mai như sợi tơ (糸), gợi sự nhỏ bé, tinh TẾ.",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Mịch",
+          "meaning_vi": "Sợi tơ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "田",
+          "name_vi": "Điền",
+          "meaning_vi": "Ruộng đồng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "組",
+        "紙",
+        "結"
+      ],
+      "compounds": [
+        {
+          "word": "細胞",
+          "han_viet": "Tế bào",
+          "meaning_vi": "Tế bào",
+          "note": "Đơn vị sống nhỏ bé (細) bao bọc (胞) cấu tạo nên sinh vật."
+        },
+        {
+          "word": "細菌",
+          "han_viet": "Tế khuẩn",
+          "meaning_vi": "Vi khuẩn",
+          "note": "Loại nấm khuẩn (菌) cực nhỏ (細)."
+        },
+        {
+          "word": "詳細",
+          "han_viet": "Tường tế",
+          "meaning_vi": "Chi tiết, tường tận",
+          "note": "Rõ ràng (詳) đến từng phần nhỏ nhất (細)."
+        },
+        {
+          "word": "細工",
+          "han_viet": "Tế công",
+          "meaning_vi": "Đồ thủ công tinh xảo",
+          "note": "Công việc chế tác (工) tỉ mỉ, tinh tế (細)."
+        }
+      ]
+    },
+    {
+      "character": "無",
+      "han_viet": "VÔ",
+      "meaning_vi": "Không có, trống rỗng",
+      "mnemonic": "Ngọn lửa (灬) thiêu rụi toàn bộ rừng cây không còn lại gì, trở thành hư không (VÔ).",
+      "radicals": [
+        {
+          "symbol": "灬",
+          "name_vi": "Hỏa",
+          "meaning_vi": "Lửa",
+          "is_primary": true,
+          "variant_of": "火"
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "舞",
+        "熱",
+        "点"
+      ],
+      "compounds": [
+        {
+          "word": "無理",
+          "han_viet": "Vô lý",
+          "meaning_vi": "Vô lý, quá sức, không thể",
+          "note": "Không có (無) lý lẽ (理) hoặc vượt quá khả năng."
+        },
+        {
+          "word": "無料",
+          "han_viet": "Vô liệu",
+          "meaning_vi": "Miễn phí",
+          "note": "Không mất (無) chi phí, cước phí (料)."
+        },
+        {
+          "word": "無事",
+          "han_viet": "Vô sự",
+          "meaning_vi": "Bình an, vô sự",
+          "note": "Không xảy ra (無) sự cố (事) nào."
+        },
+        {
+          "word": "無礼",
+          "han_viet": "Vô lễ",
+          "meaning_vi": "Vô lễ, bất lịch sự",
+          "note": "Không có (無) phép tắc, lễ nghi (礼)."
+        }
+      ]
+    }
+  ]
+}

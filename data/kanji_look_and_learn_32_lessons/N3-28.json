@@ -1,0 +1,896 @@
+{
+  "lesson": {
+    "code": "N3-28",
+    "title": "Bài 28: Thứ tự, Lượng từ & Số lượng",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "取",
+      "han_viet": "THỦ",
+      "meaning_vi": "lấy, cầm nắm, thu nhận",
+      "mnemonic": "Bàn tay (又) đưa ra nắm lấy cái tai (耳), biểu thị hành động nắm lấy, thu nhận (THỦ).",
+      "radicals": [
+        {
+          "symbol": "又",
+          "name_vi": "Hựu",
+          "meaning_vi": "bàn tay",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "耳",
+          "name_vi": "Nhĩ",
+          "meaning_vi": "cái tai",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "最",
+        "耳",
+        "恥",
+        "職"
+      ],
+      "compounds": [
+        {
+          "word": "取材",
+          "han_viet": "Thủ tài",
+          "meaning_vi": "lấy tin, phỏng vấn lấy tư liệu",
+          "note": "Thủ (lấy) + Tài (tư liệu) = thu thập thông tin để viết bài."
+        },
+        {
+          "word": "取得",
+          "han_viet": "Thủ đắc",
+          "meaning_vi": "đạt được, lấy được (bằng cấp)",
+          "note": "Thủ (lấy) + Đắc (có được) = chính thức sở hữu chứng chỉ hay quyền lợi."
+        },
+        {
+          "word": "取引",
+          "han_viet": "Thủ dẫn",
+          "meaning_vi": "giao dịch thương mại",
+          "note": "Thủ (lấy) + Dẫn (trao đổi qua lại) = hoạt động mua bán kinh doanh."
+        }
+      ]
+    },
+    {
+      "character": "最",
+      "han_viet": "TỐI",
+      "meaning_vi": "nhất, cực độ, tối đa",
+      "mnemonic": "Đưa tay hái lấy (取) cả mặt trời (日) trên cao là điều khó khăn nhất, đạt đến mức TỐI thượng.",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "取",
+          "name_vi": "Thủ",
+          "meaning_vi": "lấy, nắm lấy",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "取",
+        "量",
+        "暑"
+      ],
+      "compounds": [
+        {
+          "word": "最初",
+          "han_viet": "Tối sơ",
+          "meaning_vi": "đầu tiên, lúc ban đầu",
+          "note": "Tối (nhất) + Sơ (đầu tiên) = thời điểm mở đầu."
+        },
+        {
+          "word": "最後",
+          "han_viet": "Tối hậu",
+          "meaning_vi": "cuối cùng",
+          "note": "Tối (nhất) + Hậu (sau) = phần kết thúc sau cùng."
+        },
+        {
+          "word": "最近",
+          "han_viet": "Tối cận",
+          "meaning_vi": "gần đây",
+          "note": "Tối (nhất) + Cận (gần) = khoảng thời gian sát hiện tại nhất."
+        },
+        {
+          "word": "最高",
+          "han_viet": "Tối cao",
+          "meaning_vi": "cao nhất, tuyệt vời nhất",
+          "note": "Tối (nhất) + Cao (cao) = mức cao nhất hoặc chất lượng xuất sắc nhất."
+        }
+      ]
+    },
+    {
+      "character": "初",
+      "han_viet": "SƠ",
+      "meaning_vi": "đầu tiên, ban đầu, sơ khai",
+      "mnemonic": "Khi may một chiếc áo (衤), việc đầu tiên luôn là cầm kéo dao (刀) cắt vải, đó là bước SƠ khởi.",
+      "radicals": [
+        {
+          "symbol": "刀",
+          "name_vi": "Đao",
+          "meaning_vi": "con dao",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "衤",
+          "name_vi": "Y",
+          "meaning_vi": "áo quần, vải vóc",
+          "is_primary": false,
+          "variant_of": "衣"
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "社",
+        "祖",
+        "神",
+        "切"
+      ],
+      "compounds": [
+        {
+          "word": "最初",
+          "han_viet": "Tối sơ",
+          "meaning_vi": "đầu tiên",
+          "note": "Tối (nhất) + Sơ (ban đầu) = vị trí hoặc thời điểm thứ nhất."
+        },
+        {
+          "word": "初級",
+          "han_viet": "Sơ cấp",
+          "meaning_vi": "trình độ sơ cấp",
+          "note": "Sơ (ban đầu) + Cấp (cấp bậc) = trình độ nhập môn."
+        },
+        {
+          "word": "初心者",
+          "han_viet": "Sơ tâm giả",
+          "meaning_vi": "người mới bắt đầu",
+          "note": "Sơ (mới) + Tâm (tâm thế) + Giả (người) = người mới học."
+        },
+        {
+          "word": "初夏",
+          "han_viet": "Sơ hạ",
+          "meaning_vi": "đầu mùa hè",
+          "note": "Sơ (đầu) + Hạ (mùa hè) = thời điểm chớm hè."
+        }
+      ]
+    },
+    {
+      "character": "番",
+      "han_viet": "PHIÊN",
+      "meaning_vi": "thứ tự, lượt, phiên trực",
+      "mnemonic": "Mọi người chia lượt thu hoạch lúa gạo (米) trên từng thửa ruộng (田) theo đúng PHIÊN và thứ tự.",
+      "radicals": [
+        {
+          "symbol": "田",
+          "name_vi": "Điền",
+          "meaning_vi": "ruộng lúa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "米",
+          "name_vi": "Mễ",
+          "meaning_vi": "lúa gạo",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "審",
+        "翻",
+        "田"
+      ],
+      "compounds": [
+        {
+          "word": "一番",
+          "han_viet": "Nhất phiên",
+          "meaning_vi": "số một, nhất",
+          "note": "Nhất (một) + Phiên (thứ tự) = đứng đầu bảng hoặc mức độ nhất."
+        },
+        {
+          "word": "番号",
+          "han_viet": "Phiên hiệu",
+          "meaning_vi": "số thứ tự, mã số",
+          "note": "Phiên (thứ tự) + Hiệu (ký hiệu) = con số định danh như số điện thoại."
+        },
+        {
+          "word": "順番",
+          "han_viet": "Thuận phiên",
+          "meaning_vi": "thứ tự, lần lượt",
+          "note": "Thuận (theo trình tự) + Phiên (lượt) = thứ tự trước sau."
+        },
+        {
+          "word": "交番",
+          "han_viet": "Giao phiên",
+          "meaning_vi": "đồn cảnh sát khu vực",
+          "note": "Giao (luân phiên đổi ca) + Phiên (ca trực) = chốt cảnh sát trực luân phiên."
+        }
+      ]
+    },
+    {
+      "character": "歳",
+      "han_viet": "TUẾ",
+      "meaning_vi": "tuổi, năm tháng",
+      "mnemonic": "Dừng lại (止) trước vũ khí thời gian (戌 và 小) để đếm xem mình đã đi qua bao nhiêu năm tuổi (TUẾ).",
+      "radicals": [
+        {
+          "symbol": "止",
+          "name_vi": "Chỉ",
+          "meaning_vi": "dừng lại",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "戈",
+          "name_vi": "Qua",
+          "meaning_vi": "vũ khí, lưỡi giáo",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "小",
+          "name_vi": "Tiểu",
+          "meaning_vi": "nhỏ bé",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "蔵",
+        "歩",
+        "歯"
+      ],
+      "compounds": [
+        {
+          "word": "万歳",
+          "han_viet": "Vạn tuế",
+          "meaning_vi": "vạn tuế, muôn năm",
+          "note": "Vạn (mười nghìn) + Tuế (tuổi, năm) = lời hô chúc mừng."
+        },
+        {
+          "word": "歳月",
+          "han_viet": "Tuế nguyệt",
+          "meaning_vi": "năm tháng, thời gian trôi qua",
+          "note": "Tuế (năm) + Nguyệt (tháng) = dòng chảy của thời gian."
+        },
+        {
+          "word": "二十歳",
+          "han_viet": "Nhị thập tuế",
+          "meaning_vi": "hai mươi tuổi",
+          "note": "Nhị thập (hai mươi) + Tuế (tuổi) = tuổi trưởng thành."
+        },
+        {
+          "word": "歳入",
+          "han_viet": "Tuế nhập",
+          "meaning_vi": "ngân sách thu hằng năm",
+          "note": "Tuế (một năm) + Nhập (thu vào) = tổng nguồn thu trong một năm tài khóa."
+        }
+      ]
+    },
+    {
+      "character": "枚",
+      "han_viet": "MAI",
+      "meaning_vi": "tờ, tấm, chiếc (vật mỏng)",
+      "mnemonic": "Dùng tay cầm dụng cụ gõ (攵) vào thân cây gỗ (木) để xẻ thành từng tấm, tờ mỏng (MAI).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "攵",
+          "name_vi": "Phộc",
+          "meaning_vi": "tay cầm gậy gõ",
+          "is_primary": false,
+          "variant_of": "攴"
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "牧",
+        "枝",
+        "放",
+        "政"
+      ],
+      "compounds": [
+        {
+          "word": "一枚",
+          "han_viet": "Nhất mai",
+          "meaning_vi": "một tờ, một tấm",
+          "note": "Nhất (một) + Mai (đơn vị đếm vật phẳng mỏng) = một tờ giấy, tấm vé hoặc chiếc áo."
+        },
+        {
+          "word": "枚数",
+          "han_viet": "Mai số",
+          "meaning_vi": "số lượng tờ, số tấm",
+          "note": "Mai (tờ, tấm) + Số (số lượng) = tổng số tờ hoặc tấm."
+        },
+        {
+          "word": "二枚目",
+          "han_viet": "Nhị mai mục",
+          "meaning_vi": "chàng trai đẹp trai, nam chính",
+          "note": "Nhị mai (tấm biển thứ hai) + Mục (thứ tự) = thuật ngữ chỉ nam diễn viên điển trai."
+        }
+      ]
+    },
+    {
+      "character": "冊",
+      "han_viet": "SÁCH",
+      "meaning_vi": "cuốn, quyển (lượng từ đếm sách)",
+      "mnemonic": "Hình các thẻ tre xếp song song trong khung (冂) rồi xâu ngang bằng một sợi dây (一) buộc lại thành cuốn SÁCH.",
+      "radicals": [
+        {
+          "symbol": "冂",
+          "name_vi": "Quynh",
+          "meaning_vi": "khung thẻ tre",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "sợi dây xâu ngang",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "用",
+        "円",
+        "再"
+      ],
+      "compounds": [
+        {
+          "word": "一冊",
+          "han_viet": "Nhất sách",
+          "meaning_vi": "một cuốn sách",
+          "note": "Nhất (một) + Sách (quyển) = một quyển sách hay vở."
+        },
+        {
+          "word": "冊数",
+          "han_viet": "Sách số",
+          "meaning_vi": "số lượng sách",
+          "note": "Sách (quyển) + Số (số lượng) = tổng số quyển sách."
+        },
+        {
+          "word": "別冊",
+          "han_viet": "Biệt sách",
+          "meaning_vi": "tập phụ lục, ấn phẩm riêng",
+          "note": "Biệt (riêng biệt) + Sách (quyển) = cuốn sách tách rời đính kèm."
+        },
+        {
+          "word": "小冊子",
+          "han_viet": "Tiểu sách tử",
+          "meaning_vi": "cuốn sổ nhỏ, tập tài liệu mỏng",
+          "note": "Tiểu (nhỏ) + Sách tử (quyển sách nhỏ) = tập sách giới thiệu mỏng."
+        }
+      ]
+    },
+    {
+      "character": "億",
+      "han_viet": "ỨC",
+      "meaning_vi": "một trăm triệu",
+      "mnemonic": "Một trăm triệu con người (亻) đều có tâm tư, ý nghĩ (意) riêng biệt không thể đếm xuể, đó là con số ỨC.",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân đứng",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "意",
+          "name_vi": "Ý",
+          "meaning_vi": "ý nghĩ, tâm tư",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "意",
+        "憶",
+        "倍"
+      ],
+      "compounds": [
+        {
+          "word": "一億",
+          "han_viet": "Nhất ức",
+          "meaning_vi": "một trăm triệu",
+          "note": "Nhất (một) + Ức (100 triệu) = đơn vị số lượng 100.000.000."
+        },
+        {
+          "word": "十億",
+          "han_viet": "Thập ức",
+          "meaning_vi": "một tỷ",
+          "note": "Thập (mười) + Ức (100 triệu) = một tỷ."
+        },
+        {
+          "word": "億万長者",
+          "han_viet": "Ức vạn trưởng giả",
+          "meaning_vi": "tỷ phú, người cực giàu",
+          "note": "Ức vạn (số tiền khổng lồ) + Trưởng giả (người giàu) = nhà tài phiệt."
+        }
+      ]
+    },
+    {
+      "character": "点",
+      "han_viet": "ĐIỂM",
+      "meaning_vi": "điểm số, dấu chấm, điểm vị trí",
+      "mnemonic": "Bốn đốm lửa nhỏ (灬) đốt lên khi xem quẻ bói (占) để lại những dấu chấm, đánh dấu ĐIỂM quan trọng.",
+      "radicals": [
+        {
+          "symbol": "灬",
+          "name_vi": "Hỏa bốn chấm",
+          "meaning_vi": "lửa, bốn chấm nhỏ",
+          "is_primary": true,
+          "variant_of": "火"
+        },
+        {
+          "symbol": "占",
+          "name_vi": "Chiêm",
+          "meaning_vi": "xem bói, chiếm giữ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "占",
+        "店",
+        "黒",
+        "熱"
+      ],
+      "compounds": [
+        {
+          "word": "点数",
+          "han_viet": "Điểm số",
+          "meaning_vi": "điểm số",
+          "note": "Điểm (điểm) + Số (con số) = số điểm đạt được trong bài thi."
+        },
+        {
+          "word": "弱点",
+          "han_viet": "Nhược điểm",
+          "meaning_vi": "điểm yếu, nhược điểm",
+          "note": "Nhược (yếu) + Điểm (chỗ) = mặt hạn chế cần khắc phục."
+        },
+        {
+          "word": "交差点",
+          "han_viet": "Giao xoa điểm",
+          "meaning_vi": "ngã tư, giao lộ",
+          "note": "Giao xoa (cắt nhau) + Điểm (vị trí) = nơi các con đường giao nhau."
+        },
+        {
+          "word": "欠点",
+          "han_viet": "Khuyết điểm",
+          "meaning_vi": "khuyết điểm, thiếu sót",
+          "note": "Khuyết (thiếu hụt) + Điểm (chỗ) = điểm chưa hoàn thiện."
+        }
+      ]
+    },
+    {
+      "character": "階",
+      "han_viet": "GIAI",
+      "meaning_vi": "tầng lầu, bậc thang, giai cấp",
+      "mnemonic": "Tất cả mọi người (皆) cùng bước lên từng bậc bậc trên sườn dốc (阝) để lên các tầng lầu, GIAI bậc.",
+      "radicals": [
+        {
+          "symbol": "阝",
+          "name_vi": "Phụ",
+          "meaning_vi": "bậc thềm, sườn đồi",
+          "is_primary": true,
+          "variant_of": "阜"
+        },
+        {
+          "symbol": "皆",
+          "name_vi": "Giai",
+          "meaning_vi": "tất cả, đều",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "皆",
+        "際",
+        "降",
+        "陸"
+      ],
+      "compounds": [
+        {
+          "word": "二階",
+          "han_viet": "Nhị giai",
+          "meaning_vi": "tầng hai",
+          "note": "Nhị (hai) + Giai (tầng) = tầng thứ hai của tòa nhà."
+        },
+        {
+          "word": "階段",
+          "han_viet": "Giai đoạn",
+          "meaning_vi": "cầu thang",
+          "note": "Giai (bậc lên tầng) + Đoạn (bậc thềm) = cầu thang bộ."
+        },
+        {
+          "word": "段階",
+          "han_viet": "Đoạn giai",
+          "meaning_vi": "giai đoạn, bước tiến triển",
+          "note": "Đoạn (bước) + Giai (cấp bậc) = từng nấc thang trong quá trình phát triển."
+        },
+        {
+          "word": "階級",
+          "han_viet": "Giai cấp",
+          "meaning_vi": "giai cấp, cấp bậc",
+          "note": "Giai (tầng lớp) + Cấp (thứ bậc) = tầng lớp xã hội hoặc quân hàm."
+        }
+      ]
+    },
+    {
+      "character": "段",
+      "han_viet": "ĐOẠN",
+      "meaning_vi": "bậc thang, giai đoạn, cấp bậc",
+      "mnemonic": "Dùng tay cầm búa (殳) đẽo vách đá bên trái thành từng bậc đều nhau, tạo nên các bậc thang và từng ĐOẠN rõ ràng.",
+      "radicals": [
+        {
+          "symbol": "殳",
+          "name_vi": "Thù",
+          "meaning_vi": "tay cầm gậy, dụng cụ đập",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "役",
+        "投",
+        "殺"
+      ],
+      "compounds": [
+        {
+          "word": "階段",
+          "han_viet": "Giai đoạn",
+          "meaning_vi": "cầu thang",
+          "note": "Giai (tầng bậc) + Đoạn (bậc thang) = lối đi bậc thang giữa các tầng."
+        },
+        {
+          "word": "段階",
+          "han_viet": "Đoạn giai",
+          "meaning_vi": "giai đoạn",
+          "note": "Đoạn (bước) + Giai (cấp) = từng bước trong một kế hoạch."
+        },
+        {
+          "word": "手段",
+          "han_viet": "Thủ đoạn",
+          "meaning_vi": "phương tiện, biện pháp",
+          "note": "Thủ (bàn tay) + Đoạn (cách thức) = cách làm để đạt mục đích."
+        },
+        {
+          "word": "値段",
+          "han_viet": "Trị đoạn",
+          "meaning_vi": "giá cả",
+          "note": "Trị (giá trị) + Đoạn (mức bậc) = mức giá bán của hàng hóa."
+        }
+      ]
+    },
+    {
+      "character": "号",
+      "han_viet": "HIỆU",
+      "meaning_vi": "số hiệu, ký hiệu, hô vang",
+      "mnemonic": "Mở rộng cái miệng (口) cất tiếng hô vang (丂) để báo số HIỆU và tín HIỆU cho mọi người nghe rõ.",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丂",
+          "name_vi": "Khảo",
+          "meaning_vi": "luồng hơi vang ra",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "写",
+        "考",
+        "弓"
+      ],
+      "compounds": [
+        {
+          "word": "番号",
+          "han_viet": "Phiên hiệu",
+          "meaning_vi": "số thứ tự, số hiệu",
+          "note": "Phiên (thứ tự) + Hiệu (mã số) = con số đánh dấu định danh."
+        },
+        {
+          "word": "信号",
+          "han_viet": "Tín hiệu",
+          "meaning_vi": "đèn tín hiệu giao thông, tín hiệu",
+          "note": "Tín (tin báo) + Hiệu (dấu hiệu) = ký hiệu báo hiệu giao thông."
+        },
+        {
+          "word": "記号",
+          "han_viet": "Ký hiệu",
+          "meaning_vi": "ký hiệu, biểu tượng",
+          "note": "Ký (ghi dấu) + Hiệu (dấu hiệu) = hình vẽ hoặc dấu quy ước."
+        },
+        {
+          "word": "暗号",
+          "han_viet": "Ám hiệu",
+          "meaning_vi": "mật mã, ám hiệu",
+          "note": "Ám (bí mật) + Hiệu (ký hiệu) = mã bí mật chỉ người trong cuộc hiểu."
+        }
+      ]
+    },
+    {
+      "character": "倍",
+      "han_viet": "BỘI",
+      "meaning_vi": "gấp đôi, bội số, nhân lên",
+      "mnemonic": "Một người (亻) đứng thẳng (立) trên bục và hô lớn bằng miệng (口) rằng số lượng đã tăng lên gấp BỘI.",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân đứng",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "立",
+          "name_vi": "Lập",
+          "meaning_vi": "đứng lên",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "部",
+        "培",
+        "億"
+      ],
+      "compounds": [
+        {
+          "word": "三倍",
+          "han_viet": "Tam bội",
+          "meaning_vi": "gấp ba lần",
+          "note": "Tam (ba) + Bội (lần) = gấp ba lần mức ban đầu."
+        },
+        {
+          "word": "倍数",
+          "han_viet": "Bội số",
+          "meaning_vi": "bội số",
+          "note": "Bội (nhân lên) + Số (con số) = số chia hết cho một số cho trước."
+        },
+        {
+          "word": "倍率",
+          "han_viet": "Bội suất",
+          "meaning_vi": "tỷ lệ chọi, độ phóng đại",
+          "note": "Bội (gấp lần) + Suất (tỷ lệ) = tỷ lệ cạnh tranh hoặc hệ số phóng đại."
+        },
+        {
+          "word": "倍増",
+          "han_viet": "Bội tăng",
+          "meaning_vi": "tăng gấp đôi",
+          "note": "Bội (gấp đôi) + Tăng (tăng lên) = gia tăng gấp đôi số lượng."
+        }
+      ]
+    },
+    {
+      "character": "次",
+      "han_viet": "THỨ",
+      "meaning_vi": "tiếp theo, kế tiếp, thứ bậc",
+      "mnemonic": "Người há miệng gọi to (欠) sau hai nét chấm (冫) báo hiệu đến lượt người THỨ hai, người tiếp theo.",
+      "radicals": [
+        {
+          "symbol": "欠",
+          "name_vi": "Khiếm",
+          "meaning_vi": "há miệng, thiếu",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冫",
+          "name_vi": "Băng",
+          "meaning_vi": "hai nét băng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "欠",
+        "冷",
+        "資",
+        "姿"
+      ],
+      "compounds": [
+        {
+          "word": "目次",
+          "han_viet": "Mục thứ",
+          "meaning_vi": "mục lục",
+          "note": "Mục (đề mục) + Thứ (thứ tự) = bảng liệt kê các chương mục theo thứ tự."
+        },
+        {
+          "word": "次回",
+          "han_viet": "Thứ hồi",
+          "meaning_vi": "lần tới, kỳ sau",
+          "note": "Thứ (tiếp theo) + Hồi (lần) = buổi hoặc tập kế tiếp."
+        },
+        {
+          "word": "次男",
+          "han_viet": "Thứ nam",
+          "meaning_vi": "con trai thứ hai",
+          "note": "Thứ (thứ hai) + Nam (con trai) = người con trai thứ hai trong nhà."
+        },
+        {
+          "word": "次女",
+          "han_viet": "Thứ nữ",
+          "meaning_vi": "con gái thứ hai",
+          "note": "Thứ (thứ hai) + Nữ (con gái) = người con gái thứ hai trong nhà."
+        }
+      ]
+    },
+    {
+      "character": "々",
+      "han_viet": "ĐIỆP",
+      "meaning_vi": "ký hiệu lặp lại chữ Hán đứng trước",
+      "mnemonic": "Dấu lặp (々) có dáng vòng quay trở lại, dùng để ĐIỆP lại chính chữ Hán ngay phía trước cho gọn gàng.",
+      "radicals": [
+        {
+          "symbol": "々",
+          "name_vi": "Điệp",
+          "meaning_vi": "ký hiệu lặp chữ",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "夕",
+        "久"
+      ],
+      "compounds": [
+        {
+          "word": "人々",
+          "han_viet": "Nhân nhân",
+          "meaning_vi": "mọi người, người người",
+          "note": "Nhân (người) lặp lại = số nhiều chỉ đông đảo mọi người."
+        },
+        {
+          "word": "時々",
+          "han_viet": "Thời thời",
+          "meaning_vi": "thỉnh thoảng",
+          "note": "Thời (lúc) lặp lại = đôi khi, lúc này lúc khác."
+        },
+        {
+          "word": "日々",
+          "han_viet": "Nhật nhật",
+          "meaning_vi": "hằng ngày, ngày qua ngày",
+          "note": "Nhật (ngày) lặp lại = từng ngày nối tiếp nhau."
+        },
+        {
+          "word": "次々",
+          "han_viet": "Thứ thứ",
+          "meaning_vi": "lần lượt, hết cái này đến cái khác",
+          "note": "Thứ (kế tiếp) lặp lại = nối tiếp nhau liên tục."
+        }
+      ]
+    },
+    {
+      "character": "他",
+      "han_viet": "THA",
+      "meaning_vi": "khác, người khác",
+      "mnemonic": "Một người (亻) đứng tách riêng bên cạnh chữ dã (也), không phải mình mà là người khác, đối tượng THA nhân.",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân đứng",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "也",
+          "name_vi": "Dã",
+          "meaning_vi": "cũng, hình cái gáo",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "地",
+        "池",
+        "施"
+      ],
+      "compounds": [
+        {
+          "word": "他人",
+          "han_viet": "Tha nhân",
+          "meaning_vi": "người ngoài, người xa lạ",
+          "note": "Tha (khác) + Nhân (người) = người không phải họ hàng thân thích."
+        },
+        {
+          "word": "他動詞",
+          "han_viet": "Tha động từ",
+          "meaning_vi": "ngoại động từ",
+          "note": "Tha (tác động lên đối tượng khác) + Động từ = động từ có tân ngữ."
+        },
+        {
+          "word": "他国",
+          "han_viet": "Tha quốc",
+          "meaning_vi": "nước khác, quốc gia khác",
+          "note": "Tha (khác) + Quốc (đất nước) = đất nước khác ngoài nước mình."
+        }
+      ]
+    }
+  ]
+}

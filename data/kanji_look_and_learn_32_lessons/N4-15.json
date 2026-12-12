@@ -1,0 +1,932 @@
+{
+  "lesson": {
+    "code": "N4-15",
+    "title": "Bài 15: Tính chất, Cảm nhận & Thời tiết",
+    "jlpt_level": "N4"
+  },
+  "kanjis": [
+    {
+      "character": "遠",
+      "han_viet": "VIỄN",
+      "meaning_vi": "xa, xa xôi",
+      "mnemonic": "Bước trên con đường dài (辶) đi qua vùng đất (土) lạ, miệng (口) hát vang để đến nơi xa xôi (VIỄN).",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Bộ Sước",
+          "meaning_vi": "bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Bộ Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cái miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "園",
+        "違",
+        "運"
+      ],
+      "compounds": [
+        {
+          "word": "遠慮",
+          "han_viet": "Viễn lự",
+          "meaning_vi": "khách sáo, ngại ngùng, kiềm chế",
+          "note": "遠 (xa) + 慮 (suy tính) = suy nghĩ xa xôi nên giữ khoảng cách, ngại ngùng"
+        },
+        {
+          "word": "遠足",
+          "han_viet": "Viễn túc",
+          "meaning_vi": "chuyến dã ngoại",
+          "note": "遠 (xa) + 足 (chân) = đi bộ ra ngoại ô chơi dã ngoại"
+        },
+        {
+          "word": "望遠鏡",
+          "han_viet": "Vọng viễn kính",
+          "meaning_vi": "kính thiên văn, ống nhòm",
+          "note": "望 (nhìn) + 遠 (xa) + 鏡 (kính) = dụng cụ quang học nhìn vật ở xa"
+        },
+        {
+          "word": "永遠",
+          "han_viet": "Vĩnh viễn",
+          "meaning_vi": "vĩnh viễn, mãi mãi",
+          "note": "永 (lâu dài) + 遠 (xa xôi) = kéo dài vô tận theo thời gian"
+        }
+      ]
+    },
+    {
+      "character": "近",
+      "han_viet": "CẬN",
+      "meaning_vi": "gần, gần đây",
+      "mnemonic": "Dùng chiếc rìu (斤) phát quang mở lối trên con đường (辶) giúp đích đến trở nên gần hơn (CẬN).",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Bộ Sước",
+          "meaning_vi": "bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "斤",
+          "name_vi": "Bộ Cân",
+          "meaning_vi": "cái rìu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "返",
+        "送",
+        "所"
+      ],
+      "compounds": [
+        {
+          "word": "近所",
+          "han_viet": "Cận sở",
+          "meaning_vi": "hàng xóm, khu lân cận",
+          "note": "近 (gần) + 所 (nơi chốn) = khu vực xung quanh nhà"
+        },
+        {
+          "word": "最近",
+          "han_viet": "Tối cận",
+          "meaning_vi": "gần đây, dạo này",
+          "note": "最 (nhất) + 近 (gần) = thời gian gần hiện tại nhất"
+        },
+        {
+          "word": "近道",
+          "han_viet": "Cận đạo",
+          "meaning_vi": "đường tắt",
+          "note": "近 (gần) + 道 (con đường) = lối đi ngắn hơn, đường tắt"
+        },
+        {
+          "word": "近代",
+          "han_viet": "Cận đại",
+          "meaning_vi": "thời cận đại",
+          "note": "近 (gần) + 代 (thời đại) = thời kỳ lịch sử gần hiện đại"
+        }
+      ]
+    },
+    {
+      "character": "者",
+      "han_viet": "GIẢ",
+      "meaning_vi": "người (chỉ nghề nghiệp, đối tượng)",
+      "mnemonic": "Mỗi ngày (日) trôi qua, con người đều dần già đi (耂) — chỉ chung một con người, một nhân vật (GIẢ).",
+      "radicals": [
+        {
+          "symbol": "耂",
+          "name_vi": "Bộ Lão",
+          "meaning_vi": "người già",
+          "is_primary": true,
+          "variant_of": "老"
+        },
+        {
+          "symbol": "日",
+          "name_vi": "Bộ Nhật",
+          "meaning_vi": "ngày, mặt trời",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "暑",
+        "都",
+        "老"
+      ],
+      "compounds": [
+        {
+          "word": "学者",
+          "han_viet": "Học giả",
+          "meaning_vi": "học giả",
+          "note": "学 (học thuật) + 者 (người) = người chuyên nghiên cứu học thuật"
+        },
+        {
+          "word": "医者",
+          "han_viet": "Y giả",
+          "meaning_vi": "bác sĩ",
+          "note": "医 (y học) + 者 (người) = người hành nghề chữa bệnh"
+        },
+        {
+          "word": "作者",
+          "han_viet": "Tác giả",
+          "meaning_vi": "tác giả",
+          "note": "作 (sáng tác) + 者 (người) = người sáng tạo ra tác phẩm"
+        },
+        {
+          "word": "記者",
+          "han_viet": "Ký giả",
+          "meaning_vi": "phóng viên, nhà báo",
+          "note": "記 (ghi chép) + 者 (người) = người viết bài đưa tin"
+        }
+      ]
+    },
+    {
+      "character": "暑",
+      "han_viet": "THỬ",
+      "meaning_vi": "nóng bức (thời tiết)",
+      "mnemonic": "Con người (者) đứng dưới ánh nắng chói chang của mặt trời (日) trên đỉnh đầu nên cảm thấy nóng bức (THỬ).",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Bộ Nhật",
+          "meaning_vi": "mặt trời",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "者",
+          "name_vi": "Chữ Giả",
+          "meaning_vi": "người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "者",
+        "都",
+        "暗"
+      ],
+      "compounds": [
+        {
+          "word": "残暑",
+          "han_viet": "Tàn thử",
+          "meaning_vi": "cái nóng cuối hè",
+          "note": "残 (còn sót lại) + 暑 (nóng bức) = đợt nắng nóng còn kéo dài sang đầu thu"
+        },
+        {
+          "word": "避暑地",
+          "han_viet": "Tị thử địa",
+          "meaning_vi": "khu nghỉ mát tránh nóng",
+          "note": "避 (tránh) + 暑 (nóng) + 地 (vùng đất) = nơi mát mẻ để nghỉ hè"
+        },
+        {
+          "word": "猛暑",
+          "han_viet": "Mãnh thử",
+          "meaning_vi": "nắng nóng gay gắt",
+          "note": "猛 (dữ dội) + 暑 (nóng) = thời tiết oi bức khắc nghiệt"
+        }
+      ]
+    },
+    {
+      "character": "寒",
+      "han_viet": "HÀN",
+      "meaning_vi": "lạnh giá (thời tiết)",
+      "mnemonic": "Dưới mái nhà (宀) lót đầy cỏ khô (艹) mà bên dưới vẫn đóng băng (冫) — trời rét buốt, lạnh giá (HÀN).",
+      "radicals": [
+        {
+          "symbol": "宀",
+          "name_vi": "Bộ Miên",
+          "meaning_vi": "mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "艹",
+          "name_vi": "Bộ Thảo",
+          "meaning_vi": "cỏ khô",
+          "is_primary": false,
+          "variant_of": "艸"
+        },
+        {
+          "symbol": "冫",
+          "name_vi": "Bộ Băng",
+          "meaning_vi": "băng giá",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "冬",
+        "冷",
+        "実"
+      ],
+      "compounds": [
+        {
+          "word": "寒気",
+          "han_viet": "Hàn khí",
+          "meaning_vi": "không khí lạnh, cơn ớn lạnh",
+          "note": "寒 (lạnh) + 気 (khí) = luồng không khí rét buốt"
+        },
+        {
+          "word": "寒風",
+          "han_viet": "Hàn phong",
+          "meaning_vi": "gió lạnh, gió bấc",
+          "note": "寒 (lạnh) + 風 (gió) = cơn gió lạnh mùa đông"
+        },
+        {
+          "word": "寒帯",
+          "han_viet": "Hàn đới",
+          "meaning_vi": "vùng hàn đới",
+          "note": "寒 (lạnh) + 帯 (vùng, dải) = đới khí hậu lạnh quanh năm ở hai cực"
+        },
+        {
+          "word": "極寒",
+          "han_viet": "Cực hàn",
+          "meaning_vi": "lạnh thấu xương, rét đậm",
+          "note": "極 (cực độ) + 寒 (lạnh) = mức độ lạnh buốt tột cùng"
+        }
+      ]
+    },
+    {
+      "character": "重",
+      "han_viet": "TRỌNG / TRÙNG",
+      "meaning_vi": "nặng, quan trọng, chồng chất",
+      "mnemonic": "Chất cả nghìn (千) vật nặng trải dài khắp một dặm làng (里) — nặng trĩu và chồng chất lên nhau (TRỌNG / TRÙNG).",
+      "radicals": [
+        {
+          "symbol": "里",
+          "name_vi": "Bộ Lý",
+          "meaning_vi": "làng xóm, dặm",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "千",
+          "name_vi": "Chữ Thiên",
+          "meaning_vi": "một nghìn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "動",
+        "里",
+        "車"
+      ],
+      "compounds": [
+        {
+          "word": "体重",
+          "han_viet": "Thể trọng",
+          "meaning_vi": "cân nặng cơ thể",
+          "note": "体 (cơ thể) + 重 (trọng lượng) = trọng lượng cơ thể người"
+        },
+        {
+          "word": "重要",
+          "han_viet": "Trọng yếu",
+          "meaning_vi": "quan trọng",
+          "note": "重 (nặng, cốt lõi) + 要 (cần thiết) = cực kỳ quan trọng"
+        },
+        {
+          "word": "貴重品",
+          "han_viet": "Quý trọng phẩm",
+          "meaning_vi": "đồ vật quý giá",
+          "note": "貴 (quý) + 重 (trọng) + 品 (đồ vật) = tài sản có giá trị cao"
+        },
+        {
+          "word": "重役",
+          "han_viet": "Trọng dịch",
+          "meaning_vi": "giám đốc điều hành, lãnh đạo cấp cao",
+          "note": "重 (quan trọng) + 役 (vai trò) = người giữ trọng trách trong công ty"
+        }
+      ]
+    },
+    {
+      "character": "軽",
+      "han_viet": "KHINH",
+      "meaning_vi": "nhẹ, nhẹ nhàng",
+      "mnemonic": "Chiếc xe (車) nhỏ gọn chỉ cần dùng tay (又) đẩy nhẹ trên mặt đất (土) là chạy bon bon — rất nhẹ (KHINH).",
+      "radicals": [
+        {
+          "symbol": "車",
+          "name_vi": "Bộ Xa",
+          "meaning_vi": "xe cộ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "又",
+          "name_vi": "Bộ Hựu",
+          "meaning_vi": "bàn tay",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Bộ Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "転",
+        "経",
+        "車"
+      ],
+      "compounds": [
+        {
+          "word": "軽自動車",
+          "han_viet": "Khinh tự động xa",
+          "meaning_vi": "xe ô tô cỡ nhỏ",
+          "note": "軽 (nhẹ, cỡ nhỏ) + 自動車 (ô tô) = dòng xe ô tô hạng nhẹ phổ biến ở Nhật"
+        },
+        {
+          "word": "軽食",
+          "han_viet": "Khinh thực",
+          "meaning_vi": "bữa ăn nhẹ",
+          "note": "軽 (nhẹ) + 食 (ăn) = đồ ăn nhẹ, bữa phụ"
+        },
+        {
+          "word": "軽率",
+          "han_viet": "Khinh suất",
+          "meaning_vi": "hấp tấp, thiếu suy nghĩ",
+          "note": "軽 (nhẹ dạ) + 率 (vội vàng) = hành động thiếu thận trọng"
+        }
+      ]
+    },
+    {
+      "character": "低",
+      "han_viet": "ĐÊ",
+      "meaning_vi": "thấp, hạ thấp",
+      "mnemonic": "Người (亻) cúi thấp đầu bên tấm bảng họ tên (氏) có gạch một nét (一) ở dưới cùng — vị trí thấp (ĐÊ).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Bộ Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "氏",
+          "name_vi": "Bộ Thị",
+          "meaning_vi": "họ, thị tộc",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Bộ Nhất",
+          "meaning_vi": "nét gạch dưới",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "氏",
+        "紙",
+        "底"
+      ],
+      "compounds": [
+        {
+          "word": "最低",
+          "han_viet": "Tối đê",
+          "meaning_vi": "thấp nhất, tệ nhất",
+          "note": "最 (nhất) + 低 (thấp) = mức độ thấp nhất hoặc tồi tệ nhất"
+        },
+        {
+          "word": "低下",
+          "han_viet": "Đê hạ",
+          "meaning_vi": "sụt giảm, suy giảm",
+          "note": "低 (thấp) + 下 (xuống) = giảm xuống mức thấp hơn"
+        },
+        {
+          "word": "低温",
+          "han_viet": "Đê ôn",
+          "meaning_vi": "nhiệt độ thấp",
+          "note": "低 (thấp) + 温 (nhiệt độ) = mức nhiệt thấp"
+        },
+        {
+          "word": "低気圧",
+          "han_viet": "Đê khí áp",
+          "meaning_vi": "áp thấp khí quyển",
+          "note": "低 (thấp) + 気圧 (khí áp) = vùng khí áp thấp thường gây mưa gió"
+        }
+      ]
+    },
+    {
+      "character": "弱",
+      "han_viet": "NHƯỢC",
+      "meaning_vi": "yếu, yếu đuối",
+      "mnemonic": "Hai cánh cung (弓) mảnh mai xếp cạnh nhau như đôi cánh chim non run rẩy — biểu thị sự yếu ớt (NHƯỢC).",
+      "radicals": [
+        {
+          "symbol": "弓",
+          "name_vi": "Bộ Cung",
+          "meaning_vi": "cái cung",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冫",
+          "name_vi": "Bộ Băng",
+          "meaning_vi": "nét mảnh trang trí",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "羽",
+        "強",
+        "弟"
+      ],
+      "compounds": [
+        {
+          "word": "弱点",
+          "han_viet": "Nhược điểm",
+          "meaning_vi": "điểm yếu",
+          "note": "弱 (yếu) + 点 (điểm) = khuyết điểm, chỗ yếu"
+        },
+        {
+          "word": "病弱",
+          "han_viet": "Bệnh nhược",
+          "meaning_vi": "ốm yếu",
+          "note": "病 (bệnh tật) + 弱 (yếu) = thể trạng hay đau ốm, suy yếu"
+        },
+        {
+          "word": "弱気",
+          "han_viet": "Nhược khí",
+          "meaning_vi": "nhụt chí, thiếu tự tin",
+          "note": "弱 (yếu) + 気 (tinh thần) = tinh thần yếu ớt, rụt rè"
+        },
+        {
+          "word": "強弱",
+          "han_viet": "Cường nhược",
+          "meaning_vi": "mạnh yếu",
+          "note": "強 (mạnh) + 弱 (yếu) = mức độ mạnh hay yếu"
+        }
+      ]
+    },
+    {
+      "character": "悪",
+      "han_viet": "ÁC / Ố",
+      "meaning_vi": "xấu, ác, tệ",
+      "mnemonic": "Trái tim (心) bị đè nặng bởi thứ kém cỏi, thứ cấp (亜) — sinh ra ý nghĩ xấu xa, tồi tệ (ÁC / Ố).",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Bộ Tâm",
+          "meaning_vi": "trái tim, tấm lòng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "亜",
+          "name_vi": "Chữ Á",
+          "meaning_vi": "thứ cấp, dưới mức",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "思",
+        "意",
+        "悲"
+      ],
+      "compounds": [
+        {
+          "word": "最悪",
+          "han_viet": "Tối ác",
+          "meaning_vi": "tồi tệ nhất",
+          "note": "最 (nhất) + 悪 (xấu, tệ) = tình trạng tệ hại nhất"
+        },
+        {
+          "word": "悪口",
+          "han_viet": "Ác khẩu",
+          "meaning_vi": "lời nói xấu, chửi rủa",
+          "note": "悪 (xấu) + 口 (miệng) = lời lẽ xúc phạm, nói xấu người khác"
+        },
+        {
+          "word": "悪魔",
+          "han_viet": "Ác ma",
+          "meaning_vi": "ác quỷ",
+          "note": "悪 (độc ác) + 魔 (ma quỷ) = quỷ dữ"
+        },
+        {
+          "word": "悪寒",
+          "han_viet": "Ố hàn",
+          "meaning_vi": "cơn ớn lạnh",
+          "note": "悪 (khó chịu) + 寒 (lạnh) = cảm giác rét run khi sắp ốm"
+        }
+      ]
+    },
+    {
+      "character": "暗",
+      "han_viet": "ÁM",
+      "meaning_vi": "tối, mờ mịt, thầm kín",
+      "mnemonic": "Mặt trời (日) đã khuất hẳn, xung quanh tối đen chỉ còn nghe thấy âm thanh (音) — đó là bóng tối (ÁM).",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Bộ Nhật",
+          "meaning_vi": "mặt trời, ánh sáng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "音",
+          "name_vi": "Bộ Âm",
+          "meaning_vi": "âm thanh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "音",
+        "明",
+        "晴"
+      ],
+      "compounds": [
+        {
+          "word": "暗記",
+          "han_viet": "Ám ký",
+          "meaning_vi": "học thuộc lòng",
+          "note": "暗 (nhẩm thầm không nhìn) + 記 (ghi nhớ) = ghi nhớ thuộc lòng trong đầu"
+        },
+        {
+          "word": "暗証番号",
+          "han_viet": "Ám chứng phiên hiệu",
+          "meaning_vi": "mã PIN, mật mã",
+          "note": "暗 (bí mật) + 証 (chứng thực) + 番号 (số hiệu) = dãy số bí mật để xác thực"
+        },
+        {
+          "word": "暗殺",
+          "han_viet": "Ám sát",
+          "meaning_vi": "ám sát",
+          "note": "暗 (lén lút trong bóng tối) + 殺 (giết) = giết hại bí mật"
+        },
+        {
+          "word": "明暗",
+          "han_viet": "Minh ám",
+          "meaning_vi": "sáng tối, tương phản",
+          "note": "明 (sáng) + 暗 (tối) = hai mặt sáng và tối đối lập"
+        }
+      ]
+    },
+    {
+      "character": "太",
+      "han_viet": "THÁI",
+      "meaning_vi": "to béo, dày, rất lớn",
+      "mnemonic": "Chữ Đại (大) thêm một chấm (丶) nhấn mạnh bên dưới biểu thị kích thước to lớn, dày dặn vượt bậc (THÁI).",
+      "radicals": [
+        {
+          "symbol": "大",
+          "name_vi": "Bộ Đại",
+          "meaning_vi": "to lớn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丶",
+          "name_vi": "Bộ Chủ",
+          "meaning_vi": "dấu chấm nhấn mạnh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Cơ thể & Sức khỏe"
+      ],
+      "similar_kanjis": [
+        "大",
+        "犬",
+        "天"
+      ],
+      "compounds": [
+        {
+          "word": "太陽",
+          "han_viet": "Thái dương",
+          "meaning_vi": "mặt trời",
+          "note": "太 (rất lớn) + 陽 (ánh dương) = nguồn sáng lớn nhất, mặt trời"
+        },
+        {
+          "word": "太平洋",
+          "han_viet": "Thái Bình Dương",
+          "meaning_vi": "Thái Bình Dương",
+          "note": "太 (lớn) + 平 (yên bình) + 洋 (đại dương) = đại dương lớn nhất thế giới"
+        },
+        {
+          "word": "太鼓",
+          "han_viet": "Thái cổ",
+          "meaning_vi": "trống lớn",
+          "note": "太 (to lớn) + 鼓 (cái trống) = loại trống lớn truyền thống Nhật Bản"
+        },
+        {
+          "word": "皇太子",
+          "han_viet": "Hoàng thái tử",
+          "meaning_vi": "hoàng thái tử",
+          "note": "皇 (hoàng đế) + 太 (lớn, trưởng) + 子 (con trai) = con trai kế vị hoàng đế"
+        }
+      ]
+    },
+    {
+      "character": "豆",
+      "han_viet": "ĐẬU",
+      "meaning_vi": "hạt đậu",
+      "mnemonic": "Bộ Đậu (豆) có hình chiếc bát chân cao, miệng (口) đựng đầy hạt đậu tròn trên mặt bàn — gọi là ĐẬU.",
+      "radicals": [
+        {
+          "symbol": "豆",
+          "name_vi": "Bộ Đậu",
+          "meaning_vi": "hạt đậu, bát đựng tế phẩm",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "miệng bát",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "短",
+        "頭",
+        "豊"
+      ],
+      "compounds": [
+        {
+          "word": "豆腐",
+          "han_viet": "Đậu phụ",
+          "meaning_vi": "đậu phụ",
+          "note": "豆 (đậu nành) + 腐 (mềm nhũn) = món ăn mềm làm từ đậu nành"
+        },
+        {
+          "word": "大豆",
+          "han_viet": "Đại đậu",
+          "meaning_vi": "đậu nành, đậu tương",
+          "note": "大 (lớn) + 豆 (đậu) = hạt đậu nành"
+        },
+        {
+          "word": "豆乳",
+          "han_viet": "Đậu nhũ",
+          "meaning_vi": "sữa đậu nành",
+          "note": "豆 (đậu nành) + 乳 (sữa) = thức uống ép từ hạt đậu nành"
+        },
+        {
+          "word": "納豆",
+          "han_viet": "Nạp đậu",
+          "meaning_vi": "đậu nành lên men",
+          "note": "納 (cất ủ) + 豆 (đậu) = món đậu nành lên men truyền thống của Nhật"
+        }
+      ]
+    },
+    {
+      "character": "短",
+      "han_viet": "ĐOẢN",
+      "meaning_vi": "ngắn, ngắn ngủi",
+      "mnemonic": "Dùng mũi tên (矢) đo chiếc bát đậu (豆) nhỏ bé — chiều dài khiêm tốn, ngắn ngủi (ĐOẢN).",
+      "radicals": [
+        {
+          "symbol": "矢",
+          "name_vi": "Bộ Thỉ",
+          "meaning_vi": "mũi tên",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "豆",
+          "name_vi": "Bộ Đậu",
+          "meaning_vi": "hạt đậu, bát nhỏ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "知",
+        "豆",
+        "矢"
+      ],
+      "compounds": [
+        {
+          "word": "短所",
+          "han_viet": "Đoản sở",
+          "meaning_vi": "khuyết điểm, điểm yếu",
+          "note": "短 (ngắn, thiếu hụt) + 所 (chỗ) = mặt hạn chế của một người hay sự vật"
+        },
+        {
+          "word": "短期",
+          "han_viet": "Đoản kỳ",
+          "meaning_vi": "ngắn hạn",
+          "note": "短 (ngắn) + 期 (kỳ hạn) = khoảng thời gian ngắn"
+        },
+        {
+          "word": "短編",
+          "han_viet": "Đoản biên",
+          "meaning_vi": "truyện ngắn, phim ngắn",
+          "note": "短 (ngắn) + 編 (tác phẩm) = tác phẩm văn học hoặc điện ảnh có độ dài ngắn"
+        },
+        {
+          "word": "短大",
+          "han_viet": "Đoản đại",
+          "meaning_vi": "trường cao đẳng",
+          "note": "短 (ngắn hạn) + 大 (đại học) = gọi tắt của đại học ngắn hạn (cao đẳng)"
+        }
+      ]
+    },
+    {
+      "character": "光",
+      "han_viet": "QUANG",
+      "meaning_vi": "ánh sáng, tỏa sáng",
+      "mnemonic": "Ngọn lửa tỏa tia sáng phía trên đầu con người (儿) đang đứng — ánh sáng rực rỡ (QUANG).",
+      "radicals": [
+        {
+          "symbol": "儿",
+          "name_vi": "Bộ Nhi",
+          "meaning_vi": "đôi chân người",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "先",
+        "元",
+        "兄"
+      ],
+      "compounds": [
+        {
+          "word": "観光",
+          "han_viet": "Quan quang",
+          "meaning_vi": "du lịch, tham quan",
+          "note": "観 (ngắm nhìn) + 光 (cảnh sắc tươi sáng) = đi ngắm cảnh đẹp, du lịch"
+        },
+        {
+          "word": "日光",
+          "han_viet": "Nhật quang",
+          "meaning_vi": "ánh nắng mặt trời",
+          "note": "日 (mặt trời) + 光 (ánh sáng) = ánh sáng chiếu từ mặt trời"
+        },
+        {
+          "word": "光線",
+          "han_viet": "Quang tuyến",
+          "meaning_vi": "tia sáng",
+          "note": "光 (ánh sáng) + 線 (đường, tia) = chùm tia ánh sáng"
+        },
+        {
+          "word": "光景",
+          "han_viet": "Quang cảnh",
+          "meaning_vi": "quang cảnh, khung cảnh",
+          "note": "光 (ánh sáng) + 景 (cảnh vật) = cảnh tượng hiện ra trước mắt"
+        }
+      ]
+    },
+    {
+      "character": "風",
+      "han_viet": "PHONG",
+      "meaning_vi": "gió, phong cách",
+      "mnemonic": "Cơn gió (風) thổi qua khung vòm (几) làm côn trùng (虫) cũng phải nấp kín — ngọn gió, phong cách (PHONG).",
+      "radicals": [
+        {
+          "symbol": "風",
+          "name_vi": "Bộ Phong",
+          "meaning_vi": "gió",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "几",
+          "name_vi": "Bộ Kỷ",
+          "meaning_vi": "chiếc bàn, khung vòm",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "虫",
+          "name_vi": "Bộ Trùng",
+          "meaning_vi": "côn trùng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "嵐",
+        "気",
+        "虫"
+      ],
+      "compounds": [
+        {
+          "word": "台風",
+          "han_viet": "Đài phong",
+          "meaning_vi": "cơn bão",
+          "note": "台 (xoáy lớn) + 風 (gió) = cơn bão nhiệt đới gió lớn"
+        },
+        {
+          "word": "風邪",
+          "han_viet": "Phong tà",
+          "meaning_vi": "bệnh cảm cúm",
+          "note": "風 (gió) + 邪 (tà khí, khí độc) = bị nhiễm gió độc gây cảm lạnh"
+        },
+        {
+          "word": "風景",
+          "han_viet": "Phong cảnh",
+          "meaning_vi": "phong cảnh",
+          "note": "風 (gió, khí trời) + 景 (cảnh sắc) = cảnh đẹp thiên nhiên"
+        },
+        {
+          "word": "和風",
+          "han_viet": "Hòa phong",
+          "meaning_vi": "phong cách Nhật Bản",
+          "note": "和 (Nhật Bản) + 風 (phong cách) = mang đậm phong vị Nhật Bản"
+        }
+      ]
+    }
+  ]
+}

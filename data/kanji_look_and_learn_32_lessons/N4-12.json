@@ -1,0 +1,930 @@
+{
+  "lesson": {
+    "code": "N4-12",
+    "title": "Bài 12: Âm nhạc, Điện ảnh & Trang phục",
+    "jlpt_level": "N4"
+  },
+  "kanjis": [
+    {
+      "character": "音",
+      "han_viet": "ÂM",
+      "meaning_vi": "âm thanh, tiếng động",
+      "mnemonic": "Khi mặt trời (日) mọc, mọi người đứng dậy (立) cất tiếng tạo nên âm thanh (ÂM) của chữ Âm (音).",
+      "radicals": [
+        {
+          "symbol": "音",
+          "name_vi": "Âm",
+          "meaning_vi": "âm thanh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "立",
+          "name_vi": "Lập",
+          "meaning_vi": "đứng dậy",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "暗",
+        "意",
+        "昔",
+        "言"
+      ],
+      "compounds": [
+        {
+          "word": "音楽",
+          "han_viet": "Âm nhạc",
+          "meaning_vi": "âm nhạc",
+          "note": "Âm (音 - âm thanh) + Nhạc (楽 - nhạc điệu)."
+        },
+        {
+          "word": "発音",
+          "han_viet": "Phát âm",
+          "meaning_vi": "cách phát âm",
+          "note": "Phát (発 - phát ra) + Âm (音 - âm thanh)."
+        },
+        {
+          "word": "録音",
+          "han_viet": "Lục âm",
+          "meaning_vi": "ghi âm",
+          "note": "Lục (録 - ghi chép lại) + Âm (音 - âm thanh)."
+        },
+        {
+          "word": "音量",
+          "han_viet": "Âm lượng",
+          "meaning_vi": "âm lượng, độ to nhỏ",
+          "note": "Âm (音 - tiếng) + Lượng (量 - mức độ)."
+        }
+      ]
+    },
+    {
+      "character": "楽",
+      "han_viet": "LẠC / NHẠC",
+      "meaning_vi": "vui vẻ, thoải mái, âm nhạc",
+      "mnemonic": "Chiếc trống mặt trắng (白) đặt trên giá gỗ (木) vang lên tiếng nhạc (NHẠC) mang lại niềm vui (LẠC).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây gỗ, giá đỡ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "白",
+          "name_vi": "Bạch",
+          "meaning_vi": "màu trắng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "薬",
+        "集",
+        "業"
+      ],
+      "compounds": [
+        {
+          "word": "音楽",
+          "han_viet": "Âm nhạc",
+          "meaning_vi": "âm nhạc",
+          "note": "Âm (音 - âm thanh) + Nhạc (楽 - giai điệu)."
+        },
+        {
+          "word": "楽器",
+          "han_viet": "Nhạc khí",
+          "meaning_vi": "nhạc cụ",
+          "note": "Nhạc (楽 - âm nhạc) + Khí (器 - dụng cụ)."
+        },
+        {
+          "word": "娯楽",
+          "han_viet": "Ngu lạc",
+          "meaning_vi": "giải trí",
+          "note": "Ngu (娯 - vui chơi) + Lạc (楽 - niềm vui)."
+        },
+        {
+          "word": "楽観",
+          "han_viet": "Lạc quan",
+          "meaning_vi": "lạc quan",
+          "note": "Lạc (楽 - vui vẻ) + Quan (観 - cách nhìn nhận)."
+        }
+      ]
+    },
+    {
+      "character": "歌",
+      "han_viet": "CA",
+      "meaning_vi": "bài hát, ca hát",
+      "mnemonic": "Hai chữ Khả (可) xếp chồng biểu thị nhịp điệu ngân vang khi người ta há miệng (欠) cất tiếng ca hát (CA).",
+      "radicals": [
+        {
+          "symbol": "欠",
+          "name_vi": "Khiếm",
+          "meaning_vi": "há miệng, thở ra",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "可",
+          "name_vi": "Khả",
+          "meaning_vi": "có thể, ngân vang",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "飲",
+        "次",
+        "吹",
+        "欧"
+      ],
+      "compounds": [
+        {
+          "word": "歌手",
+          "han_viet": "Ca thủ",
+          "meaning_vi": "ca sĩ",
+          "note": "Ca (歌 - hát) + Thủ (手 - người chuyên biểu diễn)."
+        },
+        {
+          "word": "歌詞",
+          "han_viet": "Ca từ",
+          "meaning_vi": "lời bài hát",
+          "note": "Ca (歌 - bài hát) + Từ (詞 - lời lẽ)."
+        },
+        {
+          "word": "国歌",
+          "han_viet": "Quốc ca",
+          "meaning_vi": "quốc ca",
+          "note": "Quốc (国 - đất nước) + Ca (歌 - bài hát)."
+        },
+        {
+          "word": "校歌",
+          "han_viet": "Hiệu ca",
+          "meaning_vi": "bài hát truyền thống của trường",
+          "note": "Hiệu (校 - trường học) + Ca (歌 - bài hát)."
+        }
+      ]
+    },
+    {
+      "character": "自",
+      "han_viet": "TỰ",
+      "meaning_vi": "bản thân, tự mình",
+      "mnemonic": "Chữ Tự (自) mô phỏng hình dáng chiếc mũi ở giữa khuôn mặt, khi chỉ vào mũi tức là chỉ chính bản thân mình (TỰ).",
+      "radicals": [
+        {
+          "symbol": "自",
+          "name_vi": "Tự",
+          "meaning_vi": "cái mũi, bản thân",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "白",
+        "目",
+        "首",
+        "百"
+      ],
+      "compounds": [
+        {
+          "word": "自分",
+          "han_viet": "Tự phận",
+          "meaning_vi": "bản thân mình",
+          "note": "Tự (自 - chính mình) + Phận (分 - phần của mình)."
+        },
+        {
+          "word": "自由",
+          "han_viet": "Tự do",
+          "meaning_vi": "tự do",
+          "note": "Tự (自 - bản thân) + Do (由 - theo ý mình)."
+        },
+        {
+          "word": "自然",
+          "han_viet": "Tự nhiên",
+          "meaning_vi": "thiên nhiên, tự nhiên",
+          "note": "Tự (自 - tự nó) + Nhiên (然 - như vậy)."
+        },
+        {
+          "word": "自信",
+          "han_viet": "Tự tín",
+          "meaning_vi": "sự tự tin",
+          "note": "Tự (自 - bản thân) + Tín (信 - tin tưởng)."
+        }
+      ]
+    },
+    {
+      "character": "転",
+      "han_viet": "CHUYỂN",
+      "meaning_vi": "lăn, xoay tròn, chuyển đổi",
+      "mnemonic": "Bánh xe (車) quay cuộn tròn như đám mây (云) giúp xe lăn bánh và chuyển động (CHUYỂN).",
+      "radicals": [
+        {
+          "symbol": "車",
+          "name_vi": "Xa",
+          "meaning_vi": "xe cộ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "云",
+          "name_vi": "Vân",
+          "meaning_vi": "mây, xoay chuyển",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "運",
+        "軽",
+        "連",
+        "伝"
+      ],
+      "compounds": [
+        {
+          "word": "自転車",
+          "han_viet": "Tự chuyển xa",
+          "meaning_vi": "xe đạp",
+          "note": "Tự (自 - tự mình) + Chuyển (転 - quay bánh) + Xa (車 - xe)."
+        },
+        {
+          "word": "運転",
+          "han_viet": "Vận chuyển",
+          "meaning_vi": "lái xe, vận hành",
+          "note": "Vận (運 - điều khiển chạy) + Chuyển (転 - xoay bánh xe)."
+        },
+        {
+          "word": "転職",
+          "han_viet": "Chuyển chức",
+          "meaning_vi": "chuyển việc, đổi nghề",
+          "note": "Chuyển (転 - thay đổi) + Chức (職 - công việc)."
+        },
+        {
+          "word": "回転",
+          "han_viet": "Hồi chuyển",
+          "meaning_vi": "xoay vòng",
+          "note": "Hồi (回 - quay vòng) + Chuyển (転 - lăn, xoay)."
+        }
+      ]
+    },
+    {
+      "character": "乗",
+      "han_viet": "THỪA",
+      "meaning_vi": "lên xe, cưỡi, nhân (toán học)",
+      "mnemonic": "Đứng (立) lên trên cành cây (木) là hình ảnh leo lên, cưỡi lên phương tiện (THỪA).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "cây cối",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "立",
+          "name_vi": "Lập",
+          "meaning_vi": "đứng lên",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "垂",
+        "重",
+        "剰"
+      ],
+      "compounds": [
+        {
+          "word": "乗車",
+          "han_viet": "Thừa xa",
+          "meaning_vi": "việc lên xe, đi tàu xe",
+          "note": "Thừa (乗 - lên, cưỡi) + Xa (車 - xe)."
+        },
+        {
+          "word": "乗客",
+          "han_viet": "Thừa khách",
+          "meaning_vi": "hành khách",
+          "note": "Thừa (乗 - đi xe) + Khách (客 - khách)."
+        },
+        {
+          "word": "乗馬",
+          "han_viet": "Thừa mã",
+          "meaning_vi": "cưỡi ngựa",
+          "note": "Thừa (乗 - cưỡi) + Mã (馬 - ngựa)."
+        },
+        {
+          "word": "乗車券",
+          "han_viet": "Thừa xa khoán",
+          "meaning_vi": "vé tàu xe",
+          "note": "Thừa xa (乗車 - lên xe) + Khoán (券 - tấm vé)."
+        }
+      ]
+    },
+    {
+      "character": "写",
+      "han_viet": "TẢ",
+      "meaning_vi": "chụp ảnh, sao chép, mô tả",
+      "mnemonic": "Dưới chiếc mũ trùm (冖), trao lại (与) nguyên vẹn hình ảnh bên ngoài là hành động chụp ảnh, sao chép (TẢ).",
+      "radicals": [
+        {
+          "symbol": "冖",
+          "name_vi": "Mịch",
+          "meaning_vi": "khăn trùm, mái che",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "与",
+          "name_vi": "Dữ",
+          "meaning_vi": "trao cho, đưa lại",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "号",
+        "与",
+        "考"
+      ],
+      "compounds": [
+        {
+          "word": "写真",
+          "han_viet": "Tả chân",
+          "meaning_vi": "bức ảnh",
+          "note": "Tả (写 - sao chép lại) + Chân (真 - sự thật)."
+        },
+        {
+          "word": "写真家",
+          "han_viet": "Tả chân gia",
+          "meaning_vi": "nhiếp ảnh gia",
+          "note": "Tả chân (写真 - nhiếp ảnh) + Gia (家 - chuyên gia)."
+        },
+        {
+          "word": "複写",
+          "han_viet": "Phức tả",
+          "meaning_vi": "sao chép, nhân bản",
+          "note": "Phức (複 - lặp lại) + Tả (写 - chép)."
+        },
+        {
+          "word": "写生",
+          "han_viet": "Tả sinh",
+          "meaning_vi": "vẽ ký họa, vẽ theo thực tế",
+          "note": "Tả (写 - mô tả) + Sinh (生 - cảnh vật sống động)."
+        }
+      ]
+    },
+    {
+      "character": "真",
+      "han_viet": "CHÂN",
+      "meaning_vi": "chân thật, chính giữa",
+      "mnemonic": "Dùng con mắt (目) quan sát trọn vẹn mười phần (十) đặt trên hai chân đế (八) vững vàng để thấy điều chân thật (CHÂN).",
+      "radicals": [
+        {
+          "symbol": "目",
+          "name_vi": "Mục",
+          "meaning_vi": "con mắt",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Thập",
+          "meaning_vi": "số mười, trọn vẹn",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "八",
+          "name_vi": "Bát",
+          "meaning_vi": "số tám, chân đế",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "直",
+        "具",
+        "県",
+        "慎"
+      ],
+      "compounds": [
+        {
+          "word": "写真",
+          "han_viet": "Tả chân",
+          "meaning_vi": "bức ảnh",
+          "note": "Tả (写 - chụp, chép) + Chân (真 - hình ảnh chân thật)."
+        },
+        {
+          "word": "真実",
+          "han_viet": "Chân thực",
+          "meaning_vi": "sự thật",
+          "note": "Chân (真 - thật) + Thực (実 - thực tế)."
+        },
+        {
+          "word": "真剣",
+          "han_viet": "Chân kiếm",
+          "meaning_vi": "nghiêm túc",
+          "note": "Chân (真 - thật) + Kiếm (剣 - thanh kiếm), nghiêm túc như đấu kiếm thật."
+        },
+        {
+          "word": "真夜中",
+          "han_viet": "Chân dạ trung",
+          "meaning_vi": "nửa đêm khuya khoắt",
+          "note": "Chân (真 - chính giữa) + Dạ trung (夜中 - nửa đêm)."
+        }
+      ]
+    },
+    {
+      "character": "台",
+      "han_viet": "ĐÀI",
+      "meaning_vi": "bục, đài, chiếc (đếm máy móc)",
+      "mnemonic": "Hình khối vuông vững chắc như miệng (口) nâng đỡ vật riêng (厶) ở phía trên tạo thành cái bục, cái đài (ĐÀI).",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng, bệ vuông",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "厶",
+          "name_vi": "Tư",
+          "meaning_vi": "riêng tư",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "合",
+        "治",
+        "始",
+        "古"
+      ],
+      "compounds": [
+        {
+          "word": "台所",
+          "han_viet": "Đài sở",
+          "meaning_vi": "nhà bếp",
+          "note": "Đài (台 - bệ bếp) + Sở (所 - nơi chốn)."
+        },
+        {
+          "word": "台風",
+          "han_viet": "Đài phong",
+          "meaning_vi": "cơn bão",
+          "note": "Đài (台 - gió lớn vùng biển) + Phong (風 - gió)."
+        },
+        {
+          "word": "舞台",
+          "han_viet": "Vũ đài",
+          "meaning_vi": "sân khấu",
+          "note": "Vũ (舞 - múa, diễn) + Đài (台 - bục cao)."
+        },
+        {
+          "word": "台本",
+          "han_viet": "Đài bản",
+          "meaning_vi": "kịch bản",
+          "note": "Đài (台 - sân khấu) + Bản (本 - sách, văn bản)."
+        }
+      ]
+    },
+    {
+      "character": "央",
+      "han_viet": "ƯƠNG",
+      "meaning_vi": "trung tâm, chính giữa",
+      "mnemonic": "Người dang rộng tay chân (大) đứng ngay giữa khung sân khấu (冂) chính là vị trí trung tâm (ƯƠNG).",
+      "radicals": [
+        {
+          "symbol": "大",
+          "name_vi": "Đại",
+          "meaning_vi": "to lớn, người dang tay",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冂",
+          "name_vi": "Quynh",
+          "meaning_vi": "khung bao",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "英",
+        "映",
+        "夫",
+        "決"
+      ],
+      "compounds": [
+        {
+          "word": "中央",
+          "han_viet": "Trung ương",
+          "meaning_vi": "trung tâm, trung ương",
+          "note": "Trung (中 - ở giữa) + Ương (央 - chính giữa)."
+        },
+        {
+          "word": "中央線",
+          "han_viet": "Trung ương tuyến",
+          "meaning_vi": "tuyến tàu điện trung tâm",
+          "note": "Trung ương (中央 - trung tâm) + Tuyến (線 - tuyến đường sắt)."
+        },
+        {
+          "word": "中央集権",
+          "han_viet": "Trung ương tập quyền",
+          "meaning_vi": "chế độ trung ương tập quyền",
+          "note": "Trung ương (中央 - trung tâm) + Tập quyền (集権 - tập trung quyền lực)."
+        }
+      ]
+    },
+    {
+      "character": "映",
+      "han_viet": "ÁNH",
+      "meaning_vi": "chiếu hình, phản chiếu",
+      "mnemonic": "Ánh sáng mặt trời (日) chiếu rọi vào chính giữa (央) màn ảnh giúp hình ảnh hiện lên rõ nét (ÁNH).",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Nhật",
+          "meaning_vi": "mặt trời, ánh sáng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "央",
+          "name_vi": "Ương",
+          "meaning_vi": "trung tâm",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "英",
+        "央",
+        "明",
+        "暗"
+      ],
+      "compounds": [
+        {
+          "word": "映画",
+          "han_viet": "Ánh họa",
+          "meaning_vi": "phim ảnh, điện ảnh",
+          "note": "Ánh (映 - chiếu sáng) + Họa (画 - hình ảnh)."
+        },
+        {
+          "word": "映画館",
+          "han_viet": "Ánh họa quán",
+          "meaning_vi": "rạp chiếu phim",
+          "note": "Ánh họa (映画 - phim) + Quán (館 - tòa nhà)."
+        },
+        {
+          "word": "反映",
+          "han_viet": "Phản ánh",
+          "meaning_vi": "sự phản ánh",
+          "note": "Phản (反 - ngược lại) + Ánh (映 - chiếu hình)."
+        },
+        {
+          "word": "上映",
+          "han_viet": "Thượng ánh",
+          "meaning_vi": "công chiếu phim",
+          "note": "Thượng (上 - đưa lên) + Ánh (映 - màn chiếu)."
+        }
+      ]
+    },
+    {
+      "character": "画",
+      "han_viet": "HỌA / HOẠCH",
+      "meaning_vi": "bức tranh, kế hoạch, nét chữ",
+      "mnemonic": "Vẽ hình cánh đồng (田) đặt gọn trong khung tranh (凵) có thanh treo phía trên (一) tạo nên bức họa (HỌA) và bản phác hoạch (HOẠCH).",
+      "radicals": [
+        {
+          "symbol": "田",
+          "name_vi": "Điền",
+          "meaning_vi": "cánh đồng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Nhất",
+          "meaning_vi": "một nét ngang",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "凵",
+          "name_vi": "Khảm",
+          "meaning_vi": "khung chứa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "昼",
+        "曲",
+        "書",
+        "囲"
+      ],
+      "compounds": [
+        {
+          "word": "映画",
+          "han_viet": "Ánh họa",
+          "meaning_vi": "điện ảnh, phim",
+          "note": "Ánh (映 - chiếu hình) + Họa (画 - bức tranh động)."
+        },
+        {
+          "word": "計画",
+          "han_viet": "Kế hoạch",
+          "meaning_vi": "kế hoạch",
+          "note": "Kế (計 - tính toán) + Hoạch (画 - vạch ra đường lối)."
+        },
+        {
+          "word": "漫画",
+          "han_viet": "Mạn họa",
+          "meaning_vi": "truyện tranh",
+          "note": "Mạn (漫 - phóng khoáng, hài hước) + Họa (画 - tranh vẽ)."
+        },
+        {
+          "word": "画家",
+          "han_viet": "Họa gia",
+          "meaning_vi": "họa sĩ",
+          "note": "Họa (画 - vẽ tranh) + Gia (家 - chuyên gia)."
+        }
+      ]
+    },
+    {
+      "character": "羊",
+      "han_viet": "DƯƠNG",
+      "meaning_vi": "con cừu",
+      "mnemonic": "Chữ Dương (羊) vẽ đầu con cừu nhìn thẳng với hai chiếc sừng cong trên đỉnh đầu và bộ lông dày (DƯƠNG).",
+      "radicals": [
+        {
+          "symbol": "羊",
+          "name_vi": "Dương",
+          "meaning_vi": "con cừu",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "半",
+        "洋",
+        "美",
+        "着"
+      ],
+      "compounds": [
+        {
+          "word": "羊毛",
+          "han_viet": "Dương mao",
+          "meaning_vi": "lông cừu, len",
+          "note": "Dương (羊 - cừu) + Mao (毛 - lông)."
+        },
+        {
+          "word": "小羊",
+          "han_viet": "Tiểu dương",
+          "meaning_vi": "cừu non",
+          "note": "Tiểu (小 - nhỏ) + Dương (羊 - cừu)."
+        },
+        {
+          "word": "山羊",
+          "han_viet": "Sơn dương",
+          "meaning_vi": "con dê",
+          "note": "Sơn (山 - núi) + Dương (羊 - loài cừu/dê)."
+        }
+      ]
+    },
+    {
+      "character": "洋",
+      "han_viet": "DƯƠNG",
+      "meaning_vi": "đại dương, phương Tây",
+      "mnemonic": "Đàn cừu (羊) vượt qua vùng nước (氵) mênh mông rộng lớn từ phương Tây mang theo nghĩa đại dương (DƯƠNG).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Chấm thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "羊",
+          "name_vi": "Dương",
+          "meaning_vi": "con cừu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "羊",
+        "様",
+        "海"
+      ],
+      "compounds": [
+        {
+          "word": "洋服",
+          "han_viet": "Dương phục",
+          "meaning_vi": "quần áo kiểu Tây",
+          "note": "Dương (洋 - phương Tây) + Phục (服 - trang phục)."
+        },
+        {
+          "word": "西洋",
+          "han_viet": "Tây dương",
+          "meaning_vi": "phương Tây",
+          "note": "Tây (西 - hướng tây) + Dương (洋 - đại dương, vùng đất bên kia biển)."
+        },
+        {
+          "word": "東洋",
+          "han_viet": "Đông dương",
+          "meaning_vi": "phương Đông",
+          "note": "Đông (東 - hướng đông) + Dương (洋 - đại dương, vùng biển phía đông)."
+        },
+        {
+          "word": "太平洋",
+          "han_viet": "Thái Bình Dương",
+          "meaning_vi": "Thái Bình Dương",
+          "note": "Thái bình (太平 - yên bình) + Dương (洋 - đại dương)."
+        }
+      ]
+    },
+    {
+      "character": "服",
+      "han_viet": "PHỤC",
+      "meaning_vi": "quần áo, trang phục, phục tùng",
+      "mnemonic": "Dưới ánh trăng (月), người quỳ gối (卩) đưa bàn tay (又) nâng trang phục ngay ngắn thể hiện sự phục tùng (PHỤC).",
+      "radicals": [
+        {
+          "symbol": "月",
+          "name_vi": "Nguyệt",
+          "meaning_vi": "mặt trăng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "卩",
+          "name_vi": "Tiết",
+          "meaning_vi": "người quỳ gối",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "又",
+          "name_vi": "Hựu",
+          "meaning_vi": "bàn tay",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "報",
+        "腹",
+        "朋"
+      ],
+      "compounds": [
+        {
+          "word": "洋服",
+          "han_viet": "Dương phục",
+          "meaning_vi": "âu phục, quần áo kiểu Tây",
+          "note": "Dương (洋 - phương Tây) + Phục (服 - trang phục)."
+        },
+        {
+          "word": "和服",
+          "han_viet": "Hòa phục",
+          "meaning_vi": "trang phục truyền thống Nhật Bản",
+          "note": "Hòa (和 - Nhật Bản) + Phục (服 - trang phục)."
+        },
+        {
+          "word": "制服",
+          "han_viet": "Chế phục",
+          "meaning_vi": "đồng phục",
+          "note": "Chế (制 - quy định) + Phục (服 - trang phục)."
+        },
+        {
+          "word": "服装",
+          "han_viet": "Phục trang",
+          "meaning_vi": "trang phục, cách ăn mặc",
+          "note": "Phục (服 - quần áo) + Trang (装 - trang bị, ăn diện)."
+        }
+      ]
+    },
+    {
+      "character": "着",
+      "han_viet": "TRƯỚC / TRỨ",
+      "meaning_vi": "mặc (áo), đến nơi",
+      "mnemonic": "Đôi mắt (目) nhìn thấy áo len dệt từ lông cừu (羊) liền khoác mặc lên người (TRƯỚC / TRỨ).",
+      "radicals": [
+        {
+          "symbol": "羊",
+          "name_vi": "Dương",
+          "meaning_vi": "con cừu",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "目",
+          "name_vi": "Mục",
+          "meaning_vi": "con mắt",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "差",
+        "看",
+        "首",
+        "羊"
+      ],
+      "compounds": [
+        {
+          "word": "到着",
+          "han_viet": "Đáo trước",
+          "meaning_vi": "đến nơi, cập bến",
+          "note": "Đáo (到 - tới) + Trước (着 - đặt chân đến)."
+        },
+        {
+          "word": "上着",
+          "han_viet": "Thượng trước",
+          "meaning_vi": "áo khoác ngoài",
+          "note": "Thượng (上 - bên ngoài, trên) + Trước (着 - đồ mặc)."
+        },
+        {
+          "word": "下着",
+          "han_viet": "Hạ trước",
+          "meaning_vi": "đồ lót",
+          "note": "Hạ (下 - bên dưới, bên trong) + Trước (着 - đồ mặc)."
+        },
+        {
+          "word": "着物",
+          "han_viet": "Trước vật",
+          "meaning_vi": "trang phục truyền thống Nhật Bản",
+          "note": "Trước (着 - mặc) + Vật (物 - đồ vật)."
+        }
+      ]
+    }
+  ]
+}

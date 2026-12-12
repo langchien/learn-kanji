@@ -1,0 +1,911 @@
+{
+  "lesson": {
+    "code": "N3-30",
+    "title": "Bài 30: Hàng không, Hàng hải & Giao thông",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "飛",
+      "han_viet": "PHI",
+      "meaning_vi": "Bay, nhảy vọt",
+      "mnemonic": "Hình ảnh chú chim dang rộng đôi cánh bay vút lên trời cao chính là chữ PHI (飛).",
+      "radicals": [
+        {
+          "symbol": "飛",
+          "name_vi": "Phi",
+          "meaning_vi": "Bay lượn",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "羽",
+        "風"
+      ],
+      "compounds": [
+        {
+          "word": "飛行機",
+          "han_viet": "Phi hành cơ",
+          "meaning_vi": "Máy bay",
+          "note": "Cỗ máy (機) di chuyển (行) bằng cách bay (飛)."
+        },
+        {
+          "word": "飛行場",
+          "han_viet": "Phi hành trường",
+          "meaning_vi": "Sân bay",
+          "note": "Bãi rộng (場) dành cho máy bay cất hạ cánh (飛行)."
+        },
+        {
+          "word": "飛行",
+          "han_viet": "Phi hành",
+          "meaning_vi": "Chuyến bay, sự bay",
+          "note": "Bay (飛) và di chuyển (行) trên không trung."
+        }
+      ]
+    },
+    {
+      "character": "機",
+      "han_viet": "CƠ",
+      "meaning_vi": "Máy móc, cơ hội, tâm trạng",
+      "mnemonic": "Khung dệt bằng gỗ (木) có bộ phận tinh vi (幾) tạo thành cỗ máy và thời CƠ.",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "Cây gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "幾",
+          "name_vi": "Kỷ",
+          "meaning_vi": "Tinh vi, bao nhiêu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "橋",
+        "構",
+        "模"
+      ],
+      "compounds": [
+        {
+          "word": "飛行機",
+          "han_viet": "Phi hành cơ",
+          "meaning_vi": "Máy bay",
+          "note": "Cỗ máy (機) dùng để bay lượn (飛行)."
+        },
+        {
+          "word": "機会",
+          "han_viet": "Cơ hội",
+          "meaning_vi": "Cơ hội, dịp",
+          "note": "Thời điểm then chốt (機) gặp gỡ (会) thuận lợi."
+        },
+        {
+          "word": "機械",
+          "han_viet": "Cơ giới",
+          "meaning_vi": "Máy móc, cơ khí",
+          "note": "Thiết bị máy móc (機) và khí cụ (械)."
+        },
+        {
+          "word": "機能",
+          "han_viet": "Cơ năng",
+          "meaning_vi": "Chức năng, tính năng",
+          "note": "Khả năng (能) vận hành của bộ máy (機)."
+        }
+      ]
+    },
+    {
+      "character": "失",
+      "han_viet": "THẤT",
+      "meaning_vi": "Đánh mất, thất bại, sai sót",
+      "mnemonic": "Người chồng (夫) dang tay (大) làm rơi tuột đồ vật khỏi tay nên bị đánh mất và THẤT bại.",
+      "radicals": [
+        {
+          "symbol": "大",
+          "name_vi": "Đại",
+          "meaning_vi": "To lớn, người dang tay",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "夫",
+          "name_vi": "Phu",
+          "meaning_vi": "Người chồng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "夫",
+        "矢",
+        "天"
+      ],
+      "compounds": [
+        {
+          "word": "失業",
+          "han_viet": "Thất nghiệp",
+          "meaning_vi": "Thất nghiệp",
+          "note": "Đánh mất (失) công việc, nghề nghiệp (業)."
+        },
+        {
+          "word": "失礼",
+          "han_viet": "Thất lễ",
+          "meaning_vi": "Thất lễ, xin lỗi",
+          "note": "Làm mất (失) phép lịch sự, lễ nghi (礼)."
+        },
+        {
+          "word": "失敗",
+          "han_viet": "Thất bại",
+          "meaning_vi": "Thất bại",
+          "note": "Sai sót, đánh mất (失) dẫn đến hỏng việc (敗)."
+        },
+        {
+          "word": "失望",
+          "han_viet": "Thất vọng",
+          "meaning_vi": "Thất vọng",
+          "note": "Đánh mất (失) niềm kỳ vọng (望)."
+        }
+      ]
+    },
+    {
+      "character": "鉄",
+      "han_viet": "THIẾT",
+      "meaning_vi": "Sắt, đường sắt",
+      "mnemonic": "Loại kim loại (金) khi so giá trị với vàng thì kém hơn, bị mất giá (失) chính là sắt (THIẾT).",
+      "radicals": [
+        {
+          "symbol": "金",
+          "name_vi": "Kim",
+          "meaning_vi": "Kim loại, vàng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "失",
+          "name_vi": "Thất",
+          "meaning_vi": "Mất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "銀",
+        "銭",
+        "鉱"
+      ],
+      "compounds": [
+        {
+          "word": "地下鉄",
+          "han_viet": "Địa hạ thiết",
+          "meaning_vi": "Tàu điện ngầm",
+          "note": "Đường sắt (鉄) chạy ở dưới (下) lòng đất (地)."
+        },
+        {
+          "word": "鉄道",
+          "han_viet": "Thiết đạo",
+          "meaning_vi": "Đường sắt",
+          "note": "Con đường (道) làm bằng ray sắt (鉄)."
+        },
+        {
+          "word": "私鉄",
+          "han_viet": "Tư thiết",
+          "meaning_vi": "Đường sắt tư nhân",
+          "note": "Hệ thống đường sắt (鉄) do tư nhân (私) vận hành."
+        },
+        {
+          "word": "鉄橋",
+          "han_viet": "Thiết kiều",
+          "meaning_vi": "Cầu sắt",
+          "note": "Cây cầu (橋) xây bằng sắt thép (鉄)."
+        }
+      ]
+    },
+    {
+      "character": "速",
+      "han_viet": "TỐC",
+      "meaning_vi": "Nhanh chóng, tốc độ",
+      "mnemonic": "Ôm bó hàng (束) rảo bước thật nhanh trên đường (辶) để kịp giao TỐC hành.",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Sước",
+          "meaning_vi": "Bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "束",
+          "name_vi": "Thúc",
+          "meaning_vi": "Bó lại",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "遅",
+        "連",
+        "運"
+      ],
+      "compounds": [
+        {
+          "word": "速度",
+          "han_viet": "Tốc độ",
+          "meaning_vi": "Tốc độ",
+          "note": "Mức độ (度) nhanh chậm (速) của chuyển động."
+        },
+        {
+          "word": "高速",
+          "han_viet": "Cao tốc",
+          "meaning_vi": "Tốc độ cao, cao tốc",
+          "note": "Tốc độ (速) ở mức cao (高)."
+        },
+        {
+          "word": "速達",
+          "han_viet": "Tốc đạt",
+          "meaning_vi": "Chuyển phát nhanh",
+          "note": "Gửi đạt đến (達) tay người nhận thật nhanh (速)."
+        },
+        {
+          "word": "時速",
+          "han_viet": "Thời tốc",
+          "meaning_vi": "Tốc độ theo giờ",
+          "note": "Tốc độ (速) tính trong một giờ (時)."
+        }
+      ]
+    },
+    {
+      "character": "遅",
+      "han_viet": "TRÌ",
+      "meaning_vi": "Chậm trễ, muộn",
+      "mnemonic": "Con cừu (羊) mải nằm nghỉ dưới mái hiên (尸) nên bước đi (辶) chậm TRÌ và đến muộn.",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Sước",
+          "meaning_vi": "Bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "尸",
+          "name_vi": "Thi",
+          "meaning_vi": "Mái che, thân người",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "羊",
+          "name_vi": "Dương",
+          "meaning_vi": "Con cừu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "達",
+        "速",
+        "遠"
+      ],
+      "compounds": [
+        {
+          "word": "遅刻",
+          "han_viet": "Trì khắc",
+          "meaning_vi": "Đi muộn, trễ giờ",
+          "note": "Đến chậm (遅) hơn thời khắc (刻) quy định."
+        },
+        {
+          "word": "遅延",
+          "han_viet": "Trì diên",
+          "meaning_vi": "Sự chậm trễ, trì hoãn",
+          "note": "Chậm lại (遅) và kéo dài (延) thời gian."
+        },
+        {
+          "word": "遅速",
+          "han_viet": "Trì tốc",
+          "meaning_vi": "Chậm và nhanh",
+          "note": "Sự chậm trễ (遅) và nhanh chóng (速)."
+        }
+      ]
+    },
+    {
+      "character": "駐",
+      "han_viet": "TRÚ",
+      "meaning_vi": "Đỗ xe, dừng lại, thường trú",
+      "mnemonic": "Người chủ (主) dừng con ngựa (馬) lại một chỗ để nghỉ ngơi, lưu TRÚ hay đỗ xe.",
+      "radicals": [
+        {
+          "symbol": "馬",
+          "name_vi": "Mã",
+          "meaning_vi": "Con ngựa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "主",
+          "name_vi": "Chủ",
+          "meaning_vi": "Người chủ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "駅",
+        "験",
+        "注"
+      ],
+      "compounds": [
+        {
+          "word": "駐車",
+          "han_viet": "Trú xa",
+          "meaning_vi": "Đỗ xe",
+          "note": "Cho xe (車) dừng đậu lại (駐)."
+        },
+        {
+          "word": "駐車場",
+          "han_viet": "Trú xa trường",
+          "meaning_vi": "Bãi đỗ xe",
+          "note": "Bãi đất, địa điểm (場) để đỗ xe (駐車)."
+        },
+        {
+          "word": "駐日",
+          "han_viet": "Trú Nhật",
+          "meaning_vi": "Thường trú tại Nhật Bản",
+          "note": "Đóng trụ sở, thường trú (駐) ở Nhật Bản (日)."
+        }
+      ]
+    },
+    {
+      "character": "泊",
+      "han_viet": "BẠC",
+      "meaning_vi": "Trọ qua đêm, neo đậu",
+      "mnemonic": "Bên bờ nước (氵) có khách sạn màu trắng (白) dành cho lữ khách ghé BẠC lại qua đêm.",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "Nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "白",
+          "name_vi": "Bạch",
+          "meaning_vi": "Màu trắng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "拍",
+        "伯",
+        "的"
+      ],
+      "compounds": [
+        {
+          "word": "宿泊",
+          "han_viet": "Túc bạc",
+          "meaning_vi": "Lưu trú, ở trọ",
+          "note": "Nghỉ lại (宿) qua đêm tại nơi trọ (泊)."
+        },
+        {
+          "word": "一泊",
+          "han_viet": "Nhất bạc",
+          "meaning_vi": "Ở lại một đêm",
+          "note": "Lưu trú qua đêm (泊) một (一) tối."
+        },
+        {
+          "word": "二泊三日",
+          "han_viet": "Nhị bạc tam nhật",
+          "meaning_vi": "Hai đêm ba ngày",
+          "note": "Chuyến đi gồm hai đêm trọ (二泊) và ba ngày (三日)."
+        }
+      ]
+    },
+    {
+      "character": "船",
+      "han_viet": "THUYỀN",
+      "meaning_vi": "Con thuyền, tàu thủy",
+      "mnemonic": "Chiếc xuồng (舟) chở được tám (八) miệng người (口) ra khơi chính là con THUYỀN lớn.",
+      "radicals": [
+        {
+          "symbol": "舟",
+          "name_vi": "Chu",
+          "meaning_vi": "Chiếc thuyền",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "八",
+          "name_vi": "Bát",
+          "meaning_vi": "Số tám",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "Cái miệng, nhân khẩu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "航",
+        "般",
+        "沿"
+      ],
+      "compounds": [
+        {
+          "word": "船便",
+          "han_viet": "Thuyền tiện",
+          "meaning_vi": "Gửi bưu phẩm đường biển",
+          "note": "Chuyến vận chuyển (便) bằng tàu thủy (船)."
+        },
+        {
+          "word": "客船",
+          "han_viet": "Khách thuyền",
+          "meaning_vi": "Tàu chở khách",
+          "note": "Con tàu (船) chuyên chở hành khách (客)."
+        },
+        {
+          "word": "船長",
+          "han_viet": "Thuyền trưởng",
+          "meaning_vi": "Thuyền trưởng",
+          "note": "Người đứng đầu (長) điều khiển con tàu (船)."
+        },
+        {
+          "word": "造船",
+          "han_viet": "Tạo thuyền",
+          "meaning_vi": "Đóng tàu",
+          "note": "Chế tạo, đóng mới (造) tàu thuyền (船)."
+        }
+      ]
+    },
+    {
+      "character": "座",
+      "han_viet": "TỌA",
+      "meaning_vi": "Ngồi, chỗ ngồi, chòm sao",
+      "mnemonic": "Dưới mái hiên (广), hai người (人) cùng ngồi (TỌA) xuống nền đất (土) trò chuyện.",
+      "radicals": [
+        {
+          "symbol": "广",
+          "name_vi": "Nghiễm",
+          "meaning_vi": "Mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "人",
+          "name_vi": "Nhân",
+          "meaning_vi": "Con người",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "Đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "席",
+        "度",
+        "店"
+      ],
+      "compounds": [
+        {
+          "word": "座席",
+          "han_viet": "Tọa tịch",
+          "meaning_vi": "Ghế ngồi, chỗ ngồi",
+          "note": "Chỗ ngồi (座) và vị trí chiếu ghế (席)."
+        },
+        {
+          "word": "口座",
+          "han_viet": "Khẩu tọa",
+          "meaning_vi": "Tài khoản ngân hàng",
+          "note": "Ô mục (口) và vị trí lưu giữ sổ sách (座) của khách hàng."
+        },
+        {
+          "word": "星座",
+          "han_viet": "Tinh tọa",
+          "meaning_vi": "Chòm sao, cung hoàng đạo",
+          "note": "Vị trí quy tụ (座) của các ngôi sao (星)."
+        },
+        {
+          "word": "座談会",
+          "han_viet": "Tọa đàm hội",
+          "meaning_vi": "Buổi tọa đàm, thảo luận bàn tròn",
+          "note": "Buổi họp (会) cùng ngồi xuống (座) bàn bạc (談)."
+        }
+      ]
+    },
+    {
+      "character": "席",
+      "han_viet": "TỊCH",
+      "meaning_vi": "Chỗ ngồi, chiếu",
+      "mnemonic": "Dưới mái nhà (广), trải tấm khăn chiếu (巾) đủ cho hai mươi (廿) người ngồi thành từng chỗ (TỊCH).",
+      "radicals": [
+        {
+          "symbol": "巾",
+          "name_vi": "Cân",
+          "meaning_vi": "Khăn vải, tấm chiếu",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "广",
+          "name_vi": "Nghiễm",
+          "meaning_vi": "Mái nhà",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "廿",
+          "name_vi": "Nhập",
+          "meaning_vi": "Số hai mươi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "度",
+        "座",
+        "帯"
+      ],
+      "compounds": [
+        {
+          "word": "出席",
+          "han_viet": "Xuất tịch",
+          "meaning_vi": "Có mặt, tham dự",
+          "note": "Xuất hiện (出) tại chỗ ngồi (席) trong buổi họp hay lớp học."
+        },
+        {
+          "word": "欠席",
+          "han_viet": "Khiếm tịch",
+          "meaning_vi": "Vắng mặt",
+          "note": "Thiếu vắng (欠) tại chỗ ngồi (席)."
+        },
+        {
+          "word": "空席",
+          "han_viet": "Không tịch",
+          "meaning_vi": "Ghế trống",
+          "note": "Chỗ ngồi (席) còn bỏ trống (空)."
+        },
+        {
+          "word": "着席",
+          "han_viet": "Trứ tịch",
+          "meaning_vi": "Ngồi vào chỗ",
+          "note": "Đến và ngồi yên (着) vào vị trí (席)."
+        }
+      ]
+    },
+    {
+      "character": "島",
+      "han_viet": "ĐẢO",
+      "meaning_vi": "Hòn đảo",
+      "mnemonic": "Con chim (鳥) bay mỏi cánh liền đậu nghỉ trên ngọn núi (山) nhô giữa biển là hòn ĐẢO.",
+      "radicals": [
+        {
+          "symbol": "山",
+          "name_vi": "Sơn",
+          "meaning_vi": "Ngọn núi",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "鳥",
+          "name_vi": "Điểu",
+          "meaning_vi": "Con chim",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "鳥",
+        "鳴",
+        "烏"
+      ],
+      "compounds": [
+        {
+          "word": "半島",
+          "han_viet": "Bán đảo",
+          "meaning_vi": "Bán đảo",
+          "note": "Một nửa (半) là đảo (島), ba mặt giáp biển và một mặt nối đất liền."
+        },
+        {
+          "word": "列島",
+          "han_viet": "Liệt đảo",
+          "meaning_vi": "Quần đảo, chuỗi đảo",
+          "note": "Các hòn đảo (島) xếp thành hàng dài (列)."
+        },
+        {
+          "word": "島国",
+          "han_viet": "Đảo quốc",
+          "meaning_vi": "Quốc đảo",
+          "note": "Đất nước (国) nằm trên các hòn đảo (島)."
+        },
+        {
+          "word": "無人島",
+          "han_viet": "Vô nhân đảo",
+          "meaning_vi": "Đảo hoang",
+          "note": "Hòn đảo (島) không có (無) người (人) sinh sống."
+        }
+      ]
+    },
+    {
+      "character": "陸",
+      "han_viet": "LỤC",
+      "meaning_vi": "Đất liền, lục địa",
+      "mnemonic": "Bên cạnh gò đồi (阝) là những lớp đất (土) nối tiếp rộng lớn tạo thành LỤC địa.",
+      "radicals": [
+        {
+          "symbol": "阝",
+          "name_vi": "Phụ",
+          "meaning_vi": "Gò đất, đồi núi",
+          "is_primary": true,
+          "variant_of": "阜"
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "Đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "降",
+        "階",
+        "険"
+      ],
+      "compounds": [
+        {
+          "word": "大陸",
+          "han_viet": "Đại lục",
+          "meaning_vi": "Lục địa, châu lục",
+          "note": "Vùng đất liền (陸) rộng lớn (大)."
+        },
+        {
+          "word": "着陸",
+          "han_viet": "Trứ lục",
+          "meaning_vi": "Hạ cánh",
+          "note": "Máy bay chạm tới (着) mặt đất liền (陸)."
+        },
+        {
+          "word": "上陸",
+          "han_viet": "Thượng lục",
+          "meaning_vi": "Đổ bộ, lên bờ",
+          "note": "Đi lên (上) đất liền (陸) từ biển."
+        },
+        {
+          "word": "陸上",
+          "han_viet": "Lục thượng",
+          "meaning_vi": "Trên mặt đất, môn điền kinh",
+          "note": "Hoạt động diễn ra ở trên (上) mặt đất (陸)."
+        }
+      ]
+    },
+    {
+      "character": "港",
+      "han_viet": "CẢNG",
+      "meaning_vi": "Bến cảng, hải cảng",
+      "mnemonic": "Nơi ven nước (氵) mà mọi người cùng nhau (共) tập trung đưa đón bản thân (己) và tàu bè chính là bến CẢNG.",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "Nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "共",
+          "name_vi": "Cộng",
+          "meaning_vi": "Cùng nhau",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "己",
+          "name_vi": "Kỷ",
+          "meaning_vi": "Bản thân",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "巷",
+        "選",
+        "池"
+      ],
+      "compounds": [
+        {
+          "word": "空港",
+          "han_viet": "Không cảng",
+          "meaning_vi": "Sân bay",
+          "note": "Bến cảng (港) dành cho phương tiện trên bầu trời (空)."
+        },
+        {
+          "word": "港町",
+          "han_viet": "Cảng đinh",
+          "meaning_vi": "Thị trấn cảng",
+          "note": "Thị trấn (町) phát triển quanh bến cảng (港)."
+        },
+        {
+          "word": "入港",
+          "han_viet": "Nhập cảng",
+          "meaning_vi": "Tàu cập cảng",
+          "note": "Tàu thuyền tiến vào (入) bến cảng (港)."
+        }
+      ]
+    },
+    {
+      "character": "橋",
+      "han_viet": "KIỀU",
+      "meaning_vi": "Cây cầu",
+      "mnemonic": "Công trình bắc bằng gỗ (木) vươn cao lớn (喬) qua sông chính là cây cầu (KIỀU).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "Cây gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "喬",
+          "name_vi": "Kiều",
+          "meaning_vi": "Cao lớn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "機",
+        "構",
+        "校"
+      ],
+      "compounds": [
+        {
+          "word": "鉄橋",
+          "han_viet": "Thiết kiều",
+          "meaning_vi": "Cầu sắt",
+          "note": "Cây cầu (橋) được xây bằng sắt thép (鉄)."
+        },
+        {
+          "word": "歩道橋",
+          "han_viet": "Bộ đạo kiều",
+          "meaning_vi": "Cầu vượt cho người đi bộ",
+          "note": "Cây cầu (橋) dành cho lối đi bộ (歩道)."
+        },
+        {
+          "word": "陸橋",
+          "han_viet": "Lục kiều",
+          "meaning_vi": "Cầu vượt cạn",
+          "note": "Cây cầu (橋) bắc qua đường bộ trên đất liền (陸)."
+        }
+      ]
+    },
+    {
+      "character": "交",
+      "han_viet": "GIAO",
+      "meaning_vi": "Giao nhau, trao đổi, giao thông",
+      "mnemonic": "Người cha (父) đội mũ (亠) sải bước bắt chéo chân băng qua ngã tư GIAO lộ.",
+      "radicals": [
+        {
+          "symbol": "亠",
+          "name_vi": "Đầu",
+          "meaning_vi": "Nắp trên, mái đầu",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "父",
+          "name_vi": "Phụ",
+          "meaning_vi": "Người cha",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "父",
+        "文",
+        "校"
+      ],
+      "compounds": [
+        {
+          "word": "交通",
+          "han_viet": "Giao thông",
+          "meaning_vi": "Giao thông",
+          "note": "Đi lại giao nhau (交) và thông suốt (通)."
+        },
+        {
+          "word": "交番",
+          "han_viet": "Giao phiên",
+          "meaning_vi": "Đồn cảnh sát khu vực",
+          "note": "Nơi cảnh sát thay phiên (番) đổi ca cho nhau (交)."
+        },
+        {
+          "word": "交換",
+          "han_viet": "Giao hoán",
+          "meaning_vi": "Trao đổi",
+          "note": "Đưa qua lại (交) để đổi lấy (換) cho nhau."
+        },
+        {
+          "word": "交差点",
+          "han_viet": "Giao xoa điểm",
+          "meaning_vi": "Ngã tư, giao lộ",
+          "note": "Điểm (点) các con đường giao cắt chéo nhau (交差)."
+        }
+      ]
+    }
+  ]
+}

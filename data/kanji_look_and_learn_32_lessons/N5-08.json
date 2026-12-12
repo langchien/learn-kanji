@@ -1,0 +1,910 @@
+{
+  "lesson": {
+    "code": "N5-08",
+    "title": "Bài 8: Mua bán, Học tập & Sinh hoạt",
+    "jlpt_level": "N5"
+  },
+  "kanjis": [
+    {
+      "character": "休",
+      "han_viet": "HƯU",
+      "meaning_vi": "nghỉ ngơi, vắng mặt",
+      "mnemonic": "Một người (亻) tựa lưng dưới tán cây (木) râm mát để nghỉ ngơi — đó là HƯU.",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Bộ Nhân đứng",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "木",
+          "name_vi": "Bộ Mộc",
+          "meaning_vi": "cây cối",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "体",
+        "本",
+        "林"
+      ],
+      "compounds": [
+        {
+          "word": "休日",
+          "han_viet": "Hưu nhật",
+          "meaning_vi": "ngày nghỉ",
+          "note": "休 (nghỉ) + 日 (ngày) = ngày nghỉ lễ hoặc cuối tuần."
+        },
+        {
+          "word": "定休日",
+          "han_viet": "Định hưu nhật",
+          "meaning_vi": "ngày nghỉ định kỳ (của cửa hàng)",
+          "note": "定 (cố định) + 休 (nghỉ) + 日 (ngày) = ngày đóng cửa cố định."
+        },
+        {
+          "word": "休講",
+          "han_viet": "Hưu giảng",
+          "meaning_vi": "nghỉ học, hủy tiết giảng",
+          "note": "休 (nghỉ) + 講 (giảng dạy) = buổi học được nghỉ."
+        },
+        {
+          "word": "休息",
+          "han_viet": "Hưu tức",
+          "meaning_vi": "sự nghỉ ngơi, giải lao",
+          "note": "休 (nghỉ) + 息 (thở, nghỉ) = nghỉ ngơi lấy lại sức."
+        }
+      ]
+    },
+    {
+      "character": "走",
+      "han_viet": "TẨU",
+      "meaning_vi": "chạy",
+      "mnemonic": "Trên mặt đất (土) đôi chân sải bước (疋) thật nhanh để chạy về phía trước — đó là TẨU.",
+      "radicals": [
+        {
+          "symbol": "走",
+          "name_vi": "Bộ Tẩu",
+          "meaning_vi": "chạy",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Bộ Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Di chuyển & Giao thông"
+      ],
+      "similar_kanjis": [
+        "足",
+        "定",
+        "起"
+      ],
+      "compounds": [
+        {
+          "word": "走行",
+          "han_viet": "Tẩu hành",
+          "meaning_vi": "sự chạy xe, di chuyển",
+          "note": "走 (chạy) + 行 (đi) = sự vận hành, di chuyển của xe cộ."
+        },
+        {
+          "word": "脱走",
+          "han_viet": "Thoát tẩu",
+          "meaning_vi": "trốn thoát, vượt ngục",
+          "note": "脱 (thoát ra) + 走 (chạy) = chạy trốn."
+        },
+        {
+          "word": "逃走",
+          "han_viet": "Đào tẩu",
+          "meaning_vi": "bỏ trốn, tẩu thoát",
+          "note": "逃 (trốn) + 走 (chạy) = bỏ chạy trốn."
+        },
+        {
+          "word": "暴走族",
+          "han_viet": "Bạo tẩu tộc",
+          "meaning_vi": "nhóm đua xe quấy rối",
+          "note": "暴 (hung hăng) + 走 (chạy) + 族 (nhóm) = nhóm chạy xe lạng lách."
+        }
+      ]
+    },
+    {
+      "character": "起",
+      "han_viet": "KHỞI",
+      "meaning_vi": "thức dậy, đứng lên, phát sinh",
+      "mnemonic": "Tự bản thân mình (己) bật dậy chạy đi (走) ngay khi trời sáng — đó là KHỞI.",
+      "radicals": [
+        {
+          "symbol": "走",
+          "name_vi": "Bộ Tẩu",
+          "meaning_vi": "chạy",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "己",
+          "name_vi": "Bộ Kỷ",
+          "meaning_vi": "bản thân",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "走",
+        "記",
+        "配"
+      ],
+      "compounds": [
+        {
+          "word": "起立",
+          "han_viet": "Khởi lập",
+          "meaning_vi": "đứng dậy",
+          "note": "起 (đứng lên) + 立 (đứng thẳng) = đứng dậy."
+        },
+        {
+          "word": "起床",
+          "han_viet": "Khởi sàng",
+          "meaning_vi": "thức dậy, rời giường",
+          "note": "起 (dậy) + 床 (giường) = rời khỏi giường buổi sáng."
+        },
+        {
+          "word": "起源",
+          "han_viet": "Khởi nguyên",
+          "meaning_vi": "nguồn gốc, khởi nguyên",
+          "note": "起 (bắt đầu) + 源 (nguồn) = nguồn gốc ban đầu."
+        },
+        {
+          "word": "起業",
+          "han_viet": "Khởi nghiệp",
+          "meaning_vi": "khởi nghiệp",
+          "note": "起 (khởi đầu) + 業 (sự nghiệp) = bắt đầu lập doanh nghiệp."
+        }
+      ]
+    },
+    {
+      "character": "貝",
+      "han_viet": "BỐI",
+      "meaning_vi": "vỏ sò, ốc; tiền tệ thời xưa",
+      "mnemonic": "Hình con mắt (目) gắn trên hai chân nhỏ (八) mô phỏng vỏ sò lấp lánh từng dùng làm tiền trao đổi — đó là BỐI.",
+      "radicals": [
+        {
+          "symbol": "貝",
+          "name_vi": "Bộ Bối",
+          "meaning_vi": "vỏ sò, tiền bạc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "目",
+          "name_vi": "Bộ Mục",
+          "meaning_vi": "mắt",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "八",
+          "name_vi": "Bộ Bát",
+          "meaning_vi": "hai chân mở ra",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "見",
+        "買",
+        "員",
+        "負"
+      ],
+      "compounds": [
+        {
+          "word": "貝殻",
+          "han_viet": "Bối xác",
+          "meaning_vi": "vỏ sò, vỏ ốc",
+          "note": "貝 (sò, ốc) + 殻 (lớp vỏ cứng) = vỏ sò."
+        },
+        {
+          "word": "貝細工",
+          "han_viet": "Bối tế công",
+          "meaning_vi": "đồ thủ công khảm trai, vỏ sò",
+          "note": "貝 (vỏ sò) + 細工 (thủ công tinh xảo) = đồ mỹ nghệ từ vỏ sò."
+        },
+        {
+          "word": "貝塚",
+          "han_viet": "Bối trủng",
+          "meaning_vi": "di chỉ vỏ sò thời cổ",
+          "note": "貝 (vỏ sò) + 塚 (gò đống) = gò vỏ sò khảo cổ học."
+        }
+      ]
+    },
+    {
+      "character": "買",
+      "han_viet": "MÃI",
+      "meaning_vi": "mua, mua sắm",
+      "mnemonic": "Dùng tấm lưới (罒) gom hàng hóa và trả bằng tiền vỏ sò (貝) để mua về — đó là MÃI.",
+      "radicals": [
+        {
+          "symbol": "貝",
+          "name_vi": "Bộ Bối",
+          "meaning_vi": "vỏ sò, tiền bạc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "罒",
+          "name_vi": "Bộ Võng nằm",
+          "meaning_vi": "tấm lưới",
+          "is_primary": false,
+          "variant_of": "网"
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "員",
+        "貝",
+        "売"
+      ],
+      "compounds": [
+        {
+          "word": "売買",
+          "han_viet": "Mại mãi",
+          "meaning_vi": "mua bán, giao dịch",
+          "note": "売 (bán) + 買 (mua) = hoạt động mua bán."
+        },
+        {
+          "word": "買収",
+          "han_viet": "Mãi thu",
+          "meaning_vi": "mua lại, thâu tóm",
+          "note": "買 (mua) + 収 (thu về) = mua lại doanh nghiệp hoặc tài sản."
+        },
+        {
+          "word": "購買",
+          "han_viet": "Cấu mãi",
+          "meaning_vi": "sự mua sắm, thu mua",
+          "note": "購 (mua) + 買 (mua) = hành vi mua hàng."
+        }
+      ]
+    },
+    {
+      "character": "売",
+      "han_viet": "MẠI",
+      "meaning_vi": "bán",
+      "mnemonic": "Người thương nhân (士) bày hàng dưới mái che (冖) rồi bước chân đi (儿) rao bán khắp nơi — đó là MẠI.",
+      "radicals": [
+        {
+          "symbol": "士",
+          "name_vi": "Bộ Sĩ",
+          "meaning_vi": "kẻ sĩ, người đàn ông",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "冖",
+          "name_vi": "Bộ Mịch",
+          "meaning_vi": "khăn phủ, mái che",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "儿",
+          "name_vi": "Bộ Nhi",
+          "meaning_vi": "chân người",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "読",
+        "続",
+        "買"
+      ],
+      "compounds": [
+        {
+          "word": "売店",
+          "han_viet": "Mại điếm",
+          "meaning_vi": "quầy bán hàng, ki-ốt",
+          "note": "売 (bán) + 店 (cửa hàng) = quầy hàng nhỏ ở ga, trường học."
+        },
+        {
+          "word": "商売",
+          "han_viet": "Thương mại",
+          "meaning_vi": "buôn bán, kinh doanh",
+          "note": "商 (buôn bán) + 売 (bán) = công việc kinh doanh."
+        },
+        {
+          "word": "売買",
+          "han_viet": "Mại mãi",
+          "meaning_vi": "mua bán, giao dịch",
+          "note": "売 (bán) + 買 (mua) = việc mua bán."
+        },
+        {
+          "word": "発売",
+          "han_viet": "Phát mại",
+          "meaning_vi": "phát hành, mở bán",
+          "note": "発 (phát ra) + 売 (bán) = tung sản phẩm ra bán."
+        }
+      ]
+    },
+    {
+      "character": "読",
+      "han_viet": "ĐỘC",
+      "meaning_vi": "đọc",
+      "mnemonic": "Dùng lời nói (言) đọc to nội dung cuốn sách đang được bày bán (売) — đó là ĐỘC.",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Bộ Ngôn",
+          "meaning_vi": "lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "売",
+          "name_vi": "Chữ Mại",
+          "meaning_vi": "bán",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "続",
+        "売",
+        "話",
+        "語"
+      ],
+      "compounds": [
+        {
+          "word": "読書",
+          "han_viet": "Độc thư",
+          "meaning_vi": "đọc sách",
+          "note": "読 (đọc) + 書 (sách) = việc đọc sách."
+        },
+        {
+          "word": "読者",
+          "han_viet": "Độc giả",
+          "meaning_vi": "người đọc, độc giả",
+          "note": "読 (đọc) + 者 (người) = người đọc sách báo."
+        },
+        {
+          "word": "句読点",
+          "han_viet": "Cú độc điểm",
+          "meaning_vi": "dấu câu (dấu phẩy, dấu chấm)",
+          "note": "句 (câu) + 読 (ngắt đọc) + 点 (dấu chấm) = dấu ngắt câu."
+        },
+        {
+          "word": "愛読書",
+          "han_viet": "Ái độc thư",
+          "meaning_vi": "cuốn sách yêu thích",
+          "note": "愛 (yêu thích) + 読 (đọc) + 書 (sách) = sách gối đầu giường."
+        }
+      ]
+    },
+    {
+      "character": "書",
+      "han_viet": "THƯ",
+      "meaning_vi": "viết; sách vở, thư từ",
+      "mnemonic": "Bàn tay cầm cây bút lông (聿) viết chữ lên trang giấy sáng như mặt trời (日) — đó là THƯ.",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Bộ Nhật",
+          "meaning_vi": "mặt trời, trang giấy",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "聿",
+          "name_vi": "Bộ Duật",
+          "meaning_vi": "cây bút viết",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "昼",
+        "画",
+        "建"
+      ],
+      "compounds": [
+        {
+          "word": "図書館",
+          "han_viet": "Đồ thư quán",
+          "meaning_vi": "thư viện",
+          "note": "図 (tranh ảnh) + 書 (sách) + 館 (tòa nhà) = nơi lưu trữ sách."
+        },
+        {
+          "word": "辞書",
+          "han_viet": "Từ thư",
+          "meaning_vi": "từ điển",
+          "note": "辞 (từ ngữ) + 書 (sách) = sách tra cứu từ."
+        },
+        {
+          "word": "教科書",
+          "han_viet": "Giáo khoa thư",
+          "meaning_vi": "sách giáo khoa",
+          "note": "教 (dạy) + 科 (môn học) + 書 (sách) = sách dùng giảng dạy."
+        },
+        {
+          "word": "書道",
+          "han_viet": "Thư đạo",
+          "meaning_vi": "thư pháp",
+          "note": "書 (viết chữ) + 道 (đạo, nghệ thuật) = nghệ thuật viết chữ đẹp."
+        }
+      ]
+    },
+    {
+      "character": "帰",
+      "han_viet": "QUY",
+      "meaning_vi": "về, trở về",
+      "mnemonic": "Hai nét dọc bên trái như dáng người quay bước, bên phải tay cầm chổi (彐) dưới mái che (冖) quét dọn tấm khăn (巾) đón người về nhà — đó là QUY.",
+      "radicals": [
+        {
+          "symbol": "巾",
+          "name_vi": "Bộ Cân",
+          "meaning_vi": "tấm vải, khăn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "彐",
+          "name_vi": "Bộ Kệ",
+          "meaning_vi": "tay cầm chổi",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "冖",
+          "name_vi": "Bộ Mịch",
+          "meaning_vi": "mái che",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "掃",
+        "婦",
+        "師"
+      ],
+      "compounds": [
+        {
+          "word": "帰国",
+          "han_viet": "Quy quốc",
+          "meaning_vi": "về nước",
+          "note": "帰 (trở về) + 国 (đất nước) = trở về quê hương, đất nước."
+        },
+        {
+          "word": "帰宅",
+          "han_viet": "Quy trạch",
+          "meaning_vi": "về nhà",
+          "note": "帰 (về) + 宅 (nhà ở) = trở về nhà."
+        },
+        {
+          "word": "帰化",
+          "han_viet": "Quy hóa",
+          "meaning_vi": "nhập quốc tịch",
+          "note": "帰 (quy thuận, về) + 化 (hòa nhập) = nhập quốc tịch nước khác."
+        }
+      ]
+    },
+    {
+      "character": "勉",
+      "han_viet": "MIỄN",
+      "meaning_vi": "cố gắng, nỗ lực, chăm học",
+      "mnemonic": "Dốc hết sức lực (力) để thoát khỏi (免) sự lười biếng mà chăm chỉ học tập — đó là MIỄN.",
+      "radicals": [
+        {
+          "symbol": "力",
+          "name_vi": "Bộ Lực",
+          "meaning_vi": "sức lực",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "免",
+          "name_vi": "Chữ Miễn",
+          "meaning_vi": "miễn trừ, thoát khỏi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "晩",
+        "免",
+        "動"
+      ],
+      "compounds": [
+        {
+          "word": "勉強",
+          "han_viet": "Miễn cưỡng",
+          "meaning_vi": "việc học tập",
+          "note": "勉 (nỗ lực) + 強 (cố sức) = cố gắng học tập."
+        },
+        {
+          "word": "勤勉",
+          "han_viet": "Cần miễn",
+          "meaning_vi": "chăm chỉ, cần cù",
+          "note": "勤 (siêng năng) + 勉 (nỗ lực) = tính cách cần cù."
+        },
+        {
+          "word": "勉学",
+          "han_viet": "Miễn học",
+          "meaning_vi": "việc dùi mài kinh sử, học hành",
+          "note": "勉 (cố gắng) + 学 (học) = chăm chỉ học hành."
+        }
+      ]
+    },
+    {
+      "character": "弓",
+      "han_viet": "CUNG",
+      "meaning_vi": "cây cung",
+      "mnemonic": "Nét uốn lượn mềm mại mô phỏng trực tiếp hình dáng thân cây cung căng dây (弓) — đó là CUNG.",
+      "radicals": [
+        {
+          "symbol": "弓",
+          "name_vi": "Bộ Cung",
+          "meaning_vi": "cây cung",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "引",
+        "弟",
+        "弱"
+      ],
+      "compounds": [
+        {
+          "word": "弓道",
+          "han_viet": "Cung đạo",
+          "meaning_vi": "bắn cung truyền thống Nhật Bản",
+          "note": "弓 (cung) + 道 (đạo, võ thuật) = môn võ bắn cung."
+        },
+        {
+          "word": "弓矢",
+          "han_viet": "Cung thỉ",
+          "meaning_vi": "cung tên",
+          "note": "弓 (cây cung) + 矢 (mũi tên) = bộ cung và tên."
+        },
+        {
+          "word": "洋弓",
+          "han_viet": "Dương cung",
+          "meaning_vi": "bắn cung phương Tây",
+          "note": "洋 (phương Tây) + 弓 (cung) = môn bắn cung hiện đại."
+        }
+      ]
+    },
+    {
+      "character": "虫",
+      "han_viet": "TRÙNG",
+      "meaning_vi": "côn trùng, sâu bọ",
+      "mnemonic": "Thân sâu cuộn tròn ở giữa (中) kèm nét chấm đuôi uốn lượn dưới đất tạo thành hình con côn trùng (虫) — đó là TRÙNG.",
+      "radicals": [
+        {
+          "symbol": "虫",
+          "name_vi": "Bộ Trùng",
+          "meaning_vi": "sâu bọ, côn trùng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "中",
+          "name_vi": "Chữ Trung",
+          "meaning_vi": "ở giữa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "中",
+        "風",
+        "強"
+      ],
+      "compounds": [
+        {
+          "word": "昆虫",
+          "han_viet": "Côn trùng",
+          "meaning_vi": "côn trùng",
+          "note": "昆 (đông đúc) + 虫 (sâu bọ) = các loài côn trùng."
+        },
+        {
+          "word": "虫歯",
+          "han_viet": "Trùng xỉ",
+          "meaning_vi": "răng sâu",
+          "note": "虫 (sâu) + 歯 (răng) = tình trạng sâu răng."
+        },
+        {
+          "word": "弱虫",
+          "han_viet": "Nhược trùng",
+          "meaning_vi": "kẻ nhút nhát, yếu đuối",
+          "note": "弱 (yếu) + 虫 (con sâu) = người yếu đuối, hay sợ."
+        }
+      ]
+    },
+    {
+      "character": "強",
+      "han_viet": "CƯỜNG / CƯỠNG",
+      "meaning_vi": "mạnh mẽ; ép buộc",
+      "mnemonic": "Cây cung cứng cáp (弓) ghép với sức bật bền bỉ của loài bọ cánh cứng (虫) và mũi nhọn (厶) tạo nên sức mạnh — đó là CƯỜNG / CƯỠNG.",
+      "radicals": [
+        {
+          "symbol": "弓",
+          "name_vi": "Bộ Cung",
+          "meaning_vi": "cây cung",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "虫",
+          "name_vi": "Bộ Trùng",
+          "meaning_vi": "côn trùng",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "厶",
+          "name_vi": "Bộ Tư",
+          "meaning_vi": "phần đầu nhọn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "弱",
+        "弓",
+        "虫"
+      ],
+      "compounds": [
+        {
+          "word": "勉強",
+          "han_viet": "Miễn cưỡng",
+          "meaning_vi": "học tập",
+          "note": "勉 (cố gắng) + 強 (mạnh mẽ, gắng sức) = học tập."
+        },
+        {
+          "word": "強調",
+          "han_viet": "Cường điệu",
+          "meaning_vi": "nhấn mạnh",
+          "note": "強 (mạnh) + 調 (giọng điệu) = nhấn mạnh ý chính."
+        },
+        {
+          "word": "強化",
+          "han_viet": "Cường hóa",
+          "meaning_vi": "tăng cường, củng cố",
+          "note": "強 (mạnh) + 化 (biến đổi) = làm cho mạnh thêm."
+        },
+        {
+          "word": "強盗",
+          "han_viet": "Cường đạo",
+          "meaning_vi": "kẻ cướp",
+          "note": "強 (dùng vũ lực) + 盗 (trộm cắp) = cướp có vũ lực."
+        }
+      ]
+    },
+    {
+      "character": "持",
+      "han_viet": "TRÌ",
+      "meaning_vi": "cầm, nắm, mang, duy trì",
+      "mnemonic": "Dùng bàn tay (扌) nâng niu giữ gìn lễ vật mang đến ngôi chùa (寺) — đó là TRÌ.",
+      "radicals": [
+        {
+          "symbol": "扌",
+          "name_vi": "Bộ Thủ gảy",
+          "meaning_vi": "bàn tay",
+          "is_primary": true,
+          "variant_of": "手"
+        },
+        {
+          "symbol": "寺",
+          "name_vi": "Chữ Tự",
+          "meaning_vi": "ngôi chùa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "待",
+        "特",
+        "時"
+      ],
+      "compounds": [
+        {
+          "word": "維持",
+          "han_viet": "Duy trì",
+          "meaning_vi": "duy trì, giữ gìn",
+          "note": "維 (giữ nối) + 持 (cầm giữ) = giữ nguyên trạng thái."
+        },
+        {
+          "word": "支持",
+          "han_viet": "Chi trì",
+          "meaning_vi": "ủng hộ, chống đỡ",
+          "note": "支 (chống đỡ) + 持 (giữ) = ủng hộ, hậu thuẫn."
+        },
+        {
+          "word": "持続",
+          "han_viet": "Trì tục",
+          "meaning_vi": "kéo dài, duy trì liên tục",
+          "note": "持 (giữ) + 続 (tiếp nối) = kéo dài liên tục."
+        },
+        {
+          "word": "持参",
+          "han_viet": "Trì tham",
+          "meaning_vi": "mang theo bên mình",
+          "note": "持 (cầm, mang) + 参 (đến dự) = tự mang theo khi đến."
+        }
+      ]
+    },
+    {
+      "character": "名",
+      "han_viet": "DANH",
+      "meaning_vi": "tên, danh tiếng",
+      "mnemonic": "Khi trời chập tối (夕) không nhìn rõ mặt nhau, phải dùng miệng (口) xưng tên để nhận ra nhau — đó là DANH.",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cái miệng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "夕",
+          "name_vi": "Bộ Tịch",
+          "meaning_vi": "buổi chiều tối",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "多",
+        "外",
+        "各"
+      ],
+      "compounds": [
+        {
+          "word": "名前",
+          "han_viet": "Danh tiền",
+          "meaning_vi": "tên gọi",
+          "note": "名 (tên) + 前 (phía trước) = tên của người hoặc sự vật."
+        },
+        {
+          "word": "有名",
+          "han_viet": "Hữu danh",
+          "meaning_vi": "nổi tiếng",
+          "note": "有 (có) + 名 (danh tiếng) = có tiếng tăm."
+        },
+        {
+          "word": "氏名",
+          "han_viet": "Thị danh",
+          "meaning_vi": "họ và tên",
+          "note": "氏 (họ) + 名 (tên) = họ tên đầy đủ."
+        },
+        {
+          "word": "名刺",
+          "han_viet": "Danh thích",
+          "meaning_vi": "danh thiếp",
+          "note": "名 (tên) + 刺 (tấm thẻ) = thẻ ghi tên và thông tin liên hệ."
+        }
+      ]
+    },
+    {
+      "character": "語",
+      "han_viet": "NGỮ",
+      "meaning_vi": "ngôn ngữ, từ ngữ, kể chuyện",
+      "mnemonic": "Dùng lời nói (言) qua năm (五) cái miệng (口) trao đổi cùng nhau tạo nên ngôn ngữ phong phú — đó là NGỮ.",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Bộ Ngôn",
+          "meaning_vi": "lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "五",
+          "name_vi": "Chữ Ngũ",
+          "meaning_vi": "số năm",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cái miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "話",
+        "読",
+        "記"
+      ],
+      "compounds": [
+        {
+          "word": "日本語",
+          "han_viet": "Nhật Bản ngữ",
+          "meaning_vi": "tiếng Nhật",
+          "note": "日本 (Nhật Bản) + 語 (ngôn ngữ) = ngôn ngữ Nhật Bản."
+        },
+        {
+          "word": "英語",
+          "han_viet": "Anh ngữ",
+          "meaning_vi": "tiếng Anh",
+          "note": "英 (nước Anh) + 語 (ngôn ngữ) = tiếng Anh."
+        },
+        {
+          "word": "外国語",
+          "han_viet": "Ngoại quốc ngữ",
+          "meaning_vi": "ngoại ngữ",
+          "note": "外国 (nước ngoài) + 語 (ngôn ngữ) = tiếng nước ngoài."
+        },
+        {
+          "word": "単語",
+          "han_viet": "Đơn ngữ",
+          "meaning_vi": "từ vựng, từ đơn",
+          "note": "単 (đơn lẻ) + 語 (từ) = từng từ vựng riêng lẻ."
+        }
+      ]
+    }
+  ]
+}

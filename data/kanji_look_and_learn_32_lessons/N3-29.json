@@ -1,0 +1,899 @@
+{
+  "lesson": {
+    "code": "N3-29",
+    "title": "Bài 29: Thi đấu, Cam kết & Mục tiêu",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "勝",
+      "han_viet": "THẮNG",
+      "meaning_vi": "Thắng lợi, vượt trội",
+      "mnemonic": "Dùng cơ bắp (月) và toàn bộ sức mạnh (力) để chiến đấu sẽ giành THẮNG lợi.",
+      "radicals": [
+        {
+          "symbol": "力",
+          "name_vi": "Lực",
+          "meaning_vi": "Sức mạnh",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "月",
+          "name_vi": "Nhục",
+          "meaning_vi": "Thịt, cơ thể",
+          "is_primary": false,
+          "variant_of": "肉"
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "騰",
+        "謄"
+      ],
+      "compounds": [
+        {
+          "word": "勝負",
+          "han_viet": "Thắng phụ",
+          "meaning_vi": "Thắng thua, trận đấu",
+          "note": "Thắng (勝) và thua (負) ghép lại chỉ kết quả phân định hoặc cuộc thi đấu."
+        },
+        {
+          "word": "優勝",
+          "han_viet": "Ưu thắng",
+          "meaning_vi": "Vô địch, giành giải nhất",
+          "note": "Xuất sắc vượt trội (優) để giành chiến thắng (勝)."
+        },
+        {
+          "word": "決勝",
+          "han_viet": "Quyết thắng",
+          "meaning_vi": "Trận chung kết",
+          "note": "Trận đấu quyết định (決) người chiến thắng (勝) cuối cùng."
+        }
+      ]
+    },
+    {
+      "character": "負",
+      "han_viet": "PHỤ",
+      "meaning_vi": "Thua cuộc, gánh vác",
+      "mnemonic": "Người cúi khom (勹) cõng vỏ sò tiền bạc (貝) trên lưng để trả nợ vì thua cuộc hay gánh vác (PHỤ).",
+      "radicals": [
+        {
+          "symbol": "貝",
+          "name_vi": "Bối",
+          "meaning_vi": "Vỏ sò, tiền bạc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "勹",
+          "name_vi": "Bao",
+          "meaning_vi": "Bao bọc, người cúi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "員",
+        "買"
+      ],
+      "compounds": [
+        {
+          "word": "勝負",
+          "han_viet": "Thắng phụ",
+          "meaning_vi": "Thắng thua, cuộc đấu",
+          "note": "Thắng (勝) và thua (負) kết hợp chỉ sự phân định thắng bại."
+        },
+        {
+          "word": "負担",
+          "han_viet": "Phụ đảm",
+          "meaning_vi": "Gánh nặng, chịu trách nhiệm chi trả",
+          "note": "Gánh vác (負) và đảm đương (担) một phần việc hoặc chi phí."
+        },
+        {
+          "word": "負傷",
+          "han_viet": "Phụ thương",
+          "meaning_vi": "Bị thương",
+          "note": "Mang chịu (負) vết thương (傷) trên cơ thể."
+        }
+      ]
+    },
+    {
+      "character": "賛",
+      "han_viet": "TÁN",
+      "meaning_vi": "Tán thành, khen ngợi",
+      "mnemonic": "Hai người đàn ông (夫) cùng mang vật quý vỏ sò (貝) đến ủng hộ và khen ngợi (TÁN).",
+      "radicals": [
+        {
+          "symbol": "貝",
+          "name_vi": "Bối",
+          "meaning_vi": "Vỏ sò, tiền bạc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "夫",
+          "name_vi": "Phu",
+          "meaning_vi": "Người chồng, đàn ông",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "質",
+        "替"
+      ],
+      "compounds": [
+        {
+          "word": "賛成",
+          "han_viet": "Tán thành",
+          "meaning_vi": "Tán thành, đồng ý",
+          "note": "Ủng hộ (賛) để việc được hoàn thành (成)."
+        },
+        {
+          "word": "賛否",
+          "han_viet": "Tán phủ",
+          "meaning_vi": "Tán thành hay phản đối",
+          "note": "Đồng ý (賛) và phủ nhận (否)."
+        },
+        {
+          "word": "賞賛",
+          "han_viet": "Thưởng tán",
+          "meaning_vi": "Khen ngợi, ca ngợi",
+          "note": "Ban thưởng (賞) và ngợi khen (賛)."
+        },
+        {
+          "word": "絶賛",
+          "han_viet": "Tuyệt tán",
+          "meaning_vi": "Khen ngợi hết lời",
+          "note": "Khen ngợi (賛) đến mức tuyệt đỉnh (絶)."
+        }
+      ]
+    },
+    {
+      "character": "成",
+      "han_viet": "THÀNH",
+      "meaning_vi": "Hoàn thành, trở thành",
+      "mnemonic": "Người tráng đinh (丁) cầm cây giáo (戈) xông pha đã hoàn THÀNH sứ mệnh.",
+      "radicals": [
+        {
+          "symbol": "戈",
+          "name_vi": "Qua",
+          "meaning_vi": "Cây giáo, vũ khí",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "丁",
+          "name_vi": "Đinh",
+          "meaning_vi": "Người trưởng thành, cái đinh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "盛",
+        "城",
+        "誠"
+      ],
+      "compounds": [
+        {
+          "word": "完成",
+          "han_viet": "Hoàn thành",
+          "meaning_vi": "Hoàn thành, hoàn tất",
+          "note": "Làm trọn vẹn (完) để đạt thành quả (成)."
+        },
+        {
+          "word": "成功",
+          "han_viet": "Thành công",
+          "meaning_vi": "Thành công",
+          "note": "Đạt được (成) công lao, kết quả tốt (功)."
+        },
+        {
+          "word": "成長",
+          "han_viet": "Thành trưởng",
+          "meaning_vi": "Trưởng thành, phát triển",
+          "note": "Hình thành (成) và lớn lên (長)."
+        },
+        {
+          "word": "成人",
+          "han_viet": "Thành nhân",
+          "meaning_vi": "Người trưởng thành",
+          "note": "Người (人) đã phát triển thành niên (成)."
+        }
+      ]
+    },
+    {
+      "character": "絶",
+      "han_viet": "TUYỆT",
+      "meaning_vi": "Đứt đoạn, tuyệt đối",
+      "mnemonic": "Sợi tơ (糸) mang màu sắc (色) cũ ấy đã bị cắt đứt, TUYỆT đối không còn sản xuất nữa.",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Mịch",
+          "meaning_vi": "Sợi tơ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "色",
+          "name_vi": "Sắc",
+          "meaning_vi": "Màu sắc",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "続",
+        "結",
+        "細"
+      ],
+      "compounds": [
+        {
+          "word": "絶対",
+          "han_viet": "Tuyệt đối",
+          "meaning_vi": "Tuyệt đối, nhất định",
+          "note": "Cắt đứt (絶) mọi sự đối lập (対), tức là hoàn toàn chắc chắn."
+        },
+        {
+          "word": "絶望",
+          "han_viet": "Tuyệt vọng",
+          "meaning_vi": "Tuyệt vọng",
+          "note": "Đứt đoạn (絶) hết mọi niềm hy vọng (望)."
+        },
+        {
+          "word": "絶滅",
+          "han_viet": "Tuyệt diệt",
+          "meaning_vi": "Tuyệt chủng, diệt vong",
+          "note": "Chấm dứt (絶) và tiêu diệt (滅) hoàn toàn."
+        },
+        {
+          "word": "気絶",
+          "han_viet": "Khí tuyệt",
+          "meaning_vi": "Ngất xỉu",
+          "note": "Hơi thở, tinh thần (気) tạm thời đứt quãng (絶)."
+        }
+      ]
+    },
+    {
+      "character": "対",
+      "han_viet": "ĐỐI",
+      "meaning_vi": "Đối lập, đối diện, tương ứng",
+      "mnemonic": "Dùng tấc tay đo đạc (寸) từng câu văn (文) để ĐỐI chiếu và phản đối.",
+      "radicals": [
+        {
+          "symbol": "寸",
+          "name_vi": "Thốn",
+          "meaning_vi": "Tấc, bàn tay đo đạc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "文",
+          "name_vi": "Văn",
+          "meaning_vi": "Văn chương, chữ viết",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "村",
+        "付",
+        "討"
+      ],
+      "compounds": [
+        {
+          "word": "反対",
+          "han_viet": "Phản đối",
+          "meaning_vi": "Phản đối, ngược lại",
+          "note": "Quay ngược (反) và đứng đối lập (対)."
+        },
+        {
+          "word": "対象",
+          "han_viet": "Đối tượng",
+          "meaning_vi": "Đối tượng, mục tiêu hướng tới",
+          "note": "Hình tượng (象) mà hành động hướng đối diện vào (対)."
+        },
+        {
+          "word": "対談",
+          "han_viet": "Đối đàm",
+          "meaning_vi": "Cuộc đối thoại, phỏng vấn hai người",
+          "note": "Ngồi đối diện (対) nhau để trò chuyện (談)."
+        },
+        {
+          "word": "絶対",
+          "han_viet": "Tuyệt đối",
+          "meaning_vi": "Tuyệt đối",
+          "note": "Không còn (絶) gì có thể đối lập hay so sánh (対)."
+        }
+      ]
+    },
+    {
+      "character": "続",
+      "han_viet": "TỤC",
+      "meaning_vi": "Tiếp tục, nối tiếp",
+      "mnemonic": "Cửa hàng vẫn tiếp TỤC dệt sợi tơ (糸) để đem bán (売) không ngừng.",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Mịch",
+          "meaning_vi": "Sợi tơ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "売",
+          "name_vi": "Mại",
+          "meaning_vi": "Bán hàng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "読",
+        "絶",
+        "結"
+      ],
+      "compounds": [
+        {
+          "word": "連続",
+          "han_viet": "Liên tục",
+          "meaning_vi": "Liên tục, nối tiếp nhau",
+          "note": "Nối liền (連) và tiếp tục (続) không ngắt quãng."
+        },
+        {
+          "word": "相続",
+          "han_viet": "Tương tục",
+          "meaning_vi": "Thừa kế",
+          "note": "Trao truyền lẫn nhau (相) để tiếp nối (続) gia sản."
+        },
+        {
+          "word": "接続",
+          "han_viet": "Tiếp tục",
+          "meaning_vi": "Kết nối, nối tiếp",
+          "note": "Tiếp giáp (接) và nối liền (続) hai phần lại với nhau."
+        },
+        {
+          "word": "続々",
+          "han_viet": "Tục tục",
+          "meaning_vi": "Liên tiếp, lũ lượt",
+          "note": "Lặp lại chữ tiếp nối (続) diễn tả sự việc xảy ra nối đuôi nhau."
+        }
+      ]
+    },
+    {
+      "character": "辞",
+      "han_viet": "TỪ",
+      "meaning_vi": "Từ ngữ, từ chức, từ chối",
+      "mnemonic": "Lưỡi (舌) phải nói ra lời TỪ chối hay tra cứu từ ngữ thật cay đắng, vất vả (辛).",
+      "radicals": [
+        {
+          "symbol": "辛",
+          "name_vi": "Tân",
+          "meaning_vi": "Cay đắng, vất vả",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "舌",
+          "name_vi": "Thiệt",
+          "meaning_vi": "Cái lưỡi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "乱",
+        "話"
+      ],
+      "compounds": [
+        {
+          "word": "辞書",
+          "han_viet": "Từ thư",
+          "meaning_vi": "Từ điển",
+          "note": "Quyển sách (書) giải thích từ ngữ (辞)."
+        },
+        {
+          "word": "辞典",
+          "han_viet": "Từ điển",
+          "meaning_vi": "Từ điển",
+          "note": "Sách chuẩn mực (典) tập hợp từ ngữ (辞)."
+        },
+        {
+          "word": "辞職",
+          "han_viet": "Từ chức",
+          "meaning_vi": "Từ chức, nghỉ việc",
+          "note": "Xin rút lui, từ bỏ (辞) chức vụ (職)."
+        },
+        {
+          "word": "辞退",
+          "han_viet": "Từ thoái",
+          "meaning_vi": "Từ chối, khước từ",
+          "note": "Từ bỏ (辞) và lùi lại (退) không nhận."
+        }
+      ]
+    },
+    {
+      "character": "投",
+      "han_viet": "ĐẦU",
+      "meaning_vi": "Ném, bỏ phiếu, đầu tư",
+      "mnemonic": "Bàn tay (扌) cầm vật như chiếc gậy (殳) vung lên ném đi hoặc ĐẦU tư vào mục tiêu.",
+      "radicals": [
+        {
+          "symbol": "扌",
+          "name_vi": "Thủ",
+          "meaning_vi": "Bàn tay",
+          "is_primary": true,
+          "variant_of": "手"
+        },
+        {
+          "symbol": "殳",
+          "name_vi": "Thù",
+          "meaning_vi": "Cây gậy, hành động đánh ném",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "役",
+        "没",
+        "設"
+      ],
+      "compounds": [
+        {
+          "word": "投票",
+          "han_viet": "Đầu phiếu",
+          "meaning_vi": "Bỏ phiếu, bầu cử",
+          "note": "Thả (投) lá phiếu (票) vào thùng."
+        },
+        {
+          "word": "投資",
+          "han_viet": "Đầu tư",
+          "meaning_vi": "Đầu tư",
+          "note": "Bỏ ra (投) nguồn vốn, tài sản (資) để sinh lời."
+        },
+        {
+          "word": "投手",
+          "han_viet": "Đầu thủ",
+          "meaning_vi": "Cầu thủ ném bóng (bóng chày)",
+          "note": "Người phụ trách (手) việc ném bóng (投)."
+        },
+        {
+          "word": "投書",
+          "han_viet": "Đầu thư",
+          "meaning_vi": "Thư gửi tòa soạn, thư góp ý",
+          "note": "Gửi thả (投) bức thư (書) đến báo chí hoặc hòm thư."
+        }
+      ]
+    },
+    {
+      "character": "選",
+      "han_viet": "TUYỂN",
+      "meaning_vi": "Lựa chọn, tuyển chọn",
+      "mnemonic": "Cùng nhau (共) bước đi (辶) tìm kiếm và xem xét từng người (己) để TUYỂN chọn ra đại diện.",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Sước",
+          "meaning_vi": "Bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "共",
+          "name_vi": "Cộng",
+          "meaning_vi": "Cùng nhau",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "己",
+          "name_vi": "Kỷ",
+          "meaning_vi": "Bản thân",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "遷",
+        "還",
+        "連"
+      ],
+      "compounds": [
+        {
+          "word": "選手",
+          "han_viet": "Tuyển thủ",
+          "meaning_vi": "Vận động viên, tuyển thủ",
+          "note": "Người có tay nghề (手) được tuyển chọn (選) đi thi đấu."
+        },
+        {
+          "word": "選択",
+          "han_viet": "Tuyển trạch",
+          "meaning_vi": "Sự lựa chọn",
+          "note": "Tuyển chọn (選) và chọn lọc (択) ra phương án phù hợp."
+        },
+        {
+          "word": "選挙",
+          "han_viet": "Tuyển cử",
+          "meaning_vi": "Cuộc bầu cử",
+          "note": "Chọn lựa (選) và đề cử (挙) người đại diện."
+        },
+        {
+          "word": "当選",
+          "han_viet": "Đương tuyển",
+          "meaning_vi": "Trúng cử, trúng thưởng",
+          "note": "Trúng vào (当) danh sách được tuyển chọn (選)."
+        }
+      ]
+    },
+    {
+      "character": "約",
+      "han_viet": "ƯỚC",
+      "meaning_vi": "Hứa hẹn, ước chừng, tiết kiệm",
+      "mnemonic": "Dùng sợi tơ (糸) buộc lấy chiếc muôi (勺) để ƯỚC định lượng vừa đủ và giữ lời hứa hẹn.",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Mịch",
+          "meaning_vi": "Sợi tơ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "勺",
+          "name_vi": "Thược",
+          "meaning_vi": "Cái muôi múc",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "的",
+        "釣",
+        "納"
+      ],
+      "compounds": [
+        {
+          "word": "約束",
+          "han_viet": "Ước thúc",
+          "meaning_vi": "Lời hứa, cuộc hẹn",
+          "note": "Hứa hẹn (約) và ràng buộc (束) với nhau."
+        },
+        {
+          "word": "予約",
+          "han_viet": "Dự ước",
+          "meaning_vi": "Đặt trước",
+          "note": "Hẹn trước (約) từ sớm, dự bị (予)."
+        },
+        {
+          "word": "契約",
+          "han_viet": "Khế ước",
+          "meaning_vi": "Hợp đồng",
+          "note": "Bản thỏa thuận khắc ghi (契) các cam kết (約)."
+        },
+        {
+          "word": "節約",
+          "han_viet": "Tiết ước",
+          "meaning_vi": "Tiết kiệm",
+          "note": "Điều tiết (節) và thu gọn, kiềm chế chi tiêu (約)."
+        }
+      ]
+    },
+    {
+      "character": "束",
+      "han_viet": "THÚC",
+      "meaning_vi": "Bó lại, ràng buộc",
+      "mnemonic": "Dùng vòng tròn (口) thắt chặt quanh thân gỗ (木) để bó thành bó và ràng buộc (THÚC).",
+      "radicals": [
+        {
+          "symbol": "木",
+          "name_vi": "Mộc",
+          "meaning_vi": "Cây gỗ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "Vòng bao, cái miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "東",
+        "来",
+        "未"
+      ],
+      "compounds": [
+        {
+          "word": "約束",
+          "han_viet": "Ước thúc",
+          "meaning_vi": "Lời hứa, cuộc hẹn",
+          "note": "Cam kết (約) gắn kết, ràng buộc (束) hai bên."
+        },
+        {
+          "word": "花束",
+          "han_viet": "Hoa thúc",
+          "meaning_vi": "Bó hoa",
+          "note": "Bó (束) các bông hoa (花) lại với nhau."
+        },
+        {
+          "word": "束縛",
+          "han_viet": "Thúc phược",
+          "meaning_vi": "Sự trói buộc, gò bó",
+          "note": "Bó chặt (束) và trói buộc (縛) tự do."
+        }
+      ]
+    },
+    {
+      "character": "守",
+      "han_viet": "THỦ",
+      "meaning_vi": "Bảo vệ, giữ gìn, tuân thủ",
+      "mnemonic": "Dưới mái nhà (宀), đôi bàn tay cầm phép tắc (寸) luôn canh giữ và bảo vệ (THỦ).",
+      "radicals": [
+        {
+          "symbol": "宀",
+          "name_vi": "Miên",
+          "meaning_vi": "Mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "寸",
+          "name_vi": "Thốn",
+          "meaning_vi": "Bàn tay, phép tắc",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "安",
+        "字",
+        "宅"
+      ],
+      "compounds": [
+        {
+          "word": "留守",
+          "han_viet": "Lưu thủ",
+          "meaning_vi": "Vắng nhà, trông nhà",
+          "note": "Ở lại (留) trông giữ (守) khi chủ nhà đi vắng."
+        },
+        {
+          "word": "保守",
+          "han_viet": "Bảo thủ",
+          "meaning_vi": "Bảo thủ, giữ nguyên cái cũ",
+          "note": "Giữ gìn (保) và cố thủ (守) theo lối cũ."
+        },
+        {
+          "word": "守衛",
+          "han_viet": "Thủ vệ",
+          "meaning_vi": "Nhân viên bảo vệ",
+          "note": "Người canh giữ (守) và bảo vệ (衛) an ninh."
+        }
+      ]
+    },
+    {
+      "character": "過",
+      "han_viet": "QUÁ",
+      "meaning_vi": "Đi qua, vượt quá, sai lầm",
+      "mnemonic": "Bước đi trên đường (辶) vượt qua cả cổng lớn có ô cửa (口) nghĩa là đã đi QUÁ mức.",
+      "radicals": [
+        {
+          "symbol": "辶",
+          "name_vi": "Sước",
+          "meaning_vi": "Bước đi, con đường",
+          "is_primary": true,
+          "variant_of": "辵"
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "Cái miệng, ô cửa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Di chuyển & Giao thông",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "週",
+        "適",
+        "遇"
+      ],
+      "compounds": [
+        {
+          "word": "過去",
+          "han_viet": "Quá khứ",
+          "meaning_vi": "Quá khứ",
+          "note": "Thời gian đã đi qua (過) và rời xa (去)."
+        },
+        {
+          "word": "通過",
+          "han_viet": "Thông quá",
+          "meaning_vi": "Đi qua, thông qua",
+          "note": "Đi suốt (通) và vượt qua (過) một điểm hoặc kỳ thi."
+        },
+        {
+          "word": "過半数",
+          "han_viet": "Quá bán số",
+          "meaning_vi": "Quá bán, hơn một nửa",
+          "note": "Số lượng (数) vượt quá (過) một nửa (半)."
+        }
+      ]
+    },
+    {
+      "character": "夢",
+      "han_viet": "MỘNG",
+      "meaning_vi": "Giấc mơ, mơ ước",
+      "mnemonic": "Buổi tối (夕) nằm dưới mái cỏ (艹), đôi mắt khép lại (罒) chìm vào giấc MỘNG đẹp.",
+      "radicals": [
+        {
+          "symbol": "夕",
+          "name_vi": "Tịch",
+          "meaning_vi": "Buổi tối, chiều tà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "艹",
+          "name_vi": "Thảo",
+          "meaning_vi": "Cỏ cây",
+          "is_primary": false,
+          "variant_of": "艸"
+        },
+        {
+          "symbol": "罒",
+          "name_vi": "Võng",
+          "meaning_vi": "Cái lưới, đôi mắt nằm ngang",
+          "is_primary": false,
+          "variant_of": "网"
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "暮",
+        "募",
+        "墓"
+      ],
+      "compounds": [
+        {
+          "word": "夢中",
+          "han_viet": "Mộng trung",
+          "meaning_vi": "Say mê, mải mê",
+          "note": "Như đang ở trong (中) giấc mơ (夢), tập trung quên hết xung quanh."
+        },
+        {
+          "word": "悪夢",
+          "han_viet": "Ác mộng",
+          "meaning_vi": "Cơn ác mộng",
+          "note": "Giấc mơ (夢) xấu xa, đáng sợ (悪)."
+        },
+        {
+          "word": "初夢",
+          "han_viet": "Sơ mộng",
+          "meaning_vi": "Giấc mơ đầu năm mới",
+          "note": "Giấc mơ (夢) đầu tiên (初) của năm mới."
+        },
+        {
+          "word": "無我夢中",
+          "han_viet": "Vô ngã mộng trung",
+          "meaning_vi": "Quên mình say mê",
+          "note": "Quên cả bản thân (無我) như đang trong giấc mơ (夢中)."
+        }
+      ]
+    },
+    {
+      "character": "的",
+      "han_viet": "ĐÍCH",
+      "meaning_vi": "Mục đích, bia ngắm, mang tính chất",
+      "mnemonic": "Tấm bia màu trắng (白) có chấm tròn nhỏ như chiếc muôi (勺) ở tâm chính là mục ĐÍCH ngắm bắn.",
+      "radicals": [
+        {
+          "symbol": "白",
+          "name_vi": "Bạch",
+          "meaning_vi": "Màu trắng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "勺",
+          "name_vi": "Thược",
+          "meaning_vi": "Cái muôi múc",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "約",
+        "拍",
+        "泊"
+      ],
+      "compounds": [
+        {
+          "word": "目的",
+          "han_viet": "Mục đích",
+          "meaning_vi": "Mục đích",
+          "note": "Tấm bia (的) mà đôi mắt (目) hướng thẳng tới."
+        },
+        {
+          "word": "国際的",
+          "han_viet": "Quốc tế đích",
+          "meaning_vi": "Mang tính quốc tế",
+          "note": "Mang tính chất (的) liên quan đến quốc tế (国際)."
+        },
+        {
+          "word": "積極的",
+          "han_viet": "Tích cực đích",
+          "meaning_vi": "Tích cực, chủ động",
+          "note": "Mang tính chất (的) hăng hái, tích cực (積極)."
+        },
+        {
+          "word": "比較的",
+          "han_viet": "Tỷ giảo đích",
+          "meaning_vi": "Tương đối, khá là",
+          "note": "Mang tính chất (的) so sánh (比較)."
+        }
+      ]
+    }
+  ]
+}

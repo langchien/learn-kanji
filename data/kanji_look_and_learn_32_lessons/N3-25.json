@@ -1,0 +1,921 @@
+{
+  "lesson": {
+    "code": "N3-25",
+    "title": "Bài 25: Chính trị, Kinh tế & Pháp luật",
+    "jlpt_level": "N3"
+  },
+  "kanjis": [
+    {
+      "character": "平",
+      "han_viet": "BÌNH",
+      "meaning_vi": "bằng phẳng, yên bình, bình thường",
+      "mnemonic": "Thanh ngang của bộ can (干) có hai nét đối xứng như hai bên (八) cân bằng nhau, tạo nên bề mặt BÌNH phẳng và yên ổn.",
+      "radicals": [
+        {
+          "symbol": "干",
+          "name_vi": "Can",
+          "meaning_vi": "lá chắn, thanh ngang",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "八",
+          "name_vi": "Bát",
+          "meaning_vi": "tám, chia đều hai bên",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "半",
+        "干",
+        "年"
+      ],
+      "compounds": [
+        {
+          "word": "平和",
+          "han_viet": "Bình hòa",
+          "meaning_vi": "hòa bình",
+          "note": "Bình (yên ổn) + Hòa (hòa hợp) = trạng thái yên ổn, không chiến tranh."
+        },
+        {
+          "word": "平日",
+          "han_viet": "Bình nhật",
+          "meaning_vi": "ngày thường (thứ 2 đến thứ 6)",
+          "note": "Bình (bình thường) + Nhật (ngày) = ngày làm việc bình thường trong tuần."
+        },
+        {
+          "word": "平均",
+          "han_viet": "Bình quân",
+          "meaning_vi": "trung bình, bình quân",
+          "note": "Bình (bằng phẳng) + Quân (đều nhau) = mức chia đều trung bình."
+        },
+        {
+          "word": "公平",
+          "han_viet": "Công bình",
+          "meaning_vi": "công bằng",
+          "note": "Công (chung, công tâm) + Bình (ngang bằng) = đối xử công bằng không thiên vị."
+        }
+      ]
+    },
+    {
+      "character": "和",
+      "han_viet": "HÒA",
+      "meaning_vi": "hòa bình, hòa hợp, Nhật Bản",
+      "mnemonic": "Mọi người cùng có lúa (禾) để ăn no cái miệng (口) thì xã hội tự khắc yên vui, HÒA thuận.",
+      "radicals": [
+        {
+          "symbol": "口",
+          "name_vi": "Khẩu",
+          "meaning_vi": "miệng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "禾",
+          "name_vi": "Hòa",
+          "meaning_vi": "cây lúa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Tính chất & Trạng thái",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "私",
+        "知",
+        "利"
+      ],
+      "compounds": [
+        {
+          "word": "平和",
+          "han_viet": "Bình hòa",
+          "meaning_vi": "hòa bình",
+          "note": "Bình (yên ổn) + Hòa (hòa hợp) = cuộc sống yên bình."
+        },
+        {
+          "word": "和食",
+          "han_viet": "Hòa thực",
+          "meaning_vi": "ẩm thực Nhật Bản",
+          "note": "Hòa (Nhật Bản) + Thực (món ăn) = món ăn truyền thống Nhật Bản."
+        },
+        {
+          "word": "和服",
+          "han_viet": "Hòa phục",
+          "meaning_vi": "trang phục truyền thống Nhật Bản",
+          "note": "Hòa (Nhật Bản) + Phục (y phục) = trang phục kiểu Nhật."
+        },
+        {
+          "word": "和室",
+          "han_viet": "Hòa thất",
+          "meaning_vi": "phòng kiểu Nhật",
+          "note": "Hòa (Nhật Bản) + Thất (căn phòng) = căn phòng thiết kế theo kiểu Nhật."
+        }
+      ]
+    },
+    {
+      "character": "戦",
+      "han_viet": "CHIẾN",
+      "meaning_vi": "chiến tranh, chiến đấu",
+      "mnemonic": "Một mình (単) cầm vũ khí qua (戈) xông ra trận mạc để CHIẾN đấu.",
+      "radicals": [
+        {
+          "symbol": "戈",
+          "name_vi": "Qua",
+          "meaning_vi": "cây kích, vũ khí",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "単",
+          "name_vi": "Đơn",
+          "meaning_vi": "đơn độc, một",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "単",
+        "浅",
+        "残"
+      ],
+      "compounds": [
+        {
+          "word": "戦争",
+          "han_viet": "Chiến tranh",
+          "meaning_vi": "chiến tranh",
+          "note": "Chiến (đánh nhau) + Tranh (tranh giành) = cuộc chiến tranh vũ trang."
+        },
+        {
+          "word": "作戦",
+          "han_viet": "Tác chiến",
+          "meaning_vi": "chiến thuật, kế hoạch tác chiến",
+          "note": "Tác (tạo ra) + Chiến (chiến đấu) = kế hoạch tiến hành trận đánh hay công việc."
+        },
+        {
+          "word": "挑戦",
+          "han_viet": "Khiêu chiến",
+          "meaning_vi": "thử thách, thách đấu",
+          "note": "Khiêu (gợi, thách) + Chiến (đấu) = dấn thân vào thử thách mới."
+        },
+        {
+          "word": "反戦",
+          "han_viet": "Phản chiến",
+          "meaning_vi": "phản đối chiến tranh",
+          "note": "Phản (chống lại) + Chiến (chiến tranh) = lập trường chống chiến tranh."
+        }
+      ]
+    },
+    {
+      "character": "争",
+      "han_viet": "TRANH",
+      "meaning_vi": "tranh giành, tranh chấp, đấu tranh",
+      "mnemonic": "Hai bàn tay cùng nắm chặt bộ kệ (彐) kéo giật mạnh nét móc (亅) ở giữa để TRANH giành nhau.",
+      "radicals": [
+        {
+          "symbol": "亅",
+          "name_vi": "Quyết",
+          "meaning_vi": "nét móc, vật bị giành",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "彐",
+          "name_vi": "Kệ",
+          "meaning_vi": "bàn tay nắm giữ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "事",
+        "急",
+        "静"
+      ],
+      "compounds": [
+        {
+          "word": "戦争",
+          "han_viet": "Chiến tranh",
+          "meaning_vi": "chiến tranh",
+          "note": "Chiến (đánh nhau) + Tranh (tranh giành) = cuộc xung đột vũ trang."
+        },
+        {
+          "word": "競争",
+          "han_viet": "Cạnh tranh",
+          "meaning_vi": "cạnh tranh, thi đua",
+          "note": "Cạnh (đua nhau) + Tranh (giành thắng lợi) = cuộc đua tranh hơn thua."
+        },
+        {
+          "word": "論争",
+          "han_viet": "Luận tranh",
+          "meaning_vi": "tranh luận, tranh cãi",
+          "note": "Luận (bàn luận) + Tranh (tranh cãi) = cuộc tranh luận gay gắt bằng lý lẽ."
+        }
+      ]
+    },
+    {
+      "character": "政",
+      "han_viet": "CHÍNH",
+      "meaning_vi": "chính trị, cai trị, chính sách",
+      "mnemonic": "Cầm gậy đánh khẽ (攵) để uốn nắn mọi việc đi theo lẽ đúng đắn (正), đó là việc làm CHÍNH trị.",
+      "radicals": [
+        {
+          "symbol": "攵",
+          "name_vi": "Phộc",
+          "meaning_vi": "tay cầm gậy đánh khẽ",
+          "is_primary": true,
+          "variant_of": "攴"
+        },
+        {
+          "symbol": "正",
+          "name_vi": "Chính",
+          "meaning_vi": "đúng đắn, ngay thẳng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "故",
+        "放",
+        "教"
+      ],
+      "compounds": [
+        {
+          "word": "政治",
+          "han_viet": "Chính trị",
+          "meaning_vi": "chính trị",
+          "note": "Chính (việc nước) + Trị (cai quản) = hoạt động quản lý nhà nước."
+        },
+        {
+          "word": "政府",
+          "han_viet": "Chính phủ",
+          "meaning_vi": "chính phủ",
+          "note": "Chính (chính trị) + Phủ (cơ quan) = cơ quan hành pháp cao nhất của quốc gia."
+        },
+        {
+          "word": "政党",
+          "han_viet": "Chính đảng",
+          "meaning_vi": "đảng phái chính trị",
+          "note": "Chính (chính trị) + Đảng (nhóm, đảng phái) = tổ chức chính trị."
+        },
+        {
+          "word": "政策",
+          "han_viet": "Chính sách",
+          "meaning_vi": "chính sách",
+          "note": "Chính (chính trị) + Sách (kế sách) = chủ trương, đường lối quản lý."
+        }
+      ]
+    },
+    {
+      "character": "治",
+      "han_viet": "TRỊ",
+      "meaning_vi": "cai trị, trị bệnh, chữa lành",
+      "mnemonic": "Đứng trên đài cao (台) điều tiết dòng nước (氵) lũ chảy yên ổn là cai TRỊ đất nước và chữa TRỊ cho dân.",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "台",
+          "name_vi": "Đài",
+          "meaning_vi": "bục cao, đài",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Cơ thể & Sức khỏe",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "始",
+        "池",
+        "法"
+      ],
+      "compounds": [
+        {
+          "word": "政治",
+          "han_viet": "Chính trị",
+          "meaning_vi": "chính trị",
+          "note": "Chính (chính sự) + Trị (cai trị) = việc điều hành đất nước."
+        },
+        {
+          "word": "治療",
+          "han_viet": "Trị liệu",
+          "meaning_vi": "điều trị y tế",
+          "note": "Trị (chữa) + Liệu (chăm sóc y khoa) = quá trình chữa bệnh."
+        },
+        {
+          "word": "治安",
+          "han_viet": "Trị an",
+          "meaning_vi": "trị an, an ninh trật tự",
+          "note": "Trị (cai quản) + An (yên ổn) = tình hình an ninh xã hội."
+        },
+        {
+          "word": "政治家",
+          "han_viet": "Chính trị gia",
+          "meaning_vi": "chính trị gia",
+          "note": "Chính trị + Gia (người chuyên môn) = người hoạt động chính trị."
+        }
+      ]
+    },
+    {
+      "character": "経",
+      "han_viet": "KINH",
+      "meaning_vi": "trải qua, kinh tế, kinh doanh",
+      "mnemonic": "Sợi tơ (糸) kéo dài xuyên suốt qua bàn tay (又) trên mặt đất (土), ví như thời gian và việc đời đã KINH qua.",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Mịch",
+          "meaning_vi": "sợi tơ, sợi chỉ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "又",
+          "name_vi": "Hựu",
+          "meaning_vi": "bàn tay",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "土",
+          "name_vi": "Thổ",
+          "meaning_vi": "đất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "軽",
+        "結",
+        "続"
+      ],
+      "compounds": [
+        {
+          "word": "経済",
+          "han_viet": "Kinh tế",
+          "meaning_vi": "kinh tế",
+          "note": "Kinh (điều hành) + Tế (cứu giúp, hoàn thành) = nền kinh tế."
+        },
+        {
+          "word": "経験",
+          "han_viet": "Kinh nghiệm",
+          "meaning_vi": "kinh nghiệm",
+          "note": "Kinh (trải qua) + Nghiệm (kiểm chứng) = hiểu biết có được từ thực tế."
+        },
+        {
+          "word": "経営",
+          "han_viet": "Kinh doanh",
+          "meaning_vi": "quản trị, kinh doanh",
+          "note": "Kinh (điều hành) + Doanh (xây dựng, vận hành) = quản lý doanh nghiệp."
+        },
+        {
+          "word": "神経",
+          "han_viet": "Thần kinh",
+          "meaning_vi": "dây thần kinh",
+          "note": "Thần (tinh thần) + Kinh (đường dẫn dọc) = hệ thống dẫn truyền tín hiệu cơ thể."
+        }
+      ]
+    },
+    {
+      "character": "済",
+      "han_viet": "TẾ",
+      "meaning_vi": "hoàn thành, xong xuôi, cứu tế",
+      "mnemonic": "Nước (氵) rửa sạch sẽ hàng chữ (文) ngay ngắn chỉnh tề (斉) là dấu hiệu công việc đã hoàn thành, xong xuôi như kinh TẾ.",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "斉",
+          "name_vi": "Tề",
+          "meaning_vi": "ngay ngắn, đều đặn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "斉",
+        "渡",
+        "消"
+      ],
+      "compounds": [
+        {
+          "word": "経済",
+          "han_viet": "Kinh tế",
+          "meaning_vi": "kinh tế",
+          "note": "Kinh (trị nước) + Tế (cứu dân) = nền kinh tế quốc dân."
+        },
+        {
+          "word": "経済学",
+          "han_viet": "Kinh tế học",
+          "meaning_vi": "ngành kinh tế học",
+          "note": "Kinh tế + Học (học thuật) = môn khoa học nghiên cứu kinh tế."
+        },
+        {
+          "word": "返済",
+          "han_viet": "Phản tế",
+          "meaning_vi": "trả lại tiền vay, hoàn trả",
+          "note": "Phản (trả lại) + Tế (thanh toán xong) = hoàn trả nợ nần."
+        },
+        {
+          "word": "救済",
+          "han_viet": "Cứu tế",
+          "meaning_vi": "cứu trợ, cứu tế",
+          "note": "Cứu (cứu giúp) + Tế (giúp đỡ) = hỗ trợ người gặp nạn, khó khăn."
+        }
+      ]
+    },
+    {
+      "character": "法",
+      "han_viet": "PHÁP",
+      "meaning_vi": "pháp luật, phương pháp",
+      "mnemonic": "Như dòng nước (氵) luôn chảy phẳng lặng và cuốn đi (去) mọi thứ sai trái, đó chính là PHÁP luật công minh.",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "去",
+          "name_vi": "Khứ",
+          "meaning_vi": "đi qua, loại bỏ",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "去",
+        "治",
+        "活"
+      ],
+      "compounds": [
+        {
+          "word": "法律",
+          "han_viet": "Pháp luật",
+          "meaning_vi": "pháp luật",
+          "note": "Pháp (phép tắc) + Luật (quy định) = hệ thống luật pháp nhà nước."
+        },
+        {
+          "word": "方法",
+          "han_viet": "Phương pháp",
+          "meaning_vi": "phương pháp, cách thức",
+          "note": "Phương (hướng đi) + Pháp (cách làm) = cách thức giải quyết vấn đề."
+        },
+        {
+          "word": "文法",
+          "han_viet": "Văn pháp",
+          "meaning_vi": "ngữ pháp",
+          "note": "Văn (câu văn) + Pháp (quy tắc) = quy tắc cấu tạo câu."
+        },
+        {
+          "word": "違法",
+          "han_viet": "Vi pháp",
+          "meaning_vi": "vi phạm pháp luật, bất hợp pháp",
+          "note": "Vi (làm trái) + Pháp (luật pháp) = hành vi trái pháp luật."
+        }
+      ]
+    },
+    {
+      "character": "律",
+      "han_viet": "LUẬT",
+      "meaning_vi": "luật lệ, kỷ luật, nhịp điệu",
+      "mnemonic": "Cầm cây bút (聿) ghi rõ quy tắc đi lại trên con đường (彳), tạo thành quy LUẬT buộc mọi người tuân theo.",
+      "radicals": [
+        {
+          "symbol": "彳",
+          "name_vi": "Xích",
+          "meaning_vi": "bước chân, con đường",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "聿",
+          "name_vi": "Duật",
+          "meaning_vi": "cây bút viết",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "建",
+        "津",
+        "待"
+      ],
+      "compounds": [
+        {
+          "word": "法律",
+          "han_viet": "Pháp luật",
+          "meaning_vi": "pháp luật",
+          "note": "Pháp (phép nước) + Luật (quy định) = bộ luật chung của xã hội."
+        },
+        {
+          "word": "規律",
+          "han_viet": "Quy luật",
+          "meaning_vi": "kỷ luật, quy củ",
+          "note": "Quy (khuôn phép) + Luật (luật lệ) = nguyên tắc kỷ luật cần giữ."
+        },
+        {
+          "word": "一律",
+          "han_viet": "Nhất luật",
+          "meaning_vi": "đồng loạt, giống nhau tất cả",
+          "note": "Nhất (một) + Luật (tiêu chuẩn) = áp dụng chung một mức không ngoại lệ."
+        }
+      ]
+    },
+    {
+      "character": "際",
+      "han_viet": "TẾ",
+      "meaning_vi": "dịp, biên giới, giao tiếp",
+      "mnemonic": "Bên sườn đồi (阝) diễn ra lễ hội (祭) là dịp giao TẾ, nơi giáp ranh gặp gỡ của nhiều người.",
+      "radicals": [
+        {
+          "symbol": "阝",
+          "name_vi": "Phụ",
+          "meaning_vi": "gò đất, sườn đồi",
+          "is_primary": true,
+          "variant_of": "阜"
+        },
+        {
+          "symbol": "祭",
+          "name_vi": "Tế",
+          "meaning_vi": "lễ hội, cúng tế",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "祭",
+        "察",
+        "階"
+      ],
+      "compounds": [
+        {
+          "word": "国際",
+          "han_viet": "Quốc tế",
+          "meaning_vi": "quốc tế",
+          "note": "Quốc (đất nước) + Tế (giao tiếp, giữa các bên) = phạm vi giữa các quốc gia."
+        },
+        {
+          "word": "実際",
+          "han_viet": "Thực tế",
+          "meaning_vi": "thực tế, trên thực tế",
+          "note": "Thực (thật) + Tế (tình huống) = sự thật đang diễn ra."
+        },
+        {
+          "word": "交際",
+          "han_viet": "Giao tế",
+          "meaning_vi": "giao thiệp, hẹn hò",
+          "note": "Giao (qua lại) + Tế (gặp gỡ) = mối quan hệ giao tiếp hoặc yêu đương."
+        },
+        {
+          "word": "国際化",
+          "han_viet": "Quốc tế hóa",
+          "meaning_vi": "quốc tế hóa",
+          "note": "Quốc tế + Hóa (biến đổi thành) = xu hướng hội nhập toàn cầu."
+        }
+      ]
+    },
+    {
+      "character": "関",
+      "han_viet": "QUAN",
+      "meaning_vi": "liên quan, cửa ải",
+      "mnemonic": "Cánh cổng (門) có then cài ngang phía trong (天) chắn lối đi, mọi người qua lại đều có mối liên QUAN mật thiết.",
+      "radicals": [
+        {
+          "symbol": "門",
+          "name_vi": "Môn",
+          "meaning_vi": "cổng, cửa lớn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "天",
+          "name_vi": "Thiên",
+          "meaning_vi": "trời, phần chốt bên trong",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "開",
+        "閉",
+        "間",
+        "聞"
+      ],
+      "compounds": [
+        {
+          "word": "関係",
+          "han_viet": "Quan hệ",
+          "meaning_vi": "mối quan hệ, sự liên quan",
+          "note": "Quan (kết nối) + Hệ (ràng buộc) = sự gắn kết giữa người hoặc sự việc."
+        },
+        {
+          "word": "関心",
+          "han_viet": "Quan tâm",
+          "meaning_vi": "sự quan tâm, hứng thú",
+          "note": "Quan (hướng tới) + Tâm (tấm lòng) = để tâm chú ý đến điều gì."
+        },
+        {
+          "word": "玄関",
+          "han_viet": "Huyền quan",
+          "meaning_vi": "lối vào nhà (sảnh trước)",
+          "note": "Huyền (sâu kín) + Quan (cửa vào) = khu vực cửa ra vào của nhà ở Nhật."
+        },
+        {
+          "word": "関東",
+          "han_viet": "Quan Đông",
+          "meaning_vi": "vùng Quan Đông (khu vực phía đông Nhật Bản)",
+          "note": "Quan (cửa ải) + Đông (hướng đông) = khu vực phía đông Nhật Bản."
+        }
+      ]
+    },
+    {
+      "character": "係",
+      "han_viet": "HỆ",
+      "meaning_vi": "quan hệ, người phụ trách, gắn kết",
+      "mnemonic": "Con người (亻) gắn kết với nhau bằng sợi dây tơ (系) bền chặt, tạo nên mối quan HỆ và trách nhiệm.",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Nhân đứng",
+          "meaning_vi": "người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "系",
+          "name_vi": "Hệ",
+          "meaning_vi": "dây nối, hệ thống",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "系",
+        "孫",
+        "保"
+      ],
+      "compounds": [
+        {
+          "word": "関係",
+          "han_viet": "Quan hệ",
+          "meaning_vi": "quan hệ, liên quan",
+          "note": "Quan (gắn kết) + Hệ (buộc nối) = sự liên hệ giữa hai đối tượng."
+        },
+        {
+          "word": "係員",
+          "han_viet": "Hệ viên",
+          "meaning_vi": "nhân viên phụ trách",
+          "note": "Hệ (phụ trách) + Viên (nhân viên) = người đảm nhiệm hướng dẫn, trông coi."
+        },
+        {
+          "word": "人間関係",
+          "han_viet": "Nhân gian quan hệ",
+          "meaning_vi": "quan hệ giữa người với người",
+          "note": "Nhân gian (con người) + Quan hệ = mối giao tiếp xã hội giữa mọi người."
+        },
+        {
+          "word": "無関係",
+          "han_viet": "Vô quan hệ",
+          "meaning_vi": "không liên quan",
+          "note": "Vô (không) + Quan hệ = hoàn toàn không dính líu gì."
+        }
+      ]
+    },
+    {
+      "character": "義",
+      "han_viet": "NGHĨA",
+      "meaning_vi": "chính nghĩa, ý nghĩa, nghĩa vụ",
+      "mnemonic": "Bản thân ta (我) luôn đặt sự hiền lành, tốt đẹp của con cừu (羊) lên trên đầu, đó là sống có chính NGHĨA.",
+      "radicals": [
+        {
+          "symbol": "羊",
+          "name_vi": "Dương",
+          "meaning_vi": "con cừu, điều tốt lành",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "我",
+          "name_vi": "Ngã",
+          "meaning_vi": "bản thân, cái tôi",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "議",
+        "美",
+        "養"
+      ],
+      "compounds": [
+        {
+          "word": "主義",
+          "han_viet": "Chủ nghĩa",
+          "meaning_vi": "chủ nghĩa, nguyên tắc sống",
+          "note": "Chủ (chủ đạo) + Nghĩa (đạo lý) = tư tưởng hoặc học thuyết chủ đạo."
+        },
+        {
+          "word": "正義",
+          "han_viet": "Chính nghĩa",
+          "meaning_vi": "chính nghĩa, lẽ phải",
+          "note": "Chính (đúng đắn) + Nghĩa (đạo nghĩa) = lẽ phải công bằng."
+        },
+        {
+          "word": "義務",
+          "han_viet": "Nghĩa vụ",
+          "meaning_vi": "nghĩa vụ, bổn phận",
+          "note": "Nghĩa (đạo lý phải làm) + Vụ (công việc) = trách nhiệm bắt buộc thực hiện."
+        },
+        {
+          "word": "定義",
+          "han_viet": "Định nghĩa",
+          "meaning_vi": "định nghĩa",
+          "note": "Định (xác định) + Nghĩa (ý nghĩa) = giải thích chính xác khái niệm."
+        }
+      ]
+    },
+    {
+      "character": "議",
+      "han_viet": "NGHỊ",
+      "meaning_vi": "thảo luận, nghị luận, hội nghị",
+      "mnemonic": "Dùng lời nói (言) để cùng nhau bàn bạc xem điều gì là chính nghĩa (義), đó là hội NGHỊ thảo luận.",
+      "radicals": [
+        {
+          "symbol": "言",
+          "name_vi": "Ngôn",
+          "meaning_vi": "lời nói",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "義",
+          "name_vi": "Nghĩa",
+          "meaning_vi": "chính nghĩa, lẽ phải",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "義",
+        "語",
+        "説"
+      ],
+      "compounds": [
+        {
+          "word": "会議",
+          "han_viet": "Hội nghị",
+          "meaning_vi": "cuộc họp, hội nghị",
+          "note": "Hội (tập hợp) + Nghị (bàn bạc) = buổi họp mặt thảo luận công việc."
+        },
+        {
+          "word": "議論",
+          "han_viet": "Nghị luận",
+          "meaning_vi": "tranh luận, thảo luận",
+          "note": "Nghị (bàn bạc) + Luận (lý lẽ) = trao đổi ý kiến sâu về một vấn đề."
+        },
+        {
+          "word": "議題",
+          "han_viet": "Nghị đề",
+          "meaning_vi": "chủ đề thảo luận",
+          "note": "Nghị (bàn bạc) + Đề (đề tài) = nội dung đưa ra bàn trong cuộc họp."
+        },
+        {
+          "word": "議会",
+          "han_viet": "Nghị hội",
+          "meaning_vi": "quốc hội, nghị viện",
+          "note": "Nghị (bàn việc nước) + Hội (cơ quan tập hợp) = cơ quan lập pháp."
+        }
+      ]
+    },
+    {
+      "character": "党",
+      "han_viet": "ĐẢNG",
+      "meaning_vi": "đảng phái, phe nhóm",
+      "mnemonic": "Dưới mái che lớn (冖) có người anh (兄) đứng bằng đôi chân (儿) dẫn dắt lập nên một ĐẢNG phái.",
+      "radicals": [
+        {
+          "symbol": "儿",
+          "name_vi": "Nhi",
+          "meaning_vi": "đôi chân người",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "兄",
+          "name_vi": "Huynh",
+          "meaning_vi": "anh trai",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "冖",
+          "name_vi": "Mịch",
+          "meaning_vi": "mái che trùm",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "堂",
+        "覚",
+        "常",
+        "当"
+      ],
+      "compounds": [
+        {
+          "word": "政党",
+          "han_viet": "Chính đảng",
+          "meaning_vi": "đảng chính trị",
+          "note": "Chính (chính trị) + Đảng (đảng phái) = tổ chức chính trị hoạt động nghị trường."
+        },
+        {
+          "word": "与党",
+          "han_viet": "Dữ đảng",
+          "meaning_vi": "đảng cầm quyền",
+          "note": "Dữ (tham dự chính quyền) + Đảng = đảng đang nắm quyền điều hành."
+        },
+        {
+          "word": "野党",
+          "han_viet": "Dã đảng",
+          "meaning_vi": "đảng đối lập",
+          "note": "Dã (ở ngoài chính quyền) + Đảng = đảng không cầm quyền, giữ vai trò phản biện."
+        },
+        {
+          "word": "党首",
+          "han_viet": "Đảng thủ",
+          "meaning_vi": "lãnh đạo đảng, chủ tịch đảng",
+          "note": "Đảng + Thủ (người đứng đầu) = người lãnh đạo cao nhất của một đảng."
+        }
+      ]
+    }
+  ]
+}

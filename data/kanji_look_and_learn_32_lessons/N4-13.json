@@ -1,0 +1,855 @@
+{
+  "lesson": {
+    "code": "N4-13",
+    "title": "Bài 13: Gia đình, Họ hàng & Nơi ở",
+    "jlpt_level": "N4"
+  },
+  "kanjis": [
+    {
+      "character": "家",
+      "han_viet": "GIA",
+      "meaning_vi": "nhà, gia đình",
+      "mnemonic": "Dưới mái nhà (宀) có nuôi lợn (豕) — thời xưa nhà nào có lợn dưới mái mới thực sự là tổ ấm, ngôi nhà (GIA).",
+      "radicals": [
+        {
+          "symbol": "宀",
+          "name_vi": "Bộ Miên",
+          "meaning_vi": "mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "豕",
+          "name_vi": "Bộ Thỉ",
+          "meaning_vi": "con lợn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "室",
+        "宅",
+        "安"
+      ],
+      "compounds": [
+        {
+          "word": "家族",
+          "han_viet": "Gia tộc",
+          "meaning_vi": "gia đình",
+          "note": "家 (nhà) + 族 (họ hàng, nhóm người) = những người sống chung một nhà, gia đình"
+        },
+        {
+          "word": "家庭",
+          "han_viet": "Gia đình",
+          "meaning_vi": "gia đình, tổ ấm",
+          "note": "家 (nhà) + 庭 (sân vườn) = không gian sinh hoạt chung của gia đình"
+        },
+        {
+          "word": "家事",
+          "han_viet": "Gia sự",
+          "meaning_vi": "việc nhà",
+          "note": "家 (nhà) + 事 (công việc) = các công việc nội trợ trong nhà"
+        },
+        {
+          "word": "家賃",
+          "han_viet": "Gia nhẫm",
+          "meaning_vi": "tiền thuê nhà",
+          "note": "家 (nhà) + 賃 (tiền thuê) = chi phí thuê nhà ở"
+        }
+      ]
+    },
+    {
+      "character": "矢",
+      "han_viet": "THỈ",
+      "meaning_vi": "mũi tên",
+      "mnemonic": "Hình tượng mũi tên (矢) với đầu nhọn phía trên và đuôi lông vũ xòe ra như chữ Đại (大) phía dưới — gọi là THỈ.",
+      "radicals": [
+        {
+          "symbol": "矢",
+          "name_vi": "Bộ Thỉ",
+          "meaning_vi": "mũi tên",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "大",
+          "name_vi": "Bộ Đại",
+          "meaning_vi": "to lớn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "失",
+        "夫",
+        "天"
+      ],
+      "compounds": [
+        {
+          "word": "矢印",
+          "han_viet": "Thỉ ấn",
+          "meaning_vi": "dấu mũi tên",
+          "note": "矢 (mũi tên) + 印 (dấu, ký hiệu) = ký hiệu hình mũi tên chỉ hướng"
+        },
+        {
+          "word": "弓矢",
+          "han_viet": "Cung thỉ",
+          "meaning_vi": "cung tên",
+          "note": "弓 (cái cung) + 矢 (mũi tên) = bộ cung và tên"
+        },
+        {
+          "word": "無理矢理",
+          "han_viet": "Vô lý thỉ lý",
+          "meaning_vi": "cưỡng ép, miễn cưỡng",
+          "note": "無理 (vô lý) + 矢理 (thúc ép như mũi tên) = làm bằng mọi cách dù bất hợp lý"
+        }
+      ]
+    },
+    {
+      "character": "族",
+      "han_viet": "TỘC",
+      "meaning_vi": "gia tộc, bộ tộc, dòng họ",
+      "mnemonic": "Dưới ngọn cờ chỉ phương hướng (方), những người cầm mũi tên (矢) cùng nhau bảo vệ gia tộc, bộ tộc (TỘC).",
+      "radicals": [
+        {
+          "symbol": "方",
+          "name_vi": "Bộ Phương",
+          "meaning_vi": "phương hướng, lá cờ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "矢",
+          "name_vi": "Bộ Thỉ",
+          "meaning_vi": "mũi tên",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "旅",
+        "放"
+      ],
+      "compounds": [
+        {
+          "word": "家族",
+          "han_viet": "Gia tộc",
+          "meaning_vi": "gia đình",
+          "note": "家 (nhà) + 族 (tộc) = những người thân trong gia đình"
+        },
+        {
+          "word": "親族",
+          "han_viet": "Thân tộc",
+          "meaning_vi": "họ hàng, thân nhân",
+          "note": "親 (thân thích) + 族 (dòng họ) = người thân thuộc trong họ hàng"
+        },
+        {
+          "word": "民族",
+          "han_viet": "Dân tộc",
+          "meaning_vi": "dân tộc",
+          "note": "民 (người dân) + 族 (bộ tộc) = cộng đồng dân tộc"
+        },
+        {
+          "word": "水族館",
+          "han_viet": "Thủy tộc quán",
+          "meaning_vi": "thủy cung",
+          "note": "水 (nước) + 族 (loài) + 館 (tòa nhà) = nơi trưng bày các loài sinh vật dưới nước"
+        }
+      ]
+    },
+    {
+      "character": "親",
+      "han_viet": "THÂN",
+      "meaning_vi": "cha mẹ, thân thiết",
+      "mnemonic": "Người đứng (立) trên cây (木) dõi mắt nhìn (見) con từ xa chính là cha mẹ yêu thương, thân thiết (THÂN).",
+      "radicals": [
+        {
+          "symbol": "見",
+          "name_vi": "Bộ Kiến",
+          "meaning_vi": "nhìn, thấy",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "立",
+          "name_vi": "Bộ Lập",
+          "meaning_vi": "đứng",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "木",
+          "name_vi": "Bộ Mộc",
+          "meaning_vi": "cây cối",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "新",
+        "視"
+      ],
+      "compounds": [
+        {
+          "word": "両親",
+          "han_viet": "Lưỡng thân",
+          "meaning_vi": "bố mẹ, song thân",
+          "note": "両 (cả hai) + 親 (cha mẹ) = cả cha lẫn mẹ"
+        },
+        {
+          "word": "親切",
+          "han_viet": "Thân thiết",
+          "meaning_vi": "tốt bụng, ân cần",
+          "note": "親 (gần gũi) + 切 (sâu sắc, tận tình) = đối xử ân cần, tử tế"
+        },
+        {
+          "word": "親友",
+          "han_viet": "Thân hữu",
+          "meaning_vi": "bạn thân",
+          "note": "親 (thân thiết) + 友 (bạn bè) = người bạn rất thân"
+        },
+        {
+          "word": "父親",
+          "han_viet": "Phụ thân",
+          "meaning_vi": "người cha, bố",
+          "note": "父 (cha) + 親 (bậc sinh thành) = người cha"
+        }
+      ]
+    },
+    {
+      "character": "兄",
+      "han_viet": "HUYNH",
+      "meaning_vi": "anh trai",
+      "mnemonic": "Người anh trai (HUYNH) đứng trên đôi chân (儿) với cái miệng (口) lớn tiếng chỉ bảo, dẫn dắt các em.",
+      "radicals": [
+        {
+          "symbol": "儿",
+          "name_vi": "Bộ Nhi",
+          "meaning_vi": "đôi chân người",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "cái miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "元",
+        "見",
+        "光"
+      ],
+      "compounds": [
+        {
+          "word": "兄弟",
+          "han_viet": "Huynh đệ",
+          "meaning_vi": "anh em",
+          "note": "兄 (anh trai) + 弟 (em trai) = anh chị em nói chung"
+        },
+        {
+          "word": "義兄",
+          "han_viet": "Nghĩa huynh",
+          "meaning_vi": "anh rể, anh chồng, anh vợ",
+          "note": "義 (nghĩa, kết nghĩa) + 兄 (anh trai) = anh trai theo quan hệ hôn nhân"
+        },
+        {
+          "word": "長兄",
+          "han_viet": "Trưởng huynh",
+          "meaning_vi": "anh cả",
+          "note": "長 (lớn nhất) + 兄 (anh trai) = người anh lớn nhất trong nhà"
+        }
+      ]
+    },
+    {
+      "character": "姉",
+      "han_viet": "TỈ",
+      "meaning_vi": "chị gái",
+      "mnemonic": "Người phụ nữ (女) đảm đang lo toan mua bán ngoài chợ, thành thị (市) là chị gái (TỈ) trong nhà.",
+      "radicals": [
+        {
+          "symbol": "女",
+          "name_vi": "Bộ Nữ",
+          "meaning_vi": "phụ nữ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "市",
+          "name_vi": "Bộ Thị",
+          "meaning_vi": "chợ, thành phố",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "妹",
+        "婦",
+        "始"
+      ],
+      "compounds": [
+        {
+          "word": "姉妹",
+          "han_viet": "Tỉ muội",
+          "meaning_vi": "chị em gái",
+          "note": "姉 (chị gái) + 妹 (em gái) = chị em gái trong gia đình"
+        },
+        {
+          "word": "姉妹都市",
+          "han_viet": "Tỉ muội đô thị",
+          "meaning_vi": "thành phố kết nghĩa",
+          "note": "姉妹 (chị em) + 都市 (đô thị) = hai thành phố kết nghĩa thân thiết"
+        },
+        {
+          "word": "義姉",
+          "han_viet": "Nghĩa tỉ",
+          "meaning_vi": "chị dâu, chị chồng, chị vợ",
+          "note": "義 (quan hệ nghĩa) + 姉 (chị gái) = chị gái bên chồng hoặc bên vợ"
+        }
+      ]
+    },
+    {
+      "character": "弟",
+      "han_viet": "ĐỆ",
+      "meaning_vi": "em trai",
+      "mnemonic": "Cậu em trai (ĐỆ) tinh nghịch cầm chiếc cung (弓) quấn dây để chơi đùa, đi theo sau anh.",
+      "radicals": [
+        {
+          "symbol": "弓",
+          "name_vi": "Bộ Cung",
+          "meaning_vi": "cái cung",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "第",
+        "弱",
+        "引"
+      ],
+      "compounds": [
+        {
+          "word": "兄弟",
+          "han_viet": "Huynh đệ",
+          "meaning_vi": "anh em",
+          "note": "兄 (anh trai) + 弟 (em trai) = anh chị em"
+        },
+        {
+          "word": "弟子",
+          "han_viet": "Đệ tử",
+          "meaning_vi": "học trò, đệ tử",
+          "note": "弟 (người đi sau) + 子 (người) = người theo học thầy"
+        },
+        {
+          "word": "義弟",
+          "han_viet": "Nghĩa đệ",
+          "meaning_vi": "em rể, em chồng, em vợ",
+          "note": "義 (quan hệ nghĩa) + 弟 (em trai) = em trai theo quan hệ hôn nhân"
+        }
+      ]
+    },
+    {
+      "character": "妹",
+      "han_viet": "MUỘI",
+      "meaning_vi": "em gái",
+      "mnemonic": "Cô gái (女) còn nhỏ, như cái cây chưa trưởng thành (未), đó chính là em gái (MUỘI).",
+      "radicals": [
+        {
+          "symbol": "女",
+          "name_vi": "Bộ Nữ",
+          "meaning_vi": "phụ nữ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "未",
+          "name_vi": "Bộ Vị",
+          "meaning_vi": "chưa, còn non",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "姉",
+        "味",
+        "未"
+      ],
+      "compounds": [
+        {
+          "word": "姉妹",
+          "han_viet": "Tỉ muội",
+          "meaning_vi": "chị em gái",
+          "note": "姉 (chị gái) + 妹 (em gái) = chị em gái"
+        },
+        {
+          "word": "義妹",
+          "han_viet": "Nghĩa muội",
+          "meaning_vi": "em dâu, em chồng, em vợ",
+          "note": "義 (quan hệ nghĩa) + 妹 (em gái) = em gái theo quan hệ hôn nhân"
+        },
+        {
+          "word": "姉妹校",
+          "han_viet": "Tỉ muội hiệu",
+          "meaning_vi": "trường kết nghĩa",
+          "note": "姉妹 (chị em) + 校 (trường học) = hai trường học liên kết, kết nghĩa"
+        }
+      ]
+    },
+    {
+      "character": "私",
+      "han_viet": "TƯ",
+      "meaning_vi": "tôi, riêng tư",
+      "mnemonic": "Cây lúa (禾) mà riêng tư (厶) mình tự tay gieo trồng là của riêng tôi (TƯ).",
+      "radicals": [
+        {
+          "symbol": "禾",
+          "name_vi": "Bộ Hòa",
+          "meaning_vi": "cây lúa",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "厶",
+          "name_vi": "Bộ Khư",
+          "meaning_vi": "riêng tư",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "和",
+        "払",
+        "秋"
+      ],
+      "compounds": [
+        {
+          "word": "私立",
+          "han_viet": "Tư lập",
+          "meaning_vi": "tư thục, tư nhân thành lập",
+          "note": "私 (riêng tư) + 立 (thành lập) = trường học hoặc cơ sở do tư nhân lập"
+        },
+        {
+          "word": "私鉄",
+          "han_viet": "Tư thiết",
+          "meaning_vi": "đường sắt tư nhân",
+          "note": "私 (tư nhân) + 鉄 (đường sắt) = tuyến tàu điện do công ty tư nhân vận hành"
+        },
+        {
+          "word": "私用",
+          "han_viet": "Tư dụng",
+          "meaning_vi": "việc riêng, dùng cho cá nhân",
+          "note": "私 (riêng tư) + 用 (sử dụng, công việc) = sử dụng vào mục đích cá nhân"
+        },
+        {
+          "word": "私生活",
+          "han_viet": "Tư sinh hoạt",
+          "meaning_vi": "đời sống riêng tư",
+          "note": "私 (riêng tư) + 生活 (sinh hoạt) = cuộc sống cá nhân ngoài công việc"
+        }
+      ]
+    },
+    {
+      "character": "夫",
+      "han_viet": "PHU",
+      "meaning_vi": "chồng, người đàn ông",
+      "mnemonic": "Người lớn (大) đội thêm một nét ngang (一) như chiếc trâm cài tóc của đàn ông trưởng thành — đó là người chồng (PHU).",
+      "radicals": [
+        {
+          "symbol": "大",
+          "name_vi": "Bộ Đại",
+          "meaning_vi": "to lớn, người lớn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "一",
+          "name_vi": "Bộ Nhất",
+          "meaning_vi": "một, nét ngang",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "天",
+        "失",
+        "未",
+        "矢"
+      ],
+      "compounds": [
+        {
+          "word": "夫妻",
+          "han_viet": "Phu thê",
+          "meaning_vi": "vợ chồng",
+          "note": "夫 (chồng) + 妻 (vợ) = hai vợ chồng"
+        },
+        {
+          "word": "夫婦",
+          "han_viet": "Phu phụ",
+          "meaning_vi": "cặp vợ chồng",
+          "note": "夫 (chồng) + 婦 (vợ, phụ nữ đã kết hôn) = vợ chồng"
+        },
+        {
+          "word": "大丈夫",
+          "han_viet": "Đại trượng phu",
+          "meaning_vi": "không sao, ổn thỏa",
+          "note": "大 (lớn) + 丈夫 (người đàn ông vững vàng) = chắc chắn, ổn cả"
+        },
+        {
+          "word": "工夫",
+          "han_viet": "Công phu",
+          "meaning_vi": "sáng kiến, cách làm khéo léo",
+          "note": "工 (công việc) + 夫 (người làm) = dồn tâm sức tìm ra cách hay"
+        }
+      ]
+    },
+    {
+      "character": "妻",
+      "han_viet": "THÊ",
+      "meaning_vi": "vợ",
+      "mnemonic": "Người phụ nữ (女) dùng tay (彐) cầm chổi vun vén, chăm lo gia đình chính là người vợ (THÊ).",
+      "radicals": [
+        {
+          "symbol": "女",
+          "name_vi": "Bộ Nữ",
+          "meaning_vi": "phụ nữ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "彐",
+          "name_vi": "Bộ Kệ",
+          "meaning_vi": "bàn tay cầm nắm",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "要",
+        "書",
+        "事"
+      ],
+      "compounds": [
+        {
+          "word": "夫妻",
+          "han_viet": "Phu thê",
+          "meaning_vi": "vợ chồng",
+          "note": "夫 (chồng) + 妻 (vợ) = vợ chồng"
+        },
+        {
+          "word": "妻子",
+          "han_viet": "Thê tử",
+          "meaning_vi": "vợ con",
+          "note": "妻 (vợ) + 子 (con) = vợ và con cái"
+        },
+        {
+          "word": "愛妻",
+          "han_viet": "Ái thê",
+          "meaning_vi": "người vợ yêu quý",
+          "note": "愛 (yêu thương) + 妻 (vợ) = vợ yêu"
+        }
+      ]
+    },
+    {
+      "character": "主",
+      "han_viet": "CHỦ",
+      "meaning_vi": "chủ nhân, chính yếu",
+      "mnemonic": "Vị vua (王) có thêm một chấm (丶) như ngọn đèn sáng tỏa trên đầu — người đứng đầu, chủ nhân (CHỦ).",
+      "radicals": [
+        {
+          "symbol": "丶",
+          "name_vi": "Bộ Chủ",
+          "meaning_vi": "chấm, ngọn đèn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "王",
+          "name_vi": "Bộ Vương",
+          "meaning_vi": "vua",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "王",
+        "玉",
+        "住"
+      ],
+      "compounds": [
+        {
+          "word": "主人",
+          "han_viet": "Chủ nhân",
+          "meaning_vi": "chủ nhà, chồng",
+          "note": "主 (chủ) + 人 (người) = người làm chủ gia đình hoặc người chồng"
+        },
+        {
+          "word": "主婦",
+          "han_viet": "Chủ phụ",
+          "meaning_vi": "nội trợ",
+          "note": "主 (chủ) + 婦 (phụ nữ có gia đình) = người phụ nữ chăm lo chính việc nhà"
+        },
+        {
+          "word": "主語",
+          "han_viet": "Chủ ngữ",
+          "meaning_vi": "chủ ngữ",
+          "note": "主 (chính) + 語 (từ ngữ) = thành phần chính thực hiện hành động trong câu"
+        },
+        {
+          "word": "主題",
+          "han_viet": "Chủ đề",
+          "meaning_vi": "chủ đề chính",
+          "note": "主 (chính) + 題 (đề tài) = đề tài trọng tâm"
+        }
+      ]
+    },
+    {
+      "character": "住",
+      "han_viet": "TRÚ",
+      "meaning_vi": "sống, cư trú",
+      "mnemonic": "Con người (亻) chọn nơi mình làm chủ (主) để dừng chân sinh sống, cư trú lâu dài (TRÚ).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Bộ Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "主",
+          "name_vi": "Chữ Chủ",
+          "meaning_vi": "chủ nhân",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "注",
+        "往",
+        "駐"
+      ],
+      "compounds": [
+        {
+          "word": "住所",
+          "han_viet": "Trú sở",
+          "meaning_vi": "địa chỉ",
+          "note": "住 (sinh sống) + 所 (nơi chốn) = nơi cư trú, địa chỉ nhà"
+        },
+        {
+          "word": "住民",
+          "han_viet": "Trú dân",
+          "meaning_vi": "cư dân",
+          "note": "住 (sinh sống) + 民 (người dân) = người dân sinh sống tại một khu vực"
+        },
+        {
+          "word": "住宅",
+          "han_viet": "Trú trạch",
+          "meaning_vi": "nhà ở, khu dân cư",
+          "note": "住 (ở) + 宅 (nhà) = nhà dùng để ở"
+        },
+        {
+          "word": "衣食住",
+          "han_viet": "Y thực trú",
+          "meaning_vi": "ăn mặc ở",
+          "note": "衣 (áo mặc) + 食 (thức ăn) + 住 (nơi ở) = ba nhu cầu thiết yếu của con người"
+        }
+      ]
+    },
+    {
+      "character": "糸",
+      "han_viet": "MỊCH / TY",
+      "meaning_vi": "sợi chỉ, sợi tơ",
+      "mnemonic": "Hình cuộn tơ xoắn ở trên và những sợi nhỏ (小) buông xuống bên dưới tạo thành sợi chỉ mảnh (MỊCH / TY).",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Bộ Mịch",
+          "meaning_vi": "sợi chỉ, sợi tơ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "小",
+          "name_vi": "Bộ Tiểu",
+          "meaning_vi": "nhỏ bé",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "系",
+        "細",
+        "紙"
+      ],
+      "compounds": [
+        {
+          "word": "毛糸",
+          "han_viet": "Mao mịch",
+          "meaning_vi": "sợi len",
+          "note": "毛 (lông, len) + 糸 (sợi chỉ) = sợi chỉ bằng len để đan"
+        },
+        {
+          "word": "糸口",
+          "han_viet": "Mịch khẩu",
+          "meaning_vi": "đầu mối, manh mối",
+          "note": "糸 (sợi chỉ) + 口 (đầu, miệng) = đầu sợi chỉ để gỡ rối, manh mối"
+        },
+        {
+          "word": "抜糸",
+          "han_viet": "Bạt mịch",
+          "meaning_vi": "cắt chỉ (y tế)",
+          "note": "抜 (rút ra) + 糸 (sợi chỉ) = rút chỉ khâu vết thương"
+        }
+      ]
+    },
+    {
+      "character": "氏",
+      "han_viet": "THỊ",
+      "meaning_vi": "họ, thị tộc, ông/bà",
+      "mnemonic": "Bộ Thị (氏) giống tấm bảng tên khắc dòng họ tổ tiên truyền qua nhiều đời — chỉ họ tộc (THỊ).",
+      "radicals": [
+        {
+          "symbol": "氏",
+          "name_vi": "Bộ Thị",
+          "meaning_vi": "họ, thị tộc",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "民",
+        "紙",
+        "低"
+      ],
+      "compounds": [
+        {
+          "word": "氏名",
+          "han_viet": "Thị danh",
+          "meaning_vi": "họ và tên",
+          "note": "氏 (họ) + 名 (tên) = họ tên đầy đủ của một người"
+        },
+        {
+          "word": "彼氏",
+          "han_viet": "Bỉ thị",
+          "meaning_vi": "bạn trai",
+          "note": "彼 (anh ấy) + 氏 (người đàn ông) = người yêu nam, bạn trai"
+        },
+        {
+          "word": "氏神",
+          "han_viet": "Thị thần",
+          "meaning_vi": "thần bản mệnh, thành hoàng",
+          "note": "氏 (dòng họ, vùng đất) + 神 (vị thần) = vị thần bảo hộ dòng họ hay địa phương"
+        }
+      ]
+    },
+    {
+      "character": "紙",
+      "han_viet": "CHỈ",
+      "meaning_vi": "giấy",
+      "mnemonic": "Giấy (CHỈ) ngày xưa được se từ sợi tơ, sợi thực vật (糸) dùng để viết họ tên (氏) lên trên.",
+      "radicals": [
+        {
+          "symbol": "糸",
+          "name_vi": "Bộ Mịch",
+          "meaning_vi": "sợi chỉ, sợi tơ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "氏",
+          "name_vi": "Bộ Thị",
+          "meaning_vi": "họ, thị tộc",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Học tập & Công việc"
+      ],
+      "similar_kanjis": [
+        "低",
+        "氏",
+        "細"
+      ],
+      "compounds": [
+        {
+          "word": "手紙",
+          "han_viet": "Thủ chỉ",
+          "meaning_vi": "bức thư",
+          "note": "手 (tay) + 紙 (giấy) = tờ giấy viết tay gửi đi, bức thư"
+        },
+        {
+          "word": "表紙",
+          "han_viet": "Biểu chỉ",
+          "meaning_vi": "bìa sách",
+          "note": "表 (bề mặt ngoài) + 紙 (giấy) = tờ giấy bọc ngoài cùng của quyển sách"
+        },
+        {
+          "word": "紙幣",
+          "han_viet": "Chỉ tệ",
+          "meaning_vi": "tiền giấy",
+          "note": "紙 (giấy) + 幣 (tiền tệ) = tiền bằng giấy"
+        },
+        {
+          "word": "和紙",
+          "han_viet": "Hòa chỉ",
+          "meaning_vi": "giấy truyền thống Nhật Bản",
+          "note": "和 (Nhật Bản) + 紙 (giấy) = giấy thủ công truyền thống của Nhật"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,899 @@
+{
+  "lesson": {
+    "code": "N4-18",
+    "title": "Bài 18: Xã hội, Thế giới & Giao dịch",
+    "jlpt_level": "N4"
+  },
+  "kanjis": [
+    {
+      "character": "図",
+      "han_viet": "ĐỒ",
+      "meaning_vi": "bản vẽ, sơ đồ, bản đồ, mưu tính",
+      "mnemonic": "Trong khung vuông bao quanh (囗) có những nét vạch chéo (乂) đánh dấu vị trí — chính là bản vẽ, sơ đồ (ĐỒ).",
+      "radicals": [
+        {
+          "symbol": "囗",
+          "name_vi": "Bộ Vi",
+          "meaning_vi": "vây quanh, khung viền",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "乂",
+          "name_vi": "Thành phần Nghệ",
+          "meaning_vi": "nét giao chéo",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "区",
+        "国",
+        "回"
+      ],
+      "compounds": [
+        {
+          "word": "地図",
+          "han_viet": "Địa đồ",
+          "meaning_vi": "bản đồ",
+          "note": "地 (đất đai) + 図 (bản vẽ) = bản vẽ địa lý."
+        },
+        {
+          "word": "図書館",
+          "han_viet": "Đồ thư quán",
+          "meaning_vi": "thư viện",
+          "note": "図 (bản vẽ, tài liệu) + 書 (sách) + 館 (tòa nhà) = nơi lưu giữ sách báo."
+        },
+        {
+          "word": "図表",
+          "han_viet": "Đồ biểu",
+          "meaning_vi": "biểu đồ, bảng biểu",
+          "note": "図 (hình vẽ) + 表 (bảng) = hình minh họa và bảng số liệu."
+        },
+        {
+          "word": "意図",
+          "han_viet": "Ý đồ",
+          "meaning_vi": "ý định, mục đích",
+          "note": "意 (ý nghĩ) + 図 (trù tính) = mục đích định sẵn trong lòng."
+        }
+      ]
+    },
+    {
+      "character": "官",
+      "han_viet": "QUAN",
+      "meaning_vi": "quan chức, cơ quan nhà nước",
+      "mnemonic": "Dưới mái nhà công sở (宀) có dãy phòng ban xếp tầng nối nhau — nơi làm việc của quan chức nhà nước (QUAN).",
+      "radicals": [
+        {
+          "symbol": "宀",
+          "name_vi": "Bộ Miên",
+          "meaning_vi": "mái nhà",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "ô phòng, miệng",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Học tập & Công việc",
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "宮",
+        "管",
+        "館"
+      ],
+      "compounds": [
+        {
+          "word": "警官",
+          "han_viet": "Cảnh quan",
+          "meaning_vi": "cảnh sát",
+          "note": "警 (cảnh giới, bảo vệ) + 官 (quan chức) = sĩ quan cảnh sát."
+        },
+        {
+          "word": "外交官",
+          "han_viet": "Ngoại giao quan",
+          "meaning_vi": "nhà ngoại giao",
+          "note": "外交 (ngoại giao) + 官 (quan chức) = viên chức đại diện ngoại giao."
+        },
+        {
+          "word": "長官",
+          "han_viet": "Trưởng quan",
+          "meaning_vi": "cục trưởng, người đứng đầu cơ quan",
+          "note": "長 (người đứng đầu) + 官 (quan chức) = vị quan đứng đầu một cơ quan."
+        },
+        {
+          "word": "官庁",
+          "han_viet": "Quan sảnh",
+          "meaning_vi": "cơ quan chính phủ",
+          "note": "官 (nhà nước) + 庁 (trụ sở) = cơ quan hành chính nhà nước."
+        }
+      ]
+    },
+    {
+      "character": "館",
+      "han_viet": "QUÁN",
+      "meaning_vi": "tòa nhà lớn, công quán, thư viện",
+      "mnemonic": "Nơi cung cấp thức ăn, chỗ nghỉ (飠) cho các quan chức (官) đi công vụ — mở rộng thành tòa nhà công cộng lớn (QUÁN).",
+      "radicals": [
+        {
+          "symbol": "飠",
+          "name_vi": "Bộ Thực",
+          "meaning_vi": "thức ăn, ăn uống",
+          "is_primary": true,
+          "variant_of": "食"
+        },
+        {
+          "symbol": "官",
+          "name_vi": "Chữ Quan",
+          "meaning_vi": "quan chức",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "官",
+        "飯",
+        "飲"
+      ],
+      "compounds": [
+        {
+          "word": "映画館",
+          "han_viet": "Ánh họa quán",
+          "meaning_vi": "rạp chiếu phim",
+          "note": "映画 (phim ảnh) + 館 (tòa nhà) = tòa nhà chiếu phim."
+        },
+        {
+          "word": "大使館",
+          "han_viet": "Đại sứ quán",
+          "meaning_vi": "đại sứ quán",
+          "note": "大使 (đại sứ) + 館 (công quán) = trụ sở đại diện ngoại giao."
+        },
+        {
+          "word": "旅館",
+          "han_viet": "Lữ quán",
+          "meaning_vi": "lữ quán, nhà trọ kiểu Nhật",
+          "note": "旅 (du lịch) + 館 (nhà nghỉ) = nơi lưu trú truyền thống cho khách du lịch."
+        },
+        {
+          "word": "美術館",
+          "han_viet": "Mỹ thuật quán",
+          "meaning_vi": "bảo tàng mỹ thuật",
+          "note": "美術 (mỹ thuật) + 館 (tòa nhà trưng bày) = nơi triển lãm tác phẩm nghệ thuật."
+        }
+      ]
+    },
+    {
+      "character": "昔",
+      "han_viet": "TÍCH",
+      "meaning_vi": "ngày xưa, thời xưa",
+      "mnemonic": "Hai mươi mốt (廿) ngày mặt trời (日) đã trôi qua từ rất lâu — gợi nhớ về chuyện ngày xưa (TÍCH).",
+      "radicals": [
+        {
+          "symbol": "日",
+          "name_vi": "Bộ Nhật",
+          "meaning_vi": "mặt trời, ngày",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "廿",
+          "name_vi": "Thành phần Nhập",
+          "meaning_vi": "hai mươi, chồng chất",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian"
+      ],
+      "similar_kanjis": [
+        "音",
+        "借",
+        "惜"
+      ],
+      "compounds": [
+        {
+          "word": "昔話",
+          "han_viet": "Tích thoại",
+          "meaning_vi": "truyện cổ tích, chuyện ngày xưa",
+          "note": "昔 (ngày xưa) + 話 (câu chuyện) = chuyện kể từ thuở xưa."
+        },
+        {
+          "word": "今昔",
+          "han_viet": "Kim tích",
+          "meaning_vi": "xưa và nay",
+          "note": "今 (hiện tại) + 昔 (ngày xưa) = sự đối chiếu giữa thời nay và thời xưa."
+        },
+        {
+          "word": "大昔",
+          "han_viet": "Đại tích",
+          "meaning_vi": "thời xa xưa, thời thượng cổ",
+          "note": "大 (lớn, rất) + 昔 (ngày xưa) = khoảng thời gian rất lâu về trước."
+        }
+      ]
+    },
+    {
+      "character": "借",
+      "han_viet": "TÁ",
+      "meaning_vi": "mượn, vay",
+      "mnemonic": "Một người (亻) vẫn còn nhớ món đồ đã mượn từ ngày xưa (昔) — đó là hành động vay mượn (TÁ).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Bộ Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "昔",
+          "name_vi": "Chữ Tích",
+          "meaning_vi": "ngày xưa",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "昔",
+        "貸",
+        "倍"
+      ],
+      "compounds": [
+        {
+          "word": "借金",
+          "han_viet": "Tá kim",
+          "meaning_vi": "tiền nợ, vay tiền",
+          "note": "借 (vay mượn) + 金 (tiền bạc) = khoản tiền vay nợ."
+        },
+        {
+          "word": "借家",
+          "han_viet": "Tá gia",
+          "meaning_vi": "nhà thuê",
+          "note": "借 (thuê mượn) + 家 (nhà) = ngôi nhà đi thuê để ở."
+        },
+        {
+          "word": "借地",
+          "han_viet": "Tá địa",
+          "meaning_vi": "đất thuê",
+          "note": "借 (thuê mượn) + 地 (đất) = mảnh đất đi thuê."
+        }
+      ]
+    },
+    {
+      "character": "代",
+      "han_viet": "ĐẠI",
+      "meaning_vi": "thay thế, thế hệ, thời đại, tiền phí",
+      "mnemonic": "Người (亻) đứng cầm giáo gác (弋) thay ca cho người trước — mang nghĩa thay thế, truyền qua từng thời đại (ĐẠI).",
+      "radicals": [
+        {
+          "symbol": "亻",
+          "name_vi": "Bộ Nhân đứng",
+          "meaning_vi": "con người",
+          "is_primary": true,
+          "variant_of": "人"
+        },
+        {
+          "symbol": "弋",
+          "name_vi": "Bộ Dặc",
+          "meaning_vi": "cọc, giáo ngắn",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "化",
+        "式",
+        "貸"
+      ],
+      "compounds": [
+        {
+          "word": "時代",
+          "han_viet": "Thời đại",
+          "meaning_vi": "thời đại, kỷ nguyên",
+          "note": "時 (thời gian) + 代 (đời, thế hệ) = một giai đoạn lịch sử."
+        },
+        {
+          "word": "代表",
+          "han_viet": "Đại biểu",
+          "meaning_vi": "đại diện, đại biểu",
+          "note": "代 (thay mặt) + 表 (biểu thị) = người đứng ra thay mặt tập thể."
+        },
+        {
+          "word": "現代",
+          "han_viet": "Hiện đại",
+          "meaning_vi": "thời hiện đại",
+          "note": "現 (hiện tại) + 代 (thời đại) = thời đại ngày nay."
+        },
+        {
+          "word": "代金",
+          "han_viet": "Đại kim",
+          "meaning_vi": "tiền hàng, giá tiền",
+          "note": "代 (phí thay thế giá trị) + 金 (tiền) = số tiền trả cho hàng hóa."
+        }
+      ]
+    },
+    {
+      "character": "貸",
+      "han_viet": "THẢI / ĐẠI",
+      "meaning_vi": "cho vay, cho mượn, cho thuê",
+      "mnemonic": "Đưa tiền bạc (貝) thay mặt (代) giúp người khác dùng tạm — đó là hành động cho vay, cho mượn (THẢI).",
+      "radicals": [
+        {
+          "symbol": "貝",
+          "name_vi": "Bộ Bối",
+          "meaning_vi": "vỏ sò, tiền bạc",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "代",
+          "name_vi": "Chữ Đại",
+          "meaning_vi": "thay thế",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Đời sống & Mua sắm",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "賃",
+        "貨",
+        "借"
+      ],
+      "compounds": [
+        {
+          "word": "賃貸",
+          "han_viet": "Nhẫm thải",
+          "meaning_vi": "cho thuê (nhà, bất động sản)",
+          "note": "賃 (tiền thuê) + 貸 (cho thuê) = hoạt động cho thuê lấy tiền."
+        },
+        {
+          "word": "貸家",
+          "han_viet": "Thải gia",
+          "meaning_vi": "nhà cho thuê",
+          "note": "貸 (cho thuê) + 家 (nhà) = ngôi nhà dùng để cho thuê."
+        },
+        {
+          "word": "貸金",
+          "han_viet": "Thải kim",
+          "meaning_vi": "tiền cho vay",
+          "note": "貸 (cho vay) + 金 (tiền) = khoản tiền đem cho vay."
+        }
+      ]
+    },
+    {
+      "character": "地",
+      "han_viet": "ĐỊA",
+      "meaning_vi": "đất, mặt đất, vùng đất",
+      "mnemonic": "Đất đai (土) trải rộng khắp nơi như hình con rắn uốn lượn (也) — chỉ mặt đất và vùng lãnh thổ (ĐỊA).",
+      "radicals": [
+        {
+          "symbol": "土",
+          "name_vi": "Bộ Thổ",
+          "meaning_vi": "đất",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "也",
+          "name_vi": "Chữ Dã",
+          "meaning_vi": "cũng, trải dài",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng",
+        "Thiên nhiên & Thời tiết"
+      ],
+      "similar_kanjis": [
+        "池",
+        "他",
+        "場"
+      ],
+      "compounds": [
+        {
+          "word": "地下鉄",
+          "han_viet": "Địa hạ thiết",
+          "meaning_vi": "tàu điện ngầm",
+          "note": "地 (đất) + 下 (dưới) + 鉄 (đường sắt) = tuyến tàu chạy ngầm dưới lòng đất."
+        },
+        {
+          "word": "地震",
+          "han_viet": "Địa chấn",
+          "meaning_vi": "động đất",
+          "note": "地 (mặt đất) + 震 (rung chuyển) = hiện tượng mặt đất rung lắc."
+        },
+        {
+          "word": "地方",
+          "han_viet": "Địa phương",
+          "meaning_vi": "địa phương, vùng miền",
+          "note": "地 (vùng đất) + 方 (phương hướng, khu vực) = khu vực ngoài trung tâm thủ đô."
+        },
+        {
+          "word": "地球",
+          "han_viet": "Địa cầu",
+          "meaning_vi": "Trái Đất",
+          "note": "地 (đất) + 球 (hình cầu) = hành tinh Trái Đất hình cầu."
+        }
+      ]
+    },
+    {
+      "character": "世",
+      "han_viet": "THẾ",
+      "meaning_vi": "thế giới, đời người, thế hệ",
+      "mnemonic": "Ba chữ thập (十) nối liền nhau trên một nền ngang (一) tạo thành ba mươi năm — một thế hệ, một đời người trên thế gian (THẾ).",
+      "radicals": [
+        {
+          "symbol": "一",
+          "name_vi": "Bộ Nhất",
+          "meaning_vi": "một, đường nối",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "十",
+          "name_vi": "Bộ Thập",
+          "meaning_vi": "mười năm",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "葉",
+        "甘",
+        "冊"
+      ],
+      "compounds": [
+        {
+          "word": "世界",
+          "han_viet": "Thế giới",
+          "meaning_vi": "thế giới",
+          "note": "世 (thời gian, trần thế) + 界 (không gian, ranh giới) = toàn bộ thế giới."
+        },
+        {
+          "word": "世紀",
+          "han_viet": "Thế kỷ",
+          "meaning_vi": "thế kỷ (100 năm)",
+          "note": "世 (đời, kỷ nguyên) + 紀 (ghi chép niên đại) = đơn vị thời gian 100 năm."
+        },
+        {
+          "word": "世代",
+          "han_viet": "Thế đại",
+          "meaning_vi": "thế hệ",
+          "note": "世 (đời) + 代 (thay thế) = lớp người cùng sinh trưởng trong một giai đoạn."
+        },
+        {
+          "word": "世間",
+          "han_viet": "Thế gian",
+          "meaning_vi": "xã hội, thiên hạ",
+          "note": "世 (đời) + 間 (khoảng giữa) = đời sống xã hội xung quanh."
+        }
+      ]
+    },
+    {
+      "character": "界",
+      "han_viet": "GIỚI",
+      "meaning_vi": "ranh giới, giới hạn, thế giới",
+      "mnemonic": "Phía trên là thửa ruộng (田), phía dưới là ranh giới phân chia (介) giữa các mảnh đất — biểu thị ranh giới, lĩnh vực (GIỚI).",
+      "radicals": [
+        {
+          "symbol": "田",
+          "name_vi": "Bộ Điền",
+          "meaning_vi": "ruộng đồng",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "介",
+          "name_vi": "Chữ Giới",
+          "meaning_vi": "ở giữa, phân cách",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Địa điểm & Phương hướng"
+      ],
+      "similar_kanjis": [
+        "男",
+        "思",
+        "異"
+      ],
+      "compounds": [
+        {
+          "word": "世界",
+          "han_viet": "Thế giới",
+          "meaning_vi": "thế giới",
+          "note": "世 (thế gian) + 界 (ranh giới, phạm vi) = toàn cầu, thế giới."
+        },
+        {
+          "word": "限界",
+          "han_viet": "Hạn giới",
+          "meaning_vi": "giới hạn, mức tối đa",
+          "note": "限 (hạn chế) + 界 (ranh giới) = ngưỡng giới hạn không thể vượt qua."
+        },
+        {
+          "word": "境界",
+          "han_viet": "Cảnh giới",
+          "meaning_vi": "biên giới, ranh giới",
+          "note": "境 (vùng đất giáp ranh) + 界 (ranh giới) = đường phân chia hai khu vực."
+        },
+        {
+          "word": "業界",
+          "han_viet": "Nghiệp giới",
+          "meaning_vi": "giới kinh doanh, ngành nghề",
+          "note": "業 (nghề nghiệp) + 界 (lĩnh vực) = cộng đồng các doanh nghiệp cùng ngành."
+        }
+      ]
+    },
+    {
+      "character": "度",
+      "han_viet": "ĐỘ / ĐẠC",
+      "meaning_vi": "lần, mức độ, nhiệt độ, góc độ",
+      "mnemonic": "Dưới mái nhà (广), bàn tay (又) đo đạc hai mươi (廿) khoảng chuẩn mực — biểu thị số lần và đơn vị đo lường (ĐỘ).",
+      "radicals": [
+        {
+          "symbol": "广",
+          "name_vi": "Bộ Nghiễm",
+          "meaning_vi": "mái nhà lớn",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "廿",
+          "name_vi": "Thành phần Nhập",
+          "meaning_vi": "hai mươi",
+          "is_primary": false,
+          "variant_of": null
+        },
+        {
+          "symbol": "又",
+          "name_vi": "Bộ Hựu",
+          "meaning_vi": "bàn tay phải",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Tính chất & Trạng thái"
+      ],
+      "similar_kanjis": [
+        "席",
+        "広",
+        "店"
+      ],
+      "compounds": [
+        {
+          "word": "今度",
+          "han_viet": "Kim độ",
+          "meaning_vi": "lần này, lần tới",
+          "note": "今 (lúc này) + 度 (lần) = dịp này hoặc lần sắp tới."
+        },
+        {
+          "word": "温度",
+          "han_viet": "Ôn độ",
+          "meaning_vi": "nhiệt độ",
+          "note": "温 (ấm nóng) + 度 (mức độ) = chỉ số đo độ nóng lạnh."
+        },
+        {
+          "word": "速度",
+          "han_viet": "Tốc độ",
+          "meaning_vi": "tốc độ, vận tốc",
+          "note": "速 (nhanh) + 度 (mức độ) = mức độ nhanh chậm của chuyển động."
+        },
+        {
+          "word": "一度",
+          "han_viet": "Nhất độ",
+          "meaning_vi": "một lần",
+          "note": "一 (một) + 度 (lần) = số lần thực hiện là một."
+        }
+      ]
+    },
+    {
+      "character": "回",
+      "han_viet": "HỒI",
+      "meaning_vi": "quay vòng, lần, lượt",
+      "mnemonic": "Một ô vuông nhỏ (口) xoay tròn bên trong khung bao lớn (囗) — tượng trưng cho sự xoay vòng và đếm từng lượt (HỒI).",
+      "radicals": [
+        {
+          "symbol": "囗",
+          "name_vi": "Bộ Vi",
+          "meaning_vi": "vây quanh, vòng ngoài",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "miệng, vòng trong",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Số đếm & Thời gian",
+        "Hành động cơ bản"
+      ],
+      "similar_kanjis": [
+        "国",
+        "図",
+        "四"
+      ],
+      "compounds": [
+        {
+          "word": "今回",
+          "han_viet": "Kim hồi",
+          "meaning_vi": "lần này",
+          "note": "今 (hiện tại) + 回 (lần) = kỳ này, đợt này."
+        },
+        {
+          "word": "回答",
+          "han_viet": "Hồi đáp",
+          "meaning_vi": "câu trả lời, phản hồi",
+          "note": "回 (quay lại) + 答 (đáp lời) = trả lời lại câu hỏi hoặc yêu cầu."
+        },
+        {
+          "word": "回復",
+          "han_viet": "Hồi phục",
+          "meaning_vi": "hồi phục, khôi phục",
+          "note": "回 (quay về) + 復 (trở lại) = trở lại trạng thái khỏe mạnh, ban đầu."
+        },
+        {
+          "word": "回転",
+          "han_viet": "Hồi chuyển",
+          "meaning_vi": "sự xoay tròn, luân chuyển",
+          "note": "回 (quay) + 転 (chuyển động) = chuyển động xoay quanh trục."
+        }
+      ]
+    },
+    {
+      "character": "用",
+      "han_viet": "DỤNG",
+      "meaning_vi": "dùng, sử dụng, công việc",
+      "mnemonic": "Hình khung gỗ đan ô như chiếc xô hay hàng rào chắc chắn — vật dụng hữu ích dùng trong đời sống (DỤNG).",
+      "radicals": [
+        {
+          "symbol": "用",
+          "name_vi": "Bộ Dụng",
+          "meaning_vi": "sử dụng, công dụng",
+          "is_primary": true,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "月",
+        "冊",
+        "角"
+      ],
+      "compounds": [
+        {
+          "word": "用意",
+          "han_viet": "Dụng ý",
+          "meaning_vi": "sự chuẩn bị",
+          "note": "用 (dùng đến) + 意 (tâm ý) = chuẩn bị chu đáo trước khi dùng."
+        },
+        {
+          "word": "利用",
+          "han_viet": "Lợi dụng",
+          "meaning_vi": "sử dụng, tận dụng",
+          "note": "利 (lợi ích) + 用 (dùng) = sử dụng dịch vụ hoặc phương tiện có ích."
+        },
+        {
+          "word": "使用",
+          "han_viet": "Sử dụng",
+          "meaning_vi": "sử dụng",
+          "note": "使 (dùng) + 用 (dùng) = đem vật gì vào dùng thực tế."
+        },
+        {
+          "word": "費用",
+          "han_viet": "Phí dụng",
+          "meaning_vi": "chi phí",
+          "note": "費 (tiêu tốn) + 用 (việc dùng) = khoản tiền cần chi ra."
+        }
+      ]
+    },
+    {
+      "character": "民",
+      "han_viet": "DÂN",
+      "meaning_vi": "người dân, nhân dân",
+      "mnemonic": "Gồm nét vuông như miệng (口) gắn với chữ thị (氏) chỉ dòng họ — mỗi người dân đều có tên họ và tiếng nói (DÂN).",
+      "radicals": [
+        {
+          "symbol": "氏",
+          "name_vi": "Bộ Thị",
+          "meaning_vi": "họ tộc, dòng họ",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "口",
+          "name_vi": "Bộ Khẩu",
+          "meaning_vi": "miệng, nhân khẩu",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Con người & Gia đình"
+      ],
+      "similar_kanjis": [
+        "氏",
+        "眠",
+        "低"
+      ],
+      "compounds": [
+        {
+          "word": "市民",
+          "han_viet": "Thị dân",
+          "meaning_vi": "công dân thành phố",
+          "note": "市 (thành phố) + 民 (dân) = cư dân sinh sống tại thành phố."
+        },
+        {
+          "word": "国民",
+          "han_viet": "Quốc dân",
+          "meaning_vi": "quốc dân, nhân dân một nước",
+          "note": "国 (đất nước) + 民 (dân) = toàn thể công dân của quốc gia."
+        },
+        {
+          "word": "住民",
+          "han_viet": "Trú dân",
+          "meaning_vi": "cư dân",
+          "note": "住 (sinh sống) + 民 (dân) = người cư trú tại một địa phương."
+        },
+        {
+          "word": "民族",
+          "han_viet": "Dân tộc",
+          "meaning_vi": "dân tộc",
+          "note": "民 (người dân) + 族 (tộc, nhóm người) = cộng đồng dân tộc chung văn hóa."
+        }
+      ]
+    },
+    {
+      "character": "注",
+      "han_viet": "CHÚ",
+      "meaning_vi": "rót vào, tập trung, chú ý, đặt hàng",
+      "mnemonic": "Rót dòng nước (氵) thật cẩn thận để không làm ướt người chủ (主) — từ nghĩa rót nước mở rộng thành tập trung chú ý (CHÚ).",
+      "radicals": [
+        {
+          "symbol": "氵",
+          "name_vi": "Bộ Thủy",
+          "meaning_vi": "nước",
+          "is_primary": true,
+          "variant_of": "水"
+        },
+        {
+          "symbol": "主",
+          "name_vi": "Chữ Chủ",
+          "meaning_vi": "chủ nhân, chính",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Hành động cơ bản",
+        "Đời sống & Mua sắm"
+      ],
+      "similar_kanjis": [
+        "住",
+        "柱",
+        "駐"
+      ],
+      "compounds": [
+        {
+          "word": "注意",
+          "han_viet": "Chú ý",
+          "meaning_vi": "chú ý, cẩn thận",
+          "note": "注 (rót, dồn vào) + 意 (tâm ý) = dồn sự tập trung để cẩn trọng."
+        },
+        {
+          "word": "注文",
+          "han_viet": "Chú văn",
+          "meaning_vi": "đặt hàng, gọi món",
+          "note": "注 (ghi chú) + 文 (văn bản) = ghi đơn yêu cầu mua hàng hoặc gọi món."
+        },
+        {
+          "word": "注射",
+          "han_viet": "Chú xạ",
+          "meaning_vi": "tiêm thuốc",
+          "note": "注 (bơm, rót vào) + 射 (bắn vào) = bơm thuốc vào cơ thể bằng kim tiêm."
+        },
+        {
+          "word": "注目",
+          "han_viet": "Chú mục",
+          "meaning_vi": "sự chú ý, thu hút ánh nhìn",
+          "note": "注 (dồn vào) + 目 (đôi mắt) = tập trung ánh mắt dõi theo."
+        }
+      ]
+    },
+    {
+      "character": "意",
+      "han_viet": "Ý",
+      "meaning_vi": "ý nghĩa, tâm ý, suy nghĩ",
+      "mnemonic": "Lắng nghe âm thanh (音) vang lên từ trái tim (心) để hiểu rõ tâm tư, ý định (Ý) của mình.",
+      "radicals": [
+        {
+          "symbol": "心",
+          "name_vi": "Bộ Tâm",
+          "meaning_vi": "tim, tâm trí",
+          "is_primary": true,
+          "variant_of": null
+        },
+        {
+          "symbol": "音",
+          "name_vi": "Bộ Âm",
+          "meaning_vi": "âm thanh",
+          "is_primary": false,
+          "variant_of": null
+        }
+      ],
+      "topics": [
+        "Giao tiếp & Cảm xúc"
+      ],
+      "similar_kanjis": [
+        "音",
+        "億",
+        "暗"
+      ],
+      "compounds": [
+        {
+          "word": "意味",
+          "han_viet": "Ý vị",
+          "meaning_vi": "ý nghĩa",
+          "note": "意 (ý nghĩ) + 味 (hương vị, sắc thái) = nội dung, ý nghĩa của từ hay sự việc."
+        },
+        {
+          "word": "意見",
+          "han_viet": "Ý kiến",
+          "meaning_vi": "ý kiến, quan điểm",
+          "note": "意 (suy nghĩ) + 見 (cách nhìn) = quan điểm cá nhân về một vấn đề."
+        },
+        {
+          "word": "意外",
+          "han_viet": "Ý ngoại",
+          "meaning_vi": "bất ngờ, ngoài dự đoán",
+          "note": "意 (dự tính) + 外 (bên ngoài) = nằm ngoài suy nghĩ ban đầu."
+        },
+        {
+          "word": "意思",
+          "han_viet": "Ý tứ",
+          "meaning_vi": "ý chí, ý định",
+          "note": "意 (tâm ý) + 思 (suy nghĩ) = ý định rõ ràng muốn làm gì."
+        }
+      ]
+    }
+  ]
+}
