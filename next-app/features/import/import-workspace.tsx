@@ -7,13 +7,19 @@ import { BackupRestorePanel } from '@/features/import/backup-restore-panel'
 import { LessonImportPanel } from '@/features/import/lesson-import-panel'
 import { QuizImportPanel } from '@/features/import/quiz-import-panel'
 import type { BackupOverviewCounts } from '@/lib/backup/service'
+import type { LessonFolderRecord } from '@/lib/lesson-folders/tree'
 
 type ImportWorkspaceProps = {
   sampleLessonJson: string
   backupCounts: BackupOverviewCounts
+  lessonFolders: LessonFolderRecord[]
 }
 
-export function ImportWorkspace({ sampleLessonJson, backupCounts }: ImportWorkspaceProps) {
+export function ImportWorkspace({
+  sampleLessonJson,
+  backupCounts,
+  lessonFolders,
+}: ImportWorkspaceProps) {
   return (
     <Tabs defaultValue="lesson" className="gap-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -34,7 +40,7 @@ export function ImportWorkspace({ sampleLessonJson, backupCounts }: ImportWorksp
       </div>
 
       <TabsContent value="lesson">
-        <LessonImportPanel sampleLessonJson={sampleLessonJson} />
+        <LessonImportPanel sampleLessonJson={sampleLessonJson} lessonFolders={lessonFolders} />
       </TabsContent>
 
       <TabsContent value="quiz">

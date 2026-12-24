@@ -10,6 +10,9 @@ const {
   summarizeMistakeGroups,
 } = (await import(aggregationUrl)) as typeof import('./aggregation')
 
+const treeUrl = new URL('../lesson-folders/tree.ts', import.meta.url).href
+const { buildLessonFolderTree } = (await import(treeUrl)) as typeof import('../lesson-folders/tree')
+
 describe('dashboard aggregation helpers', () => {
   it('calculates percentages safely across zero, partial, and full totals', () => {
     assert.equal(calculatePercentage(0, 0), 0)
@@ -73,6 +76,9 @@ describe('dashboard aggregation helpers', () => {
         code: 'N5-01',
         title: 'Bài 1: Thiên nhiên',
         jlptLevel: 'N5',
+        folderId: null,
+        kanjiIds: ['l-1:0', 'l-1:1', 'l-1:2', 'l-1:3'],
+        learnedKanjiIds: ['l-1:0', 'l-1:1'],
         totalKanjis: 4,
         learnedKanjis: 2,
         percentage: 50,
@@ -82,11 +88,83 @@ describe('dashboard aggregation helpers', () => {
         code: 'N5-02',
         title: 'Bài 2: Trống',
         jlptLevel: null,
+        folderId: null,
+        kanjiIds: [],
+        learnedKanjiIds: [],
         totalKanjis: 0,
         learnedKanjis: 0,
         percentage: 0,
       },
     ])
+  })
+
+  it('populates folderId and kanjiIds for deduplicated folder tree progress', () => {
+    const lessons = aggregateLessonProgress([
+      {
+        id: 'l-1',
+        code: 'N5-01',
+        title: 'Bài 1',
+        jlptLevel: 'N5',
+        folderId: 'f-root',
+        kanjis: [
+          { kanjiId: 'k-1', isLearned: true },
+          { kanjiId: 'k-2', isLearned: false },
+        ],
+      },
+      {
+        id: 'l-2',
+        code: 'N5-02',
+        title: 'Bài 2',
+        jlptLevel: 'N5',
+        folderId: 'f-child',
+        kanjis: [
+          { kanjiId: 'k-2', isLearned: false },
+          { kanjiId: 'k-3', isLearned: true },
+          { kanjiId: 'k-4', isLearned: true },
+        ],
+      },
+      {
+        id: 'l-3',
+        code: 'N5-03',
+        title: 'Bài gốc',
+        jlptLevel: null,
+        folderId: null,
+        kanjis: [{ kanjiId: 'k-5', isLearned: false }],
+      },
+    ])
+
+    assert.equal(lessons[0].folderId, 'f-root')
+    assert.deepEqual(lessons[0].kanjiIds, ['k-1', 'k-2'])
+    assert.deepEqual(lessons[0].learnedKanjiIds, ['k-1'])
+
+    const tree = buildLessonFolderTree(
+      [
+        { id: 'f-root', name: 'N5', parentId: null, orderIndex: 0 },
+        { id: 'f-child', name: 'Tuần 1', parentId: 'f-root', orderIndex: 0 },
+      ],
+      lessons,
+      {
+        getFolderId: (lesson) => lesson.folderId,
+        getLessonId: (lesson) => lesson.id,
+        getKanjiIds: (lesson) => lesson.kanjiIds,
+        getLearnedKanjiIds: (lesson) => lesson.learnedKanjiIds,
+      }
+    )
+
+    assert.equal(tree.roots.length, 1)
+    assert.equal(tree.rootLessons.length, 1)
+    assert.equal(tree.rootLessons[0].id, 'l-3')
+
+    const rootNode = tree.roots[0]
+    assert.equal(rootNode.totalKanjiCount, 4) // k-1, k-2, k-3, k-4 (k-2 deduplicated)
+    assert.equal(rootNode.learnedKanjiCount, 3) // k-1, k-3, k-4
+    assert.equal(rootNode.percentage, 75)
+    assert.deepEqual(rootNode.descendantLessonIds, ['l-1', 'l-2'])
+
+    const childNode = rootNode.children[0]
+    assert.equal(childNode.totalKanjiCount, 3)
+    assert.equal(childNode.learnedKanjiCount, 2)
+    assert.equal(childNode.percentage, 67)
   })
 
   it('rolls up grouped mistake counts across ACTIVE and MASTERED statuses', () => {

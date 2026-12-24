@@ -24,7 +24,7 @@ import { ValidationIssuesPanel } from '@/features/import/validation-issues-panel
 import {
   MAX_BACKUP_BYTES,
   parseBackupJson,
-  type BackupPayloadV1,
+  type BackupPayload,
   type BackupRestoreMode,
   type BackupSummary,
   type BackupValidationIssue,
@@ -32,7 +32,7 @@ import {
 import type { BackupOverviewCounts, BackupRestoreResult } from '@/lib/backup/service'
 
 type BackupRestorePanelProps = { initialCounts: BackupOverviewCounts }
-type ParsedBackupState = { data: BackupPayloadV1; summary: BackupSummary }
+type ParsedBackupState = { data: BackupPayload; summary: BackupSummary }
 type RestoreApiResponse =
   | { ok: true; data: BackupRestoreResult }
   | { ok: false; error: string; issues?: BackupValidationIssue[] }
@@ -215,8 +215,8 @@ export function BackupRestorePanel({ initialCounts }: BackupRestorePanelProps) {
         <CardHeader>
           <CardTitle>Xuất bản sao lưu toàn bộ dữ liệu</CardTitle>
           <CardDescription>
-            Tải về 1 file JSON gồm bài học, chữ Hán, tiến độ đã học, từ ghép, bộ thủ, bộ đề Quiz
-            Gemini, thẻ Flashcard SRS và Sổ từ sai.
+            Tải về 1 file JSON (v2) gồm thư mục bài học, bài học, chữ Hán, tiến độ đã học, từ ghép,
+            bộ thủ, bộ đề Quiz Gemini, thẻ Flashcard SRS và Sổ từ sai.
           </CardDescription>
           <CardAction>
             <Badge variant="secondary">JSON · Toàn bộ DB</Badge>
@@ -279,7 +279,7 @@ export function BackupRestorePanel({ initialCounts }: BackupRestorePanelProps) {
                 id="backup-json-input"
                 value={rawJson}
                 onChange={(event) => handleJsonChange(event.target.value)}
-                placeholder='Chọn file ở trên hoặc dán JSON ({ "schemaVersion": 1, ... })'
+                placeholder='Chọn file ở trên hoặc dán JSON ({ "schemaVersion": 2, ... } — hỗ trợ cả v1)'
                 aria-invalid={errors.length > 0 || undefined}
                 className="min-h-48 font-mono text-xs"
                 disabled={isRestoring}

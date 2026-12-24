@@ -199,6 +199,7 @@ export function FlashcardsSetup({
           actions={scopeActions}
           meta={{
             lessons: workspace.lessons,
+            lessonFolders: workspace.lessonFolders,
             radicals: workspace.radicals,
             topics: workspace.topics,
             unitNoun: 'chữ đã học',

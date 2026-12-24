@@ -241,8 +241,11 @@ export function ReviewClient({
           state={scopeState}
           actions={scopeActions}
           meta={{
-            lessons: workspace.lessons, radicals: workspace.radicals,
-            topics: workspace.topics, unitNoun: 'chữ đã học',
+            lessons: workspace.lessons,
+            lessonFolders: workspace.lessonFolders,
+            radicals: workspace.radicals,
+            topics: workspace.topics,
+            unitNoun: 'chữ đã học',
           }}
         >
           <LearnedScopePicker label="Phạm vi ôn tập" />

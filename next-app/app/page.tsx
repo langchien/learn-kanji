@@ -67,7 +67,7 @@ export default async function HomePage() {
         </Card>
       ) : (
         <section className="grid gap-6 lg:grid-cols-2" aria-label="Chi tiết tiến độ và từ sai">
-          <LessonProgressList lessons={data.lessons} />
+          <LessonProgressList lessons={data.lessons} lessonFolders={data.lessonFolders} />
           <MistakeSpotlight
             topMistakes={data.topMistakes}
             activeMistakesCount={data.activeMistakesCount}

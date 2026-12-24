@@ -1,14 +1,17 @@
 import { z } from 'zod'
 
 import { MIN_EASE } from '@/lib/flashcard/srs'
+import { MAX_LESSON_FOLDER_DEPTH } from '@/lib/lesson-folders/tree'
 
 export const BACKUP_FORMAT = 'learn-kanji-backup' as const
-export const BACKUP_SCHEMA_VERSION = 1 as const
+export const BACKUP_SCHEMA_VERSION_V1 = 1 as const
+export const BACKUP_SCHEMA_VERSION = 2 as const
 export const MAX_BACKUP_BYTES = 15 * 1024 * 1024
 
 export type BackupRestoreMode = 'replace' | 'merge'
 
 export interface BackupSummary {
+  lessonFolders: number
   lessons: number
   radicals: number
   topics: number
@@ -27,7 +30,7 @@ export interface BackupValidationIssue {
 }
 
 export type ParseBackupResult =
-  | { ok: true; data: BackupPayloadV1; summary: BackupSummary }
+  | { ok: true; data: BackupPayload; summary: BackupSummary }
   | { ok: false; errors: BackupValidationIssue[] }
 
 const ISO_DATE_SCHEMA = z.iso.datetime({
@@ -55,13 +58,31 @@ function intSchema(label: string, options?: { min?: number }) {
   return base
 }
 
-const backupLessonSchema = z.object({
+const folderPathArraySchema = z
+  .array(nonEmptyString('Tên thư mục'), { error: 'Đường dẫn thư mục phải là mảng chuỗi.' })
+  .min(1, { error: 'Đường dẫn thư mục phải có ít nhất 1 cấp.' })
+  .max(MAX_LESSON_FOLDER_DEPTH, {
+    error: `Đường dẫn thư mục tối đa ${MAX_LESSON_FOLDER_DEPTH} cấp.`,
+  })
+
+const backupLessonFolderSchema = z.object({
+  path: folderPathArraySchema,
+  orderIndex: intSchema('orderIndex'),
+  createdAt: ISO_DATE_SCHEMA,
+  updatedAt: ISO_DATE_SCHEMA,
+})
+
+const backupLessonSchemaV1 = z.object({
   code: nonEmptyString('Mã bài học (code)'),
   title: nonEmptyString('Tiêu đề bài học (title)'),
   jlptLevel: z.string({ error: 'jlptLevel phải là chuỗi hoặc null.' }).nullable(),
   orderIndex: intSchema('orderIndex'),
   createdAt: ISO_DATE_SCHEMA,
   updatedAt: ISO_DATE_SCHEMA,
+})
+
+const backupLessonSchemaV2 = backupLessonSchemaV1.extend({
+  folderPath: folderPathArraySchema.nullable(),
 })
 
 const backupRadicalSchema = z.object({
@@ -269,15 +290,11 @@ const backupFlashcardSrsItemSchema = z
   })
   .superRefine((item, ctx) => validateItemReference(item, ctx, 'Mục flashcardSrs'))
 
-export const backupPayloadV1Schema = z.object({
+const backupPayloadBaseShape = {
   format: z.literal(BACKUP_FORMAT, {
     error: `Định dạng file không hợp lệ (format phải là "${BACKUP_FORMAT}").`,
   }),
-  schemaVersion: z.literal(BACKUP_SCHEMA_VERSION, {
-    error: `Phiên bản schema không được hỗ trợ (yêu cầu schemaVersion = ${BACKUP_SCHEMA_VERSION}).`,
-  }),
   exportedAt: ISO_DATE_SCHEMA,
-  lessons: z.array(backupLessonSchema, { error: 'lessons phải là mảng bài học.' }),
   radicals: z.array(backupRadicalSchema, { error: 'radicals phải là mảng bộ thủ.' }),
   topics: z.array(backupTopicSchema, { error: 'topics phải là mảng chủ đề.' }),
   kanjis: z.array(backupKanjiSchema, { error: 'kanjis phải là mảng chữ Hán.' }),
@@ -289,15 +306,44 @@ export const backupPayloadV1Schema = z.object({
   flashcardSrs: z.array(backupFlashcardSrsItemSchema, {
     error: 'flashcardSrs phải là mảng trạng thái SRS.',
   }),
+}
+
+export const backupPayloadV1Schema = z.object({
+  ...backupPayloadBaseShape,
+  schemaVersion: z.literal(BACKUP_SCHEMA_VERSION_V1, {
+    error: `Phiên bản schema không được hỗ trợ (yêu cầu schemaVersion = ${BACKUP_SCHEMA_VERSION_V1}).`,
+  }),
+  lessons: z.array(backupLessonSchemaV1, { error: 'lessons phải là mảng bài học.' }),
 })
 
+export const backupPayloadV2Schema = z.object({
+  ...backupPayloadBaseShape,
+  schemaVersion: z.literal(BACKUP_SCHEMA_VERSION, {
+    error: `Phiên bản schema không được hỗ trợ (yêu cầu schemaVersion = ${BACKUP_SCHEMA_VERSION}).`,
+  }),
+  lessonFolders: z.array(backupLessonFolderSchema, {
+    error: 'lessonFolders phải là mảng thư mục bài học.',
+  }),
+  lessons: z.array(backupLessonSchemaV2, { error: 'lessons phải là mảng bài học.' }),
+})
+
+export const backupPayloadSchema = z.discriminatedUnion('schemaVersion', [
+  backupPayloadV1Schema,
+  backupPayloadV2Schema,
+], {
+  error: `Phiên bản schema không được hỗ trợ (chỉ chấp nhận schemaVersion = ${BACKUP_SCHEMA_VERSION_V1} hoặc ${BACKUP_SCHEMA_VERSION}).`,
+})
+
+export type BackupLessonFolder = z.infer<typeof backupLessonFolderSchema>
 export type BackupPayloadV1 = z.infer<typeof backupPayloadV1Schema>
+export type BackupPayloadV2 = z.infer<typeof backupPayloadV2Schema>
+export type BackupPayload = BackupPayloadV1 | BackupPayloadV2
 
 export const restoreRequestSchema = z.object({
   mode: z.enum(['replace', 'merge'], {
     error: 'Chế độ khôi phục (mode) phải là "replace" hoặc "merge".',
   }),
-  backup: backupPayloadV1Schema,
+  backup: backupPayloadSchema,
 })
 
 export function formatZodPath(path: readonly PropertyKey[]): string {
@@ -309,7 +355,7 @@ export function formatZodPath(path: readonly PropertyKey[]): string {
   }, '')
 }
 
-export function summarizeBackupPayload(data: BackupPayloadV1): BackupSummary {
+export function summarizeBackupPayload(data: BackupPayload): BackupSummary {
   let learnedKanjis = 0
   for (const kanji of data.kanjis) {
     if (kanji.isLearned) learnedKanjis += 1
@@ -321,6 +367,7 @@ export function summarizeBackupPayload(data: BackupPayloadV1): BackupSummary {
   }
 
   return {
+    lessonFolders: data.schemaVersion === 2 ? data.lessonFolders.length : 0,
     lessons: data.lessons.length,
     radicals: data.radicals.length,
     topics: data.topics.length,
@@ -363,7 +410,7 @@ export function parseBackupJson(rawText: string): ParseBackupResult {
     }
   }
 
-  const parsed = backupPayloadV1Schema.safeParse(raw)
+  const parsed = backupPayloadSchema.safeParse(raw)
   if (!parsed.success) {
     return {
       ok: false,

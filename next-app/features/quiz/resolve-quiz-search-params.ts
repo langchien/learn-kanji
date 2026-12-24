@@ -1,7 +1,7 @@
 import type { MistakeScopePreselection } from '@/features/scope/use-scope-selection'
 import type { QuizWorkspaceData } from '@/lib/quiz/scope'
 
-export type QuizSourceMode = 'all' | 'lesson' | 'radical' | 'topic' | 'gemini' | 'mistakes'
+export type QuizSourceMode = 'all' | 'lesson' | 'folder' | 'radical' | 'topic' | 'gemini' | 'mistakes'
 
 export interface QuizMistakeParamRow {
   id: string
@@ -46,6 +46,9 @@ export function resolveQuizSearchParams({
   if (rawSource === 'lesson' && rawId) {
     const matched = workspace.lessons.find((l) => l.id === rawId || l.code === rawId)
     if (matched) return { initialSource: 'lesson', initialTargetId: matched.id, initialMistakeSelection: null }
+  } else if (rawSource === 'folder' && rawId) {
+    const matched = workspace.lessonFolders.find((f) => f.id === rawId)
+    if (matched) return { initialSource: 'folder', initialTargetId: matched.id, initialMistakeSelection: null }
   } else if (rawSource === 'radical' && rawId) {
     const baseId = workspace.variantToBaseRadicalMap[rawId] ?? rawId
     const matched = workspace.radicals.find((r) => r.id === baseId)

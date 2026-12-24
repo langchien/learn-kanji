@@ -2,16 +2,20 @@ import type { Prisma, PrismaClient } from '@/generated/prisma/client'
 import {
   BACKUP_FORMAT,
   BACKUP_SCHEMA_VERSION,
-  type BackupPayloadV1,
+  type BackupLessonFolder,
+  type BackupPayload,
+  type BackupPayloadV2,
   type BackupRestoreMode,
   type BackupSummary,
 } from '@/lib/backup/schema'
+import { buildFolderPathMap } from '@/lib/lesson-folders/tree'
 import { prisma } from '@/lib/prisma'
 
 export type BackupOverviewCounts = BackupSummary
 
 export interface BackupRestoreResult {
   mode: BackupRestoreMode
+  lessonFolders: number
   lessons: number
   radicals: number
   topics: number
@@ -24,6 +28,18 @@ export interface BackupRestoreResult {
   flashcardSrsUpserted: number
   flashcardSrsSkipped: number
   mistakeBankUpserted: number
+}
+
+function normalizeFolderNameKey(name: string): string {
+  return name.trim().toLowerCase()
+}
+
+function buildFolderPathKey(segments: readonly string[]): string {
+  return segments.map(normalizeFolderNameKey).join('\u0000')
+}
+
+function buildSiblingKey(parentId: string | null, name: string): string {
+  return `${parentId ?? '__ROOT__'}\u0000${normalizeFolderNameKey(name)}`
 }
 
 type QuizOptionPayload = {
@@ -59,6 +75,7 @@ export async function getBackupOverviewCounts(
   db: PrismaClient = prisma
 ): Promise<BackupOverviewCounts> {
   const [
+    lessonFolders,
     lessons,
     radicals,
     topics,
@@ -70,6 +87,7 @@ export async function getBackupOverviewCounts(
     flashcardSrs,
     mistakeBank,
   ] = await Promise.all([
+    db.lessonFolder.count(),
     db.lesson.count(),
     db.radical.count(),
     db.topic.count(),
@@ -83,6 +101,7 @@ export async function getBackupOverviewCounts(
   ])
 
   return {
+    lessonFolders,
     lessons,
     radicals,
     topics,
@@ -99,12 +118,24 @@ export async function getBackupOverviewCounts(
 export async function exportFullBackupFromDb(
   db: PrismaClient = prisma,
   now: Date = new Date()
-): Promise<BackupPayloadV1> {
-  const [lessons, radicals, topics, kanjis, compounds, quizSets, mistakeBank, flashcardSrs] =
-    await Promise.all([
-      db.lesson.findMany({
-        orderBy: [{ orderIndex: 'asc' }, { code: 'asc' }],
-      }),
+): Promise<BackupPayloadV2> {
+  const [
+    lessonFolders,
+    lessons,
+    radicals,
+    topics,
+    kanjis,
+    compounds,
+    quizSets,
+    mistakeBank,
+    flashcardSrs,
+  ] = await Promise.all([
+    db.lessonFolder.findMany({
+      orderBy: [{ orderIndex: 'asc' }, { name: 'asc' }],
+    }),
+    db.lesson.findMany({
+      orderBy: [{ orderIndex: 'asc' }, { code: 'asc' }],
+    }),
       db.radical.findMany({
         include: { variantOf: { select: { symbol: true } } },
         orderBy: { symbol: 'asc' },
@@ -167,7 +198,32 @@ export async function exportFullBackupFromDb(
       }),
     ])
 
-  const exportedMistakes: BackupPayloadV1['mistakeBank'] = []
+  const folderPathMap = buildFolderPathMap(lessonFolders)
+  const exportedLessonFolders: BackupLessonFolder[] = lessonFolders
+    .map((folder) => {
+      const folderPath = folderPathMap.get(folder.id) ?? [folder.name]
+      return {
+        path: folderPath,
+        pathLabel: folderPath.join(' / '),
+        orderIndex: folder.orderIndex,
+        createdAt: folder.createdAt.toISOString(),
+        updatedAt: folder.updatedAt.toISOString(),
+      }
+    })
+    .sort(
+      (a, b) =>
+        a.path.length - b.path.length ||
+        a.orderIndex - b.orderIndex ||
+        a.pathLabel.localeCompare(b.pathLabel, 'vi')
+    )
+    .map(({ path, orderIndex, createdAt, updatedAt }) => ({
+      path,
+      orderIndex,
+      createdAt,
+      updatedAt,
+    }))
+
+  const exportedMistakes: BackupPayloadV2['mistakeBank'] = []
   for (const row of mistakeBank) {
     if (row.itemType === 'KANJI') {
       if (!row.kanji) continue
@@ -192,7 +248,7 @@ export async function exportFullBackupFromDb(
     }
   }
 
-  const exportedFlashcards: BackupPayloadV1['flashcardSrs'] = []
+  const exportedFlashcards: BackupPayloadV2['flashcardSrs'] = []
   for (const row of flashcardSrs) {
     if (row.itemType === 'KANJI') {
       if (!row.kanji) continue
@@ -231,11 +287,13 @@ export async function exportFullBackupFromDb(
     format: BACKUP_FORMAT,
     schemaVersion: BACKUP_SCHEMA_VERSION,
     exportedAt: now.toISOString(),
+    lessonFolders: exportedLessonFolders,
     lessons: lessons.map((lesson) => ({
       code: lesson.code,
       title: lesson.title,
       jlptLevel: lesson.jlptLevel,
       orderIndex: lesson.orderIndex,
+      folderPath: lesson.folderId ? (folderPathMap.get(lesson.folderId) ?? null) : null,
       createdAt: lesson.createdAt.toISOString(),
       updatedAt: lesson.updatedAt.toISOString(),
     })),
@@ -317,7 +375,7 @@ export async function exportFullBackupFromDb(
 
 export async function runRestoreBackupTx(
   tx: Prisma.TransactionClient,
-  payload: BackupPayloadV1,
+  payload: BackupPayload,
   mode: BackupRestoreMode
 ): Promise<BackupRestoreResult> {
   if (mode === 'replace') {
@@ -335,11 +393,116 @@ export async function runRestoreBackupTx(
     await tx.radical.updateMany({ data: { variantOfId: null } })
     await tx.radical.deleteMany()
     await tx.lesson.deleteMany()
+    await tx.lessonFolder.deleteMany()
+  }
+
+  // Bước 0: Khôi phục cây thư mục bài học (chỉ với Backup v2)
+  const folderIdByPathKey = new Map<string, string>()
+  const folderIdBySiblingKey = new Map<string, string>()
+  const maxOrderByParentKey = new Map<string, number>()
+  const restoredFolderKeys = new Set<string>()
+
+  if (mode === 'merge') {
+    const existingFolders = await tx.lessonFolder.findMany({
+      select: { id: true, name: true, parentId: true, orderIndex: true },
+    })
+    const existingPathMap = buildFolderPathMap(existingFolders)
+    for (const folder of existingFolders) {
+      const parentKey = folder.parentId ?? '__ROOT__'
+      const currentMax = maxOrderByParentKey.get(parentKey) ?? -1
+      if (folder.orderIndex > currentMax) {
+        maxOrderByParentKey.set(parentKey, folder.orderIndex)
+      }
+      folderIdBySiblingKey.set(buildSiblingKey(folder.parentId, folder.name), folder.id)
+      const pathNames = existingPathMap.get(folder.id)
+      if (pathNames && pathNames.length > 0) {
+        folderIdByPathKey.set(buildFolderPathKey(pathNames), folder.id)
+      }
+    }
+  }
+
+  const ensureFolderPath = async (
+    segments: readonly string[],
+    leafMeta?: Pick<BackupLessonFolder, 'orderIndex' | 'createdAt' | 'updatedAt'>
+  ): Promise<string | null> => {
+    const normalizedSegments = segments.map((s) => s.trim()).filter((s) => s.length > 0)
+    if (normalizedSegments.length === 0) return null
+
+    let parentId: string | null = null
+    const walkedSegments: string[] = []
+
+    for (let i = 0; i < normalizedSegments.length; i++) {
+      const segment = normalizedSegments[i]
+      walkedSegments.push(segment)
+      const pathKey = buildFolderPathKey(walkedSegments)
+      const siblingKey = buildSiblingKey(parentId, segment)
+      const isLeaf = i === normalizedSegments.length - 1
+
+      const existingId = folderIdBySiblingKey.get(siblingKey) ?? folderIdByPathKey.get(pathKey)
+      if (existingId) {
+        parentId = existingId
+        folderIdByPathKey.set(pathKey, existingId)
+        restoredFolderKeys.add(pathKey)
+        continue
+      }
+
+      const parentKey = parentId ?? '__ROOT__'
+      const nextOrderIndex =
+        isLeaf && leafMeta && mode === 'replace'
+          ? leafMeta.orderIndex
+          : (maxOrderByParentKey.get(parentKey) ?? -1) + 1
+
+      const created: { id: string; orderIndex: number } = await tx.lessonFolder.create({
+        data: {
+          name: segment,
+          parentId,
+          orderIndex: nextOrderIndex,
+          ...(isLeaf && leafMeta
+            ? {
+                createdAt: new Date(leafMeta.createdAt),
+                updatedAt: new Date(leafMeta.updatedAt),
+              }
+            : {}),
+        },
+        select: { id: true, orderIndex: true },
+      })
+
+      const prevMax = maxOrderByParentKey.get(parentKey) ?? -1
+      if (created.orderIndex > prevMax) {
+        maxOrderByParentKey.set(parentKey, created.orderIndex)
+      }
+
+      folderIdBySiblingKey.set(siblingKey, created.id)
+      folderIdByPathKey.set(pathKey, created.id)
+      restoredFolderKeys.add(pathKey)
+      parentId = created.id
+    }
+
+    return parentId
+  }
+
+  if (payload.schemaVersion === 2) {
+    const sortedFolders = [...payload.lessonFolders].sort(
+      (a, b) => a.path.length - b.path.length || a.orderIndex - b.orderIndex
+    )
+    for (const folder of sortedFolders) {
+      await ensureFolderPath(folder.path, {
+        orderIndex: folder.orderIndex,
+        createdAt: folder.createdAt,
+        updatedAt: folder.updatedAt,
+      })
+    }
   }
 
   // Bước 1: Upsert lessons theo code
   const lessonIdByCode = new Map<string, string>()
   for (const lesson of payload.lessons) {
+    const hasV2FolderPath = payload.schemaVersion === 2
+    const targetFolderId =
+      hasV2FolderPath && 'folderPath' in lesson && lesson.folderPath
+        ? await ensureFolderPath(lesson.folderPath)
+        : null
+
     const saved = await tx.lesson.upsert({
       where: { code: lesson.code },
       create: {
@@ -347,6 +510,7 @@ export async function runRestoreBackupTx(
         title: lesson.title,
         jlptLevel: lesson.jlptLevel,
         orderIndex: lesson.orderIndex,
+        folderId: hasV2FolderPath ? targetFolderId : null,
         createdAt: new Date(lesson.createdAt),
         updatedAt: new Date(lesson.updatedAt),
       },
@@ -354,6 +518,8 @@ export async function runRestoreBackupTx(
         title: lesson.title,
         jlptLevel: lesson.jlptLevel,
         orderIndex: lesson.orderIndex,
+        // Bất biến tương thích ngược: Backup v1 ở chế độ merge TUYỆT ĐỐI không ghi đè folderId hiện có
+        ...(hasV2FolderPath ? { folderId: targetFolderId } : {}),
         updatedAt: new Date(lesson.updatedAt),
       },
       select: { id: true },
@@ -841,6 +1007,7 @@ export async function runRestoreBackupTx(
 
   return {
     mode,
+    lessonFolders: restoredFolderKeys.size,
     lessons: lessonIdByCode.size,
     radicals: radicalIdBySymbol.size,
     topics: topicIdByName.size,
@@ -857,7 +1024,7 @@ export async function runRestoreBackupTx(
 }
 
 export async function restoreBackupInDb(
-  payload: BackupPayloadV1,
+  payload: BackupPayload,
   mode: BackupRestoreMode,
   db: PrismaClient = prisma
 ): Promise<BackupRestoreResult> {

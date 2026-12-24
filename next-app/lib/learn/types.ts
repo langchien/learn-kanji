@@ -1,3 +1,5 @@
+import type { LessonFolderRecord } from '@/lib/lesson-folders/tree'
+
 export type LearnTabKey = 'lesson' | 'radical' | 'topic'
 
 export interface LearnLessonGroup {
@@ -6,6 +8,7 @@ export interface LearnLessonGroup {
   title: string
   jlptLevel: string | null
   orderIndex: number
+  folderId: string | null
   kanjiIds: string[]
   learnedCount: number
   totalCount: number
@@ -91,6 +94,7 @@ export interface LearnPageData {
   totalKanjis: number
   totalLearned: number
   lessons: LearnLessonGroup[]
+  lessonFolders: LessonFolderRecord[]
   radicals: LearnRadicalGroup[]
   topics: LearnTopicGroup[]
   kanjisById: Record<string, LearnKanjiDetail>

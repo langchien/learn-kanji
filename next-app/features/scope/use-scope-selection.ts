@@ -3,6 +3,13 @@
 import * as React from 'react'
 
 import {
+  buildLessonFolderTree,
+  getDescendantLessonIds,
+  type LessonFolderNode,
+  type LessonFolderRecord,
+  type LessonTreeResult,
+} from '@/lib/lesson-folders/tree'
+import {
   filterQuizScope,
   type QuizLessonOption,
   type QuizRadicalOption,
@@ -13,7 +20,15 @@ import {
   type ScopeFilterParams,
 } from '@/lib/quiz/scope'
 
-export type ScopeSource = 'all' | 'lesson' | 'lessons' | 'radical' | 'topic' | 'gemini' | 'mistakes'
+export type ScopeSource =
+  | 'all'
+  | 'lesson'
+  | 'lessons'
+  | 'folder'
+  | 'radical'
+  | 'topic'
+  | 'gemini'
+  | 'mistakes'
 
 export interface MistakeScopePreselection {
   mistakeIds: string[]
@@ -26,10 +41,13 @@ export interface ScopeSelectionState<TSource extends ScopeSource = ScopeSource> 
   source: TSource
   lessonId: string
   lessonIds: string[]
+  folderId: string
   radicalId: string
   topicId: string
   scopedData: { kanjis: ScopedKanjiItem[]; compounds: ScopedCompoundItem[] }
+  lessonTree: LessonTreeResult<QuizLessonOption>
   selectedLesson: QuizLessonOption | undefined
+  selectedFolder: LessonFolderNode<QuizLessonOption> | undefined
   selectedRadical: QuizRadicalOption | undefined
   selectedTopic: QuizTopicOption | undefined
 }
@@ -38,6 +56,8 @@ export interface ScopeSelectionActions<TSource extends ScopeSource = ScopeSource
   setSource: (source: TSource) => void
   setLessonId: (lessonId: string) => void
   toggleLessonId: (lessonId: string, checked: boolean) => void
+  setFolderId: (folderId: string) => void
+  toggleFolderLessons: (descendantLessonIds: readonly string[], checked: boolean) => void
   setRadicalId: (radicalId: string) => void
   setTopicId: (topicId: string) => void
 }
@@ -60,6 +80,11 @@ export function useScopeSelection<TSource extends ScopeSource>({
   const [lessonIds, setLessonIds] = React.useState<string[]>(() =>
     workspace.lessons[0] ? [workspace.lessons[0].id] : []
   )
+  const [folderId, setFolderId] = React.useState<string>(() =>
+    initialSource === 'folder' && initialTargetId
+      ? initialTargetId
+      : (workspace.lessonFolders[0]?.id ?? '')
+  )
   const [radicalId, setRadicalId] = React.useState<string>(() =>
     initialSource === 'radical' && initialTargetId ? initialTargetId : (workspace.radicals[0]?.id ?? '')
   )
@@ -67,15 +92,44 @@ export function useScopeSelection<TSource extends ScopeSource>({
     initialSource === 'topic' && initialTargetId ? initialTargetId : (workspace.topics[0]?.id ?? '')
   )
 
+  const kanjiIdsByLessonId = React.useMemo(() => {
+    const map = new Map<string, string[]>()
+    for (const k of workspace.kanjis) {
+      for (const lid of k.lessonIds) {
+        const list = map.get(lid)
+        if (list) list.push(k.id)
+        else map.set(lid, [k.id])
+      }
+    }
+    return map
+  }, [workspace.kanjis])
+
+  const lessonTree = React.useMemo(
+    () =>
+      buildLessonFolderTree(workspace.lessonFolders, workspace.lessons, {
+        getFolderId: (lesson) => lesson.folderId,
+        getLessonId: (lesson) => lesson.id,
+        getKanjiIds: (lesson) => kanjiIdsByLessonId.get(lesson.id) ?? [],
+      }),
+    [workspace.lessonFolders, workspace.lessons, kanjiIdsByLessonId]
+  )
+
+  const selectedFolderDescendantIds = React.useMemo(
+    () => (folderId ? getDescendantLessonIds(folderId, lessonTree.folderById) : []),
+    [folderId, lessonTree.folderById]
+  )
+
   const scopeParams = React.useMemo<ScopeFilterParams>(
     () => ({
       source: source === 'gemini' || source === 'mistakes' ? 'all' : source,
       lessonId,
       lessonIds,
+      folderId,
+      descendantLessonIds: source === 'folder' ? selectedFolderDescendantIds : undefined,
       radicalId,
       topicId,
     }),
-    [source, lessonId, lessonIds, radicalId, topicId]
+    [source, lessonId, lessonIds, folderId, selectedFolderDescendantIds, radicalId, topicId]
   )
 
   const scopedData = React.useMemo(() => {
@@ -93,12 +147,26 @@ export function useScopeSelection<TSource extends ScopeSource>({
       source,
       lessonId,
       lessonIds,
+      folderId,
+      descendantLessonIds: source === 'folder' ? selectedFolderDescendantIds : undefined,
       radicalId,
       topicId,
     })
-  }, [source, mistakeSelection, workspace.kanjis, workspace.compounds, lessonId, lessonIds, radicalId, topicId])
+  }, [
+    source,
+    mistakeSelection,
+    workspace.kanjis,
+    workspace.compounds,
+    lessonId,
+    lessonIds,
+    folderId,
+    selectedFolderDescendantIds,
+    radicalId,
+    topicId,
+  ])
 
   const selectedLesson = workspace.lessons.find((l) => l.id === lessonId)
+  const selectedFolder = folderId ? lessonTree.folderById.get(folderId) : undefined
   const selectedRadical = workspace.radicals.find((r) => r.id === radicalId)
   const selectedTopic = workspace.topics.find((t) => t.id === topicId)
 
@@ -108,25 +176,64 @@ export function useScopeSelection<TSource extends ScopeSource>({
       checked ? (prev.includes(targetId) ? prev : [...prev, targetId]) : prev.filter((id) => id !== targetId)
     )
   }, [])
+  const toggleFolderLessons = React.useCallback(
+    (descendantLessonIds: readonly string[], checked: boolean) => {
+      if (descendantLessonIds.length === 0) return
+      const targetSet = new Set(descendantLessonIds)
+      setLessonIds((prev) => {
+        if (checked) {
+          const next = new Set(prev)
+          for (const id of descendantLessonIds) next.add(id)
+          return Array.from(next)
+        }
+        return prev.filter((id) => !targetSet.has(id))
+      })
+    },
+    []
+  )
 
   const state = React.useMemo<ScopeSelectionState<TSource>>(
     () => ({
       source,
       lessonId,
       lessonIds,
+      folderId,
       radicalId,
       topicId,
       scopedData,
+      lessonTree,
       selectedLesson,
+      selectedFolder,
       selectedRadical,
       selectedTopic,
     }),
-    [source, lessonId, lessonIds, radicalId, topicId, scopedData, selectedLesson, selectedRadical, selectedTopic]
+    [
+      source,
+      lessonId,
+      lessonIds,
+      folderId,
+      radicalId,
+      topicId,
+      scopedData,
+      lessonTree,
+      selectedLesson,
+      selectedFolder,
+      selectedRadical,
+      selectedTopic,
+    ]
   )
 
   const actions = React.useMemo<ScopeSelectionActions<TSource>>(
-    () => ({ setSource, setLessonId, toggleLessonId, setRadicalId, setTopicId }),
-    [setSource, toggleLessonId]
+    () => ({
+      setSource,
+      setLessonId,
+      toggleLessonId,
+      setFolderId,
+      toggleFolderLessons,
+      setRadicalId,
+      setTopicId,
+    }),
+    [setSource, toggleLessonId, toggleFolderLessons]
   )
 
   const getScopeTitle = React.useCallback(
@@ -134,6 +241,11 @@ export function useScopeSelection<TSource extends ScopeSource>({
       if (source === 'all') return allLabel
       if (source === 'lesson') {
         return selectedLesson ? `${selectedLesson.code} · ${selectedLesson.title}` : 'Theo bài học'
+      }
+      if (source === 'folder') {
+        return selectedFolder
+          ? `Thư mục: ${selectedFolder.name} (${selectedFolder.descendantLessonIds.length} bài)`
+          : 'Theo thư mục'
       }
       if (source === 'lessons') {
         const codes = workspace.lessons.filter((l) => lessonIds.includes(l.id)).map((l) => l.code)
@@ -146,7 +258,7 @@ export function useScopeSelection<TSource extends ScopeSource>({
       if (source === 'mistakes') return 'Luyện tập từ Sổ từ sai'
       return 'Phạm vi đã chọn'
     },
-    [source, workspace.lessons, lessonIds, selectedLesson, selectedRadical, selectedTopic]
+    [source, workspace.lessons, lessonIds, selectedLesson, selectedFolder, selectedRadical, selectedTopic]
   )
 
   return { state, actions, scopeParams, getScopeTitle }
@@ -154,6 +266,7 @@ export function useScopeSelection<TSource extends ScopeSource>({
 
 export interface ScopePickerMeta {
   lessons: QuizLessonOption[]
+  lessonFolders: LessonFolderRecord[]
   radicals: QuizRadicalOption[]
   topics: QuizTopicOption[]
   unitNoun: string

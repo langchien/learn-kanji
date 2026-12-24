@@ -8,6 +8,7 @@ import {
 } from '@/features/import/pipeline/execute-lesson-import'
 import {
   previewLessonImport,
+  TARGET_FOLDER_AUTO,
   type LessonImportPreview,
 } from '@/features/import/pipeline/preview-lesson'
 import {
@@ -18,6 +19,7 @@ import {
 } from '@/lib/import/import-quiz-set'
 import { validateLessonImport, type ValidationIssue } from '@/lib/import/lesson-schema'
 import { validateQuizSetImport, type QuizValidationIssue } from '@/lib/import/quiz-set-schema'
+import { prisma } from '@/lib/prisma'
 import { revalidateAfterImport } from '@/lib/revalidate'
 
 const rawJsonSchema = z.string().trim().min(1, 'Nội dung JSON không được để trống.')
@@ -56,7 +58,8 @@ export type QuizImportActionState = {
 }
 
 export async function previewLessonImportAction(
-  rawJson: string
+  rawJson: string,
+  targetFolderSelection?: string
 ): Promise<LessonPreviewActionState> {
   const inputErrors = inputIssue(rawJson)
   if (inputErrors) {
@@ -73,8 +76,10 @@ export async function previewLessonImportAction(
     }
   }
 
+  const selection = targetFolderSelection?.trim() || TARGET_FOLDER_AUTO
+
   try {
-    const preview = await previewLessonImport(validation.data)
+    const preview = await previewLessonImport(validation.data, prisma, selection)
     return {
       ok: true,
       errors: [],
@@ -93,7 +98,10 @@ export async function previewLessonImportAction(
   }
 }
 
-export async function confirmLessonImportAction(rawJson: string): Promise<LessonImportActionState> {
+export async function confirmLessonImportAction(
+  rawJson: string,
+  targetFolderSelection?: string
+): Promise<LessonImportActionState> {
   const inputErrors = inputIssue(rawJson)
   if (inputErrors) {
     return { ok: false, errors: inputErrors, warnings: [], result: null }
@@ -109,8 +117,10 @@ export async function confirmLessonImportAction(rawJson: string): Promise<Lesson
     }
   }
 
+  const selection = targetFolderSelection?.trim() || TARGET_FOLDER_AUTO
+
   try {
-    const result = await executeLessonImport(validation.data)
+    const result = await executeLessonImport(validation.data, prisma, selection)
     revalidateAfterImport()
     return {
       ok: true,

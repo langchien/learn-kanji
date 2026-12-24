@@ -2,11 +2,13 @@
 
 import * as React from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import {
   BookOpenIcon,
   CheckCircle2Icon,
   EyeIcon,
   FileJsonIcon,
+  FolderIcon,
   Trash2Icon,
   UploadIcon,
 } from 'lucide-react'
@@ -30,23 +32,65 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { Spinner } from '@/components/ui/spinner'
 import { Textarea } from '@/components/ui/textarea'
 import { LessonPreviewCard } from '@/features/import/lesson-preview-card'
 import { PromptStepCard } from '@/features/import/prompt-step-card'
 import { ValidationIssuesPanel } from '@/features/import/validation-issues-panel'
 import { LESSON_IMPORT_PROMPT } from '@/lib/import/prompts'
+import {
+  buildLessonFolderTree,
+  flattenFolderOptions,
+  type LessonFolderRecord,
+} from '@/lib/lesson-folders/tree'
+
+const TARGET_FOLDER_AUTO = '__auto__'
+const TARGET_FOLDER_ROOT = '__root__'
 
 type LessonImportPanelProps = {
   sampleLessonJson: string
+  lessonFolders: LessonFolderRecord[]
 }
 
-export function LessonImportPanel({ sampleLessonJson }: LessonImportPanelProps) {
+export function LessonImportPanel({ sampleLessonJson, lessonFolders }: LessonImportPanelProps) {
+  const router = useRouter()
   const [rawJson, setRawJson] = React.useState('')
+  const [targetFolderSelection, setTargetFolderSelection] =
+    React.useState<string>(TARGET_FOLDER_AUTO)
   const [previewState, setPreviewState] = React.useState<LessonPreviewActionState | null>(null)
   const [importState, setImportState] = React.useState<LessonImportActionState | null>(null)
   const [isPendingPreview, startPreviewTransition] = React.useTransition()
   const [isPendingImport, startImportTransition] = React.useTransition()
+
+  const folderOptions = React.useMemo(() => {
+    const tree = buildLessonFolderTree(lessonFolders, [], {
+      getFolderId: () => null,
+      getLessonId: () => '',
+      getKanjiIds: () => [],
+    })
+    return flattenFolderOptions(tree.roots)
+  }, [lessonFolders])
+
+  const targetFolderItems = React.useMemo(
+    () => [
+      { value: TARGET_FOLDER_AUTO, label: 'Theo JSON / Giữ nguyên thư mục hiện tại' },
+      { value: TARGET_FOLDER_ROOT, label: 'Cấp gốc (Chưa phân loại)' },
+      ...folderOptions.map((option) => ({
+        value: option.id,
+        label: option.pathLabel,
+      })),
+    ],
+    [folderOptions]
+  )
 
   function handleLoadSample() {
     setRawJson(sampleLessonJson)
@@ -67,10 +111,16 @@ export function LessonImportPanel({ sampleLessonJson }: LessonImportPanelProps) 
     setImportState(null)
   }
 
+  function handleTargetFolderChange(value: string | null) {
+    setTargetFolderSelection(value ?? TARGET_FOLDER_AUTO)
+    setPreviewState(null)
+    setImportState(null)
+  }
+
   function handlePreview() {
     setImportState(null)
     startPreviewTransition(async () => {
-      const result = await previewLessonImportAction(rawJson)
+      const result = await previewLessonImportAction(rawJson, targetFolderSelection)
       setPreviewState(result)
       if (!result.ok) {
         toast.error('Dữ liệu JSON chưa hợp lệ, vui lòng kiểm tra lỗi đỏ.')
@@ -84,13 +134,18 @@ export function LessonImportPanel({ sampleLessonJson }: LessonImportPanelProps) 
 
   function handleConfirmImport() {
     startImportTransition(async () => {
-      const result = await confirmLessonImportAction(rawJson)
+      const result = await confirmLessonImportAction(rawJson, targetFolderSelection)
       setImportState(result)
       if (result.ok && result.result) {
+        const folderNote =
+          result.result.foldersCreated > 0
+            ? `, tạo mới ${result.result.foldersCreated} thư mục`
+            : ''
         toast.success(
-          `Đã import bài ${result.result.lessonCode} (${result.result.kanjisCreated} chữ mới, ${result.result.kanjisUpdated} cập nhật).`
+          `Đã import bài ${result.result.lessonCode} (${result.result.kanjisCreated} chữ mới, ${result.result.kanjisUpdated} cập nhật${folderNote}).`
         )
-        const refreshed = await previewLessonImportAction(rawJson)
+        router.refresh()
+        const refreshed = await previewLessonImportAction(rawJson, targetFolderSelection)
         setPreviewState(refreshed)
       } else {
         toast.error('Import thất bại, vui lòng kiểm tra chi tiết lỗi.')
@@ -145,6 +200,47 @@ export function LessonImportPanel({ sampleLessonJson }: LessonImportPanelProps) 
         </CardHeader>
         <CardContent>
           <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="lesson-target-folder">Thư mục đích (tùy chọn)</FieldLabel>
+              <Select
+                items={targetFolderItems}
+                value={targetFolderSelection}
+                onValueChange={handleTargetFolderChange}
+                disabled={isPendingPreview || isPendingImport}
+              >
+                <SelectTrigger
+                  id="lesson-target-folder"
+                  aria-label="Thư mục đích"
+                  className="w-full sm:max-w-lg"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectLabel>Chế độ mặc định</SelectLabel>
+                    <SelectItem value={TARGET_FOLDER_AUTO}>
+                      Theo JSON / Giữ nguyên thư mục hiện tại
+                    </SelectItem>
+                    <SelectItem value={TARGET_FOLDER_ROOT}>Cấp gốc (Chưa phân loại)</SelectItem>
+                  </SelectGroup>
+                  {folderOptions.length > 0 && (
+                    <SelectGroup>
+                      <SelectLabel>Thư mục hiện có</SelectLabel>
+                      {folderOptions.map((option) => (
+                        <SelectItem key={option.id} value={option.id}>
+                          <FolderIcon />
+                          <span>{option.pathLabel}</span>
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  )}
+                </SelectContent>
+              </Select>
+              <FieldDescription>
+                Chế độ mặc định sẽ ưu tiên trường folder_path trong JSON; nếu JSON không khai báo và
+                bài học đã tồn tại thì giữ nguyên thư mục hiện tại.
+              </FieldDescription>
+            </Field>
             <Field data-invalid={activeErrors.length > 0 || undefined}>
               <FieldLabel htmlFor="lesson-json-input">Nội dung JSON bài học Kanji</FieldLabel>
               <Textarea
@@ -209,7 +305,12 @@ export function LessonImportPanel({ sampleLessonJson }: LessonImportPanelProps) 
                 {importState.result.kanjisUpdated} cập nhật · Từ ghép:{' '}
                 {importState.result.compoundsCreated} tạo mới, {importState.result.compoundsUpdated}{' '}
                 cập nhật · Backfill liên kết: {importState.result.backfilledCompoundLinks} từ
-                ghép-chữ, {importState.result.backfilledQuizQuestions} câu hỏi quiz.
+                ghép-chữ, {importState.result.backfilledQuizQuestions} câu hỏi quiz · Thư mục:{' '}
+                {importState.result.folderPathLabel ?? 'Cấp gốc (Chưa phân loại)'}
+                {importState.result.foldersCreated > 0
+                  ? ` (tạo mới ${importState.result.foldersCreated} thư mục)`
+                  : ''}
+                .
               </p>
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" render={<Link href="/learn" />} nativeButton={false}>

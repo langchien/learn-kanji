@@ -1,8 +1,6 @@
-import Link from 'next/link'
-import { BookOpenIcon, ClipboardCheckIcon, LayersIcon } from 'lucide-react'
+import { LayersIcon } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import {
   Card,
   CardAction,
@@ -18,14 +16,16 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@/components/ui/empty'
-import { Progress } from '@/components/ui/progress'
+import { LessonProgressRow, LessonProgressTree } from '@/features/dashboard/lesson-progress-tree'
 import type { DashboardLessonProgress } from '@/lib/dashboard/queries'
+import type { LessonFolderRecord } from '@/lib/lesson-folders/tree'
 
 interface LessonProgressListProps {
   lessons: DashboardLessonProgress[]
+  lessonFolders?: LessonFolderRecord[]
 }
 
-export function LessonProgressList({ lessons }: LessonProgressListProps) {
+export function LessonProgressList({ lessons, lessonFolders = [] }: LessonProgressListProps) {
   return (
     <Card className="justify-between">
       <CardHeader>
@@ -55,56 +55,10 @@ export function LessonProgressList({ lessons }: LessonProgressListProps) {
               </EmptyDescription>
             </EmptyHeader>
           </Empty>
+        ) : lessonFolders.length > 0 ? (
+          <LessonProgressTree lessons={lessons} lessonFolders={lessonFolders} />
         ) : (
-          lessons.map((lesson) => (
-            <div
-              key={lesson.id}
-              className="flex flex-col gap-2.5 rounded-2xl border bg-muted/30 p-3.5"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2">
-                  <Badge variant="secondary">{lesson.code}</Badge>
-                  {lesson.jlptLevel ? <Badge variant="outline">{lesson.jlptLevel}</Badge> : null}
-                  <span className="truncate text-sm font-medium">{lesson.title}</span>
-                </div>
-                <span className="text-xs font-medium text-muted-foreground tabular-nums">
-                  Đã học {lesson.learnedKanjis}/{lesson.totalKanjis}
-                </span>
-              </div>
-
-              <Progress
-                value={lesson.percentage}
-                className="gap-0"
-                aria-label={`Tiến độ ${lesson.code}`}
-              />
-
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs text-muted-foreground tabular-nums">
-                  Hoàn thành {lesson.percentage}%
-                </span>
-                <div className="flex items-center gap-2">
-                  <Button
-                    size="xs"
-                    variant="outline"
-                    render={<Link href={`/learn?tab=lesson&group=${lesson.id}`} />}
-                    nativeButton={false}
-                  >
-                    <BookOpenIcon data-icon="inline-start" />
-                    Học chữ
-                  </Button>
-                  <Button
-                    size="xs"
-                    variant="secondary"
-                    render={<Link href={`/quiz?source=lesson&id=${lesson.id}`} />}
-                    nativeButton={false}
-                  >
-                    <ClipboardCheckIcon data-icon="inline-start" />
-                    Trắc nghiệm
-                  </Button>
-                </div>
-              </div>
-            </div>
-          ))
+          lessons.map((lesson) => <LessonProgressRow key={lesson.id} lesson={lesson} />)
         )}
       </CardContent>
     </Card>

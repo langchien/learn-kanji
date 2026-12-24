@@ -1,7 +1,8 @@
 'use client'
 
-import { UploadIcon } from 'lucide-react'
+import { FolderPlusIcon, FolderIcon, UploadIcon } from 'lucide-react'
 
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -61,7 +62,36 @@ export function LessonPreviewCard({
           <Badge variant="outline">
             Từ ghép: {preview.stats.newCompounds} mới / {preview.stats.updatedCompounds} cập nhật
           </Badge>
+          {preview.lesson.targetFolderStatus && (
+            <Badge
+              variant={preview.lesson.targetFolderStatus === 'CREATE' ? 'default' : 'outline'}
+            >
+              {preview.lesson.targetFolderStatus === 'CREATE' ? (
+                <FolderPlusIcon data-icon="inline-start" />
+              ) : (
+                <FolderIcon data-icon="inline-start" />
+              )}
+              {preview.lesson.targetFolderStatus === 'KEEP'
+                ? `Giữ nguyên: ${preview.lesson.targetFolderLabel ?? 'Cấp gốc (Chưa phân loại)'}`
+                : preview.lesson.targetFolderStatus === 'ROOT'
+                  ? 'Thư mục đích: Cấp gốc (Chưa phân loại)'
+                  : preview.lesson.targetFolderStatus === 'CREATE'
+                    ? `Thư mục đích (tạo mới): ${preview.lesson.targetFolderLabel}`
+                    : `Thư mục đích: ${preview.lesson.targetFolderLabel}`}
+            </Badge>
+          )}
         </div>
+
+        {preview.lesson.targetFolderMissingSegments.length > 0 && (
+          <Alert>
+            <FolderPlusIcon />
+            <AlertTitle>Sẽ tự động tạo thư mục mới khi xác nhận Import</AlertTitle>
+            <AlertDescription>
+              Đường dẫn đích: <strong>{preview.lesson.targetFolderLabel}</strong> · Các cấp sẽ tạo
+              mới: <strong>{preview.lesson.targetFolderMissingSegments.join(' / ')}</strong>.
+            </AlertDescription>
+          </Alert>
+        )}
 
         <div className="flex flex-col gap-2">
           <h3 className="text-sm font-medium">Danh sách Chữ Hán ({preview.kanjis.length})</h3>

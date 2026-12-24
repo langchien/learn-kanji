@@ -4,17 +4,19 @@ import { describe, it } from 'node:test'
 import {
   BACKUP_FORMAT,
   BACKUP_SCHEMA_VERSION,
+  BACKUP_SCHEMA_VERSION_V1,
   parseBackupJson,
   restoreRequestSchema,
   summarizeBackupPayload,
   type BackupPayloadV1,
+  type BackupPayloadV2,
 } from '@/lib/backup/schema'
 
-function makeValidBackupPayload(): BackupPayloadV1 {
+function makeValidBackupPayloadV1(): BackupPayloadV1 {
   const ts = '2026-12-24T10:00:00.000Z'
   return {
     format: BACKUP_FORMAT,
-    schemaVersion: BACKUP_SCHEMA_VERSION,
+    schemaVersion: BACKUP_SCHEMA_VERSION_V1,
     exportedAt: ts,
     lessons: [
       {
@@ -157,15 +159,44 @@ function makeValidBackupPayload(): BackupPayloadV1 {
   }
 }
 
+function makeValidBackupPayload(): BackupPayloadV2 {
+  const ts = '2026-12-24T10:00:00.000Z'
+  const base = makeValidBackupPayloadV1()
+  return {
+    ...base,
+    schemaVersion: BACKUP_SCHEMA_VERSION,
+    lessonFolders: [
+      {
+        path: ['Kanji Look and Learn'],
+        orderIndex: 0,
+        createdAt: ts,
+        updatedAt: ts,
+      },
+      {
+        path: ['Kanji Look and Learn', 'N5'],
+        orderIndex: 0,
+        createdAt: ts,
+        updatedAt: ts,
+      },
+    ],
+    lessons: base.lessons.map((lesson) => ({
+      ...lesson,
+      folderPath: ['Kanji Look and Learn', 'N5'],
+    })),
+  }
+}
+
 describe('backup schema', () => {
-  it('chấp nhận payload hợp lệ đầy đủ và tóm tắt đúng 10 chỉ số', () => {
+  it('chấp nhận payload v2 hợp lệ đầy đủ và tóm tắt đúng 11 chỉ số', () => {
     const payload = makeValidBackupPayload()
     const result = parseBackupJson(JSON.stringify(payload))
 
     assert.equal(result.ok, true)
     if (!result.ok) return
 
+    assert.equal(result.data.schemaVersion, 2)
     assert.deepEqual(result.summary, {
+      lessonFolders: 2,
       lessons: 1,
       radicals: 2,
       topics: 1,
@@ -178,6 +209,30 @@ describe('backup schema', () => {
       mistakeBank: 2,
     })
     assert.deepEqual(summarizeBackupPayload(result.data), result.summary)
+  })
+
+  it('tương thích ngược: chấp nhận payload v1 hợp lệ với lessonFolders = 0', () => {
+    const payload = makeValidBackupPayloadV1()
+    const result = parseBackupJson(JSON.stringify(payload))
+
+    assert.equal(result.ok, true)
+    if (!result.ok) return
+
+    assert.equal(result.data.schemaVersion, 1)
+    assert.equal(result.summary.lessonFolders, 0)
+    assert.equal(result.summary.lessons, 1)
+  })
+
+  it('từ chối v2 có lessonFolders vượt quá 4 cấp hoặc tên thư mục rỗng', () => {
+    const payload = makeValidBackupPayload()
+    payload.lessonFolders[0].path = ['A', 'B', 'C', 'D', 'E']
+    payload.lessons[0].folderPath = ['N5', '   ']
+
+    const result = parseBackupJson(JSON.stringify(payload))
+    assert.equal(result.ok, false)
+    if (result.ok) return
+    assert.ok(result.errors.some((e) => e.path.startsWith('lessonFolders[0].path')))
+    assert.ok(result.errors.some((e) => e.path.startsWith('lessons[0].folderPath')))
   })
 
   it('từ chối chuỗi rỗng hoặc chỉ chứa khoảng trắng', () => {
@@ -204,7 +259,7 @@ describe('backup schema', () => {
   })
 
   it('từ chối sai schemaVersion', () => {
-    const payload = { ...makeValidBackupPayload(), schemaVersion: 2 }
+    const payload = { ...makeValidBackupPayload(), schemaVersion: 3 }
     const result = parseBackupJson(JSON.stringify(payload))
     assert.equal(result.ok, false)
     if (result.ok) return
@@ -286,10 +341,12 @@ describe('backup schema', () => {
     }
   })
 
-  it('validate restoreRequestSchema cho mode replace/merge và từ chối mode lạ', () => {
-    const backup = makeValidBackupPayload()
-    assert.equal(restoreRequestSchema.safeParse({ mode: 'replace', backup }).success, true)
-    assert.equal(restoreRequestSchema.safeParse({ mode: 'merge', backup }).success, true)
-    assert.equal(restoreRequestSchema.safeParse({ mode: 'append', backup }).success, false)
+  it('validate restoreRequestSchema cho mode replace/merge (cả v1 và v2) và từ chối mode lạ', () => {
+    const backupV2 = makeValidBackupPayload()
+    const backupV1 = makeValidBackupPayloadV1()
+    assert.equal(restoreRequestSchema.safeParse({ mode: 'replace', backup: backupV2 }).success, true)
+    assert.equal(restoreRequestSchema.safeParse({ mode: 'merge', backup: backupV2 }).success, true)
+    assert.equal(restoreRequestSchema.safeParse({ mode: 'merge', backup: backupV1 }).success, true)
+    assert.equal(restoreRequestSchema.safeParse({ mode: 'append', backup: backupV2 }).success, false)
   })
 })

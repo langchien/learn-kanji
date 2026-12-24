@@ -20,7 +20,12 @@ import { GEMINI_QUIZ_EXPORT_PROMPT, LESSON_IMPORT_PROMPT } from '@/lib/import/pr
 import { validateQuizSetImport } from '@/lib/import/quiz-set-schema'
 
 function makeBaseLesson(): {
-  lesson: { code: string; title: string; jlpt_level: string | null }
+  lesson: {
+    code: string
+    title: string
+    jlpt_level: string | null
+    folder_path?: string | string[] | null
+  }
   kanjis: Array<{
     character: string
     han_viet: string
@@ -177,7 +182,18 @@ function createInMemoryImportTx() {
 
   const lessons = new Map<
     string,
-    { id: string; code: string; title: string; jlptLevel: string | null; orderIndex: number }
+    {
+      id: string
+      code: string
+      title: string
+      jlptLevel: string | null
+      orderIndex: number
+      folderId: string | null
+    }
+  >()
+  const lessonFolders = new Map<
+    string,
+    { id: string; name: string; parentId: string | null; orderIndex: number }
   >()
   const radicals = new Map<string, MockRadicalRow>()
   const topics = new Map<string, { id: string; name: string }>()
@@ -202,11 +218,35 @@ function createInMemoryImportTx() {
   const stepTrace: string[] = []
 
   const tx = {
+    lessonFolder: {
+      findMany: async ({ where }: { where?: { parentId?: string | null } } = {}) => {
+        stepTrace.push('lessonFolder.findMany')
+        const all = Array.from(lessonFolders.values())
+        if (where && Object.prototype.hasOwnProperty.call(where, 'parentId')) {
+          return all.filter((f) => f.parentId === where.parentId)
+        }
+        return all
+      },
+      findUnique: async ({ where }: { where: { id: string } }) => {
+        const found = lessonFolders.get(where.id)
+        return found ? { ...found } : null
+      },
+      create: async ({
+        data,
+      }: {
+        data: { name: string; parentId: string | null; orderIndex: number }
+      }) => {
+        stepTrace.push(`lessonFolder.create:${data.name}`)
+        const created = { id: nextId('folder'), ...data }
+        lessonFolders.set(created.id, created)
+        return { ...created }
+      },
+    },
     lesson: {
       findUnique: async ({ where }: { where: { code: string } }) => {
         stepTrace.push('lesson.findUnique')
         const found = lessons.get(where.code)
-        return found ? { id: found.id } : null
+        return found ? { id: found.id, folderId: found.folderId } : null
       },
       upsert: async ({
         where,
@@ -214,17 +254,43 @@ function createInMemoryImportTx() {
         update,
       }: {
         where: { code: string }
-        create: { code: string; title: string; jlptLevel: string | null; orderIndex: number }
-        update: { title: string; jlptLevel: string | null; orderIndex: number }
+        create: {
+          code: string
+          title: string
+          jlptLevel: string | null
+          orderIndex: number
+          folderId?: string | null
+        }
+        update: {
+          title: string
+          jlptLevel: string | null
+          orderIndex: number
+          folderId?: string | null
+        }
       }) => {
         stepTrace.push('lesson.upsert')
         const existing = lessons.get(where.code)
         if (existing) {
-          const updated = { ...existing, ...update }
+          const updated = {
+            ...existing,
+            title: update.title,
+            jlptLevel: update.jlptLevel,
+            orderIndex: update.orderIndex,
+            folderId: Object.prototype.hasOwnProperty.call(update, 'folderId')
+              ? (update.folderId ?? null)
+              : existing.folderId,
+          }
           lessons.set(where.code, updated)
           return updated
         }
-        const created = { id: nextId('lesson'), ...create }
+        const created = {
+          id: nextId('lesson'),
+          code: create.code,
+          title: create.title,
+          jlptLevel: create.jlptLevel,
+          orderIndex: create.orderIndex,
+          folderId: create.folderId ?? null,
+        }
         lessons.set(where.code, created)
         return created
       },
@@ -532,6 +598,7 @@ function createInMemoryImportTx() {
     tx: tx as unknown as Prisma.TransactionClient,
     state: {
       lessons,
+      lessonFolders,
       radicals,
       topics,
       kanjis,
@@ -682,6 +749,57 @@ describe('validateLessonImport', () => {
     surrogatePayload.kanjis[0].compounds = []
     const surrogateRes = validateLessonImport(surrogatePayload)
     assert.equal(surrogateRes.ok, true)
+  })
+
+  it('validates optional lesson.folder_path (array, slash string warning, null, undefined, depth limit, empty segment)', () => {
+    // 1. Omitted -> undefined (distinguished from null)
+    const omitted = makeBaseLesson()
+    const omittedRes = validateLessonImport(omitted)
+    assert.equal(omittedRes.ok, true)
+    assert.equal(omittedRes.errors.length, 0)
+    assert.equal(omittedRes.data?.lesson.folder_path, undefined)
+    assert.equal(
+      Object.prototype.hasOwnProperty.call(omittedRes.data?.lesson ?? {}, 'folder_path'),
+      false
+    )
+
+    // 2. Explicit null -> null
+    const explicitNull = makeBaseLesson()
+    explicitNull.lesson.folder_path = null
+    const nullRes = validateLessonImport(explicitNull)
+    assert.equal(nullRes.ok, true)
+    assert.equal(nullRes.data?.lesson.folder_path, null)
+
+    // 3. Array -> clean with 0 warnings
+    const arrayPath = makeBaseLesson()
+    arrayPath.lesson.folder_path = ['Kanji Look and Learn', 'N5']
+    const arrayRes = validateLessonImport(arrayPath)
+    assert.equal(arrayRes.ok, true)
+    assert.equal(arrayRes.warnings.length, 0)
+    assert.deepEqual(arrayRes.data?.lesson.folder_path, ['Kanji Look and Learn', 'N5'])
+
+    // 4. Slash string -> auto-split with yellow warning
+    const slashPath = makeBaseLesson()
+    slashPath.lesson.folder_path = 'Kanji Look and Learn / N5'
+    const slashRes = validateLessonImport(slashPath)
+    assert.equal(slashRes.ok, true)
+    assert.equal(slashRes.errors.length, 0)
+    assert.ok(slashRes.warnings.some((w) => w.path === 'lesson.folder_path'))
+    assert.deepEqual(slashRes.data?.lesson.folder_path, ['Kanji Look and Learn', 'N5'])
+
+    // 5. > 4 levels -> error
+    const tooDeep = makeBaseLesson()
+    tooDeep.lesson.folder_path = ['A', 'B', 'C', 'D', 'E']
+    const deepRes = validateLessonImport(tooDeep)
+    assert.equal(deepRes.ok, false)
+    assert.ok(deepRes.errors.some((e) => e.path === 'lesson.folder_path'))
+
+    // 6. Empty segment -> error
+    const emptySeg = makeBaseLesson()
+    emptySeg.lesson.folder_path = ['N5', '   ']
+    const emptySegRes = validateLessonImport(emptySeg)
+    assert.equal(emptySegRes.ok, false)
+    assert.ok(emptySegRes.errors.some((e) => e.path === 'lesson.folder_path'))
   })
 })
 
@@ -1041,19 +1159,87 @@ describe('executeLessonImport & runLessonImportPipeline', () => {
     assert.equal(state.compoundKanjis.size, linkCountBeforeReimport)
     assert.equal(state.kanjis.get('電')!.isLearned, true)
   })
+
+  it('handles folder_path idempotently (case-insensitive trim), preserves existing folderId on legacy re-import, and respects __root__ / explicit folderId', async () => {
+    const { tx, state } = createInMemoryImportTx()
+    const mockRunner = {
+      $transaction: async <R>(fn: (client: Prisma.TransactionClient) => Promise<R>) => fn(tx),
+    }
+
+    const withFolder = validateLessonImport({
+      ...makeBaseLesson(),
+      lesson: {
+        code: 'N5-01',
+        title: 'Bài 1',
+        jlpt_level: 'N5',
+        folder_path: ['Kanji Look and Learn', 'N5'],
+      },
+    })
+    assert.ok(withFolder.data)
+
+    const res1 = await executeLessonImport(withFolder.data, mockRunner, '__auto__')
+    assert.equal(res1.foldersCreated, 2)
+    assert.equal(res1.folderPathLabel, 'Kanji Look and Learn / N5')
+    const assignedFolderId = state.lessons.get('N5-01')!.folderId
+    assert.ok(assignedFolderId)
+
+    // Re-import with different casing/spaces -> reuses existing folders
+    const diffCase = validateLessonImport({
+      ...makeBaseLesson(),
+      lesson: {
+        code: 'N5-01',
+        title: 'Bài 1 (cập nhật)',
+        jlpt_level: 'N5',
+        folder_path: ['  kanji look and learn  ', 'n5'],
+      },
+    })
+    assert.ok(diffCase.data)
+    const res2 = await executeLessonImport(diffCase.data, mockRunner, '__auto__')
+    assert.equal(res2.foldersCreated, 0)
+    assert.equal(state.lessons.get('N5-01')!.folderId, assignedFolderId)
+
+    // Legacy JSON without folder_path in __auto__ mode -> preserves existing folderId
+    const legacyJson = validateLessonImport(makeBaseLesson())
+    assert.ok(legacyJson.data)
+    const res3 = await executeLessonImport(legacyJson.data, mockRunner, '__auto__')
+    assert.equal(res3.foldersCreated, 0)
+    assert.equal(res3.folderPathLabel, 'Kanji Look and Learn / N5')
+    assert.equal(state.lessons.get('N5-01')!.folderId, assignedFolderId)
+
+    // Explicit __root__ -> moves lesson to root (folderId = null)
+    const res4 = await executeLessonImport(withFolder.data, mockRunner, '__root__')
+    assert.equal(res4.folderPathLabel, null)
+    assert.equal(state.lessons.get('N5-01')!.folderId, null)
+
+    // Explicit folder ID -> assigns lesson directly
+    const res5 = await executeLessonImport(legacyJson.data, mockRunner, assignedFolderId)
+    assert.equal(res5.folderPathLabel, 'Kanji Look and Learn / N5')
+    assert.equal(state.lessons.get('N5-01')!.folderId, assignedFolderId)
+  })
 })
 
 describe('previewLessonImport', () => {
-  it('computes MỚI / CẬP NHẬT badges and summary stats for lesson, kanjis, and deduplicated compounds', async () => {
+  it('computes MỚI / CẬP NHẬT badges, target folder preview, and summary stats for lesson, kanjis, and deduplicated compounds', async () => {
     const thisDir = path.dirname(fileURLToPath(import.meta.url))
     const contractPath = path.resolve(thisDir, '03-import-contract.json')
     const raw = await readFile(contractPath, 'utf8')
     const validation = validateLessonImport(raw)
     assert.ok(validation.data)
 
+    const existingFolders = [
+      { id: 'f-root', name: 'Kanji Look and Learn', parentId: null, orderIndex: 0 },
+    ]
     const mockPreviewDb = {
       lesson: {
-        findUnique: async () => ({ id: 'lesson-existing' }),
+        findUnique: async () => ({ id: 'lesson-existing', folderId: 'f-root' }),
+      },
+      lessonFolder: {
+        findMany: async ({ where }: { where?: { parentId?: string | null } } = {}) => {
+          if (where && Object.prototype.hasOwnProperty.call(where, 'parentId')) {
+            return existingFolders.filter((f) => f.parentId === where.parentId)
+          }
+          return existingFolders
+        },
       },
       kanji: {
         findMany: async () => [{ character: '電' }, { character: '海' }],
@@ -1068,6 +1254,9 @@ describe('previewLessonImport', () => {
     assert.equal(preview.lesson.code, 'N5-01')
     assert.equal(preview.lesson.orderIndex, 1)
     assert.equal(preview.lesson.status, 'CẬP NHẬT')
+    assert.equal(preview.lesson.targetFolderStatus, 'CREATE')
+    assert.equal(preview.lesson.targetFolderLabel, 'Kanji Look and Learn / N5')
+    assert.deepEqual(preview.lesson.targetFolderMissingSegments, ['N5'])
     assert.deepEqual(preview.stats, {
       newKanjis: 2,
       updatedKanjis: 2,
@@ -1078,5 +1267,18 @@ describe('previewLessonImport', () => {
     assert.equal(preview.kanjis.find((k) => k.character === '車')?.status, 'MỚI')
     assert.equal(preview.compounds.find((c) => c.word === '電車')?.status, 'CẬP NHẬT')
     assert.equal(preview.compounds.find((c) => c.word === '海外')?.status, 'MỚI')
+
+    // Legacy JSON without folder_path on existing lesson keeps existing folder
+    const legacy = validateLessonImport(makeBaseLesson())
+    assert.ok(legacy.data)
+    const keepPreview = await previewLessonImport(legacy.data, mockPreviewDb, '__auto__')
+    assert.equal(keepPreview.lesson.targetFolderStatus, 'KEEP')
+    assert.equal(keepPreview.lesson.targetFolderLabel, 'Kanji Look and Learn')
+    assert.deepEqual(keepPreview.lesson.targetFolderMissingSegments, [])
+
+    // Explicit __root__ overrides folder_path
+    const rootPreview = await previewLessonImport(validation.data, mockPreviewDb, '__root__')
+    assert.equal(rootPreview.lesson.targetFolderStatus, 'ROOT')
+    assert.equal(rootPreview.lesson.targetFolderLabel, null)
   })
 })

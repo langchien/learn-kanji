@@ -1,6 +1,8 @@
 'use client'
 
-import { Badge } from '@/components/ui/badge'
+import * as React from 'react'
+import { ChevronsDownUpIcon, ChevronsUpDownIcon, FolderCogIcon } from 'lucide-react'
+
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -15,8 +17,11 @@ import type {
   LearnTabKey,
   LearnTopicGroup,
 } from '@/lib/learn/types'
+import type { LessonFolderRecord } from '@/lib/lesson-folders/tree'
 
 import { LearnFilterTabsList } from './learn-filter-bar'
+import { LessonFolderManagerDialog } from './lesson-folder-manager-dialog'
+import { type FolderExpandSignal, LessonFolderTree } from './lesson-folder-tree'
 
 export type LearnGroup = LearnLessonGroup | LearnRadicalGroup | LearnTopicGroup
 
@@ -95,9 +100,11 @@ export interface LearnGroupSidebarProps {
   activeTab: LearnTabKey
   activeGroupId: string | null
   lessons: LearnLessonGroup[]
+  lessonFolders: LessonFolderRecord[]
   radicals: LearnRadicalGroup[]
   topics: LearnTopicGroup[]
   getGroupLearnedCount: (kanjiIds: string[]) => number
+  isKanjiLearned: (kanjiId: string) => boolean
   onTabChange: (nextTab: unknown) => void
   onSelectGroup: (tab: LearnTabKey, groupId: string) => void
 }
@@ -110,52 +117,77 @@ export function LearnGroupSidebar({
   activeTab,
   activeGroupId,
   lessons,
+  lessonFolders,
   radicals,
   topics,
   getGroupLearnedCount,
+  isKanjiLearned,
   onTabChange,
   onSelectGroup,
 }: LearnGroupSidebarProps) {
-  return (
-    <Tabs value={activeTab} onValueChange={onTabChange}>
-      <LearnFilterTabsList />
+  const [isFolderManagerOpen, setIsFolderManagerOpen] = React.useState(false)
+  const [expandSignal, setExpandSignal] = React.useState<FolderExpandSignal | null>(null)
+  const nextExpandMode: 'expand' | 'collapse' =
+    expandSignal?.mode === 'collapse' ? 'expand' : 'collapse'
 
-      <TabsContent value="lesson" className="pt-2">
-        <ScrollArea className="h-[230px] pr-2">
-          <div className="flex flex-col gap-1.5">
-            {lessons.map((lesson) => {
-              const isSelected = activeGroupId === lesson.id
-              const learned = getGroupLearnedCount(lesson.kanjiIds)
-              const pct = getProgressPercent(learned, lesson.totalCount)
-              return (
-                <Button
-                  key={lesson.id}
-                  type="button"
-                  variant={isSelected ? 'secondary' : 'ghost'}
-                  className="cv-auto h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left"
-                  onClick={() => onSelectGroup('lesson', lesson.id)}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-1.5">
-                      <Badge variant="outline">{lesson.code}</Badge>
-                      {lesson.jlptLevel && (
-                        <span className="text-xs text-muted-foreground">{lesson.jlptLevel}</span>
-                      )}
-                    </div>
-                    <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                      Đã học {learned}/{lesson.totalCount}
-                    </span>
-                  </div>
-                  <span className="truncate text-xs font-medium text-foreground">
-                    {lesson.title}
-                  </span>
-                  <Progress value={pct} className="gap-0" />
-                </Button>
-              )
-            })}
+  const handleToggleExpandAll = () => {
+    setExpandSignal((prev) => ({
+      version: (prev?.version ?? 0) + 1,
+      mode: prev?.mode === 'collapse' ? 'expand' : 'collapse',
+    }))
+  }
+
+  return (
+    <>
+      <Tabs value={activeTab} onValueChange={onTabChange}>
+        <LearnFilterTabsList />
+
+        <TabsContent value="lesson" className="flex flex-col gap-2 pt-2">
+          <div className="flex items-center justify-between gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="xs"
+              onClick={() => setIsFolderManagerOpen(true)}
+            >
+              <FolderCogIcon data-icon="inline-start" />
+              Quản lý thư mục
+            </Button>
+
+            {lessonFolders.length > 0 && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="xs"
+                onClick={handleToggleExpandAll}
+              >
+                {nextExpandMode === 'expand' ? (
+                  <>
+                    <ChevronsUpDownIcon data-icon="inline-start" />
+                    Mở rộng tất cả
+                  </>
+                ) : (
+                  <>
+                    <ChevronsDownUpIcon data-icon="inline-start" />
+                    Thu gọn tất cả
+                  </>
+                )}
+              </Button>
+            )}
           </div>
-        </ScrollArea>
-      </TabsContent>
+
+          <ScrollArea className="h-[260px] pr-2">
+            <LessonFolderTree
+              lessons={lessons}
+              lessonFolders={lessonFolders}
+              activeGroupId={activeGroupId}
+              expandSignal={expandSignal}
+              getGroupLearnedCount={getGroupLearnedCount}
+              isKanjiLearned={isKanjiLearned}
+              onSelectLesson={(lessonId) => onSelectGroup('lesson', lessonId)}
+            />
+          </ScrollArea>
+        </TabsContent>
 
       <TabsContent value="radical" className="pt-2">
         <ScrollArea className="h-[230px] pr-2">
@@ -229,5 +261,13 @@ export function LearnGroupSidebar({
         </ScrollArea>
       </TabsContent>
     </Tabs>
+
+    <LessonFolderManagerDialog
+      open={isFolderManagerOpen}
+      onOpenChange={setIsFolderManagerOpen}
+      lessons={lessons}
+      lessonFolders={lessonFolders}
+    />
+  </>
   )
 }

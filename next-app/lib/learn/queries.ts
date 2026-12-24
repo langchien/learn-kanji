@@ -62,7 +62,7 @@ const learnKanjiSelect = {
  * - Complete Kanji detail records including `similarKanjis` DB existence lookup
  */
 export const getLearnPageData = cache(async function getLearnPageData(): Promise<LearnPageData> {
-  const [rawKanjis, rawLessons, rawBaseRadicals, rawTopics] = await Promise.all([
+  const [rawKanjis, rawLessons, rawLessonFolders, rawBaseRadicals, rawTopics] = await Promise.all([
     prisma.kanji.findMany({
       orderBy: [{ createdAt: 'asc' }, { character: 'asc' }],
       select: learnKanjiSelect,
@@ -75,10 +75,20 @@ export const getLearnPageData = cache(async function getLearnPageData(): Promise
         title: true,
         jlptLevel: true,
         orderIndex: true,
+        folderId: true,
         kanjis: {
           orderBy: [{ orderIndex: 'asc' }],
           select: { kanjiId: true },
         },
+      },
+    }),
+    prisma.lessonFolder.findMany({
+      orderBy: [{ orderIndex: 'asc' }, { name: 'asc' }],
+      select: {
+        id: true,
+        name: true,
+        parentId: true,
+        orderIndex: true,
       },
     }),
     prisma.radical.findMany({
@@ -117,6 +127,7 @@ export const getLearnPageData = cache(async function getLearnPageData(): Promise
       totalKanjis: 0,
       totalLearned: 0,
       lessons: [],
+      lessonFolders: rawLessonFolders,
       radicals: [],
       topics: [],
       kanjisById: {},
@@ -239,6 +250,7 @@ export const getLearnPageData = cache(async function getLearnPageData(): Promise
         title: lesson.title,
         jlptLevel: lesson.jlptLevel,
         orderIndex: lesson.orderIndex,
+        folderId: lesson.folderId,
         kanjiIds,
         learnedCount,
         totalCount: kanjiIds.length,
@@ -273,6 +285,7 @@ export const getLearnPageData = cache(async function getLearnPageData(): Promise
     totalKanjis: rawKanjis.length,
     totalLearned,
     lessons,
+    lessonFolders: rawLessonFolders,
     radicals,
     topics,
     kanjisById,

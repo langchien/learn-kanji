@@ -9,6 +9,9 @@ import type { LearnKanjiDetail, LearnPageData } from './types'
 const { loadKanjiStrokeMap, parseKanjiVgSvgMarkup, resolvePrintGroup } = (await import(
   new URL('./print-data.ts', import.meta.url).href
 )) as typeof import('./print-data')
+const { buildGroupOptions } = (await import(
+  new URL('../../features/learn/print-group-options.ts', import.meta.url).href
+)) as typeof import('../../features/learn/print-group-options')
 
 function makeKanji(
   id: string,
@@ -40,6 +43,7 @@ function makeSampleData(): LearnPageData {
   return {
     totalKanjis: 3,
     totalLearned: 0,
+    lessonFolders: [],
     lessons: [
       {
         id: 'lesson-1',
@@ -47,6 +51,7 @@ function makeSampleData(): LearnPageData {
         title: 'Bài 1: Số đếm cơ bản',
         jlptLevel: 'N5',
         orderIndex: 1,
+        folderId: null,
         kanjiIds: ['k2', 'missing-id', 'k1'],
         learnedCount: 0,
         totalCount: 2,
@@ -57,6 +62,7 @@ function makeSampleData(): LearnPageData {
         title: 'Bài 2: Thời tiết',
         jlptLevel: null,
         orderIndex: 2,
+        folderId: null,
         kanjiIds: ['k3'],
         learnedCount: 0,
         totalCount: 1,
@@ -313,5 +319,103 @@ describe('loadKanjiStrokeMap', () => {
 
   it('returns empty object for empty character array', async () => {
     assert.deepEqual(await loadKanjiStrokeMap([]), {})
+  })
+})
+
+describe('buildGroupOptions', () => {
+  it('returns flat lesson labels without prefix when lessonFolders is empty', () => {
+    const data = makeSampleData()
+    assert.deepEqual(buildGroupOptions(data, 'lesson'), [
+      { id: 'lesson-1', label: 'N5-01 · Bài 1: Số đếm cơ bản', count: 2 },
+      { id: 'lesson-2', label: 'N5-02 · Bài 2: Thời tiết', count: 1 },
+    ])
+  })
+
+  it('orders lessons in DFS tree order and prefixes nested folder pathLabel', () => {
+    const base = makeSampleData()
+    const data: LearnPageData = {
+      ...base,
+      lessonFolders: [
+        { id: 'f-n5', name: 'N5', parentId: null, orderIndex: 0 },
+        { id: 'f-week1', name: 'Tuần 1', parentId: 'f-n5', orderIndex: 0 },
+        { id: 'f-n4', name: 'N4', parentId: null, orderIndex: 1 },
+      ],
+      lessons: [
+        {
+          id: 'l-root',
+          code: 'EXT-01',
+          title: 'Bài ngoài thư mục',
+          jlptLevel: null,
+          orderIndex: 0,
+          folderId: null,
+          kanjiIds: ['k1'],
+          learnedCount: 0,
+          totalCount: 1,
+        },
+        {
+          id: 'l-orphan',
+          code: 'EXT-02',
+          title: 'Bài folder mồ côi',
+          jlptLevel: null,
+          orderIndex: 1,
+          folderId: 'missing-folder',
+          kanjiIds: ['k2'],
+          learnedCount: 0,
+          totalCount: 1,
+        },
+        {
+          id: 'l-n4',
+          code: 'N4-01',
+          title: 'Bài N4 đầu tiên',
+          jlptLevel: 'N4',
+          orderIndex: 2,
+          folderId: 'f-n4',
+          kanjiIds: ['k3'],
+          learnedCount: 0,
+          totalCount: 1,
+        },
+        {
+          id: 'l-n5-direct',
+          code: 'N5-00',
+          title: 'Giới thiệu',
+          jlptLevel: 'N5',
+          orderIndex: 0,
+          folderId: 'f-n5',
+          kanjiIds: ['k1'],
+          learnedCount: 0,
+          totalCount: 1,
+        },
+        {
+          id: 'l-n5-w1',
+          code: 'N5-01',
+          title: 'Số đếm',
+          jlptLevel: 'N5',
+          orderIndex: 1,
+          folderId: 'f-week1',
+          kanjiIds: ['k1', 'k2'],
+          learnedCount: 0,
+          totalCount: 2,
+        },
+        {
+          id: 'l-empty',
+          code: 'N5-99',
+          title: 'Bài trống',
+          jlptLevel: 'N5',
+          orderIndex: 9,
+          folderId: 'f-week1',
+          kanjiIds: ['does-not-exist'],
+          learnedCount: 0,
+          totalCount: 0,
+        },
+      ],
+    }
+
+    assert.deepEqual(buildGroupOptions(data, 'lesson'), [
+      { id: 'l-n5-direct', label: '[N5] N5-00 · Giới thiệu', count: 1 },
+      { id: 'l-n5-w1', label: '[N5 / Tuần 1] N5-01 · Số đếm', count: 2 },
+      { id: 'l-n4', label: '[N4] N4-01 · Bài N4 đầu tiên', count: 1 },
+      { id: 'l-root', label: 'EXT-01 · Bài ngoài thư mục', count: 1 },
+      { id: 'l-orphan', label: 'EXT-02 · Bài folder mồ côi', count: 1 },
+    ])
   })
 })

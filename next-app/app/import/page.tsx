@@ -4,6 +4,7 @@ import { ImportWorkspace } from '@/features/import/import-workspace'
 import { Badge } from '@/components/ui/badge'
 import { getBackupOverviewCounts } from '@/lib/backup/service'
 import importContract from '@/lib/import/03-import-contract.json'
+import { getLessonFolders } from '@/lib/lesson-folders/queries'
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 export const dynamic = 'force-dynamic'
@@ -17,7 +18,10 @@ export const metadata: Metadata = {
 const sampleLessonJson = JSON.stringify(importContract, null, 2)
 
 export default async function ImportPage() {
-  const backupCounts = await getBackupOverviewCounts()
+  const [backupCounts, lessonFolders] = await Promise.all([
+    getBackupOverviewCounts(),
+    getLessonFolders(),
+  ])
 
   return (
     <div className="flex flex-col gap-6">
@@ -34,7 +38,11 @@ export default async function ImportPage() {
         </CardHeader>
       </Card>
 
-      <ImportWorkspace sampleLessonJson={sampleLessonJson} backupCounts={backupCounts} />
+      <ImportWorkspace
+        sampleLessonJson={sampleLessonJson}
+        backupCounts={backupCounts}
+        lessonFolders={lessonFolders}
+      />
     </div>
   )
 }

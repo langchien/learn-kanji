@@ -1,11 +1,18 @@
 import type { Prisma } from '@/generated/prisma/client'
 import { computeLessonOrderIndex } from '@/lib/import/lesson-order'
 import type { LessonImportData } from '@/lib/import/lesson-schema'
+import { buildFolderPathMap } from '@/lib/lesson-folders/tree'
 import { prisma } from '@/lib/prisma'
 
 import { backfillLessonLinks } from './backfill-links'
-import type { ImportStatusBadge } from './preview-lesson'
+import {
+  TARGET_FOLDER_AUTO,
+  TARGET_FOLDER_ROOT,
+  type ImportStatusBadge,
+  type TargetFolderSelection,
+} from './preview-lesson'
 import { upsertLessonCompounds } from './upsert-compounds'
+import { upsertFolderPath } from './upsert-folder-path'
 import { upsertLessonKanjis } from './upsert-kanjis'
 import { upsertLessonRadicals } from './upsert-radicals'
 
@@ -13,6 +20,8 @@ export type LessonImportResult = {
   lessonCode: string
   lessonTitle: string
   lessonStatus: ImportStatusBadge
+  folderPathLabel: string | null
+  foldersCreated: number
   kanjisCreated: number
   kanjisUpdated: number
   compoundsCreated: number
@@ -21,20 +30,71 @@ export type LessonImportResult = {
   backfilledQuizQuestions: number
 }
 
+async function getFolderPathLabelById(
+  tx: Prisma.TransactionClient,
+  folderId: string
+): Promise<string | null> {
+  const folders = await tx.lessonFolder.findMany({
+    select: { id: true, name: true, parentId: true, orderIndex: true },
+  })
+  const pathMap = buildFolderPathMap(folders)
+  const pathNames = pathMap.get(folderId)
+  return pathNames && pathNames.length > 0 ? pathNames.join(' / ') : null
+}
+
 /**
  * Execute all lesson import pipeline stages sequentially using the provided
  * transaction client `tx`.
  */
 export async function runLessonImportPipeline(
   tx: Prisma.TransactionClient,
-  data: LessonImportData
+  data: LessonImportData,
+  targetFolderSelection: TargetFolderSelection = TARGET_FOLDER_AUTO
 ): Promise<LessonImportResult> {
-  // (a) Upsert Lesson by code
+  // (a) Upsert Lesson by code + resolve target folder
   const orderIndex = computeLessonOrderIndex(data.lesson.code, data.lesson.jlpt_level)
+  const selection = targetFolderSelection?.trim() || TARGET_FOLDER_AUTO
   const existingLesson = await tx.lesson.findUnique({
     where: { code: data.lesson.code },
-    select: { id: true },
+    select: { id: true, folderId: true },
   })
+
+  let resolvedFolderId: string | null = null
+  let shouldUpdateFolderId = true
+  let foldersCreated = 0
+  let folderPathLabel: string | null = null
+
+  if (selection !== TARGET_FOLDER_AUTO && selection !== TARGET_FOLDER_ROOT) {
+    const label = await getFolderPathLabelById(tx, selection)
+    if (!label) {
+      throw new Error('Không tìm thấy thư mục đích đã chọn.')
+    }
+    resolvedFolderId = selection
+    folderPathLabel = label
+  } else if (selection === TARGET_FOLDER_ROOT) {
+    resolvedFolderId = null
+    folderPathLabel = null
+  } else if (Array.isArray(data.lesson.folder_path) && data.lesson.folder_path.length > 0) {
+    const upsertedFolder = await upsertFolderPath(tx, data.lesson.folder_path)
+    resolvedFolderId = upsertedFolder.folderId
+    foldersCreated = upsertedFolder.createdCount
+    folderPathLabel =
+      upsertedFolder.pathNames.length > 0 ? upsertedFolder.pathNames.join(' / ') : null
+  } else if (data.lesson.folder_path === null) {
+    resolvedFolderId = null
+    folderPathLabel = null
+  } else if (existingLesson) {
+    // Re-import JSON cũ ở chế độ __auto__: giữ nguyên folderId hiện có
+    shouldUpdateFolderId = false
+    resolvedFolderId = existingLesson.folderId
+    if (existingLesson.folderId) {
+      folderPathLabel = await getFolderPathLabelById(tx, existingLesson.folderId)
+    }
+  } else {
+    resolvedFolderId = null
+    folderPathLabel = null
+  }
+
   const lesson = await tx.lesson.upsert({
     where: { code: data.lesson.code },
     create: {
@@ -42,11 +102,13 @@ export async function runLessonImportPipeline(
       title: data.lesson.title,
       jlptLevel: data.lesson.jlpt_level,
       orderIndex,
+      folderId: resolvedFolderId,
     },
     update: {
       title: data.lesson.title,
       jlptLevel: data.lesson.jlpt_level,
       orderIndex,
+      ...(shouldUpdateFolderId ? { folderId: resolvedFolderId } : {}),
     },
   })
 
@@ -80,6 +142,8 @@ export async function runLessonImportPipeline(
     lessonCode: lesson.code,
     lessonTitle: lesson.title,
     lessonStatus: existingLesson ? 'CẬP NHẬT' : 'MỚI',
+    folderPathLabel,
+    foldersCreated,
     kanjisCreated,
     kanjisUpdated,
     compoundsCreated,
@@ -102,7 +166,11 @@ export type LessonImportTransactionRunner = {
  */
 export async function executeLessonImport(
   data: LessonImportData,
-  db: LessonImportTransactionRunner = prisma
+  db: LessonImportTransactionRunner = prisma,
+  targetFolderSelection: TargetFolderSelection = TARGET_FOLDER_AUTO
 ): Promise<LessonImportResult> {
-  return db.$transaction((tx) => runLessonImportPipeline(tx, data), { timeout: 30000 })
+  return db.$transaction(
+    (tx) => runLessonImportPipeline(tx, data, targetFolderSelection),
+    { timeout: 30000 }
+  )
 }

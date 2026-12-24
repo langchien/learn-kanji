@@ -30,6 +30,7 @@ export const getDashboardData = cache(async function getDashboardData(): Promise
     reviewableCompounds,
     mistakeGroups,
     topMistakeRows,
+    lessonFolders,
     lessonRows,
     totalRadicals,
     totalTopics,
@@ -79,6 +80,15 @@ export const getDashboardData = cache(async function getDashboardData(): Promise
         },
       },
     }),
+    prisma.lessonFolder.findMany({
+      orderBy: [{ orderIndex: 'asc' }, { name: 'asc' }],
+      select: {
+        id: true,
+        name: true,
+        parentId: true,
+        orderIndex: true,
+      },
+    }),
     prisma.lesson.findMany({
       orderBy: [{ orderIndex: 'asc' }, { code: 'asc' }],
       select: {
@@ -86,10 +96,12 @@ export const getDashboardData = cache(async function getDashboardData(): Promise
         code: true,
         title: true,
         jlptLevel: true,
+        folderId: true,
         kanjis: {
           select: {
             kanji: {
               select: {
+                id: true,
                 isLearned: true,
               },
             },
@@ -112,7 +124,9 @@ export const getDashboardData = cache(async function getDashboardData(): Promise
       code: lesson.code,
       title: lesson.title,
       jlptLevel: lesson.jlptLevel,
+      folderId: lesson.folderId,
       kanjis: lesson.kanjis.map((entry) => ({
+        kanjiId: entry.kanji.id,
         isLearned: entry.kanji.isLearned,
       })),
     }))
@@ -125,6 +139,7 @@ export const getDashboardData = cache(async function getDashboardData(): Promise
     reviewableCompounds,
     topMistakes,
     lessons,
+    lessonFolders,
     totalRadicals,
     totalTopics,
     quizSetsCount,

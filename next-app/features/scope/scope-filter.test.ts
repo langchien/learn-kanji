@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
+import { resolveQuizSearchParams } from '@/features/quiz/resolve-quiz-search-params'
 import { buildRadicalGroup } from '@/lib/learn/radical-group'
+import type { LessonFolderRecord } from '@/lib/lesson-folders/tree'
 import {
   filterQuizScope,
+  type QuizLessonOption,
+  type QuizWorkspaceData,
   type ScopedCompoundItem,
   type ScopedKanjiItem,
 } from '@/lib/quiz/scope'
@@ -265,6 +269,113 @@ describe('filterQuizScope', () => {
     })
     assert.deepEqual(emptyTopic.kanjis, [])
     assert.deepEqual(emptyTopic.compounds, [])
+  })
+
+  it('filters by folder using descendantLessonIds or computing from lessonFolders + lessons', () => {
+    const folders: LessonFolderRecord[] = [
+      { id: 'f-root', name: 'JLPT N5', parentId: null, orderIndex: 0 },
+      { id: 'f-sub', name: 'Thiên nhiên', parentId: 'f-root', orderIndex: 0 },
+      { id: 'f-empty', name: 'Trống', parentId: null, orderIndex: 1 },
+    ]
+    const lessons: Pick<QuizLessonOption, 'id' | 'folderId'>[] = [
+      { id: 'l1', folderId: 'f-sub' },
+      { id: 'l2', folderId: 'f-root' },
+      { id: 'l3', folderId: null },
+    ]
+
+    // Cây nhiều cấp: f-root chứa l2 trực tiếp và l1 qua f-sub -> khử trùng lặp k-thuy
+    const viaTree = filterQuizScope(KANJIS, COMPOUNDS, {
+      source: 'folder',
+      folderId: 'f-root',
+      lessonFolders: folders,
+      lessons,
+    })
+    assert.deepEqual(
+      viaTree.kanjis.map((k) => k.id),
+      ['k-hai', 'k-thuy', 'k-dien']
+    )
+    assert.deepEqual(
+      viaTree.compounds.map((c) => c.id),
+      ['c-haisan', 'c-haithuy', 'c-densha', 'c-suisha']
+    )
+
+    // Kết hợp onlyLearned: true
+    const viaTreeLearned = filterQuizScope(KANJIS, COMPOUNDS, {
+      source: 'folder',
+      folderId: 'f-root',
+      lessonFolders: folders,
+      lessons,
+      onlyLearned: true,
+    })
+    assert.deepEqual(
+      viaTreeLearned.kanjis.map((k) => k.id),
+      ['k-hai', 'k-dien']
+    )
+    assert.deepEqual(
+      viaTreeLearned.compounds.map((c) => c.id),
+      ['c-haisan', 'c-haithuy', 'c-densha']
+    )
+
+    // Ưu tiên descendantLessonIds khi được truyền trực tiếp
+    const viaExplicit = filterQuizScope(KANJIS, COMPOUNDS, {
+      source: 'folder',
+      folderId: 'f-root',
+      descendantLessonIds: ['l1'],
+      lessonFolders: folders,
+      lessons,
+    })
+    assert.deepEqual(
+      viaExplicit.kanjis.map((k) => k.id),
+      ['k-hai', 'k-thuy']
+    )
+
+    // Thư mục rỗng hoặc thiếu thông tin -> trả rỗng
+    const emptyFolder = filterQuizScope(KANJIS, COMPOUNDS, {
+      source: 'folder',
+      folderId: 'f-empty',
+      lessonFolders: folders,
+      lessons,
+    })
+    assert.deepEqual(emptyFolder.kanjis, [])
+    assert.deepEqual(emptyFolder.compounds, [])
+  })
+})
+
+describe('resolveQuizSearchParams', () => {
+  it('resolves folder source when folderId exists and falls back to all otherwise', () => {
+    const workspace: QuizWorkspaceData = {
+      kanjis: [],
+      compounds: [],
+      lessons: [
+        { id: 'l1', code: 'L01', title: 'Bài 1', jlptLevel: 'N5', folderId: 'f-n5', kanjiCount: 0 },
+      ],
+      lessonFolders: [{ id: 'f-n5', name: 'JLPT N5', parentId: null, orderIndex: 0 }],
+      radicals: [],
+      allRadicals: [],
+      topics: [],
+      quizSets: [],
+      variantToBaseRadicalMap: {},
+    }
+
+    assert.deepEqual(
+      resolveQuizSearchParams({
+        rawSource: 'folder',
+        rawId: 'f-n5',
+        workspace,
+        mistakeRows: [],
+      }),
+      { initialSource: 'folder', initialTargetId: 'f-n5', initialMistakeSelection: null }
+    )
+
+    assert.deepEqual(
+      resolveQuizSearchParams({
+        rawSource: 'folder',
+        rawId: 'missing-folder',
+        workspace,
+        mistakeRows: [],
+      }),
+      { initialSource: 'all', initialMistakeSelection: null }
+    )
   })
 })
 

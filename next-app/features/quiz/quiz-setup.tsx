@@ -84,8 +84,11 @@ export function QuizSetup({
           state={scopeState}
           actions={scopeActions}
           meta={{
-            lessons: workspace.lessons, radicals: workspace.radicals,
-            topics: workspace.topics, unitNoun: 'chữ',
+            lessons: workspace.lessons,
+            lessonFolders: workspace.lessonFolders,
+            radicals: workspace.radicals,
+            topics: workspace.topics,
+            unitNoun: 'chữ',
           }}
         >
           <QuizSourceScopePicker

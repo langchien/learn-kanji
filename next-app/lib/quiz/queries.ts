@@ -136,7 +136,7 @@ async function fetchQuizWorkspaceData(options?: {
   const onlyLearned = Boolean(options?.onlyLearned)
   const includeQuizSets = options?.includeQuizSets ?? true
 
-  const [lessons, radicals, topics, kanjis, compounds, quizSets] = await Promise.all([
+  const [lessons, lessonFolders, radicals, topics, kanjis, compounds, quizSets] = await Promise.all([
     prisma.lesson.findMany({
       orderBy: { orderIndex: 'asc' },
       select: {
@@ -144,6 +144,16 @@ async function fetchQuizWorkspaceData(options?: {
         code: true,
         title: true,
         jlptLevel: true,
+        folderId: true,
+      },
+    }),
+    prisma.lessonFolder.findMany({
+      orderBy: [{ orderIndex: 'asc' }, { name: 'asc' }],
+      select: {
+        id: true,
+        name: true,
+        parentId: true,
+        orderIndex: true,
       },
     }),
     prisma.radical.findMany({
@@ -293,6 +303,7 @@ async function fetchQuizWorkspaceData(options?: {
     code: l.code,
     title: l.title,
     jlptLevel: l.jlptLevel,
+    folderId: l.folderId,
     kanjiCount: lessonCounts.get(l.id) ?? 0,
   }))
 
@@ -326,6 +337,7 @@ async function fetchQuizWorkspaceData(options?: {
     kanjis: mappedKanjis,
     compounds: mappedCompounds,
     lessons: lessonOptions,
+    lessonFolders,
     radicals: radicalOptions,
     allRadicals,
     topics: topicOptions,

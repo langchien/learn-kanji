@@ -71,19 +71,38 @@ model CompoundKanji {
   @@map("compound_kanjis")
 }
 
+model LessonFolder {
+  id         String   @id @default(cuid())
+  name       String
+  parentId   String?  @map("parent_id")
+  orderIndex Int      @default(0) @map("order_index")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  parent   LessonFolder?  @relation("LessonFolderHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children LessonFolder[] @relation("LessonFolderHierarchy")
+  lessons  Lesson[]
+
+  @@index([parentId, orderIndex])
+  @@map("lesson_folders")
+}
+
 model Lesson {
   id         String   @id @default(cuid())
   code       String   @unique // VD: "N5-01"
   title      String // VD: "Bài 1: Thiên nhiên & Thời gian"
   jlptLevel  String?  @map("jlpt_level")
   orderIndex Int      @default(0) @map("order_index") // Tự tính khi import (xem mục 5.4)
+  folderId   String?  @map("folder_id")
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 
+  folder   LessonFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
   kanjis   LessonKanji[]
   quizSets QuizSet[]
 
   @@index([orderIndex])
+  @@index([folderId, orderIndex])
   @@map("lessons")
 }
 

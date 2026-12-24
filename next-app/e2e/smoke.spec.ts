@@ -152,7 +152,7 @@ test.describe('Backup & Restore smoke test', () => {
     expect(consoleErrors, 'Unexpected console.error on /import (backup tab)').toEqual([])
   })
 
-  test('GET /api/backup/export returns valid backup JSON with download headers', async ({
+  test('GET /api/backup/export returns valid backup JSON v2 with download headers', async ({
     request,
   }) => {
     const response = await request.get('/api/backup/export')
@@ -164,6 +164,89 @@ test.describe('Backup & Restore smoke test', () => {
 
     const body = (await response.json()) as Record<string, unknown>
     expect(body.format).toBe('learn-kanji-backup')
-    expect(body.schemaVersion).toBe(1)
+    expect(body.schemaVersion).toBe(2)
+    expect(Array.isArray(body.lessonFolders)).toBe(true)
+  })
+})
+
+test.describe('Lesson folders & ScopePicker smoke tests', () => {
+  test('/learn opens folder manager dialog cleanly and closes without errors', async ({ page }) => {
+    const { pageErrors, consoleErrors } = trackRuntimeErrors(page)
+
+    const response = await page.goto('/learn', { waitUntil: 'networkidle' })
+    expect(response, 'Expected HTTP response for /learn').not.toBeNull()
+    expect(response?.status() ?? 999, 'Expected status < 400 for /learn').toBeLessThan(400)
+    await assertNoRouteErrorView(page)
+
+    const manageButton = page.getByRole('button', { name: 'Quản lý thư mục' })
+    if ((await manageButton.count()) > 0) {
+      await expect(manageButton).toBeVisible()
+      await manageButton.click()
+
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toBeVisible()
+      await expect(dialog.getByRole('textbox', { name: 'Tên thư mục mới' })).toBeVisible()
+      await expect(dialog.getByRole('button', { name: 'Tạo thư mục' })).toBeVisible()
+
+      const closeButton = dialog.getByRole('button', { name: 'Đóng' })
+      await expect(closeButton).toBeVisible()
+      await closeButton.click()
+      await expect(dialog).toBeHidden()
+    }
+
+    expect(pageErrors, 'Unexpected pageerror on /learn folder manager').toEqual([])
+    expect(consoleErrors, 'Unexpected console.error on /learn folder manager').toEqual([])
+  })
+
+  test('/quiz and /flashcards render ScopePicker source tabs without errors', async ({ page }) => {
+    const { pageErrors, consoleErrors } = trackRuntimeErrors(page)
+
+    const quizResponse = await page.goto('/quiz', { waitUntil: 'networkidle' })
+    expect(quizResponse?.status() ?? 999).toBeLessThan(400)
+    await assertNoRouteErrorView(page)
+
+    const quizEmpty = (await page.getByText('Chưa có dữ liệu trong kho').count()) > 0
+    if (!quizEmpty) {
+      await expect(page.getByText('Nguồn câu hỏi', { exact: true })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Tất cả kho' })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Theo bài học' })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Theo bộ thủ' })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Theo chủ đề' })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Bộ đề Gemini' })).toBeVisible()
+
+      await page.getByRole('button', { name: 'Theo bài học' }).click()
+      await expect(page.getByRole('combobox').first()).toBeVisible()
+    }
+
+    const flashcardsResponse = await page.goto('/flashcards', { waitUntil: 'networkidle' })
+    expect(flashcardsResponse?.status() ?? 999).toBeLessThan(400)
+    await assertNoRouteErrorView(page)
+
+    const flashcardsEmpty =
+      (await page.getByText('Chưa có chữ Hán nào được đánh dấu Đã học').count()) > 0
+    if (!flashcardsEmpty) {
+      await expect(page.getByRole('button', { name: 'Toàn bộ đã học' })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Một hoặc nhiều bài học' })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Theo bộ thủ' })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Theo chủ đề' })).toBeVisible()
+    }
+
+    expect(pageErrors, 'Unexpected pageerror on /quiz or /flashcards ScopePicker').toEqual([])
+    expect(consoleErrors, 'Unexpected console.error on /quiz or /flashcards ScopePicker').toEqual(
+      []
+    )
+  })
+
+  test('/import renders target folder selector (aria-label="Thư mục đích")', async ({ page }) => {
+    const { pageErrors, consoleErrors } = trackRuntimeErrors(page)
+
+    const response = await page.goto('/import', { waitUntil: 'networkidle' })
+    expect(response?.status() ?? 999).toBeLessThan(400)
+    await assertNoRouteErrorView(page)
+
+    await expect(page.getByRole('combobox', { name: 'Thư mục đích' })).toBeVisible()
+
+    expect(pageErrors, 'Unexpected pageerror on /import target folder select').toEqual([])
+    expect(consoleErrors, 'Unexpected console.error on /import target folder select').toEqual([])
   })
 })

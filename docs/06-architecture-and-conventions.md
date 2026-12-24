@@ -31,24 +31,25 @@ next-app/
 │   └── page.tsx                 # / (Tổng quan)
 │
 ├── features/                    # Module UI (*-client.tsx, print UI) & logic theo từng domain
-│   ├── dashboard/               # Stats, tiến độ bài học, spotlight từ sai, quick actions
+│   ├── dashboard/               # Stats, tiến độ bài học (lesson-progress-tree.tsx), spotlight từ sai, quick actions
 │   ├── flashcards/              # Setup & player/ (context, reducer, shortcuts, card, summary)
 │   ├── guide/                   # Nội dung hướng dẫn sử dụng
-│   ├── import/                  # Workspace import & pipeline/ (6 bước xử lý bài học)
-│   ├── learn/                   # Workspace học chữ, lưới, chi tiết, dialog sửa nhanh, print UI
+│   ├── import/                  # Workspace import & pipeline/ (gồm upsert-folder-path.ts & 6 bước xử lý bài học)
+│   ├── learn/                   # Workspace học chữ, lưới, chi tiết, dialog sửa nhanh, cây/quản lý thư mục (lesson-folder-*), print UI
 │   ├── mistakes/                # MistakesTable, toolbar, pagination & columns (@tanstack/react-table)
 │   ├── quiz/                    # Setup, Gemini panel, player/, generators/ (6 dạng câu hỏi)
 │   ├── review/                  # Tabs chế độ ôn tập
-│   ├── scope/                   # ScopePicker & hook lọc phạm vi dùng chung
+│   ├── scope/                   # ScopePicker, scope-lesson-tree.tsx & hook lọc phạm vi dùng chung
 │   └── translator/              # FAB dịch nhanh Kanji sang tiếng Nhật
 │
 ├── lib/                         # Hạ tầng thuần, Server Actions (<domain>/actions.ts) & truy cập dữ liệu dùng chung
-│   ├── backup/                  # schema.ts, service.ts, backup.test.ts (snapshot JSON 13 bảng, merge/replace)
+│   ├── backup/                  # schema.ts, service.ts, backup.test.ts (snapshot JSON v2 14 bảng + đọc ngược v1, merge/replace)
 │   ├── dashboard/               # queries.ts (React.cache), aggregation.ts, tests
 │   ├── flashcard/               # actions.ts, queries.ts, srs.ts (SM-2), types.ts, tests
 │   ├── import/                  # actions.ts, 03-import-contract.json, lesson-schema.ts, quiz-set-schema.ts, prompts.ts, import.test.ts
 │   ├── kanjivg/                 # path.ts, queries.ts, svg-parser.ts, use-kanji-stroke-animation.ts
 │   ├── learn/                   # actions.ts, queries.ts, radical-group.ts, print-data.ts, inline-edit-schema.ts
+│   ├── lesson-folders/          # tree.ts, schema.ts, queries.ts, actions.ts, tree.test.ts (cây thư mục tối đa 4 cấp)
 │   ├── mistakes/                # actions.ts (độc lập, không tác động thuật toán Ôn bài)
 │   ├── quiz/                    # constants.ts, types.ts, scope.ts, queries.ts, generator.test.ts
 │   ├── action-result.ts         # Kiểu ActionResult<T> & helper zodFailure()
@@ -82,8 +83,8 @@ next-app/
 
 | Cơ chế | Khi nào dùng | Quy ước & File mẫu |
 | :--- | :--- | :--- |
-| **Server Component + `React.cache()`** | Đọc dữ liệu DB ban đầu cho các trang SSR (`/`, `/learn`, `/flashcards`, `/quiz`...). | Bọc query read-only bằng `cache()` của React để deduplicate trong cùng request (`lib/dashboard/queries.ts`, `lib/learn/queries.ts`, `lib/flashcard/queries.ts`, `lib/quiz/queries.ts`). |
-| **Server Action + `ActionResult<T>` + Zod** | Mọi thao tác ghi/mutate DB (sửa chữ, đánh dấu đã học, chấm Flashcard, ghi/đóng Sổ từ sai, import JSON). | Toàn bộ Server Action nằm tại `lib/<domain>/actions.ts` (gồm `mistakes`, `flashcard`, `learn`, `import`). Các action chuẩn (`mistakes`, `flashcard`, `learn`) validate input bằng Zod và trả về `ActionResult<T>` (dùng `zodFailure()` trong `lib/action-result.ts`). **Ngoại lệ có chủ đích:** `lib/import/actions.ts` trả về `ImportActionState` chứa song song `errors`/`warnings` phục vụ báo cáo chi tiết luồng import JSON. Sau khi ghi thành công, gọi hàm tương ứng trong `lib/revalidate.ts` (`revalidateAfterImport`, `revalidateAfterLearnMutation`, `revalidateAfterMistakeMutation`, `revalidateAfterFlashcardMutation`) thay vì rải `revalidatePath()` rời rạc. |
+| **Server Component + `React.cache()`** | Đọc dữ liệu DB ban đầu cho các trang SSR (`/`, `/learn`, `/flashcards`, `/quiz`...). | Bọc query read-only bằng `cache()` của React để deduplicate trong cùng request (`lib/dashboard/queries.ts`, `lib/learn/queries.ts`, `lib/lesson-folders/queries.ts`, `lib/flashcard/queries.ts`, `lib/quiz/queries.ts`). |
+| **Server Action + `ActionResult<T>` + Zod** | Mọi thao tác ghi/mutate DB (sửa chữ, đánh dấu đã học, quản lý cây thư mục bài học, chấm Flashcard, ghi/đóng Sổ từ sai, import JSON). | Toàn bộ Server Action nằm tại `lib/<domain>/actions.ts` (gồm `mistakes`, `flashcard`, `learn`, `lesson-folders`, `import`). Các action chuẩn (`mistakes`, `flashcard`, `learn`, `lesson-folders`) validate input bằng Zod và trả về `ActionResult<T>` (dùng `zodFailure()` trong `lib/action-result.ts`). **Ngoại lệ có chủ đích:** `lib/import/actions.ts` trả về `ImportActionState` chứa song song `errors`/`warnings` phục vụ báo cáo chi tiết luồng import JSON. Sau khi ghi thành công, gọi hàm tương ứng trong `lib/revalidate.ts` (`revalidateAfterImport`, `revalidateAfterLearnMutation`, `revalidateAfterMistakeMutation`, `revalidateAfterFlashcardMutation`) thay vì rải `revalidatePath()` rời rạc. |
 | **TanStack Query (`@tanstack/react-query`)** | **Chỉ** dùng cho fetch phía trình duyệt cần cache/loading state. | Hiện tại dùng cho `/api/japanese-lookup` (`features/translator/kanji-translator-fab.tsx`) và tải SVG KanjiVG local (`lib/kanjivg/use-kanji-stroke-animation.ts`). Không dùng để thay Server Component cho dữ liệu trang DB. |
 | **TanStack Table (`@tanstack/react-table`)** | Bảng dữ liệu lớn cần lọc, sắp xếp, phân trang, chọn nhiều dòng phía client. | Dùng tại `/mistakes` (`features/mistakes/mistakes-table.tsx` & `mistakes-columns.tsx`). |
 
@@ -140,6 +141,7 @@ Luôn dùng biến semantic thay cho màu Tailwind raw (`bg-emerald-500`, `text-
 2. **Hợp đồng Import JSON:** Cập nhật file nguồn sự thật **`next-app/lib/import/03-import-contract.json`** (và prompt mẫu trong `next-app/lib/import/prompts.ts` nếu cần AI sinh trường mới).
 3. **Zod Schema & Chuẩn hóa:** Cập nhật `next-app/lib/import/lesson-schema.ts` (kiểu TS + schema Zod + bước trim/cảnh báo/validate domain).
 4. **Pipeline Import:** Cập nhật bước tương ứng trong `next-app/features/import/pipeline/`:
+   - `upsert-folder-path.ts` (tạo/tái sử dụng cây thư mục bài học theo đường dẫn `folder_path`, tối đa 4 cấp)
    - `upsert-radicals.ts` (bộ thủ)
    - `upsert-kanjis.ts` (chữ Hán, chủ đề, `similarKanjis` — **giữ nguyên `isLearned`**)
    - `upsert-compounds.ts` (từ ghép)
@@ -151,10 +153,12 @@ Luôn dùng biến semantic thay cho màu Tailwind raw (`bg-emerald-500`, `text-
 
 ## 5. Sao lưu & Khôi phục JSON (Backup & Restore)
 
-- **Định dạng:** Full snapshot JSON (`format: "learn-kanji-backup"`, `schemaVersion: 1`) chứa toàn bộ **13 bảng** (9 bảng chính: `lessons`, `radicals`, `topics`, `kanjis`, `compounds`, `quiz_sets`, `quiz_questions`, `mistake_bank`, `flashcard_srs` và 4 bảng liên kết: `lesson_kanjis`, `kanji_radicals`, `kanji_topics`, `compound_kanjis`). Các khóa ngoại được xuất/nhập theo **khóa tự nhiên** (`code`, `symbol`, `name`, `character`, `word`) để không phụ thuộc ID nội bộ.
+- **Định dạng:** Full snapshot JSON (`format: "learn-kanji-backup"`, `schemaVersion: 2`) chứa toàn bộ **14 bảng** (10 bảng chính: `lesson_folders`, `lessons`, `radicals`, `topics`, `kanjis`, `compounds`, `quiz_sets`, `quiz_questions`, `mistake_bank`, `flashcard_srs` và 4 bảng liên kết: `lesson_kanjis`, `kanji_radicals`, `kanji_topics`, `compound_kanjis`).
+  - Các khóa ngoại được xuất/nhập theo **khóa tự nhiên** (`path: string[]` cho `lesson_folders`, `folderPath` trên `lessons`, và `code`, `symbol`, `name`, `character`, `word`) để không phụ thuộc ID nội bộ.
+  - **Tương thích ngược `schemaVersion: 1`:** `backupPayloadSchema` (`discriminatedUnion` v1/v2) vẫn đọc và khôi phục được file sao lưu v1 (`lessonFolders: 0`). Khi khôi phục file v1 ở chế độ `merge`, hệ thống **không ghi đè `folderId` hiện có** của các bài học trong DB.
 - **Hai chế độ khôi phục** (chạy trong 1 PostgreSQL transaction duy nhất qua `runRestoreBackupTx` / `restoreBackupInDb`):
-  - `merge` *(mặc định, an toàn)*: giữ `isLearned` hiện có (`existing || incoming`), giữ lịch `flashcard_srs` mới hơn, gộp `mistake_bank` theo `max(wrongCount)` & `lastWrongAt` mới nhất, bỏ qua `quiz_sets` trùng chữ ký (`title` + `lessonId` + danh sách `prompt`).
-  - `replace` *(ghi đè toàn bộ)*: xóa sạch dữ liệu theo thứ tự FK và nạp lại nguyên trạng 100% từ bản sao lưu (rollback toàn bộ nếu lỗi giữa chừng).
+  - `merge` *(mặc định, an toàn)*: giữ `isLearned` hiện có (`existing || incoming`), giữ `folderId` hiện có khi merge file v1, giữ lịch `flashcard_srs` mới hơn, gộp `mistake_bank` theo `max(wrongCount)` & `lastWrongAt` mới nhất, bỏ qua `quiz_sets` trùng chữ ký (`title` + `lessonId` + danh sách `prompt`).
+  - `replace` *(ghi đè toàn bộ)*: xóa sạch dữ liệu theo thứ tự FK (`lessons` trước `lesson_folders`) và nạp lại nguyên trạng 100% từ bản sao lưu (rollback toàn bộ nếu lỗi giữa chừng).
 - **Endpoints:**
   - `GET /api/backup/export` — trả file tải xuống `learn-kanji-backup-YYYY-MM-DD-HHmm.json` (`Cache-Control: no-store`).
   - `POST /api/backup/restore` — nhận `{ mode, backup }`, giới hạn dung lượng `15 MB` (`413`), validate Zod (`400`), chạy restore trong transaction và gọi `revalidateAfterImport()`.

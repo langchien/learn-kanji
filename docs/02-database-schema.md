@@ -8,6 +8,7 @@ Cơ sở dữ liệu được thiết kế theo mô hình quan hệ chuẩn hóa
 - **Gom nhóm 2 chiều (N-N):** Một chữ Hán (`kanjis`) liên kết nhiều-nhiều với Bài học (`lessons`), Bộ thủ (`radicals`), Chủ đề (`topics`) và Từ ghép (`compounds`).
 - **Biến thể bộ thủ:** Bảng `radicals` có quan hệ tự tham chiếu (`variant_of_id`) để gộp biến thể (`氵`) vào bộ gốc (`水`) khi lọc.
 - **Upsert an toàn khi Import:** Dùng các khóa tự nhiên (`character`, `word`, `lesson.code`, `radical.symbol`, `topic.name`) làm `unique` key để việc import lại dữ liệu từ AI không tạo bản ghi trùng lặp.
+- **Cây thư mục bài học:** Bảng `lesson_folders` tổ chức các bài học (`lessons.folder_id`) theo cấu trúc cây đa cấp tối đa 4 cấp, chống trùng tên không phân biệt hoa/thường theo cùng cấp bằng partial unique index.
 - **Sổ từ sai độc lập:** Bảng `mistake_bank` lưu tách biệt trạng thái sai của từng chữ Hán hoặc từ ghép.
 - **Lặp lại ngắt quãng Flashcard (SRS):** Bảng `flashcard_srs` lưu trạng thái ôn tập theo thuật toán SM-2 (`ease`, `interval_days`, `repetitions`, `lapses`, `due_at`) cho từng chữ Hán hoặc từ ghép (tối đa 1 bản ghi mỗi mục).
 - **Bộ đề Quiz (Gemini):** Bảng `quiz_sets` và `quiz_questions` lưu các bộ trắc nghiệm import từ Gemini Web, có liên kết mềm (`target_kanji_id` / `target_compound_id`) tới kho chữ để đồng bộ vào `mistake_bank` khi trả lời sai.
@@ -19,6 +20,8 @@ Cơ sở dữ liệu được thiết kế theo mô hình quan hệ chuẩn hóa
 
 ```mermaid
 erDiagram
+    LESSON_FOLDERS ||--o{ LESSON_FOLDERS : "thư mục con"
+    LESSON_FOLDERS ||--o{ LESSONS : "chứa bài"
     KANJIS ||--o{ LESSON_KANJIS : "thuộc bài"
     LESSONS ||--o{ LESSON_KANJIS : "chứa"
     KANJIS ||--o{ KANJI_RADICALS : "cấu tạo từ"
@@ -169,19 +172,38 @@ model CompoundKanji {
   @@map("compound_kanjis")
 }
 
+model LessonFolder {
+  id         String   @id @default(cuid())
+  name       String
+  parentId   String?  @map("parent_id")
+  orderIndex Int      @default(0) @map("order_index")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  parent   LessonFolder?  @relation("LessonFolderHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children LessonFolder[] @relation("LessonFolderHierarchy")
+  lessons  Lesson[]
+
+  @@index([parentId, orderIndex])
+  @@map("lesson_folders")
+}
+
 model Lesson {
   id         String   @id @default(cuid())
   code       String   @unique // VD: "N5-01"
   title      String // VD: "Bài 1: Thiên nhiên & Thời gian"
   jlptLevel  String?  @map("jlpt_level")
   orderIndex Int      @default(0) @map("order_index") // Tự tính khi import (xem mục 5.4)
+  folderId   String?  @map("folder_id")
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 
+  folder   LessonFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
   kanjis   LessonKanji[]
   quizSets QuizSet[]
 
   @@index([orderIndex])
+  @@index([folderId, orderIndex])
   @@map("lessons")
 }
 
@@ -385,6 +407,24 @@ Toàn bộ import chạy trong **1 transaction** (`prisma.$transaction(async (tx
 - Khi hoàn tác (`undoFlashcardGrade`): nếu `snapshot.previous = null` (trước đó là thẻ mới) thì xóa bản ghi vừa tạo; ngược lại cập nhật các trường `ease`, `interval_days`, `repetitions`, `lapses`, `due_at`, `last_reviewed_at` về giá trị cũ (không can thiệp `mistake_bank`).
 - Công thức SM-2 và luồng chi tiết xem tại `docs/05-flashcard.md`.
 
+### 5.8. Cây Thư mục Bài học (`lesson_folders` & `lessons.folder_id`)
+
+- **Cấu trúc bảng `lesson_folders`:** `id`, `name`, `parent_id` (tự tham chiếu `ON DELETE SET NULL`), `order_index`, `created_at`, `updated_at`, cùng chỉ mục `(parent_id, order_index)`.
+- **Liên kết từ `lessons`:** cột `folder_id` (`ON DELETE SET NULL`), chỉ mục `(folder_id, order_index)`. Bài học có `folder_id = NULL` (hoặc trỏ tới thư mục không tồn tại) được xếp ở cấp gốc (**Chưa phân loại**).
+- **2 partial unique index chống trùng tên không phân biệt hoa/thường & khoảng trắng:**
+  ```sql
+  CREATE UNIQUE INDEX "lesson_folders_root_name_ci_key"
+    ON "lesson_folders" (LOWER(BTRIM("name")))
+    WHERE "parent_id" IS NULL;
+
+  CREATE UNIQUE INDEX "lesson_folders_parent_name_ci_key"
+    ON "lesson_folders" ("parent_id", LOWER(BTRIM("name")))
+    WHERE "parent_id" IS NOT NULL;
+  ```
+- **Giới hạn độ sâu tối đa 4 cấp** (`MAX_LESSON_FOLDER_DEPTH = 4`): kiểm tra ở tầng ứng dụng khi tạo thư mục, di chuyển nhánh (`targetDepth + subtreeHeight <= 4`, đồng thời chặn tự trỏ và cycle) và khi chuẩn hóa `folder_path` trong import/backup.
+- **Xóa thư mục an toàn (đẩy con lên cha):** chạy trong 1 transaction — toàn bộ bài học trực tiếp (`folder_id = A`) và thư mục con trực tiếp (`parent_id = A`) được đẩy lên `A.parent_id`. Nếu tên thư mục con bị trùng không phân biệt hoa/thường với anh em ở cấp cha, hệ thống tự động đổi tên kèm hậu tố tăng dần (`"Tên (2)"`, `"Tên (3)"`, ...) qua `resolveUniqueSiblingName`. Không bao giờ xóa bài học hay chữ Hán.
+- **Tiến độ cộng dồn khử trùng lặp `kanji_id`:** khi dựng cây (`buildLessonFolderTree`), tổng số chữ Hán của một thư mục là kích thước tập hợp (`Set`) `kanji_id` của toàn bộ bài học thuộc nhánh con cháu; số chữ đã học chỉ đếm các `kanji_id` thuộc tập hợp đó để tránh đếm trùng chữ xuất hiện ở nhiều bài.
+
 ---
 
 ## 6. Đặc tả Trường JSON Import (`next-app/lib/import/03-import-contract.json`)
@@ -396,6 +436,7 @@ Mỗi file JSON tương ứng **đúng 1 bài học**.
 | `lesson.code` | string | Có | Duy nhất, VD `N5-01` |
 | `lesson.title` | string | Có | |
 | `lesson.jlpt_level` | string | Không | Một trong `N5`, `N4`, `N3`, `N2`, `N1` |
+| `lesson.folder_path` | string[] \| string \| null | Không | Tối đa 4 cấp; mảng tên thư mục từ gốc tới lá (VD `["Kanji Look and Learn", "N5"]`). Chuỗi có `/` sẽ tự tách kèm cảnh báo vàng. Nếu không khai báo (`undefined`) khi re-import ở chế độ mặc định (`__auto__`), giữ nguyên `folder_id` hiện có. |
 | `kanjis[]` | array | Có | Ít nhất 1 phần tử |
 | `kanjis[].character` | string | Có | **Đúng 1 ký tự chữ Hán** (lỗi đỏ nếu sai) |
 | `kanjis[].han_viet` | string | Có | Tự viết hoa (cảnh báo vàng) |

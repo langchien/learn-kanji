@@ -5,7 +5,7 @@ Hãy tạo dữ liệu cho ĐÚNG 1 bài học Kanji theo danh sách chữ tôi 
 ### QUY TẮC BẮT BUỘC (TUYỆT ĐỐI TUÂN THỦ)
 1. **KHÔNG ĐƯỢC PHÉP xuất hiện tiếng Nhật dưới dạng âm đọc hay chữ mềm**: Tuyệt đối không dùng Hiragana, Katakana, Romaji, âm On hay âm Kun ở bất kỳ trường nào (kể cả trong \`word\`, \`mnemonic\`, \`meaning_vi\` hay \`note\`).
 2. **Chuẩn mặt chữ Nhật Bản (Shinjitai)**: Mọi chữ Hán trong \`character\`, \`similar_kanjis\` và \`compounds.word\` BẮT BUỘC dùng dạng Tân tự thể Nhật Bản (Joyo Kanji, ví dụ: 読, 広, 図, 学, 国), tuyệt đối không dùng chữ Phồn thể hay Giản thể Trung Quốc.
-3. **Phạm vi bài học**: Mỗi JSON chứa đúng 1 bài học gồm 4–10 chữ Hán. \`jlpt_level\` chỉ nhận một trong các giá trị: \`"N5"\`, \`"N4"\`, \`"N3"\`.
+3. **Phạm vi bài học**: Mỗi JSON chứa đúng 1 bài học gồm 4–10 chữ Hán. \`jlpt_level\` chỉ nhận một trong các giá trị: \`"N5"\`, \`"N4"\`, \`"N3"\`. Trường \`folder_path\` (tùy chọn) là mảng tên thư mục tối đa 4 cấp để xếp bài học (ví dụ: \`["Kanji Look and Learn", "N5"]\`); bỏ qua trường này hoặc đặt \`null\` nếu để ở cấp gốc.
 4. **Chữ Hán (\`character\`) & Âm Hán Việt (\`han_viet\`)**:
    - \`character\`: Đúng 1 ký tự chữ Hán duy nhất.
    - \`han_viet\`: Viết IN HOA toàn bộ. Nếu chữ có 2 âm Hán Việt rất phổ biến thì ngăn cách bằng dấu gạch chéo (ví dụ: \`"HÀNH / HÀNG"\`), tối đa 2 âm.
@@ -30,7 +30,8 @@ Hãy tạo dữ liệu cho ĐÚNG 1 bài học Kanji theo danh sách chữ tôi 
   "lesson": {
     "code": "N5-01",
     "title": "Bài 1: Thiên nhiên & Nước",
-    "jlpt_level": "N5"
+    "jlpt_level": "N5",
+    "folder_path": ["Kanji Look and Learn", "N5"]
   },
   "kanjis": [
     {

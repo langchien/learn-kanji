@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { normalizeFolderPath } from '@/lib/lesson-folders/tree'
+
 export type ValidationIssue = {
   path: string
   message: string
@@ -36,6 +38,7 @@ export type LessonImportData = {
     code: string
     title: string
     jlpt_level: 'N5' | 'N4' | 'N3' | 'N2' | 'N1' | null
+    folder_path?: string[] | null
   }
   kanjis: LessonKanjiInput[]
 }
@@ -100,6 +103,7 @@ const rawLessonImportSchema = z.object({
             message: 'jlpt_level phải là một trong N5, N4, N3, N2, N1.',
           }
         ),
+      folder_path: z.union([z.string(), z.array(z.string())]).nullish(),
     },
     { error: 'Thiếu đối tượng lesson.' }
   ),
@@ -206,6 +210,20 @@ export function validateLessonImport(input: string | unknown): LessonValidationR
     rawJlpt && (JLPT_LEVELS as readonly string[]).includes(rawJlpt)
       ? (rawJlpt as 'N5' | 'N4' | 'N3' | 'N2' | 'N1')
       : null
+
+  const normalizedFolderPath = normalizeFolderPath(doc.lesson.folder_path)
+  for (const warningMessage of normalizedFolderPath.warnings) {
+    warnings.push({
+      path: 'lesson.folder_path',
+      message: warningMessage,
+    })
+  }
+  if (!normalizedFolderPath.ok) {
+    errors.push({
+      path: 'lesson.folder_path',
+      message: normalizedFolderPath.error,
+    })
+  }
 
   const seenKanjiChars = new Set<string>()
   const normalizedKanjis: LessonKanjiInput[] = []
@@ -391,6 +409,9 @@ export function validateLessonImport(input: string | unknown): LessonValidationR
         code: lessonCode,
         title: lessonTitle,
         jlpt_level: jlptLevel,
+        ...(normalizedFolderPath.ok && normalizedFolderPath.hasValue
+          ? { folder_path: normalizedFolderPath.path }
+          : {}),
       },
       kanjis: normalizedKanjis,
     },

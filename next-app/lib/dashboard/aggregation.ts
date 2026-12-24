@@ -1,10 +1,14 @@
 import type { FlashcardStats } from '../flashcard/types'
+import type { LessonFolderRecord } from '../lesson-folders/tree'
 
 export interface DashboardLessonProgress {
   id: string
   code: string
   title: string
   jlptLevel: string | null
+  folderId: string | null
+  kanjiIds: string[]
+  learnedKanjiIds: string[]
   totalKanjis: number
   learnedKanjis: number
   percentage: number
@@ -39,6 +43,7 @@ export interface DashboardData extends DashboardKanjiSummary, DashboardMistakeSu
   reviewableCompounds: number
   topMistakes: DashboardMistakeItem[]
   lessons: DashboardLessonProgress[]
+  lessonFolders: LessonFolderRecord[]
   totalRadicals: number
   totalTopics: number
   quizSetsCount: number
@@ -50,7 +55,8 @@ export interface RawLessonProgressInput {
   code: string
   title: string
   jlptLevel: string | null
-  kanjis: Array<{ isLearned: boolean }>
+  folderId?: string | null
+  kanjis: Array<{ isLearned: boolean; kanjiId?: string }>
 }
 
 export interface RawMistakeGroupInput {
@@ -115,16 +121,27 @@ export function aggregateLessonProgress(
   lessons: RawLessonProgressInput[]
 ): DashboardLessonProgress[] {
   return lessons.map((lesson) => {
+    const kanjiIds: string[] = []
+    const learnedKanjiIds: string[] = []
+
+    lesson.kanjis.forEach((entry, idx) => {
+      const kanjiId = entry.kanjiId ?? `${lesson.id}:${idx}`
+      kanjiIds.push(kanjiId)
+      if (entry.isLearned) {
+        learnedKanjiIds.push(kanjiId)
+      }
+    })
+
     const totalKanjis = lesson.kanjis.length
-    const learnedKanjis = lesson.kanjis.reduce(
-      (count, entry) => (entry.isLearned ? count + 1 : count),
-      0
-    )
+    const learnedKanjis = learnedKanjiIds.length
     return {
       id: lesson.id,
       code: lesson.code,
       title: lesson.title,
       jlptLevel: lesson.jlptLevel,
+      folderId: lesson.folderId ?? null,
+      kanjiIds,
+      learnedKanjiIds,
       totalKanjis,
       learnedKanjis,
       percentage: calculatePercentage(learnedKanjis, totalKanjis),

@@ -231,9 +231,11 @@ export function LearnWorkspace({ data, initialTab, initialGroupId, initialKanjiI
             activeTab={activeTab}
             activeGroupId={activeGroup?.id ?? null}
             lessons={data.lessons}
+            lessonFolders={data.lessonFolders}
             radicals={data.radicals}
             topics={data.topics}
             getGroupLearnedCount={getGroupLearnedCount}
+            isKanjiLearned={isKanjiLearned}
             onTabChange={handleTabChange}
             onSelectGroup={handleSelectGroup}
           />

@@ -1,3 +1,9 @@
+import {
+  buildLessonFolderTree,
+  getDescendantLessonIds,
+  type LessonFolderRecord,
+} from '@/lib/lesson-folders/tree'
+
 import type {
   GeminiQuizSetInput,
   QuizCompoundInput,
@@ -20,6 +26,7 @@ export interface QuizLessonOption {
   code: string
   title: string
   jlptLevel: string | null
+  folderId: string | null
   kanjiCount: number
 }
 
@@ -47,6 +54,7 @@ export interface QuizWorkspaceData {
   kanjis: ScopedKanjiItem[]
   compounds: ScopedCompoundItem[]
   lessons: QuizLessonOption[]
+  lessonFolders: LessonFolderRecord[]
   radicals: QuizRadicalOption[]
   allRadicals: QuizRadicalCatalogItem[]
   topics: QuizTopicOption[]
@@ -55,9 +63,13 @@ export interface QuizWorkspaceData {
 }
 
 export interface ScopeFilterParams {
-  source: 'all' | 'lesson' | 'lessons' | 'radical' | 'topic'
+  source: 'all' | 'lesson' | 'lessons' | 'folder' | 'radical' | 'topic'
   lessonId?: string
   lessonIds?: string[]
+  folderId?: string
+  descendantLessonIds?: readonly string[]
+  lessonFolders?: readonly LessonFolderRecord[]
+  lessons?: readonly Pick<QuizLessonOption, 'id' | 'folderId'>[]
   radicalId?: string
   topicId?: string
   onlyLearned?: boolean
@@ -81,6 +93,23 @@ export function filterQuizScope(
       : []
   } else if (params.source === 'lessons') {
     const selectedSet = new Set(params.lessonIds ?? [])
+    filteredKanjis =
+      selectedSet.size > 0
+        ? pool.filter((k) => k.lessonIds.some((id) => selectedSet.has(id)))
+        : []
+  } else if (params.source === 'folder') {
+    let targetIds: readonly string[] = []
+    if (params.descendantLessonIds !== undefined) {
+      targetIds = params.descendantLessonIds
+    } else if (params.folderId && params.lessonFolders && params.lessons) {
+      const tree = buildLessonFolderTree(params.lessonFolders, params.lessons, {
+        getFolderId: (lesson) => lesson.folderId,
+        getLessonId: (lesson) => lesson.id,
+        getKanjiIds: () => [],
+      })
+      targetIds = getDescendantLessonIds(params.folderId, tree.folderById)
+    }
+    const selectedSet = new Set(targetIds)
     filteredKanjis =
       selectedSet.size > 0
         ? pool.filter((k) => k.lessonIds.some((id) => selectedSet.has(id)))

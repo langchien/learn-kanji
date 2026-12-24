@@ -43,6 +43,7 @@ export function formatBackupCount(value: number): string {
 
 export function BackupSummaryGrid({ summary }: { summary: BackupSummary }) {
   const metrics = [
+    { label: 'Thư mục bài học', value: formatBackupCount(summary.lessonFolders) },
     { label: 'Bài học', value: formatBackupCount(summary.lessons) },
     { label: 'Chữ Hán / Đã học', value: `${formatBackupCount(summary.kanjis)} / ${formatBackupCount(summary.learnedKanjis)}` },
     { label: 'Từ ghép', value: formatBackupCount(summary.compounds) },
@@ -97,7 +98,8 @@ export function BackupRestoreResultAlert({ result }: { result: BackupRestoreResu
       </AlertTitle>
       <AlertDescription>
         <p className="mt-1">
-          Bài học: {formatBackupCount(result.lessons)} · Chữ Hán: {formatBackupCount(result.kanjis)} (đã học:{' '}
+          Thư mục: {formatBackupCount(result.lessonFolders)} · Bài học:{' '}
+          {formatBackupCount(result.lessons)} · Chữ Hán: {formatBackupCount(result.kanjis)} (đã học:{' '}
           {formatBackupCount(result.learnedKanjis)}) · Từ ghép: {formatBackupCount(result.compounds)} · Bộ thủ:{' '}
           {formatBackupCount(result.radicals)} · Chủ đề: {formatBackupCount(result.topics)} · Bộ đề Gemini:{' '}
           {formatBackupCount(result.quizSetsCreated)} tạo mới / {formatBackupCount(result.quizSetsSkipped)} bỏ qua (
@@ -135,6 +137,8 @@ export function BackupReplaceConfirmDialog({
           <AlertDialogTitle>Xác nhận ghi đè toàn bộ dữ liệu?</AlertDialogTitle>
           <AlertDialogDescription>
             Thao tác này sẽ xóa toàn bộ dữ liệu hiện tại gồm{' '}
+            <strong>{formatBackupCount(counts.lessonFolders)}</strong> thư mục bài học,{' '}
+            <strong>{formatBackupCount(counts.lessons)}</strong> bài học,{' '}
             <strong>{formatBackupCount(counts.kanjis)}</strong> chữ Hán (
             <strong>{formatBackupCount(counts.learnedKanjis)}</strong> đã học),{' '}
             <strong>{formatBackupCount(counts.flashcardSrs)}</strong> thẻ SRS,{' '}
