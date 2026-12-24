@@ -3,79 +3,33 @@
 import * as React from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import {
-  AlertCircleIcon,
-  BookmarkXIcon,
-  CheckCheckIcon,
-  CheckIcon,
-  ClipboardCheckIcon,
-  PlayIcon,
-} from 'lucide-react'
+import { BookmarkXIcon, ClipboardCheckIcon } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { QuizPlayer } from '@/components/quiz-player'
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
+  Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle,
 } from '@/components/ui/card'
-import { Checkbox } from '@/components/ui/checkbox'
 import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
+  Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle,
 } from '@/components/ui/empty'
 import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { Spinner } from '@/components/ui/spinner'
+  MistakesTableSection,
+  type MistakeBankRowItem,
+  type MistakeSortMode,
+  type MistakeTypeFilter,
+} from '@/features/mistakes/mistakes-table-section'
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { markMistakesMastered } from '@/lib/mistakes/actions'
-import {
-  buildQuizEligibilityInput,
-  getQuizEligibility,
+  buildQuizEligibilityInput, getQuizEligibility,
 } from '@/features/quiz/generators/eligibility'
 import { generateDbQuizQuestions } from '@/features/quiz/generators/generate-db-quiz'
+import { QuizPlayer } from '@/features/quiz/player/quiz-player'
+import { markMistakesMastered } from '@/lib/mistakes/actions'
 import type { ScopedCompoundItem, ScopedKanjiItem } from '@/lib/quiz/scope'
 import type { NormalizedQuizQuestion, QuizRadicalCatalogItem } from '@/lib/quiz/types'
 
-export interface MistakeBankRowItem {
-  id: string
-  itemType: 'KANJI' | 'COMPOUND'
-  kanjiId: string | null
-  compoundId: string | null
-  wrongCount: number
-  lastWrongAtMs: number
-  lastWrongAtLabel: string
-  displaySurface: string
-  hanViet: string
-  meaningVi: string
-}
-
-type TypeFilter = 'ALL' | 'KANJI' | 'COMPOUND'
-type SortMode = 'MOST_WRONG' | 'RECENT'
+export type { MistakeBankRowItem }
 
 interface MistakesClientProps {
   initialItems: MistakeBankRowItem[]
@@ -92,72 +46,47 @@ export function MistakesClient({
 }: MistakesClientProps) {
   const router = useRouter()
   const [removedIds, setRemovedIds] = React.useState<Set<string>>(() => new Set())
-  const [typeFilter, setTypeFilter] = React.useState<TypeFilter>('ALL')
-  const [sortMode, setSortMode] = React.useState<SortMode>('MOST_WRONG')
+  const [typeFilter, setTypeFilter] = React.useState<MistakeTypeFilter>('ALL')
+  const [sortMode, setSortMode] = React.useState<MistakeSortMode>('MOST_WRONG')
   const [selectedIds, setSelectedIds] = React.useState<string[]>([])
   const [pendingIds, setPendingIds] = React.useState<Set<string>>(() => new Set())
   const [isBulkPending, setIsBulkPending] = React.useState(false)
-
   const [drillSession, setDrillSession] = React.useState<{
-    questions: NormalizedQuizQuestion[]
-    title: string
-    subtitle: string
-    sessionKey: number
+    questions: NormalizedQuizQuestion[]; title: string; subtitle: string; sessionKey: number
   } | null>(null)
 
   const items = React.useMemo(
     () => initialItems.filter((item) => !removedIds.has(item.id)),
     [initialItems, removedIds]
   )
-
   const activeSelectedIds = React.useMemo(() => {
     const validIdSet = new Set(items.map((item) => item.id))
     return selectedIds.filter((id) => validIdSet.has(id))
   }, [items, selectedIds])
 
   const filteredAndSorted = React.useMemo(() => {
-    const filtered = items.filter((item) =>
-      typeFilter === 'ALL' ? true : item.itemType === typeFilter
+    const filtered = items.filter((item) => typeFilter === 'ALL' || item.itemType === typeFilter)
+    return [...filtered].sort((a, b) =>
+      sortMode === 'MOST_WRONG'
+        ? b.wrongCount - a.wrongCount || b.lastWrongAtMs - a.lastWrongAtMs
+        : b.lastWrongAtMs - a.lastWrongAtMs || b.wrongCount - a.wrongCount
     )
-
-    return [...filtered].sort((a, b) => {
-      if (sortMode === 'MOST_WRONG') {
-        if (b.wrongCount !== a.wrongCount) {
-          return b.wrongCount - a.wrongCount
-        }
-        return b.lastWrongAtMs - a.lastWrongAtMs
-      }
-      if (b.lastWrongAtMs !== a.lastWrongAtMs) {
-        return b.lastWrongAtMs - a.lastWrongAtMs
-      }
-      return b.wrongCount - a.wrongCount
-    })
   }, [items, typeFilter, sortMode])
 
-  const visibleIds = React.useMemo(
-    () => filteredAndSorted.map((item) => item.id),
-    [filteredAndSorted]
-  )
-
+  const visibleIds = React.useMemo(() => filteredAndSorted.map((item) => item.id), [filteredAndSorted])
   const allVisibleSelected =
     visibleIds.length > 0 && visibleIds.every((id) => activeSelectedIds.includes(id))
 
   const toggleSelectAllVisible = (checked: boolean) => {
-    if (checked) {
-      setSelectedIds((prev) => Array.from(new Set([...prev, ...visibleIds])))
-      return
-    }
+    if (checked) return setSelectedIds((prev) => Array.from(new Set([...prev, ...visibleIds])))
     const visibleSet = new Set(visibleIds)
     setSelectedIds((prev) => prev.filter((id) => !visibleSet.has(id)))
   }
 
   const toggleRow = (id: string, checked: boolean) => {
-    setSelectedIds((prev) => {
-      if (checked) {
-        return prev.includes(id) ? prev : [...prev, id]
-      }
-      return prev.filter((item) => item !== id)
-    })
+    setSelectedIds((prev) =>
+      checked ? (prev.includes(id) ? prev : [...prev, id]) : prev.filter((item) => item !== id)
+    )
   }
 
   const handleMarkMasteredSingle = async (id: string) => {
@@ -203,63 +132,33 @@ export function MistakesClient({
   const buildDrillQuestions = React.useCallback(() => {
     const selectedSet = new Set(activeSelectedIds)
     const selectedRows = items.filter((item) => selectedSet.has(item.id))
-    const selectedKanjiIdSet = new Set(
-      selectedRows.map((r) => r.kanjiId).filter((id): id is string => Boolean(id))
-    )
-    const selectedCompoundIdSet = new Set(
-      selectedRows.map((r) => r.compoundId).filter((id): id is string => Boolean(id))
-    )
-
-    const targetKanjis = allKanjis.filter((k) => selectedKanjiIdSet.has(k.id))
-    const targetCompounds = allCompounds.filter((c) => selectedCompoundIdSet.has(c.id))
+    const selectedKanjiIds = new Set(selectedRows.map((r) => r.kanjiId).filter((id): id is string => Boolean(id)))
+    const selectedCompoundIds = new Set(selectedRows.map((r) => r.compoundId).filter((id): id is string => Boolean(id)))
+    const targetKanjis = allKanjis.filter((k) => selectedKanjiIds.has(k.id))
+    const targetCompounds = allCompounds.filter((c) => selectedCompoundIds.has(c.id))
 
     const eligibility = getQuizEligibility(
       buildQuizEligibilityInput({
-        scopeKanjis: targetKanjis,
-        scopeCompounds: targetCompounds,
-        allKanjis,
-        allCompounds,
-        allRadicals,
-        isMistakeDrill: true,
+        scopeKanjis: targetKanjis, scopeCompounds: targetCompounds,
+        allKanjis, allCompounds, allRadicals, isMistakeDrill: true,
       })
     )
-
-    if (eligibility.availableTypes.length === 0) {
-      return {
-        questions: [],
-        eligibility,
-        selectedCount: selectedRows.length,
-      }
-    }
-
-    const desiredCount = Math.max(targetKanjis.length * 3 + targetCompounds.length * 2, 10)
+    if (eligibility.availableTypes.length === 0) return { questions: [], selectedCount: selectedRows.length }
 
     const questions = generateDbQuizQuestions({
-      targetKanjis,
-      targetCompounds,
-      distractorKanjis: allKanjis,
-      distractorCompounds: allCompounds,
-      allRadicals,
-      enabledTypes: eligibility.availableTypes,
-      count: desiredCount,
+      targetKanjis, targetCompounds, distractorKanjis: allKanjis, distractorCompounds: allCompounds,
+      allRadicals, enabledTypes: eligibility.availableTypes,
+      count: Math.max(targetKanjis.length * 3 + targetCompounds.length * 2, 10),
     })
-
-    return {
-      questions,
-      eligibility,
-      selectedCount: selectedRows.length,
-    }
+    return { questions, selectedCount: selectedRows.length }
   }, [activeSelectedIds, items, allKanjis, allCompounds, allRadicals])
 
   const handleStartDrill = () => {
     const built = buildDrillQuestions()
     if (built.questions.length === 0) {
-      toast.error(
-        'Chưa đủ dữ liệu nền (tối thiểu 4 chữ Hán hoặc 4 từ ghép trong kho) để tạo phương án nhiễu.'
-      )
+      toast.error('Chưa đủ dữ liệu nền (tối thiểu 4 chữ Hán hoặc 4 từ ghép trong kho) để tạo phương án nhiễu.')
       return
     }
-
     setDrillSession({
       questions: built.questions,
       title: 'Luyện tập khắc phục Sổ từ sai',
@@ -277,10 +176,7 @@ export function MistakesClient({
         subtitle={drillSession.subtitle}
         onRestartNewQuiz={handleStartDrill}
         restartNewQuizLabel="Luyện lại các mục đã chọn"
-        onExit={() => {
-          setDrillSession(null)
-          router.refresh()
-        }}
+        onExit={() => { setDrillSession(null); router.refresh() }}
         exitLabel="Quay lại Sổ từ sai"
       />
     )
@@ -299,9 +195,7 @@ export function MistakesClient({
             hoặc khi bấm Quên ở Lật thẻ.
           </CardDescription>
           <CardAction>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary">{items.length} mục đang cần ôn</Badge>
-            </div>
+            <Badge variant="secondary">{items.length} mục đang cần ôn</Badge>
           </CardAction>
         </CardHeader>
 
@@ -309,9 +203,7 @@ export function MistakesClient({
           {items.length === 0 ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <BookmarkXIcon />
-                </EmptyMedia>
+                <EmptyMedia variant="icon"><BookmarkXIcon /></EmptyMedia>
                 <EmptyTitle>Sổ từ sai đang sạch sẽ</EmptyTitle>
                 <EmptyDescription>
                   Hiện chưa có chữ Hán hay từ ghép nào ở trạng thái cần khắc phục. Khi bạn làm sai
@@ -331,183 +223,28 @@ export function MistakesClient({
               </EmptyContent>
             </Empty>
           ) : (
-            <>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <ToggleGroup
-                  value={[typeFilter]}
-                  onValueChange={(values) => {
-                    const next = values[0] as TypeFilter | undefined
-                    if (next) setTypeFilter(next)
-                  }}
-                  variant="outline"
-                  className="flex-wrap"
-                >
-                  <ToggleGroupItem value="ALL">Tất cả ({items.length})</ToggleGroupItem>
-                  <ToggleGroupItem value="KANJI">Chữ đơn ({kanjiMistakeCount})</ToggleGroupItem>
-                  <ToggleGroupItem value="COMPOUND">
-                    Từ ghép ({compoundMistakeCount})
-                  </ToggleGroupItem>
-                </ToggleGroup>
-
-                <Select
-                  items={[
-                    { value: 'MOST_WRONG', label: 'Sai nhiều nhất' },
-                    { value: 'RECENT', label: 'Mới sai gần nhất' },
-                  ]}
-                  value={sortMode}
-                  onValueChange={(val) => {
-                    if (val === 'MOST_WRONG' || val === 'RECENT') {
-                      setSortMode(val)
-                    }
-                  }}
-                >
-                  <SelectTrigger className="w-56">
-                    <SelectValue>
-                      {() =>
-                        sortMode === 'MOST_WRONG'
-                          ? 'Sắp xếp: Sai nhiều nhất'
-                          : 'Sắp xếp: Mới sai gần nhất'
-                      }
-                    </SelectValue>
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectItem value="MOST_WRONG">Sai nhiều nhất</SelectItem>
-                      <SelectItem value="RECENT">Mới sai gần nhất</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-muted/30 p-3">
-                <div className="flex items-center gap-3">
-                  <Checkbox
-                    checked={allVisibleSelected}
-                    onCheckedChange={(checked) => toggleSelectAllVisible(Boolean(checked))}
-                  />
-                  <span className="text-sm font-medium">
-                    Chọn tất cả ({activeSelectedIds.length} mục đã chọn)
-                  </span>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    type="button"
-                    disabled={activeSelectedIds.length === 0 || isBulkPending}
-                    onClick={handleStartDrill}
-                  >
-                    <PlayIcon data-icon="inline-start" />
-                    Tạo bài luyện tập từ danh sách đã chọn
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    disabled={activeSelectedIds.length === 0 || isBulkPending}
-                    onClick={handleMarkMasteredBulk}
-                  >
-                    {isBulkPending ? (
-                      <Spinner data-icon="inline-start" />
-                    ) : (
-                      <CheckCheckIcon data-icon="inline-start" />
-                    )}
-                    Đánh dấu đã nắm chắc
-                  </Button>
-                </div>
-              </div>
-
-              {activeSelectedIds.length > 0 && allKanjis.length < 4 && allCompounds.length < 4 && (
-                <Alert>
-                  <AlertCircleIcon />
-                  <AlertTitle>Chưa đủ dữ liệu tạo phương án nhiễu</AlertTitle>
-                  <AlertDescription>
-                    Kho hiện có {allKanjis.length} chữ Hán và {allCompounds.length} từ ghép. Cần tối
-                    thiểu 4 chữ Hán hoặc 4 từ ghép trong kho để sinh 4 lựa chọn A/B/C/D.
-                  </AlertDescription>
-                </Alert>
-              )}
-
-              {filteredAndSorted.length === 0 ? (
-                <Empty className="border">
-                  <EmptyHeader>
-                    <EmptyTitle>Không có mục nào khớp bộ lọc</EmptyTitle>
-                    <EmptyDescription>
-                      Hãy chuyển sang bộ lọc Tất cả hoặc loại còn lại.
-                    </EmptyDescription>
-                  </EmptyHeader>
-                </Empty>
-              ) : (
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="w-10">
-                        <Checkbox
-                          checked={allVisibleSelected}
-                          onCheckedChange={(checked) => toggleSelectAllVisible(Boolean(checked))}
-                        />
-                      </TableHead>
-                      <TableHead>Mặt chữ</TableHead>
-                      <TableHead>Loại</TableHead>
-                      <TableHead>Âm Hán Việt &amp; Nghĩa</TableHead>
-                      <TableHead>Số lần sai</TableHead>
-                      <TableHead>Sai gần nhất</TableHead>
-                      <TableHead className="text-right">Thao tác</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {filteredAndSorted.map((row) => {
-                      const isChecked = selectedIds.includes(row.id)
-                      const isRowPending = pendingIds.has(row.id)
-
-                      return (
-                        <TableRow key={row.id} data-state={isChecked ? 'selected' : undefined}>
-                          <TableCell>
-                            <Checkbox
-                              checked={isChecked}
-                              onCheckedChange={(checked) => toggleRow(row.id, Boolean(checked))}
-                            />
-                          </TableCell>
-                          <TableCell className="text-2xl font-semibold">
-                            {row.displaySurface}
-                          </TableCell>
-                          <TableCell>
-                            <Badge variant={row.itemType === 'KANJI' ? 'secondary' : 'outline'}>
-                              {row.itemType === 'KANJI' ? 'Chữ đơn' : 'Từ ghép'}
-                            </Badge>
-                          </TableCell>
-                          <TableCell className="whitespace-normal">
-                            <div className="flex flex-col gap-0.5">
-                              <span className="font-semibold">{row.hanViet}</span>
-                              <span className="text-xs text-muted-foreground">{row.meaningVi}</span>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <Badge variant="destructive">{row.wrongCount} lần</Badge>
-                          </TableCell>
-                          <TableCell className="text-xs text-muted-foreground">
-                            {row.lastWrongAtLabel}
-                          </TableCell>
-                          <TableCell className="text-right">
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              disabled={isRowPending || isBulkPending}
-                              onClick={() => handleMarkMasteredSingle(row.id)}
-                            >
-                              {isRowPending ? (
-                                <Spinner data-icon="inline-start" />
-                              ) : (
-                                <CheckIcon data-icon="inline-start" />
-                              )}
-                              Đánh dấu đã nắm chắc
-                            </Button>
-                          </TableCell>
-                        </TableRow>
-                      )
-                    })}
-                  </TableBody>
-                </Table>
-              )}
-            </>
+            <MistakesTableSection
+              totalCount={items.length}
+              kanjiMistakeCount={kanjiMistakeCount}
+              compoundMistakeCount={compoundMistakeCount}
+              filteredItems={filteredAndSorted}
+              typeFilter={typeFilter}
+              onTypeFilterChange={setTypeFilter}
+              sortMode={sortMode}
+              onSortModeChange={setSortMode}
+              selectedIds={selectedIds}
+              activeSelectedIds={activeSelectedIds}
+              allVisibleSelected={allVisibleSelected}
+              onToggleSelectAllVisible={toggleSelectAllVisible}
+              onToggleRow={toggleRow}
+              pendingIds={pendingIds}
+              isBulkPending={isBulkPending}
+              allKanjisCount={allKanjis.length}
+              allCompoundsCount={allCompounds.length}
+              onStartDrill={handleStartDrill}
+              onMarkMasteredBulk={handleMarkMasteredBulk}
+              onMarkMasteredSingle={handleMarkMasteredSingle}
+            />
           )}
         </CardContent>
       </Card>

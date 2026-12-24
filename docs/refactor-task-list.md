@@ -205,3 +205,19 @@
 - [x] Kiểm tra tĩnh: 0 `space-y-*`/`space-x-*`, 0 màu Tailwind raw, 0 `dark:*`, 0 `useContext`/`forwardRef`/`asChild`, mọi `<Select>` đều có `items=`, không tồn tại `features/scope/index.ts`
 - [ ] Kiểm tra thủ công trên trình duyệt (`/review`, `/quiz`, `/flashcards`)
 - [x] Tạo commit riêng cho 4C (không gồm `docs/refactor_phase_4.md`)
+
+### 4.2 & 4.3B (Commit 4D): Compound components cho `FlashcardPlayer` & `QuizPlayer`
+
+- [x] Tách `FlashcardPlayer` sang `next-app/features/flashcards/player/`: pure reducer (`flashcard-queue-reducer.ts`, 427 dòng) + unit tests (`flashcard-queue-reducer.test.ts`, 6/6 tests), `use-flashcard-shortcuts.ts` + test (6/6 tests), `flashcard-shortcuts-dialog.tsx` (172), `flashcard-context.tsx` (299, `React.use`), `flashcard-header.tsx` (240), `flashcard-card-surface.tsx` (98), `flashcard-grade-bar.tsx` (165), `flashcard-summary.tsx` (245), `flashcard-player.tsx` (159, compound object `Provider`/`Header`/`CardSurface`/`GradeBar`/`HardRequeueToggle`/`Summary` + `requeuePolicy`)
+- [x] Tách `flashcards-setup.tsx` (282 dòng) để `app/flashcards/flashcards-client.tsx` gọn còn 247 dòng
+- [x] Tách `QuizPlayer` sang `next-app/features/quiz/player/`: `quiz-context.tsx` (296, `React.use`, `mode?: 'standard' | 'endless'`), `quiz-question-view.tsx` (220), `quiz-feedback-banner.tsx` (45), `quiz-summary.tsx` (217), `quiz-player.tsx` (80, compound object `Provider`/`QuestionView`/`FeedbackBanner`/`Summary`)
+- [x] Tách `features/quiz/gemini-quiz-panel.tsx` (145), `features/quiz/quiz-setup.tsx` (215), `features/quiz/resolve-quiz-search-params.ts` (78), `features/review/review-mode-tabs.tsx` (203), `features/mistakes/mistakes-table-section.tsx` (233)
+- [x] Cập nhật 5 file route gọn dưới ngưỡng (`flashcards-client.tsx`: 247, `quiz-client.tsx`: 265, `quiz/page.tsx`: 52, `review-client.tsx`: 287, `mistakes-client.tsx`: 253) và xóa `components/quiz-player.tsx` cùng `components/flashcard/` (4 file)
+
+### Nghiệm thu 4.2 & 4.3B (Commit 4D)
+
+- [x] `pnpm check` pass 100% (typecheck + eslint + 87/87 tests, 20 suites)
+- [x] `pnpm build` thành công
+- [x] Kiểm tra tĩnh: 0 file `.tsx` > 300 dòng (`app/quiz/page.tsx`: 52 dòng), 0 tham chiếu còn sót tới `components/flashcard` hay `components/quiz-player`, 0 `useContext`/`forwardRef`/`asChild`/`space-y-*`/màu raw/`dark:*`/`endlessMode`, 0 barrel `index.ts`, mọi `<Select>` đều có `items=`
+- [ ] Kiểm tra thủ công trên trình duyệt (`/flashcards`, `/quiz`, `/review`, `/mistakes`)
+- [x] Tạo commit riêng cho 4D (không gồm `docs/refactor_phase_4.md`)
