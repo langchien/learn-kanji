@@ -11,6 +11,8 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test",
+    "test:integration": "tsx --test tests/integration/*.integration.ts",
+    "test:e2e": "playwright test",
     "check:rules": "node scripts/check-rules.mjs",
     "check:prisma": "prisma validate",
     "check": "pnpm check:prisma && pnpm typecheck && pnpm lint && pnpm check:rules && pnpm test",
@@ -40,6 +42,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/pg": "^8.23.1",

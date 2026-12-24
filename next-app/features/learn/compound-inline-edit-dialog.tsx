@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { AlertCircleIcon, InfoIcon, SaveIcon } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { updateCompoundInline } from '@/app/learn/actions'
+import { updateCompoundInline } from '@/lib/learn/actions'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {
@@ -82,16 +82,22 @@ export function CompoundInlineEditDialog({
 
     try {
       const result = await updateCompoundInline(payload)
-      if (!result.ok || !result.compound) {
-        setFieldErrors(result.fieldErrors ?? {})
-        const message = result.error ?? 'Không thể lưu chỉnh sửa từ ghép.'
+      if (!result.ok) {
+        const nextFieldErrors: Partial<Record<CompoundInlineEditField, string>> = {}
+        const fields: CompoundInlineEditField[] = ['hanViet', 'meaningVi', 'note']
+        for (const field of fields) {
+          const msg = result.fieldErrors?.[field]?.[0]
+          if (msg) nextFieldErrors[field] = msg
+        }
+        setFieldErrors(nextFieldErrors)
+        const message = result.error || 'Không thể lưu chỉnh sửa từ ghép.'
         setSubmitError(message)
         toast.error(message)
         return
       }
 
-      onSaved(result.compound)
-      toast.success(`Đã cập nhật từ ghép "${result.compound.word}".`)
+      onSaved(result.data.compound)
+      toast.success(`Đã cập nhật từ ghép "${result.data.compound.word}".`)
       onOpenChange(false)
       router.refresh()
     } catch {

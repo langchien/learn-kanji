@@ -9,7 +9,13 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 FROM base AS builder
+RUN apk add --no-cache ca-certificates unzip
 COPY --from=deps /app/node_modules ./node_modules
+
+ARG SKIP_KANJIVG_SYNC=0
+COPY scripts/sync-kanjivg.mjs ./scripts/sync-kanjivg.mjs
+RUN if [ "$SKIP_KANJIVG_SYNC" != "1" ]; then node scripts/sync-kanjivg.mjs; fi
+
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1

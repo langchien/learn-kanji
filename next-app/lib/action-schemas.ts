@@ -1,13 +1,13 @@
 import { z } from 'zod'
 
+import { MIN_EASE } from '@/lib/flashcard/srs'
 import { FLASHCARD_GRADES, type FlashcardGrade } from '@/lib/flashcard/types'
-import type { ScopeFilterParams } from '@/lib/quiz/scope'
 
 export const itemTypeSchema = z.enum(['KANJI', 'COMPOUND'])
 export const itemIdSchema = z.string().trim().min(1, 'Thiếu mã định danh thẻ.')
 
 export const srsStateSchema = z.object({
-  ease: z.number().finite(),
+  ease: z.number().finite().min(MIN_EASE, `Hệ số dễ (ease) tối thiểu là ${MIN_EASE}.`),
   intervalDays: z.number().finite().min(0),
   repetitions: z.number().int().min(0),
   lapses: z.number().int().min(0),
@@ -30,8 +30,18 @@ export const snapshotSchema = z.object({
   previous: srsStateSchema.nullable(),
 })
 
+export const scopeFilterSchema = z.object({
+  source: z.enum(['all', 'lesson', 'lessons', 'radical', 'topic']),
+  lessonId: z.string().trim().min(1).optional(),
+  lessonIds: z.array(z.string().trim().min(1)).optional(),
+  radicalId: z.string().trim().min(1).optional(),
+  topicId: z.string().trim().min(1).optional(),
+  onlyLearned: z.boolean().optional(),
+  variantToBaseRadicalMap: z.record(z.string(), z.string()).optional(),
+})
+
 export const loadDeckSchema = z.object({
-  scope: z.custom<ScopeFilterParams>((v) => typeof v === 'object' && v !== null),
+  scope: scopeFilterSchema,
   mode: z.enum(['due', 'all']),
   filter: z.enum(['all', 'kanji', 'compound']).optional(),
   limit: z.number().int().min(1).max(500).nullish(),
@@ -65,3 +75,15 @@ export const recordMistakeSchema = z
   })
 
 export const mistakeIdsSchema = z.array(z.string().trim().min(1))
+
+export const toggleKanjiLearnedSchema = z.object({
+  kanjiId: z.string().trim().min(1, 'Thiếu mã chữ Hán'),
+  isLearned: z.boolean(),
+})
+
+export const setKanjiGroupLearnedSchema = z.object({
+  kanjiIds: z
+    .array(z.string().trim().min(1, 'Mã chữ Hán không hợp lệ'))
+    .min(1, 'Danh sách chữ Hán cần cập nhật đang trống.'),
+  isLearned: z.boolean(),
+})

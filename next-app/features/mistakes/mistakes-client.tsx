@@ -73,7 +73,11 @@ export function MistakesClient({
   const handleMarkMasteredSingle = React.useCallback(async (id: string) => {
     setPendingIds((prev) => new Set(prev).add(id))
     try {
-      await markMistakesMastered([id])
+      const result = await markMistakesMastered([id])
+      if (!result.ok) {
+        toast.error(result.error)
+        return
+      }
       setRemovedIds((prev) => new Set(prev).add(id))
       setRowSelection((prev) => {
         if (!prev[id]) return prev
@@ -99,7 +103,11 @@ export function MistakesClient({
     const targetIds = [...activeSelectedIds]
     setIsBulkPending(true)
     try {
-      await markMistakesMastered(targetIds)
+      const result = await markMistakesMastered(targetIds)
+      if (!result.ok) {
+        toast.error(result.error)
+        return
+      }
       setRemovedIds((prev) => {
         const next = new Set(prev)
         for (const id of targetIds) next.add(id)

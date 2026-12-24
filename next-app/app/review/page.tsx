@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { ReviewClient } from '@/app/review/review-client'
+import { ReviewClient } from '@/features/review/review-client'
 import { getFlashcardDeck } from '@/lib/flashcard/queries'
 import type { FlashcardSrsState } from '@/lib/flashcard/types'
 import { loadQuizWorkspaceData } from '@/lib/quiz/queries'

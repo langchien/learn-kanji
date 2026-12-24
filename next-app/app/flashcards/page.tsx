@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { FlashcardsClient } from '@/app/flashcards/flashcards-client'
+import { FlashcardsClient } from '@/features/flashcards/flashcards-client'
 import { getFlashcardStats } from '@/lib/flashcard/queries'
 import { loadQuizWorkspaceData } from '@/lib/quiz/queries'
 

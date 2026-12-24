@@ -1,46 +1,17 @@
 'use server'
 
-import { z } from 'zod'
-
+import { type ActionResult, zodFailure } from '@/lib/action-result'
+import { setKanjiGroupLearnedSchema, toggleKanjiLearnedSchema } from '@/lib/action-schemas'
+import { dedupeNonEmptyKanjiIds } from '@/lib/learn/bulk-learned'
 import {
-  type CompoundInlineEditField,
   type CompoundInlineEditInput,
-  type KanjiInlineEditField,
   type KanjiInlineEditInput,
   validateCompoundInlineEdit,
   validateKanjiInlineEdit,
 } from '@/lib/learn/inline-edit-schema'
 import type { LearnCompoundItem, LearnSimilarKanjiItem } from '@/lib/learn/types'
-import { dedupeNonEmptyKanjiIds } from '@/lib/learn/bulk-learned'
 import { prisma } from '@/lib/prisma'
 import { revalidateAfterLearnMutation } from '@/lib/revalidate'
-
-const toggleKanjiLearnedSchema = z.object({
-  kanjiId: z.string().trim().min(1, 'Thiếu mã chữ Hán'),
-  isLearned: z.boolean(),
-})
-
-const setKanjiGroupLearnedSchema = z.object({
-  kanjiIds: z
-    .array(z.string().trim().min(1, 'Mã chữ Hán không hợp lệ'))
-    .min(1, 'Danh sách chữ Hán cần cập nhật đang trống.'),
-  isLearned: z.boolean(),
-})
-
-export interface ToggleKanjiLearnedResult {
-  ok: boolean
-  kanjiId?: string
-  isLearned?: boolean
-  error?: string
-}
-
-export interface SetKanjiGroupLearnedResult {
-  ok: boolean
-  kanjiIds?: string[]
-  isLearned?: boolean
-  updatedCount?: number
-  error?: string
-}
 
 export interface UpdatedKanjiInlineData {
   id: string
@@ -51,18 +22,17 @@ export interface UpdatedKanjiInlineData {
   similarKanjis: LearnSimilarKanjiItem[]
 }
 
-export interface UpdateKanjiInlineResult {
-  ok: boolean
-  kanji?: UpdatedKanjiInlineData
-  error?: string
-  fieldErrors?: Partial<Record<KanjiInlineEditField, string>>
-}
-
-export interface UpdateCompoundInlineResult {
-  ok: boolean
-  compound?: LearnCompoundItem
-  error?: string
-  fieldErrors?: Partial<Record<CompoundInlineEditField, string>>
+function toFieldErrors<F extends string>(
+  errors?: Partial<Record<F, string>>
+): Record<string, string[]> | undefined {
+  if (!errors) return undefined
+  const mapped: Record<string, string[]> = {}
+  for (const [key, value] of Object.entries(errors)) {
+    if (typeof value === 'string' && value.length > 0) {
+      mapped[key] = [value]
+    }
+  }
+  return Object.keys(mapped).length > 0 ? mapped : undefined
 }
 
 function revalidateLearnRelatedPaths() {
@@ -72,13 +42,10 @@ function revalidateLearnRelatedPaths() {
 export async function toggleKanjiLearned(
   kanjiId: string,
   isLearned: boolean
-): Promise<ToggleKanjiLearnedResult> {
+): Promise<ActionResult<{ kanjiId: string; isLearned: boolean }>> {
   const parsed = toggleKanjiLearnedSchema.safeParse({ kanjiId, isLearned })
   if (!parsed.success) {
-    return {
-      ok: false,
-      error: 'Tham số cập nhật trạng thái học không hợp lệ.',
-    }
+    return zodFailure(parsed.error)
   }
 
   try {
@@ -92,8 +59,10 @@ export async function toggleKanjiLearned(
 
     return {
       ok: true,
-      kanjiId: updated.id,
-      isLearned: updated.isLearned,
+      data: {
+        kanjiId: updated.id,
+        isLearned: updated.isLearned,
+      },
     }
   } catch {
     return {
@@ -106,13 +75,10 @@ export async function toggleKanjiLearned(
 export async function setKanjiGroupLearned(
   kanjiIds: string[],
   isLearned: boolean
-): Promise<SetKanjiGroupLearnedResult> {
+): Promise<ActionResult<{ kanjiIds: string[]; isLearned: boolean; updatedCount: number }>> {
   const parsed = setKanjiGroupLearnedSchema.safeParse({ kanjiIds, isLearned })
   if (!parsed.success) {
-    return {
-      ok: false,
-      error: 'Danh sách chữ Hán cập nhật hàng loạt không hợp lệ.',
-    }
+    return zodFailure(parsed.error)
   }
 
   const uniqueIds = dedupeNonEmptyKanjiIds(parsed.data.kanjiIds)
@@ -140,9 +106,11 @@ export async function setKanjiGroupLearned(
 
     return {
       ok: true,
-      kanjiIds: uniqueIds,
-      isLearned: parsed.data.isLearned,
-      updatedCount: result.count,
+      data: {
+        kanjiIds: uniqueIds,
+        isLearned: parsed.data.isLearned,
+        updatedCount: result.count,
+      },
     }
   } catch {
     return {
@@ -154,13 +122,13 @@ export async function setKanjiGroupLearned(
 
 export async function updateKanjiInline(
   input: KanjiInlineEditInput
-): Promise<UpdateKanjiInlineResult> {
+): Promise<ActionResult<{ kanji: UpdatedKanjiInlineData }>> {
   const initialValidation = validateKanjiInlineEdit(input)
   if (!initialValidation.ok) {
     return {
       ok: false,
       error: initialValidation.error,
-      fieldErrors: initialValidation.fieldErrors,
+      fieldErrors: toFieldErrors(initialValidation.fieldErrors),
     }
   }
 
@@ -187,7 +155,7 @@ export async function updateKanjiInline(
       return {
         ok: false,
         error: verified.error,
-        fieldErrors: verified.fieldErrors,
+        fieldErrors: toFieldErrors(verified.fieldErrors),
       }
     }
 
@@ -238,13 +206,15 @@ export async function updateKanjiInline(
 
     return {
       ok: true,
-      kanji: {
-        id: updated.id,
-        character: updated.character,
-        hanViet: updated.hanViet.toUpperCase(),
-        meaningVi: updated.meaningVi,
-        mnemonic: updated.mnemonic,
-        similarKanjis: resolvedSimilar,
+      data: {
+        kanji: {
+          id: updated.id,
+          character: updated.character,
+          hanViet: updated.hanViet.toUpperCase(),
+          meaningVi: updated.meaningVi,
+          mnemonic: updated.mnemonic,
+          similarKanjis: resolvedSimilar,
+        },
       },
     }
   } catch {
@@ -257,13 +227,13 @@ export async function updateKanjiInline(
 
 export async function updateCompoundInline(
   input: CompoundInlineEditInput
-): Promise<UpdateCompoundInlineResult> {
+): Promise<ActionResult<{ compound: LearnCompoundItem }>> {
   const parsed = validateCompoundInlineEdit(input)
   if (!parsed.ok) {
     return {
       ok: false,
       error: parsed.error,
-      fieldErrors: parsed.fieldErrors,
+      fieldErrors: toFieldErrors(parsed.fieldErrors),
     }
   }
 
@@ -300,7 +270,9 @@ export async function updateCompoundInline(
 
     return {
       ok: true,
-      compound: updated,
+      data: {
+        compound: updated,
+      },
     }
   } catch {
     return {

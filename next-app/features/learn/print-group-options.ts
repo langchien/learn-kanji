@@ -1,4 +1,4 @@
-import type { PrintGroupOption } from '@/app/learn/print/print-controls'
+import type { PrintGroupOption } from '@/features/learn/print-controls'
 import type { LearnPageData, LearnTabKey } from '@/lib/learn/types'
 
 export function buildGroupOptions(data: LearnPageData, tab: LearnTabKey): PrintGroupOption[] {

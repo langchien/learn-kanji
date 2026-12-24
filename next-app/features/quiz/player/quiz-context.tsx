@@ -176,10 +176,15 @@ export function QuizPlayerProvider({
 
       recordedMistakeKeysRef.current.add(key)
       try {
-        await recordMistake(
+        const result = await recordMistake(
           kanjiId ? { itemType: 'KANJI', kanjiId } : { itemType: 'COMPOUND', compoundId }
         )
+        if (!result.ok) {
+          recordedMistakeKeysRef.current.delete(key)
+          toast.error(result.error)
+        }
       } catch {
+        recordedMistakeKeysRef.current.delete(key)
         toast.error(
           kanjiId
             ? 'Không thể cập nhật Sổ từ sai cho chữ Hán này.'

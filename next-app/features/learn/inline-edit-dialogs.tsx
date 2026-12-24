@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { AlertCircleIcon, InfoIcon, SaveIcon } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { type UpdatedKanjiInlineData, updateKanjiInline } from '@/app/learn/actions'
+import { type UpdatedKanjiInlineData, updateKanjiInline } from '@/lib/learn/actions'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -94,16 +94,27 @@ export function KanjiInlineEditDialog({
 
     try {
       const result = await updateKanjiInline(payload)
-      if (!result.ok || !result.kanji) {
-        setFieldErrors(result.fieldErrors ?? {})
-        const message = result.error ?? 'Không thể lưu chỉnh sửa chữ Hán.'
+      if (!result.ok) {
+        const nextFieldErrors: Partial<Record<KanjiInlineEditField, string>> = {}
+        const fields: KanjiInlineEditField[] = [
+          'hanViet',
+          'meaningVi',
+          'mnemonic',
+          'similarKanjisInput',
+        ]
+        for (const field of fields) {
+          const msg = result.fieldErrors?.[field]?.[0]
+          if (msg) nextFieldErrors[field] = msg
+        }
+        setFieldErrors(nextFieldErrors)
+        const message = result.error || 'Không thể lưu chỉnh sửa chữ Hán.'
         setSubmitError(message)
         toast.error(message)
         return
       }
 
-      onSaved(result.kanji)
-      toast.success(`Đã cập nhật thông tin chữ "${result.kanji.character}".`)
+      onSaved(result.data.kanji)
+      toast.success(`Đã cập nhật thông tin chữ "${result.data.kanji.character}".`)
       onOpenChange(false)
       router.refresh()
     } catch {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { MistakesClient, type MistakeBankRowItem } from '@/app/mistakes/mistakes-client'
+import { MistakesClient, type MistakeBankRowItem } from '@/features/mistakes/mistakes-client'
 import { prisma } from '@/lib/prisma'
 import { loadQuizWorkspaceData } from '@/lib/quiz/queries'
 

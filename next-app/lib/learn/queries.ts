@@ -126,7 +126,7 @@ export const getLearnPageData = cache(async function getLearnPageData(): Promise
   const similarByChar = new Map(
     rawKanjis.map((k) => [
       k.character,
-      { id: k.id, character: k.character, hanViet: k.hanViet, meaningVi: k.meaningVi },
+      { id: k.id, character: k.character, hanViet: k.hanViet.toUpperCase(), meaningVi: k.meaningVi },
     ])
   )
   const kanjisById: Record<string, LearnKanjiDetail> = {}

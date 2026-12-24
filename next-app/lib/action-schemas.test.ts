@@ -6,6 +6,7 @@ import {
   loadDeckSchema,
   mistakeIdsSchema,
   recordMistakeSchema,
+  scopeFilterSchema,
   snapshotSchema,
   srsStateSchema,
 } from './action-schemas'
@@ -45,6 +46,14 @@ describe('srsStateSchema', () => {
     assert.equal(srsStateSchema.safeParse({ ...VALID_SRS, intervalDays: -1 }).success, false)
     assert.equal(srsStateSchema.safeParse({ ...VALID_SRS, repetitions: 1.5 }).success, false)
     assert.equal(srsStateSchema.safeParse({ ...VALID_SRS, lapses: -1 }).success, false)
+  })
+
+  it('enforces MIN_EASE (1.3) boundary', () => {
+    const belowMin = srsStateSchema.safeParse({ ...VALID_SRS, ease: 1.29 })
+    assert.equal(belowMin.success, false)
+    assert.equal(belowMin.error.issues[0]?.message, 'Hệ số dễ (ease) tối thiểu là 1.3.')
+
+    assert.equal(srsStateSchema.safeParse({ ...VALID_SRS, ease: 1.3 }).success, true)
   })
 })
 
@@ -124,6 +133,58 @@ describe('snapshotSchema', () => {
         itemType: 'KANJI',
         itemId: 'k-1',
         previous: { ...VALID_SRS, dueAt: '9999-99-99' },
+      }).success,
+      false
+    )
+  })
+})
+
+describe('scopeFilterSchema', () => {
+  it('accepts all 5 valid sources and optional fields', () => {
+    assert.equal(scopeFilterSchema.safeParse({ source: 'all' }).success, true)
+    assert.equal(
+      scopeFilterSchema.safeParse({ source: 'lesson', lessonId: '  l-1  ' }).success,
+      true
+    )
+    assert.equal(
+      scopeFilterSchema.safeParse({ source: 'lessons', lessonIds: ['l-1', ' l-2 '] }).success,
+      true
+    )
+    assert.equal(
+      scopeFilterSchema.safeParse({
+        source: 'radical',
+        radicalId: 'r-1',
+        variantToBaseRadicalMap: { v1: 'b1' },
+      }).success,
+      true
+    )
+    assert.equal(
+      scopeFilterSchema.safeParse({ source: 'topic', topicId: 't-1', onlyLearned: true }).success,
+      true
+    )
+  })
+
+  it('rejects unknown source, empty lessonIds entry, and invalid variantToBaseRadicalMap', () => {
+    assert.equal(scopeFilterSchema.safeParse({ source: 'unknown' }).success, false)
+    assert.equal(
+      scopeFilterSchema.safeParse({ source: 'lessons', lessonIds: ['l-1', '   '] }).success,
+      false
+    )
+    assert.equal(
+      scopeFilterSchema.safeParse({ source: 'lesson', lessonId: '' }).success,
+      false
+    )
+    assert.equal(
+      scopeFilterSchema.safeParse({
+        source: 'radical',
+        variantToBaseRadicalMap: { v1: 123 },
+      }).success,
+      false
+    )
+    assert.equal(
+      scopeFilterSchema.safeParse({
+        source: 'radical',
+        variantToBaseRadicalMap: ['v1'],
       }).success,
       false
     )

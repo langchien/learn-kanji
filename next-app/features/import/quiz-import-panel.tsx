@@ -16,7 +16,7 @@ import {
   previewQuizSetImportAction,
   type QuizImportActionState,
   type QuizPreviewActionState,
-} from '@/app/import/actions'
+} from '@/lib/import/actions'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import {

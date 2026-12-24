@@ -171,8 +171,9 @@ export function MatchingQuestionCard({
                   <span
                     className={cn(
                       'flex size-6 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold',
-                      isMatched && 'border-success bg-success text-white',
-                      isFlashingWrong && 'border-destructive bg-destructive text-white',
+                      isMatched && 'border-success bg-success text-success-solid-foreground',
+                      isFlashingWrong &&
+                        'border-destructive bg-destructive text-destructive-foreground',
                       isSelected &&
                         !isMatched &&
                         !isFlashingWrong &&
@@ -223,8 +224,9 @@ export function MatchingQuestionCard({
                   <span
                     className={cn(
                       'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold',
-                      isMatched && 'border-success bg-success text-white',
-                      isFlashingWrong && 'border-destructive bg-destructive text-white',
+                      isMatched && 'border-success bg-success text-success-solid-foreground',
+                      isFlashingWrong &&
+                        'border-destructive bg-destructive text-destructive-foreground',
                       isSelected &&
                         !isMatched &&
                         !isFlashingWrong &&

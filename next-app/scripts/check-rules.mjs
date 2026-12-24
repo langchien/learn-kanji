@@ -12,6 +12,10 @@ const SKIP_REL_PREFIXES = ['components/ui/']
 const CODE_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs'])
 
 const DOMAIN_MVP_PREFIXES = [
+  'app/learn/',
+  'app/quiz/',
+  'app/review/',
+  'app/flashcards/',
   'features/learn/',
   'features/quiz/',
   'features/review/',
@@ -27,7 +31,7 @@ const RE_AS_CHILD = /\basChild\b/
 const RE_SPACE_XY = /\bspace-[xy]-/
 const RE_RAW_HTML_ELEMENT = /<(button|select|input|textarea|label|table|hr)(?=[\s/>])/
 const RE_RAW_TAILWIND_COLOR =
-  /(?:bg|text|border|ring|fill|stroke|from|to|via|outline|decoration|divide)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/
+  /(?:bg|text|border|ring|fill|stroke|from|to|via|outline|decoration|divide)-(?:(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}|white|black)(?:\/\d{1,3})?\b/
 const RE_DARK_COLOR_OVERRIDE =
   /\bdark:(?:bg|text|border|ring|fill|stroke|from|to|via|outline|decoration|divide)-/
 const RE_DARK_TRANSFORM_UTILITY = /\bdark:-?(?:rotate|scale)-/g

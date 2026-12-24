@@ -1,3 +1,4 @@
+import type { ActionResult } from '@/lib/action-result'
 import type { ScopedCompoundItem, ScopedKanjiItem, ScopeFilterParams } from '@/lib/quiz/scope'
 
 export type FlashcardGrade = 'AGAIN' | 'HARD' | 'GOOD' | 'EASY'
@@ -53,14 +54,14 @@ export interface GradeFlashcardInput {
   grade: FlashcardGrade
 }
 
-export type GradeFlashcardResult =
-  | { ok: true; state: FlashcardSrsState; snapshot: FlashcardGradeSnapshot }
-  | { ok: false; error: string }
+export type LoadFlashcardDeckResult = ActionResult<{ cards: FlashcardItem[] }>
 
-export interface UndoFlashcardGradeResult {
-  ok: boolean
-  error?: string
-}
+export type GradeFlashcardResult = ActionResult<{
+  state: FlashcardSrsState
+  snapshot: FlashcardGradeSnapshot
+}>
+
+export type UndoFlashcardGradeResult = ActionResult<void>
 
 export interface GetFlashcardDeckParams {
   scope?: ScopeFilterParams

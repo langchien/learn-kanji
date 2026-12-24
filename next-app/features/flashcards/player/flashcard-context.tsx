@@ -178,7 +178,7 @@ export function FlashcardPlayerProvider({
             toast.error(result.error || 'Không thể lưu kết quả chấm thẻ.')
             return
           }
-          serverSnapshotsRef.current.set(entry.historyId, result.snapshot)
+          serverSnapshotsRef.current.set(entry.historyId, result.data.snapshot)
         } catch {
           toast.error('Không thể kết nối máy chủ để lưu kết quả chấm thẻ.')
         }

@@ -12,12 +12,12 @@ Nguyên tắc phân tầng: **`app/` chỉ giữ routing mỏng & ranh giới Se
 
 ```text
 next-app/
-├── app/                         # Next.js App Router (routing mỏng, loading/error, API route)
+├── app/                         # Next.js App Router (chỉ routing mỏng: page.tsx, loading.tsx, error.tsx, layout.tsx, route.ts)
 │   ├── api/japanese-lookup/     # Route handler tra cứu tiếng Nhật (browser-side fetch)
 │   ├── flashcards/              # /flashcards (SRS lật thẻ)
 │   ├── guide/                   # /guide (hướng dẫn sử dụng)
-│   ├── import/                  # /import + actions.ts (import bài học & bộ đề JSON)
-│   ├── learn/                   # /learn + actions.ts + print/ (in A4)
+│   ├── import/                  # /import (import bài học & bộ đề JSON)
+│   ├── learn/                   # /learn & /learn/print (in A4)
 │   ├── mistakes/                # /mistakes (Sổ từ sai độc lập)
 │   ├── quiz/                    # /quiz (trắc nghiệm DB & Gemini)
 │   ├── review/                  # /review (ôn bài theo phạm vi đã học)
@@ -25,24 +25,24 @@ next-app/
 │   ├── layout.tsx               # Root layout, fonts, ThemeProvider, QueryProvider, Toaster
 │   └── page.tsx                 # / (Tổng quan)
 │
-├── features/                    # Module UI & logic theo từng domain
+├── features/                    # Module UI (*-client.tsx, print UI) & logic theo từng domain
 │   ├── dashboard/               # Stats, tiến độ bài học, spotlight từ sai, quick actions
 │   ├── flashcards/              # Setup & player/ (context, reducer, shortcuts, card, summary)
 │   ├── guide/                   # Nội dung hướng dẫn sử dụng
 │   ├── import/                  # Workspace import & pipeline/ (6 bước xử lý bài học)
-│   ├── learn/                   # Workspace học chữ, lưới, chi tiết, dialog sửa nhanh, in ấn
-│   ├── mistakes/                # MistakesTable & columns (@tanstack/react-table)
+│   ├── learn/                   # Workspace học chữ, lưới, chi tiết, dialog sửa nhanh, print UI
+│   ├── mistakes/                # MistakesTable, toolbar, pagination & columns (@tanstack/react-table)
 │   ├── quiz/                    # Setup, Gemini panel, player/, generators/ (6 dạng câu hỏi)
 │   ├── review/                  # Tabs chế độ ôn tập
 │   ├── scope/                   # ScopePicker & hook lọc phạm vi dùng chung
 │   └── translator/              # FAB dịch nhanh Kanji sang tiếng Nhật
 │
-├── lib/                         # Hạ tầng thuần & truy cập dữ liệu dùng chung
+├── lib/                         # Hạ tầng thuần, Server Actions (<domain>/actions.ts) & truy cập dữ liệu dùng chung
 │   ├── dashboard/               # queries.ts (React.cache), aggregation.ts, tests
 │   ├── flashcard/               # actions.ts, queries.ts, srs.ts (SM-2), types.ts, tests
-│   ├── import/                  # 03-import-contract.json, lesson-schema.ts, quiz-set-schema.ts, prompts.ts, import.test.ts
+│   ├── import/                  # actions.ts, 03-import-contract.json, lesson-schema.ts, quiz-set-schema.ts, prompts.ts, import.test.ts
 │   ├── kanjivg/                 # path.ts, queries.ts, svg-parser.ts, use-kanji-stroke-animation.ts
-│   ├── learn/                   # queries.ts, radical-group.ts, print-data.ts, inline-edit-schema.ts
+│   ├── learn/                   # actions.ts, queries.ts, radical-group.ts, print-data.ts, inline-edit-schema.ts
 │   ├── mistakes/                # actions.ts (độc lập, không tác động thuật toán Ôn bài)
 │   ├── quiz/                    # constants.ts, types.ts, scope.ts, queries.ts, generator.test.ts
 │   ├── action-result.ts         # Kiểu ActionResult<T> & helper zodFailure()
@@ -77,7 +77,7 @@ next-app/
 | Cơ chế | Khi nào dùng | Quy ước & File mẫu |
 | :--- | :--- | :--- |
 | **Server Component + `React.cache()`** | Đọc dữ liệu DB ban đầu cho các trang SSR (`/`, `/learn`, `/flashcards`, `/quiz`...). | Bọc query read-only bằng `cache()` của React để deduplicate trong cùng request (`lib/dashboard/queries.ts`, `lib/learn/queries.ts`, `lib/flashcard/queries.ts`, `lib/quiz/queries.ts`). |
-| **Server Action + `ActionResult<T>` + Zod** | Mọi thao tác ghi/mutate DB (sửa chữ, đánh dấu đã học, chấm Flashcard, ghi/đóng Sổ từ sai, import JSON). | Validate input bằng Zod, trả về `ActionResult<T>` (dùng `zodFailure()` trong `lib/action-result.ts`). Sau khi ghi thành công, gọi hàm tương ứng trong `lib/revalidate.ts` (`revalidateAfterImport`, `revalidateAfterLearnMutation`, `revalidateAfterMistakeMutation`, `revalidateAfterFlashcardMutation`) thay vì rải `revalidatePath()` rời rạc. |
+| **Server Action + `ActionResult<T>` + Zod** | Mọi thao tác ghi/mutate DB (sửa chữ, đánh dấu đã học, chấm Flashcard, ghi/đóng Sổ từ sai, import JSON). | Toàn bộ Server Action nằm tại `lib/<domain>/actions.ts` (gồm `mistakes`, `flashcard`, `learn`, `import`). Các action chuẩn (`mistakes`, `flashcard`, `learn`) validate input bằng Zod và trả về `ActionResult<T>` (dùng `zodFailure()` trong `lib/action-result.ts`). **Ngoại lệ có chủ đích:** `lib/import/actions.ts` trả về `ImportActionState` chứa song song `errors`/`warnings` phục vụ báo cáo chi tiết luồng import JSON. Sau khi ghi thành công, gọi hàm tương ứng trong `lib/revalidate.ts` (`revalidateAfterImport`, `revalidateAfterLearnMutation`, `revalidateAfterMistakeMutation`, `revalidateAfterFlashcardMutation`) thay vì rải `revalidatePath()` rời rạc. |
 | **TanStack Query (`@tanstack/react-query`)** | **Chỉ** dùng cho fetch phía trình duyệt cần cache/loading state. | Hiện tại dùng cho `/api/japanese-lookup` (`features/translator/kanji-translator-fab.tsx`) và tải SVG KanjiVG local (`lib/kanjivg/use-kanji-stroke-animation.ts`). Không dùng để thay Server Component cho dữ liệu trang DB. |
 | **TanStack Table (`@tanstack/react-table`)** | Bảng dữ liệu lớn cần lọc, sắp xếp, phân trang, chọn nhiều dòng phía client. | Dùng tại `/mistakes` (`features/mistakes/mistakes-table.tsx` & `mistakes-columns.tsx`). |
 
@@ -148,11 +148,18 @@ Luôn dùng biến semantic thay cho màu Tailwind raw (`bg-emerald-500`, `text-
 Chạy trong thư mục `next-app/`:
 
 ```bash
-pnpm check   # Gồm: check:prisma + typecheck + lint + check:rules + test
-pnpm build   # Build production (output: 'standalone')
+pnpm check             # Gồm: check:prisma + typecheck + lint + check:rules + test
+pnpm build             # Build production (output: 'standalone')
+pnpm test:integration  # Integration test DB (đặt TEST_DATABASE_URL khác DATABASE_URL; tự skip nếu chưa đặt)
+pnpm test:e2e          # Playwright smoke test (Light/Dark Mode & /learn/print A4)
 ```
 
-> **Lưu ý:** Nếu `pnpm check:rules` chưa có trong `package.json`, hãy đảm bảo Bước 6.2 đã gắn `scripts/check-rules.mjs` vào `pnpm check`. Mục tiêu cuối cùng của cổng kiểm tra là cả 5 bước con (`check:prisma`, `typecheck`, `lint`, `check:rules`, `test`) và `pnpm build` đều xanh 100%.
+**Build Docker:**
+- Dockerfile tự đồng bộ KanjiVG trong stage `builder` (ưu tiên tarball `.tar.gz`, fallback `unzip` nếu là `.zip`, hỗ trợ biến môi trường `GITHUB_TOKEN` nếu cần tránh rate limit).
+- Để bỏ qua bước tải KanjiVG khi build Docker offline hoặc CI nhanh, truyền build arg `SKIP_KANJIVG_SYNC=1`:
+  ```bash
+  docker build --build-arg SKIP_KANJIVG_SYNC=1 -t learn-kanji ./next-app
+  ```
 
 **Dữ liệu nét viết KanjiVG:**
 - Thư mục `next-app/public/kanjivg/` **không được commit vào git**.

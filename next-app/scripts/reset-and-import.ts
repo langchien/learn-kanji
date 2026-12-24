@@ -1,32 +1,10 @@
 import 'dotenv/config'
 import { readdir, readFile } from 'node:fs/promises'
-import { createRequire } from 'node:module'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import type { LessonImportData } from '../lib/import/lesson-schema'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-const nextAppDir = path.resolve(__dirname, '..')
-
-// Allow running under `jiti` without manual JITI_ALIAS configuration
-const require = createRequire(import.meta.url)
-const nodeModule = require('node:module') as {
-  _resolveFilename: (request: string, parent: unknown, isMain: boolean, options: unknown) => string
-}
-const originalResolveFilename = nodeModule._resolveFilename
-nodeModule._resolveFilename = function resolveWithAtAlias(
-  request: string,
-  parent: unknown,
-  isMain: boolean,
-  options: unknown
-) {
-  if (request.startsWith('@/')) {
-    const mapped = path.join(nextAppDir, request.slice(2))
-    return originalResolveFilename.call(this, mapped, parent, isMain, options)
-  }
-  return originalResolveFilename.call(this, request, parent, isMain, options)
-}
+import { executeLessonImport } from '@/features/import/pipeline/execute-lesson-import'
+import { validateLessonImport, type LessonImportData } from '@/lib/import/lesson-schema'
+import { prisma } from '@/lib/prisma'
 
 function parseArgs(argv: string[]) {
   let dir = ''
@@ -56,7 +34,7 @@ function parseArgs(argv: string[]) {
 function printUsage() {
   console.log(`
 Su dung:
-  npx jiti scripts/reset-and-import.ts --dir <duong-dan-thu-muc-json> [--reset] [--dry-run]
+  pnpm exec tsx scripts/reset-and-import.ts --dir <duong-dan-thu-muc-json> [--reset] [--dry-run]
 
 Tuy chon:
   --dir, -d   Duong dan toi thu muc chua cac file .json bai hoc
@@ -87,10 +65,6 @@ async function main() {
   }
 
   console.log(`Tim thay ${jsonFiles.length} file JSON trong: ${targetDir}`)
-
-  const { validateLessonImport } = await import('../lib/import/lesson-schema')
-  const { executeLessonImport } = await import('../features/import/pipeline/execute-lesson-import')
-  const { prisma } = await import('../lib/prisma')
 
   try {
     // 1. Validate toan bo file truoc khi xoa DB de tranh mat du lieu neu co file loi

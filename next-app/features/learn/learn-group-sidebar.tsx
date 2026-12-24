@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Tabs, TabsContent } from '@/components/ui/tabs'
-import type { UpdatedKanjiInlineData } from '@/app/learn/actions'
+import type { UpdatedKanjiInlineData } from '@/lib/learn/actions'
 import type {
   LearnCompoundItem,
   LearnKanjiDetail,

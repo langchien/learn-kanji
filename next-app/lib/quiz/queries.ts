@@ -59,7 +59,19 @@ interface RawKanjiSelection {
   }>
 }
 
-function mapKanjiToInput(k: RawKanjiSelection): QuizKanjiInput {
+export interface RawScopedCompoundSelection {
+  id: string
+  word: string
+  hanViet: string
+  meaningVi: string
+  note: string | null
+  kanjis: Array<{
+    position: number
+    kanjiId: string
+  }>
+}
+
+export function mapKanjiToInput(k: RawKanjiSelection): QuizKanjiInput {
   return {
     id: k.id,
     character: k.character,
@@ -77,6 +89,44 @@ function mapKanjiToInput(k: RawKanjiSelection): QuizKanjiInput {
       baseRadicalId: kr.radical.variantOfId ?? kr.radical.id,
     })),
   }
+}
+
+export function collectMissingKanjiIds(
+  rawCompounds: readonly RawScopedCompoundSelection[],
+  kanjiInputById: ReadonlyMap<string, QuizKanjiInput>
+): string[] {
+  const missingIds = new Set<string>()
+  for (const compound of rawCompounds) {
+    for (const ck of compound.kanjis) {
+      if (!kanjiInputById.has(ck.kanjiId)) {
+        missingIds.add(ck.kanjiId)
+      }
+    }
+  }
+  return Array.from(missingIds)
+}
+
+export function assembleScopedCompounds(
+  rawCompounds: readonly RawScopedCompoundSelection[],
+  kanjiInputById: ReadonlyMap<string, QuizKanjiInput>
+): ScopedCompoundItem[] {
+  return rawCompounds.map((c) => {
+    const sortedLinks = [...c.kanjis].sort((a, b) => a.position - b.position)
+    const kanjiLinks = sortedLinks.flatMap((ck) => {
+      const kanji = kanjiInputById.get(ck.kanjiId)
+      return kanji ? [{ position: ck.position, kanji }] : []
+    })
+
+    return {
+      id: c.id,
+      word: c.word,
+      hanViet: c.hanViet,
+      meaningVi: c.meaningVi,
+      note: c.note,
+      kanjiIds: Array.from(new Set(sortedLinks.map((ck) => ck.kanjiId))),
+      kanjiLinks,
+    }
+  })
 }
 
 async function fetchQuizWorkspaceData(options?: {
@@ -148,9 +198,6 @@ async function fetchQuizWorkspaceData(options?: {
           select: {
             position: true,
             kanjiId: true,
-            kanji: {
-              select: kanjiQuizSelect,
-            },
           },
         },
       },
@@ -198,8 +245,10 @@ async function fetchQuizWorkspaceData(options?: {
     baseRadicalId: r.variantOfId ?? r.id,
   }))
 
+  const kanjiInputById = new Map<string, QuizKanjiInput>()
   const mappedKanjis: ScopedKanjiItem[] = kanjis.map((k) => {
     const baseInput = mapKanjiToInput(k)
+    kanjiInputById.set(baseInput.id, baseInput)
     return {
       ...baseInput,
       isLearned: k.isLearned,
@@ -208,18 +257,20 @@ async function fetchQuizWorkspaceData(options?: {
     }
   })
 
-  const mappedCompounds: ScopedCompoundItem[] = compounds.map((c) => ({
-    id: c.id,
-    word: c.word,
-    hanViet: c.hanViet,
-    meaningVi: c.meaningVi,
-    note: c.note,
-    kanjiIds: Array.from(new Set(c.kanjis.map((ck) => ck.kanjiId))),
-    kanjiLinks: c.kanjis.map((ck) => ({
-      position: ck.position,
-      kanji: mapKanjiToInput(ck.kanji),
-    })),
-  }))
+  if (onlyLearned) {
+    const missingKanjiIds = collectMissingKanjiIds(compounds, kanjiInputById)
+    if (missingKanjiIds.length > 0) {
+      const extraKanjis = await prisma.kanji.findMany({
+        where: { id: { in: missingKanjiIds } },
+        select: kanjiQuizSelect,
+      })
+      for (const k of extraKanjis) {
+        kanjiInputById.set(k.id, mapKanjiToInput(k))
+      }
+    }
+  }
+
+  const mappedCompounds: ScopedCompoundItem[] = assembleScopedCompounds(compounds, kanjiInputById)
 
   const lessonCounts = new Map<string, number>()
   const radicalCounts = new Map<string, number>()

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { QuizClient } from '@/app/quiz/quiz-client'
+import { QuizClient } from '@/features/quiz/quiz-client'
 import {
   parseQuizSearchParams,
   resolveQuizSearchParams,

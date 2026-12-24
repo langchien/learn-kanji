@@ -1,38 +1,18 @@
 import 'dotenv/config'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { executeLessonImport } from '@/features/import/pipeline/execute-lesson-import'
+import { validateLessonImport } from '@/lib/import/lesson-schema'
+import { prisma } from '@/lib/prisma'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const nextAppDir = path.resolve(__dirname, '..')
 
-// Allow running under `jiti` without manual JITI_ALIAS configuration
-const require = createRequire(import.meta.url)
-const nodeModule = require('node:module') as {
-  _resolveFilename: (request: string, parent: unknown, isMain: boolean, options: unknown) => string
-}
-const originalResolveFilename = nodeModule._resolveFilename
-nodeModule._resolveFilename = function resolveWithAtAlias(
-  request: string,
-  parent: unknown,
-  isMain: boolean,
-  options: unknown
-) {
-  if (request.startsWith('@/')) {
-    const mapped = path.join(nextAppDir, request.slice(2))
-    return originalResolveFilename.call(this, mapped, parent, isMain, options)
-  }
-  return originalResolveFilename.call(this, request, parent, isMain, options)
-}
-
 async function main() {
-  const { validateLessonImport } = await import('../lib/import/lesson-schema')
-  const { executeLessonImport } = await import('../features/import/pipeline/execute-lesson-import')
-  const { prisma } = await import('../lib/prisma')
-
   const samplePath = path.resolve(nextAppDir, 'lib', 'import', '03-import-contract.json')
 
   const rawJson = await readFile(samplePath, 'utf8')

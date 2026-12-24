@@ -122,7 +122,7 @@ export function FlashcardsClient({
           return
         }
         lastConfigRef.current = config
-        if (result.cards.length === 0) {
+        if (result.data.cards.length === 0) {
           setSession(null)
           setEmptyResult({ configKey, config })
           restoreFocusRef.current = true
@@ -131,13 +131,13 @@ export function FlashcardsClient({
         }
         setEmptyResult(null)
         setSession({
-          cards: result.cards,
+          cards: result.data.cards,
           mode: config.mode,
           title: `Flashcard · ${config.mode === 'due' ? 'Đến hạn (SRS)' : 'Tất cả'} · ${config.scopeTitle}`,
           subtitle:
             config.mode === 'due'
-              ? `${result.cards.length} thẻ đến hạn hoặc thẻ mới`
-              : `${result.cards.length} thẻ trong phạm vi đã chọn`,
+              ? `${result.data.cards.length} thẻ đến hạn hoặc thẻ mới`
+              : `${result.data.cards.length} thẻ trong phạm vi đã chọn`,
           sessionKey: Date.now(),
         })
       })

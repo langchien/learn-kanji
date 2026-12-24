@@ -5,8 +5,8 @@ import { buildGroupOptions } from '@/features/learn/print-group-options'
 import { loadKanjiStrokeMap, resolvePrintGroup } from '@/lib/learn/print-data'
 import { getLearnPageData } from '@/lib/learn/queries'
 
-import { KanjiPrintSheets } from './kanji-print-sheet'
-import { PrintControls } from './print-controls'
+import { KanjiPrintSheets } from '@/features/learn/kanji-print-sheet'
+import { PrintControls } from '@/features/learn/print-controls'
 
 export const dynamic = 'force-dynamic'
 

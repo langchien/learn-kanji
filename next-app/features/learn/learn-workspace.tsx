@@ -8,7 +8,7 @@ import {
   type UpdatedKanjiInlineData,
   setKanjiGroupLearned,
   toggleKanjiLearned,
-} from '@/app/learn/actions'
+} from '@/lib/learn/actions'
 import { Card, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { getBulkLearnedActionState } from '@/lib/learn/bulk-learned'
@@ -120,7 +120,13 @@ export function LearnWorkspace({ data, initialTab, initialGroupId, initialKanjiI
       )
       .map((entry) => entry.id)
   }, [activeKanjiIds, deferredQuery, normalizedDeferredQuery, searchableKanjis])
-  const resolvedKanjiId = activeKanjiIds.includes(selectedKanjiId) ? selectedKanjiId : (activeKanjiIds[0] ?? '')
+  const resolvedKanjiId = activeKanjiIds.includes(selectedKanjiId)
+    ? selectedKanjiId
+    : selectedKanjiId &&
+        data.kanjisById[selectedKanjiId] &&
+        findGroupForKanji(data, activeTab, activeGroup, selectedKanjiId) === null
+      ? selectedKanjiId
+      : (activeKanjiIds[0] ?? '')
   const selectedKanji = resolvedKanjiId ? getEffectiveKanji(resolvedKanjiId) : undefined
   const isSelectedKanjiLearned = selectedKanji ? isKanjiLearned(selectedKanji.id) : false
   const bulkLearnedState = getBulkLearnedActionState(activeKanjiIds, isKanjiLearned)

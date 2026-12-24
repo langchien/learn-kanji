@@ -58,13 +58,13 @@ async function findKanjiDir(rootDir) {
 function selectReleaseAsset(release) {
   const assets = Array.isArray(release.assets) ? release.assets : []
 
-  const mainZip = assets.find((asset) => /-main\.zip$/i.test(asset.name))
-  if (mainZip) return mainZip
-
   const tarGz =
     assets.find((asset) => /-main\.tar\.gz$/i.test(asset.name)) ??
     assets.find((asset) => /\.tar\.gz$/i.test(asset.name) || /\.tgz$/i.test(asset.name))
   if (tarGz) return tarGz
+
+  const mainZip = assets.find((asset) => /-main\.zip$/i.test(asset.name))
+  if (mainZip) return mainZip
 
   const anyZip = assets.find((asset) => /\.zip$/i.test(asset.name))
   if (anyZip) return anyZip
@@ -99,10 +99,12 @@ async function main() {
   }
 
   console.log(`[kanjivg:sync] Fetching latest release metadata from ${RELEASE_API_URL}...`)
+  const githubToken = process.env.GITHUB_TOKEN?.trim()
   const releaseRes = await fetch(RELEASE_API_URL, {
     headers: {
       'User-Agent': 'learn-kanji-sync',
       Accept: 'application/vnd.github+json',
+      ...(githubToken ? { Authorization: `Bearer ${githubToken}` } : {}),
     },
   })
 
@@ -136,9 +138,19 @@ async function main() {
     await writeFile(archivePath, buffer)
 
     console.log(`[kanjivg:sync] Extracting ${asset.name}...`)
-    await execFileAsync('tar', ['-xf', archivePath, '-C', extractDir], {
-      maxBuffer: 10 * 1024 * 1024,
-    })
+    try {
+      await execFileAsync('tar', ['-xf', archivePath, '-C', extractDir], {
+        maxBuffer: 10 * 1024 * 1024,
+      })
+    } catch (tarError) {
+      if (!/\.zip$/i.test(asset.name)) {
+        throw tarError
+      }
+      console.warn(`[kanjivg:sync] tar failed for ${asset.name}, falling back to unzip...`)
+      await execFileAsync('unzip', ['-q', archivePath, '-d', extractDir], {
+        maxBuffer: 10 * 1024 * 1024,
+      })
+    }
 
     const kanjiDir = await findKanjiDir(extractDir)
     if (!kanjiDir) {
