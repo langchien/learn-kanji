@@ -170,7 +170,9 @@ export function ScopeTopicSelect() {
     () => meta.topics.map((t) => ({ value: t.id, label: fmtTopic(t, meta.unitNoun) })),
     [meta.topics, meta.unitNoun]
   )
-  const selectedLabel = state.selectedTopic ? fmtTopic(state.selectedTopic, meta.unitNoun) : undefined
+  const selectedLabel = state.selectedTopic
+    ? fmtTopic(state.selectedTopic, meta.unitNoun)
+    : undefined
   return (
     <ScopeSelectField
       label="Chọn chủ đề"

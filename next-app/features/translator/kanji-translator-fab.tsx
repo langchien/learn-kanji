@@ -14,8 +14,19 @@ import {
   normalizeJapaneseLookupQuery,
 } from '@/lib/japanese-lookup-queries'
 import { KanjiBreakdownSection } from './translator-kanji-breakdown'
-import { getSelectedPageText, getSpeechSynthesis, speakJapaneseText, TranslatorPopoverHeader, TranslatorSearchForm } from './translator-popover-header'
-import { DirectTranslationSection, ExamplesSection, LocalCompoundBanner, WordResultCard } from './translator-word-card'
+import {
+  getSelectedPageText,
+  getSpeechSynthesis,
+  speakJapaneseText,
+  TranslatorPopoverHeader,
+  TranslatorSearchForm,
+} from './translator-popover-header'
+import {
+  DirectTranslationSection,
+  ExamplesSection,
+  LocalCompoundBanner,
+  WordResultCard,
+} from './translator-word-card'
 
 const subscribeNoop = () => () => {}
 const getTtsServerSnapshot = () => false
@@ -29,7 +40,11 @@ export function KanjiTranslatorFab() {
   const [validationError, setValidationError] = React.useState<string | null>(null)
   const [speakingText, setSpeakingText] = React.useState<string | null>(null)
   const [showJapaneseReadings, setShowJapaneseReadings] = React.useState(false)
-  const ttsSupported = React.useSyncExternalStore(subscribeNoop, getTtsClientSnapshot, getTtsServerSnapshot)
+  const ttsSupported = React.useSyncExternalStore(
+    subscribeNoop,
+    getTtsClientSnapshot,
+    getTtsServerSnapshot
+  )
 
   const inputRef = React.useRef<HTMLInputElement | null>(null)
   const pendingSelectionRef = React.useRef<string>('')
@@ -108,7 +123,11 @@ export function KanjiTranslatorFab() {
   }
 
   const handleSpeak = React.useCallback((text: string) => {
-    speakJapaneseText(text, () => setSpeakingText(text), () => setSpeakingText((curr) => (curr === text ? null : curr)))
+    speakJapaneseText(
+      text,
+      () => setSpeakingText(text),
+      () => setSpeakingText((curr) => (curr === text ? null : curr))
+    )
   }, [])
 
   const handlePaste = async () => {
@@ -131,7 +150,11 @@ export function KanjiTranslatorFab() {
 
   const hasAnyResults =
     result !== null &&
-    (result.localCompound !== null || result.words.length > 0 || result.kanjis.length > 0 || result.examples.length > 0 || Boolean(result.directTranslation?.vietnamese))
+    (result.localCompound !== null ||
+      result.words.length > 0 ||
+      result.kanjis.length > 0 ||
+      result.examples.length > 0 ||
+      Boolean(result.directTranslation?.vietnamese))
 
   return (
     <div className="fixed right-4 bottom-4 z-40 sm:right-5 sm:bottom-5 print:hidden">
@@ -182,10 +205,17 @@ export function KanjiTranslatorFab() {
             showJapaneseReadings={showJapaneseReadings}
             readingsSwitchId={readingsSwitchId}
             onQueryChange={setQuery}
-            onClear={() => { setQuery(''); setValidationError(null); inputRef.current?.focus() }}
+            onClear={() => {
+              setQuery('')
+              setValidationError(null)
+              inputRef.current?.focus()
+            }}
             onPaste={handlePaste}
             onSubmit={handleSubmit}
-            onSelectSample={(sample) => { setQuery(sample); runLookup(sample) }}
+            onSelectSample={(sample) => {
+              setQuery(sample)
+              runLookup(sample)
+            }}
             onShowJapaneseReadingsChange={setShowJapaneseReadings}
           />
           <div className="flex max-h-[min(54vh,410px)] flex-col gap-3.5 overflow-y-auto p-3.5">
@@ -199,7 +229,13 @@ export function KanjiTranslatorFab() {
               <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
                 <p>{error}</p>
                 {query.trim() && (
-                  <Button type="button" variant="outline" size="xs" onClick={() => runLookup(query)} className="mt-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="xs"
+                    onClick={() => runLookup(query)}
+                    className="mt-2"
+                  >
                     Thử lại
                   </Button>
                 )}
@@ -208,13 +244,19 @@ export function KanjiTranslatorFab() {
             {!loading && !error && !result && (
               <div className="flex flex-col items-center justify-center gap-1.5 py-6 text-center text-xs text-muted-foreground">
                 <BookOpenIcon className="size-5 text-primary/70" />
-                <p className="font-medium text-foreground">Mẹo: Bôi đen Kanji trên bài học rồi bấm <Kbd>Alt+J</Kbd></p>
+                <p className="font-medium text-foreground">
+                  Mẹo: Bôi đen Kanji trên bài học rồi bấm <Kbd>Alt+J</Kbd>
+                </p>
                 <p>Khung dịch sẽ tự điền chữ bạn đang chọn để tra nhanh cách đọc tiếng Nhật.</p>
               </div>
             )}
             {!loading && !error && result && !hasAnyResults && (
               <div className="rounded-xl border border-border bg-muted/30 p-4 text-center text-xs text-muted-foreground">
-                Không tìm thấy kết quả phù hợp cho <span className="font-semibold text-foreground" lang="ja">“{result.query}”</span>. Hãy thử nhập chữ Kanji hoặc từ ghép ngắn gọn hơn.
+                Không tìm thấy kết quả phù hợp cho{' '}
+                <span className="font-semibold text-foreground" lang="ja">
+                  “{result.query}”
+                </span>
+                . Hãy thử nhập chữ Kanji hoặc từ ghép ngắn gọn hơn.
               </div>
             )}
             {!loading && !error && result && hasAnyResults && (
@@ -222,22 +264,51 @@ export function KanjiTranslatorFab() {
                 {result.localCompound && <LocalCompoundBanner compound={result.localCompound} />}
                 {result.words.length > 0 && (
                   <section className="flex flex-col gap-2">
-                    <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Từ vựng &amp; cách đọc tiếng Nhật</h3>
+                    <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+                      Từ vựng &amp; cách đọc tiếng Nhật
+                    </h3>
                     <div className="flex flex-col gap-2">
                       {result.words.map((word, index) => (
-                        <WordResultCard key={`${word.word}-${word.reading}-${index}`} entry={word} primary={index === 0} speakingText={speakingText} onSpeak={handleSpeak} ttsSupported={ttsSupported} showJapaneseReadings={showJapaneseReadings} />
+                        <WordResultCard
+                          key={`${word.word}-${word.reading}-${index}`}
+                          entry={word}
+                          primary={index === 0}
+                          speakingText={speakingText}
+                          onSpeak={handleSpeak}
+                          ttsSupported={ttsSupported}
+                          showJapaneseReadings={showJapaneseReadings}
+                        />
                       ))}
                     </div>
                   </section>
                 )}
                 {result.words.length === 0 && result.directTranslation?.vietnamese && (
-                  <DirectTranslationSection query={result.query} directTranslation={result.directTranslation} speakingText={speakingText} onSpeak={handleSpeak} ttsSupported={ttsSupported} showJapaneseReadings={showJapaneseReadings} />
+                  <DirectTranslationSection
+                    query={result.query}
+                    directTranslation={result.directTranslation}
+                    speakingText={speakingText}
+                    onSpeak={handleSpeak}
+                    ttsSupported={ttsSupported}
+                    showJapaneseReadings={showJapaneseReadings}
+                  />
                 )}
                 {result.kanjis.length > 0 && (
-                  <KanjiBreakdownSection kanjis={result.kanjis} speakingText={speakingText} onSpeak={handleSpeak} ttsSupported={ttsSupported} showJapaneseReadings={showJapaneseReadings} />
+                  <KanjiBreakdownSection
+                    kanjis={result.kanjis}
+                    speakingText={speakingText}
+                    onSpeak={handleSpeak}
+                    ttsSupported={ttsSupported}
+                    showJapaneseReadings={showJapaneseReadings}
+                  />
                 )}
                 {result.examples.length > 0 && (
-                  <ExamplesSection examples={result.examples} speakingText={speakingText} onSpeak={handleSpeak} ttsSupported={ttsSupported} showJapaneseReadings={showJapaneseReadings} />
+                  <ExamplesSection
+                    examples={result.examples}
+                    speakingText={speakingText}
+                    onSpeak={handleSpeak}
+                    ttsSupported={ttsSupported}
+                    showJapaneseReadings={showJapaneseReadings}
+                  />
                 )}
               </>
             )}

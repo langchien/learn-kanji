@@ -7,8 +7,23 @@ import { toast } from 'sonner'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
-import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from '@/components/ui/field'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldTitle,
+} from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Spinner } from '@/components/ui/spinner'
@@ -49,7 +64,8 @@ function getFilenameFromDisposition(disposition: string | null): string {
       return utf8Match[1].trim()
     }
   }
-  const basicMatch = disposition.match(/filename="([^"]+)"/i) ?? disposition.match(/filename=([^;]+)/i)
+  const basicMatch =
+    disposition.match(/filename="([^"]+)"/i) ?? disposition.match(/filename=([^;]+)/i)
   return basicMatch?.[1]?.trim() || 'learn-kanji-backup.json'
 }
 
@@ -71,12 +87,16 @@ export function BackupRestorePanel({ initialCounts }: BackupRestorePanelProps) {
     setRestoreResult(null)
     if (!text.trim()) {
       setParsedBackup(null)
-      setErrors([{ path: 'backup', message: 'Vui lòng chọn file .json hoặc dán nội dung bản sao lưu.' }])
+      setErrors([
+        { path: 'backup', message: 'Vui lòng chọn file .json hoặc dán nội dung bản sao lưu.' },
+      ])
       return false
     }
     if (new TextEncoder().encode(text).byteLength > MAX_BACKUP_BYTES) {
       setParsedBackup(null)
-      setErrors([{ path: 'backup', message: `Dung lượng bản sao lưu vượt quá giới hạn ${maxBackupMb} MB.` }])
+      setErrors([
+        { path: 'backup', message: `Dung lượng bản sao lưu vượt quá giới hạn ${maxBackupMb} MB.` },
+      ])
       return false
     }
     const result = parseBackupJson(text)
@@ -127,7 +147,10 @@ export function BackupRestorePanel({ initialCounts }: BackupRestorePanelProps) {
     if (file.size > MAX_BACKUP_BYTES) {
       setRawJson('')
       setParsedBackup(null)
-      const issue = { path: 'file', message: `File "${file.name}" vượt quá giới hạn tối đa ${maxBackupMb} MB.` }
+      const issue = {
+        path: 'file',
+        message: `File "${file.name}" vượt quá giới hạn tối đa ${maxBackupMb} MB.`,
+      }
       setErrors([issue])
       toast.error(issue.message)
       return
@@ -230,7 +253,11 @@ export function BackupRestorePanel({ initialCounts }: BackupRestorePanelProps) {
             Nên tải bản sao lưu trước khi dùng chế độ Ghi đè toàn bộ.
           </span>
           <Button type="button" onClick={handleExport} disabled={isExporting || isRestoring}>
-            {isExporting ? <Spinner data-icon="inline-start" /> : <DownloadIcon data-icon="inline-start" />}
+            {isExporting ? (
+              <Spinner data-icon="inline-start" />
+            ) : (
+              <DownloadIcon data-icon="inline-start" />
+            )}
             Tải xuống bản sao lưu (.json)
           </Button>
         </CardFooter>
@@ -314,7 +341,8 @@ export function BackupRestorePanel({ initialCounts }: BackupRestorePanelProps) {
                   <FieldContent>
                     <FieldTitle>Khôi phục nguyên trạng (Ghi đè toàn bộ)</FieldTitle>
                     <FieldDescription>
-                      Xóa toàn bộ dữ liệu hiện tại và nạp lại 100% từ file sao lưu trong 1 Transaction.
+                      Xóa toàn bộ dữ liệu hiện tại và nạp lại 100% từ file sao lưu trong 1
+                      Transaction.
                     </FieldDescription>
                   </FieldContent>
                 </Field>
@@ -324,10 +352,17 @@ export function BackupRestorePanel({ initialCounts }: BackupRestorePanelProps) {
         </CardContent>
         <CardFooter className="flex flex-wrap justify-between gap-3 border-t">
           <span className="text-xs text-muted-foreground">
-            {rawJson.trim() ? `Độ dài: ${formatBackupCount(rawJson.length)} ký tự` : 'Chưa có dữ liệu.'}
+            {rawJson.trim()
+              ? `Độ dài: ${formatBackupCount(rawJson.length)} ký tự`
+              : 'Chưa có dữ liệu.'}
           </span>
           <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" onClick={() => validateContent(rawJson)} disabled={isRestoring}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => validateContent(rawJson)}
+              disabled={isRestoring}
+            >
               <EyeIcon data-icon="inline-start" />
               Kiểm tra bản sao lưu
             </Button>
@@ -337,7 +372,11 @@ export function BackupRestorePanel({ initialCounts }: BackupRestorePanelProps) {
               onClick={handleRestoreClick}
               disabled={!parsedBackup || isRestoring}
             >
-              {isRestoring ? <Spinner data-icon="inline-start" /> : <UploadIcon data-icon="inline-start" />}
+              {isRestoring ? (
+                <Spinner data-icon="inline-start" />
+              ) : (
+                <UploadIcon data-icon="inline-start" />
+              )}
               Khôi phục dữ liệu
             </Button>
           </div>

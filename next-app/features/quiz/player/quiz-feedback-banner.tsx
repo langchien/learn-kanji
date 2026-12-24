@@ -33,9 +33,7 @@ export function QuizFeedbackBanner() {
         )}
         {isReviewed && (
           <Button type="button" onClick={actions.handleNext}>
-            {!isEndlessActive && currentIndex + 1 >= totalCount
-              ? 'Xem tổng kết'
-              : 'Câu tiếp theo'}
+            {!isEndlessActive && currentIndex + 1 >= totalCount ? 'Xem tổng kết' : 'Câu tiếp theo'}
             <ArrowRightIcon data-icon="inline-end" />
           </Button>
         )}

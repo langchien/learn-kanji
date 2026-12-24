@@ -9,13 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '@/components/ui/empty'
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { LessonProgressRow, LessonProgressTree } from '@/features/dashboard/lesson-progress-tree'
 import type { DashboardLessonProgress } from '@/lib/dashboard/queries'
 import type { LessonFolderRecord } from '@/lib/lesson-folders/tree'

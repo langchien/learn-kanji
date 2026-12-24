@@ -3,11 +3,7 @@ import { upsertMistakeInTx } from '@/lib/mistakes/service'
 import { prisma } from '@/lib/prisma'
 
 import { scheduleNext } from './srs'
-import type {
-  FlashcardGradeSnapshot,
-  FlashcardSrsState,
-  GradeFlashcardInput,
-} from './types'
+import type { FlashcardGradeSnapshot, FlashcardSrsState, GradeFlashcardInput } from './types'
 
 function rowToSrsState(row: {
   ease: number

@@ -13,13 +13,7 @@ import {
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from '@/components/ui/empty'
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import {
   InputGroup,
   InputGroupAddon,
@@ -166,10 +160,7 @@ export function KanjiGrid({
 
       {activeKanjiIds.length === 0 && isSearchActive ? (
         <Empty
-          className={cn(
-            'rounded-xl border p-5 transition-opacity',
-            isSearchStale && 'opacity-70'
-          )}
+          className={cn('rounded-xl border p-5 transition-opacity', isSearchStale && 'opacity-70')}
         >
           <EmptyHeader className="gap-1.5">
             <EmptyMedia variant="icon" className="mb-0 size-9">
@@ -182,12 +173,7 @@ export function KanjiGrid({
                 : 'Hãy thử từ khóa Hán Việt, nghĩa hoặc ký tự khác.'}
             </EmptyDescription>
           </EmptyHeader>
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={() => onSearchQueryChange('')}
-          >
+          <Button type="button" size="sm" variant="outline" onClick={() => onSearchQueryChange('')}>
             Xóa tìm kiếm
           </Button>
         </Empty>
@@ -210,7 +196,7 @@ export function KanjiGrid({
                 type="button"
                 variant={isActive ? 'default' : 'outline'}
                 className={cn(
-                  'cv-auto relative h-auto flex-col gap-0.5 px-1.5 py-2',
+                  'relative h-auto flex-col gap-0.5 px-1.5 py-2 cv-auto',
                   !isActive && isLearned && 'border-primary/40 bg-primary/5'
                 )}
                 onClick={() => onSelectKanji(k.id)}

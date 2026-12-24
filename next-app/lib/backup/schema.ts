@@ -89,9 +89,7 @@ const backupRadicalSchema = z.object({
   symbol: nonEmptyString('Ký hiệu bộ thủ (symbol)'),
   nameVi: nonEmptyString('Tên bộ thủ (nameVi)'),
   meaningVi: nonEmptyString('Nghĩa bộ thủ (meaningVi)'),
-  variantOfSymbol: z
-    .string({ error: 'variantOfSymbol phải là chuỗi hoặc null.' })
-    .nullable(),
+  variantOfSymbol: z.string({ error: 'variantOfSymbol phải là chuỗi hoặc null.' }).nullable(),
 })
 
 const backupTopicSchema = z.object({
@@ -162,9 +160,7 @@ const backupQuizQuestionSchema = z
     options: z
       .array(backupQuizOptionSchema, { error: 'options phải là mảng 4 phương án.' })
       .length(4, { error: 'Mỗi câu hỏi phải có đúng 4 phương án lựa chọn.' }),
-    targetKanjiChar: z
-      .string({ error: 'targetKanjiChar phải là chuỗi hoặc null.' })
-      .nullable(),
+    targetKanjiChar: z.string({ error: 'targetKanjiChar phải là chuỗi hoặc null.' }).nullable(),
     targetCompoundWord: z
       .string({ error: 'targetCompoundWord phải là chuỗi hoặc null.' })
       .nullable(),
@@ -248,12 +244,8 @@ const backupMistakeBankItemSchema = z
     itemType: z.enum(['KANJI', 'COMPOUND'], {
       error: 'itemType phải là "KANJI" hoặc "COMPOUND".',
     }),
-    kanjiCharacter: z
-      .string({ error: 'kanjiCharacter phải là chuỗi hoặc null.' })
-      .nullable(),
-    compoundWord: z
-      .string({ error: 'compoundWord phải là chuỗi hoặc null.' })
-      .nullable(),
+    kanjiCharacter: z.string({ error: 'kanjiCharacter phải là chuỗi hoặc null.' }).nullable(),
+    compoundWord: z.string({ error: 'compoundWord phải là chuỗi hoặc null.' }).nullable(),
     wrongCount: intSchema('wrongCount', { min: 1 }),
     lastWrongAt: ISO_DATE_SCHEMA,
     status: z.enum(['ACTIVE', 'MASTERED'], {
@@ -267,12 +259,8 @@ const backupFlashcardSrsItemSchema = z
     itemType: z.enum(['KANJI', 'COMPOUND'], {
       error: 'itemType phải là "KANJI" hoặc "COMPOUND".',
     }),
-    kanjiCharacter: z
-      .string({ error: 'kanjiCharacter phải là chuỗi hoặc null.' })
-      .nullable(),
-    compoundWord: z
-      .string({ error: 'compoundWord phải là chuỗi hoặc null.' })
-      .nullable(),
+    kanjiCharacter: z.string({ error: 'kanjiCharacter phải là chuỗi hoặc null.' }).nullable(),
+    compoundWord: z.string({ error: 'compoundWord phải là chuỗi hoặc null.' }).nullable(),
     ease: z
       .number({ error: 'ease phải là số thực hữu hạn.' })
       .finite({ error: 'ease phải là số thực hữu hạn.' })
@@ -327,12 +315,13 @@ export const backupPayloadV2Schema = z.object({
   lessons: z.array(backupLessonSchemaV2, { error: 'lessons phải là mảng bài học.' }),
 })
 
-export const backupPayloadSchema = z.discriminatedUnion('schemaVersion', [
-  backupPayloadV1Schema,
-  backupPayloadV2Schema,
-], {
-  error: `Phiên bản schema không được hỗ trợ (chỉ chấp nhận schemaVersion = ${BACKUP_SCHEMA_VERSION_V1} hoặc ${BACKUP_SCHEMA_VERSION}).`,
-})
+export const backupPayloadSchema = z.discriminatedUnion(
+  'schemaVersion',
+  [backupPayloadV1Schema, backupPayloadV2Schema],
+  {
+    error: `Phiên bản schema không được hỗ trợ (chỉ chấp nhận schemaVersion = ${BACKUP_SCHEMA_VERSION_V1} hoặc ${BACKUP_SCHEMA_VERSION}).`,
+  }
+)
 
 export type BackupLessonFolder = z.infer<typeof backupLessonFolderSchema>
 export type BackupPayloadV1 = z.infer<typeof backupPayloadV1Schema>

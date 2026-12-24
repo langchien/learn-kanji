@@ -126,9 +126,7 @@ export function KanjiRelationsCards({
         </CardHeader>
         <CardContent>
           {compounds.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Chưa có từ ghép liên kết với chữ này.
-            </p>
+            <p className="text-sm text-muted-foreground">Chưa có từ ghép liên kết với chữ này.</p>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">
               {compounds.map((compound) => (

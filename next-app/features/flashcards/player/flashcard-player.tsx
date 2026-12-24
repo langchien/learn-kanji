@@ -55,13 +55,7 @@ export interface FlashcardPlayerProps {
   onCardUndone?: (info: { card: FlashcardItem; restoredSrs: FlashcardSrsState | null }) => void
 }
 
-function FlashcardEmptyState({
-  exitLabel,
-  onExit,
-}: {
-  exitLabel: string
-  onExit?: () => void
-}) {
+function FlashcardEmptyState({ exitLabel, onExit }: { exitLabel: string; onExit?: () => void }) {
   return (
     <Card>
       <CardContent>

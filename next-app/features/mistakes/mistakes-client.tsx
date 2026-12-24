@@ -10,15 +10,26 @@ import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
-  Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from '@/components/ui/card'
 import {
-  Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
 } from '@/components/ui/empty'
 import type { MistakeBankRowItem } from '@/features/mistakes/mistakes-columns'
 import { MistakesTable } from '@/features/mistakes/mistakes-table'
 import {
-  buildQuizEligibilityInput, getQuizEligibility,
+  buildQuizEligibilityInput,
+  getQuizEligibility,
 } from '@/features/quiz/generators/eligibility'
 import { generateDbQuizQuestions } from '@/features/quiz/generators/generate-db-quiz'
 import { QuizPlayer } from '@/features/quiz/player/quiz-player'
@@ -47,7 +58,10 @@ export function MistakesClient({
   const [pendingIds, setPendingIds] = React.useState<Set<string>>(() => new Set())
   const [isBulkPending, setIsBulkPending] = React.useState(false)
   const [drillSession, setDrillSession] = React.useState<{
-    questions: NormalizedQuizQuestion[]; title: string; subtitle: string; sessionKey: number
+    questions: NormalizedQuizQuestion[]
+    title: string
+    subtitle: string
+    sessionKey: number
   } | null>(null)
 
   const items = React.useMemo(
@@ -70,33 +84,36 @@ export function MistakesClient({
     return Object.keys(rowSelection).filter((id) => rowSelection[id] && validIdSet.has(id))
   }, [items, rowSelection])
 
-  const handleMarkMasteredSingle = React.useCallback(async (id: string) => {
-    setPendingIds((prev) => new Set(prev).add(id))
-    try {
-      const result = await markMistakesMastered([id])
-      if (!result.ok) {
-        toast.error(result.error)
-        return
+  const handleMarkMasteredSingle = React.useCallback(
+    async (id: string) => {
+      setPendingIds((prev) => new Set(prev).add(id))
+      try {
+        const result = await markMistakesMastered([id])
+        if (!result.ok) {
+          toast.error(result.error)
+          return
+        }
+        setRemovedIds((prev) => new Set(prev).add(id))
+        setRowSelection((prev) => {
+          if (!prev[id]) return prev
+          const next = { ...prev }
+          delete next[id]
+          return next
+        })
+        toast.success('Đã đánh dấu nắm chắc và ẩn khỏi Sổ từ sai.')
+        router.refresh()
+      } catch {
+        toast.error('Không thể cập nhật trạng thái mục này.')
+      } finally {
+        setPendingIds((prev) => {
+          const next = new Set(prev)
+          next.delete(id)
+          return next
+        })
       }
-      setRemovedIds((prev) => new Set(prev).add(id))
-      setRowSelection((prev) => {
-        if (!prev[id]) return prev
-        const next = { ...prev }
-        delete next[id]
-        return next
-      })
-      toast.success('Đã đánh dấu nắm chắc và ẩn khỏi Sổ từ sai.')
-      router.refresh()
-    } catch {
-      toast.error('Không thể cập nhật trạng thái mục này.')
-    } finally {
-      setPendingIds((prev) => {
-        const next = new Set(prev)
-        next.delete(id)
-        return next
-      })
-    }
-  }, [router])
+    },
+    [router]
+  )
 
   const handleMarkMasteredBulk = async () => {
     if (activeSelectedIds.length === 0) return
@@ -126,22 +143,35 @@ export function MistakesClient({
   const buildDrillQuestions = React.useCallback(() => {
     const selectedSet = new Set(activeSelectedIds)
     const selectedRows = items.filter((item) => selectedSet.has(item.id))
-    const selectedKanjiIds = new Set(selectedRows.map((r) => r.kanjiId).filter((id): id is string => Boolean(id)))
-    const selectedCompoundIds = new Set(selectedRows.map((r) => r.compoundId).filter((id): id is string => Boolean(id)))
+    const selectedKanjiIds = new Set(
+      selectedRows.map((r) => r.kanjiId).filter((id): id is string => Boolean(id))
+    )
+    const selectedCompoundIds = new Set(
+      selectedRows.map((r) => r.compoundId).filter((id): id is string => Boolean(id))
+    )
     const targetKanjis = allKanjis.filter((k) => selectedKanjiIds.has(k.id))
     const targetCompounds = allCompounds.filter((c) => selectedCompoundIds.has(c.id))
 
     const eligibility = getQuizEligibility(
       buildQuizEligibilityInput({
-        scopeKanjis: targetKanjis, scopeCompounds: targetCompounds,
-        allKanjis, allCompounds, allRadicals, isMistakeDrill: true,
+        scopeKanjis: targetKanjis,
+        scopeCompounds: targetCompounds,
+        allKanjis,
+        allCompounds,
+        allRadicals,
+        isMistakeDrill: true,
       })
     )
-    if (eligibility.availableTypes.length === 0) return { questions: [], selectedCount: selectedRows.length }
+    if (eligibility.availableTypes.length === 0)
+      return { questions: [], selectedCount: selectedRows.length }
 
     const questions = generateDbQuizQuestions({
-      targetKanjis, targetCompounds, distractorKanjis: allKanjis, distractorCompounds: allCompounds,
-      allRadicals, enabledTypes: eligibility.availableTypes,
+      targetKanjis,
+      targetCompounds,
+      distractorKanjis: allKanjis,
+      distractorCompounds: allCompounds,
+      allRadicals,
+      enabledTypes: eligibility.availableTypes,
       count: Math.max(targetKanjis.length * 3 + targetCompounds.length * 2, 10),
     })
     return { questions, selectedCount: selectedRows.length }
@@ -150,7 +180,9 @@ export function MistakesClient({
   const handleStartDrill = () => {
     const built = buildDrillQuestions()
     if (built.questions.length === 0) {
-      toast.error('Chưa đủ dữ liệu nền (tối thiểu 4 chữ Hán hoặc 4 từ ghép trong kho) để tạo phương án nhiễu.')
+      toast.error(
+        'Chưa đủ dữ liệu nền (tối thiểu 4 chữ Hán hoặc 4 từ ghép trong kho) để tạo phương án nhiễu.'
+      )
       return
     }
     setDrillSession({
@@ -170,7 +202,10 @@ export function MistakesClient({
         subtitle={drillSession.subtitle}
         onRestartNewQuiz={handleStartDrill}
         restartNewQuizLabel="Luyện lại các mục đã chọn"
-        onExit={() => { setDrillSession(null); router.refresh() }}
+        onExit={() => {
+          setDrillSession(null)
+          router.refresh()
+        }}
         exitLabel="Quay lại Sổ từ sai"
       />
     )
@@ -194,7 +229,9 @@ export function MistakesClient({
           {items.length === 0 ? (
             <Empty className="border">
               <EmptyHeader>
-                <EmptyMedia variant="icon"><BookmarkXIcon /></EmptyMedia>
+                <EmptyMedia variant="icon">
+                  <BookmarkXIcon />
+                </EmptyMedia>
                 <EmptyTitle>Sổ từ sai đang sạch sẽ</EmptyTitle>
                 <EmptyDescription>
                   Hiện chưa có chữ Hán hay từ ghép nào ở trạng thái cần khắc phục. Khi bạn làm sai

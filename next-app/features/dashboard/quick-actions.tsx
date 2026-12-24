@@ -63,9 +63,7 @@ export function QuickActions({ flashcardDueTotal, activeMistakesCount }: QuickAc
     <section className="flex flex-col gap-4" aria-label="Vào nhanh chế độ học">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-0.5">
-          <h2 className="text-base font-semibold tracking-tight">
-            Vào nhanh 3 chế độ học cốt lõi
-          </h2>
+          <h2 className="text-base font-semibold tracking-tight">Vào nhanh 3 chế độ học cốt lõi</h2>
           <p className="text-sm text-muted-foreground">
             Học mặt chữ mới, ôn tập các chữ đã thuộc hoặc kiểm tra trắc nghiệm kèm giải thích.
           </p>

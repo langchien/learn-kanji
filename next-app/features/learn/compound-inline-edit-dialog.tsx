@@ -178,11 +178,20 @@ export function CompoundInlineEditDialog({
           </Alert>
 
           <DialogFooter>
-            <Button type="button" variant="outline" disabled={isSaving} onClick={() => onOpenChange(false)}>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={isSaving}
+              onClick={() => onOpenChange(false)}
+            >
               Hủy
             </Button>
             <Button type="submit" disabled={isSaving}>
-              {isSaving ? <Spinner data-icon="inline-start" /> : <SaveIcon data-icon="inline-start" />}
+              {isSaving ? (
+                <Spinner data-icon="inline-start" />
+              ) : (
+                <SaveIcon data-icon="inline-start" />
+              )}
               {isSaving ? 'Đang lưu...' : 'Lưu thay đổi'}
             </Button>
           </DialogFooter>

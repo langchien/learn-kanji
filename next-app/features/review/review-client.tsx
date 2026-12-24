@@ -7,25 +7,43 @@ import { BookOpenIcon, PlayIcon, RotateCcwIcon } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
-  Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
 } from '@/components/ui/card'
 import {
-  Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
 } from '@/components/ui/empty'
 import { Separator } from '@/components/ui/separator'
 import {
-  FlashcardPlayer, type FlashcardItem, type FlashcardSrsState,
+  FlashcardPlayer,
+  type FlashcardItem,
+  type FlashcardSrsState,
 } from '@/features/flashcards/player/flashcard-player'
 import {
-  buildQuizEligibilityInput, getQuizEligibility,
+  buildQuizEligibilityInput,
+  getQuizEligibility,
 } from '@/features/quiz/generators/eligibility'
 import { generateDbQuizQuestions } from '@/features/quiz/generators/generate-db-quiz'
 import { QuizPlayer } from '@/features/quiz/player/quiz-player'
 import {
-  ReviewModeTabs, type FlashcardFilter, type ReviewMode,
+  ReviewModeTabs,
+  type FlashcardFilter,
+  type ReviewMode,
 } from '@/features/review/review-mode-tabs'
 import {
-  LearnedScopePicker, ScopePickerProvider, ScopeSummaryBadges,
+  LearnedScopePicker,
+  ScopePickerProvider,
+  ScopeSummaryBadges,
 } from '@/features/scope/scope-picker'
 import { useScopeSelection } from '@/features/scope/use-scope-selection'
 import { ALL_DB_QUESTION_TYPES } from '@/lib/quiz/constants'
@@ -51,8 +69,11 @@ export function ReviewClient({
   initialSrsByKey?: Record<string, FlashcardSrsState>
 }) {
   const [srsByKey, setSrsByKey] = React.useState<Record<string, FlashcardSrsState>>(initialSrsByKey)
-  const { state: scopeState, actions: scopeActions, getScopeTitle } =
-    useScopeSelection<ReviewScope>({ workspace, initialSource: 'all' })
+  const {
+    state: scopeState,
+    actions: scopeActions,
+    getScopeTitle,
+  } = useScopeSelection<ReviewScope>({ workspace, initialSource: 'all' })
   const [mode, setMode] = React.useState<ReviewMode>('quiz')
   const [questionCount, setQuestionCount] = React.useState<string>('10')
   const [selectedTypes, setSelectedTypes] = React.useState<DbQuizQuestionType[]>(() => [
@@ -61,10 +82,16 @@ export function ReviewClient({
   const [flashcardFilter, setFlashcardFilter] = React.useState<FlashcardFilter>('all')
 
   const [activeQuizSession, setActiveQuizSession] = React.useState<{
-    questions: NormalizedQuizQuestion[]; title: string; subtitle: string; sessionKey: number
+    questions: NormalizedQuizQuestion[]
+    title: string
+    subtitle: string
+    sessionKey: number
   } | null>(null)
   const [activeFlashcardSession, setActiveFlashcardSession] = React.useState<{
-    cards: FlashcardItem[]; title: string; subtitle: string; sessionKey: number
+    cards: FlashcardItem[]
+    title: string
+    subtitle: string
+    sessionKey: number
   } | null>(null)
 
   const { scopedData } = scopeState
@@ -80,7 +107,13 @@ export function ReviewClient({
           allRadicals: workspace.allRadicals,
         })
       ),
-    [scopedData.kanjis, scopedData.compounds, workspace.kanjis, workspace.compounds, workspace.allRadicals]
+    [
+      scopedData.kanjis,
+      scopedData.compounds,
+      workspace.kanjis,
+      workspace.compounds,
+      workspace.allRadicals,
+    ]
   )
 
   const activeAvailableTypes = React.useMemo(
@@ -90,7 +123,11 @@ export function ReviewClient({
 
   const toggleQuestionType = (type: DbQuizQuestionType, checked: boolean) => {
     setSelectedTypes((prev) =>
-      checked ? (prev.includes(type) ? prev : [...prev, type]) : prev.filter((item) => item !== type)
+      checked
+        ? prev.includes(type)
+          ? prev
+          : [...prev, type]
+        : prev.filter((item) => item !== type)
     )
   }
 
@@ -117,9 +154,15 @@ export function ReviewClient({
       sessionKey: Date.now(),
     })
   }, [
-    activeAvailableTypes, eligibility.availableTypes, questionCount,
-    scopedData.kanjis, scopedData.compounds, workspace.kanjis, workspace.compounds,
-    workspace.allRadicals, getScopeTitle,
+    activeAvailableTypes,
+    eligibility.availableTypes,
+    questionCount,
+    scopedData.kanjis,
+    scopedData.compounds,
+    workspace.kanjis,
+    workspace.compounds,
+    workspace.allRadicals,
+    getScopeTitle,
   ])
 
   const startFlashcardReview = React.useCallback(() => {
@@ -159,7 +202,9 @@ export function ReviewClient({
         <CardContent>
           <Empty className="border">
             <EmptyHeader>
-              <EmptyMedia variant="icon"><RotateCcwIcon /></EmptyMedia>
+              <EmptyMedia variant="icon">
+                <RotateCcwIcon />
+              </EmptyMedia>
               <EmptyTitle>Chưa có chữ Hán nào được đánh dấu Đã học</EmptyTitle>
               <EmptyDescription>
                 Hãy vào mục Học chữ mới để học và đánh dấu Đã học cho các chữ Hán trước khi bắt đầu
@@ -202,7 +247,9 @@ export function ReviewClient({
         subtitle={activeFlashcardSession.subtitle}
         onRestartNewRound={startFlashcardReview}
         onExit={() => setActiveFlashcardSession(null)}
-        onCardGraded={({ card, nextSrs }) => setSrsByKey((prev) => ({ ...prev, [card.key]: nextSrs }))}
+        onCardGraded={({ card, nextSrs }) =>
+          setSrsByKey((prev) => ({ ...prev, [card.key]: nextSrs }))
+        }
         onCardUndone={({ card, restoredSrs }) =>
           setSrsByKey((prev) => {
             if (restoredSrs) return { ...prev, [card.key]: restoredSrs }
@@ -274,12 +321,20 @@ export function ReviewClient({
           Ôn bài tự do không áp đặt lịch SRS cố định.
         </span>
         {mode === 'quiz' ? (
-          <Button type="button" disabled={activeAvailableTypes.length === 0} onClick={startQuizReview}>
+          <Button
+            type="button"
+            disabled={activeAvailableTypes.length === 0}
+            onClick={startQuizReview}
+          >
             <PlayIcon data-icon="inline-start" />
             Bắt đầu Ôn trắc nghiệm
           </Button>
         ) : (
-          <Button type="button" disabled={flashcardPreviewCount === 0} onClick={startFlashcardReview}>
+          <Button
+            type="button"
+            disabled={flashcardPreviewCount === 0}
+            onClick={startFlashcardReview}
+          >
             <PlayIcon data-icon="inline-start" />
             Bắt đầu Lật thẻ ({flashcardPreviewCount} thẻ)
           </Button>

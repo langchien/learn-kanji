@@ -302,7 +302,10 @@ export function canMoveFolder(
     let currentId: string | null = targetParentId
     while (currentId) {
       if (currentId === folderId) {
-        return { allowed: false, reason: 'Không thể di chuyển thư mục vào thư mục con của chính nó.' }
+        return {
+          allowed: false,
+          reason: 'Không thể di chuyển thư mục vào thư mục con của chính nó.',
+        }
       }
       if (visited.has(currentId)) break
       visited.add(currentId)

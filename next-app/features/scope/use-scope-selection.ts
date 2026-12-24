@@ -21,14 +21,7 @@ import {
 } from '@/lib/quiz/scope'
 
 export type ScopeSource =
-  | 'all'
-  | 'lesson'
-  | 'lessons'
-  | 'folder'
-  | 'radical'
-  | 'topic'
-  | 'gemini'
-  | 'mistakes'
+  'all' | 'lesson' | 'lessons' | 'folder' | 'radical' | 'topic' | 'gemini' | 'mistakes'
 
 export interface MistakeScopePreselection {
   mistakeIds: string[]
@@ -75,7 +68,9 @@ export function useScopeSelection<TSource extends ScopeSource>({
 }) {
   const [source, setSourceState] = React.useState<TSource>(initialSource)
   const [lessonId, setLessonId] = React.useState<string>(() =>
-    initialSource === 'lesson' && initialTargetId ? initialTargetId : (workspace.lessons[0]?.id ?? '')
+    initialSource === 'lesson' && initialTargetId
+      ? initialTargetId
+      : (workspace.lessons[0]?.id ?? '')
   )
   const [lessonIds, setLessonIds] = React.useState<string[]>(() =>
     workspace.lessons[0] ? [workspace.lessons[0].id] : []
@@ -86,7 +81,9 @@ export function useScopeSelection<TSource extends ScopeSource>({
       : (workspace.lessonFolders[0]?.id ?? '')
   )
   const [radicalId, setRadicalId] = React.useState<string>(() =>
-    initialSource === 'radical' && initialTargetId ? initialTargetId : (workspace.radicals[0]?.id ?? '')
+    initialSource === 'radical' && initialTargetId
+      ? initialTargetId
+      : (workspace.radicals[0]?.id ?? '')
   )
   const [topicId, setTopicId] = React.useState<string>(() =>
     initialSource === 'topic' && initialTargetId ? initialTargetId : (workspace.topics[0]?.id ?? '')
@@ -173,7 +170,11 @@ export function useScopeSelection<TSource extends ScopeSource>({
   const setSource = React.useCallback((next: TSource) => setSourceState(next), [])
   const toggleLessonId = React.useCallback((targetId: string, checked: boolean) => {
     setLessonIds((prev) =>
-      checked ? (prev.includes(targetId) ? prev : [...prev, targetId]) : prev.filter((id) => id !== targetId)
+      checked
+        ? prev.includes(targetId)
+          ? prev
+          : [...prev, targetId]
+        : prev.filter((id) => id !== targetId)
     )
   }, [])
   const toggleFolderLessons = React.useCallback(
@@ -258,7 +259,15 @@ export function useScopeSelection<TSource extends ScopeSource>({
       if (source === 'mistakes') return 'Luyện tập từ Sổ từ sai'
       return 'Phạm vi đã chọn'
     },
-    [source, workspace.lessons, lessonIds, selectedLesson, selectedFolder, selectedRadical, selectedTopic]
+    [
+      source,
+      workspace.lessons,
+      lessonIds,
+      selectedLesson,
+      selectedFolder,
+      selectedRadical,
+      selectedTopic,
+    ]
   )
 
   return { state, actions, scopeParams, getScopeTitle }

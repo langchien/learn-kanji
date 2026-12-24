@@ -12,7 +12,9 @@ import {
   type ScopedKanjiItem,
 } from '@/lib/quiz/scope'
 
-function makeKanji(overrides: Partial<ScopedKanjiItem> & Pick<ScopedKanjiItem, 'id' | 'character'>): ScopedKanjiItem {
+function makeKanji(
+  overrides: Partial<ScopedKanjiItem> & Pick<ScopedKanjiItem, 'id' | 'character'>
+): ScopedKanjiItem {
   return {
     hanViet: 'HÁN',
     meaningVi: 'Nghĩa',
@@ -27,11 +29,7 @@ function makeKanji(overrides: Partial<ScopedKanjiItem> & Pick<ScopedKanjiItem, '
   }
 }
 
-function makeCompound(
-  id: string,
-  word: string,
-  kanjiIds: string[]
-): ScopedCompoundItem {
+function makeCompound(id: string, word: string, kanjiIds: string[]): ScopedCompoundItem {
   return {
     id,
     word,

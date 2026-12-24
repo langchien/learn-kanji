@@ -1,20 +1,11 @@
 'use client'
 
 import * as React from 'react'
-import {
-  ChevronDownIcon,
-  ChevronRightIcon,
-  FolderIcon,
-  FolderOpenIcon,
-} from 'lucide-react'
+import { ChevronDownIcon, ChevronRightIcon, FolderIcon, FolderOpenIcon } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '@/components/ui/collapsible'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Progress } from '@/components/ui/progress'
 import type { LearnLessonGroup } from '@/lib/learn/types'
 import {
@@ -68,10 +59,7 @@ function getLessonAncestors(
   if (!activeLesson.folderId || !folderRecordById.has(activeLesson.folderId)) {
     return [UNCATEGORIZED_ID]
   }
-  return [
-    ...getAncestorFolderIds(activeLesson.folderId, folderRecordById),
-    activeLesson.folderId,
-  ]
+  return [...getAncestorFolderIds(activeLesson.folderId, folderRecordById), activeLesson.folderId]
 }
 
 interface LessonRowProps {
@@ -89,7 +77,7 @@ function LessonRow({ lesson, isSelected, learned, indentPx, onSelectLesson }: Le
       <Button
         type="button"
         variant={isSelected ? 'secondary' : 'ghost'}
-        className="cv-auto h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left"
+        className="h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left cv-auto"
         onClick={() => onSelectLesson(lesson.id)}
       >
         <div className="flex items-center justify-between gap-2">

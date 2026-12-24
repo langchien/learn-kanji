@@ -51,8 +51,8 @@ export function FlashcardCardSurface() {
         {!displayedFlipped ? (
           <div className="flex flex-col items-center gap-2.5">
             <p className="max-w-md text-sm text-muted-foreground">
-              Tự nhớ âm Hán Việt và nghĩa tiếng Việt, sau đó chạm vào thẻ hoặc nhấn{' '}
-              <Kbd>Space</Kbd> để kiểm tra.
+              Tự nhớ âm Hán Việt và nghĩa tiếng Việt, sau đó chạm vào thẻ hoặc nhấn <Kbd>Space</Kbd>{' '}
+              để kiểm tra.
             </p>
             <span className="inline-flex items-center gap-1.5 rounded-2xl border bg-background/80 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-xs transition-colors group-hover:bg-background">
               <EyeIcon className="size-3.5" />
@@ -67,8 +67,7 @@ export function FlashcardCardSurface() {
               <div className="flex flex-wrap gap-1.5">
                 {displayedCard.kanji.radicals.map((rad) => (
                   <Badge key={rad.radicalId} variant={rad.isPrimary ? 'secondary' : 'outline'}>
-                    {rad.symbol} · {rad.nameVi} ({rad.meaningVi})
-                    {rad.isPrimary ? ' · Chính' : ''}
+                    {rad.symbol} · {rad.nameVi} ({rad.meaningVi}){rad.isPrimary ? ' · Chính' : ''}
                   </Badge>
                 ))}
               </div>

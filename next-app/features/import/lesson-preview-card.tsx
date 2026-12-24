@@ -63,9 +63,7 @@ export function LessonPreviewCard({
             Từ ghép: {preview.stats.newCompounds} mới / {preview.stats.updatedCompounds} cập nhật
           </Badge>
           {preview.lesson.targetFolderStatus && (
-            <Badge
-              variant={preview.lesson.targetFolderStatus === 'CREATE' ? 'default' : 'outline'}
-            >
+            <Badge variant={preview.lesson.targetFolderStatus === 'CREATE' ? 'default' : 'outline'}>
               {preview.lesson.targetFolderStatus === 'CREATE' ? (
                 <FolderPlusIcon data-icon="inline-start" />
               ) : (

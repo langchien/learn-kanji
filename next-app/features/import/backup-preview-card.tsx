@@ -1,6 +1,11 @@
 'use client'
 
-import { CalendarClockIcon, CheckCircle2Icon, DatabaseBackupIcon, ShieldAlertIcon } from 'lucide-react'
+import {
+  CalendarClockIcon,
+  CheckCircle2Icon,
+  DatabaseBackupIcon,
+  ShieldAlertIcon,
+} from 'lucide-react'
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import {
@@ -15,7 +20,14 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 import { Spinner } from '@/components/ui/spinner'
 import type { BackupSummary } from '@/lib/backup/schema'
 import type { BackupOverviewCounts, BackupRestoreResult } from '@/lib/backup/service'
@@ -45,7 +57,10 @@ export function BackupSummaryGrid({ summary }: { summary: BackupSummary }) {
   const metrics = [
     { label: 'Thư mục bài học', value: formatBackupCount(summary.lessonFolders) },
     { label: 'Bài học', value: formatBackupCount(summary.lessons) },
-    { label: 'Chữ Hán / Đã học', value: `${formatBackupCount(summary.kanjis)} / ${formatBackupCount(summary.learnedKanjis)}` },
+    {
+      label: 'Chữ Hán / Đã học',
+      value: `${formatBackupCount(summary.kanjis)} / ${formatBackupCount(summary.learnedKanjis)}`,
+    },
     { label: 'Từ ghép', value: formatBackupCount(summary.compounds) },
     { label: 'Bộ thủ', value: formatBackupCount(summary.radicals) },
     { label: 'Chủ đề', value: formatBackupCount(summary.topics) },
@@ -100,11 +115,14 @@ export function BackupRestoreResultAlert({ result }: { result: BackupRestoreResu
         <p className="mt-1">
           Thư mục: {formatBackupCount(result.lessonFolders)} · Bài học:{' '}
           {formatBackupCount(result.lessons)} · Chữ Hán: {formatBackupCount(result.kanjis)} (đã học:{' '}
-          {formatBackupCount(result.learnedKanjis)}) · Từ ghép: {formatBackupCount(result.compounds)} · Bộ thủ:{' '}
-          {formatBackupCount(result.radicals)} · Chủ đề: {formatBackupCount(result.topics)} · Bộ đề Gemini:{' '}
-          {formatBackupCount(result.quizSetsCreated)} tạo mới / {formatBackupCount(result.quizSetsSkipped)} bỏ qua (
-          {formatBackupCount(result.quizQuestions)} câu) · Thẻ SRS: {formatBackupCount(result.flashcardSrsUpserted)}{' '}
-          cập nhật / {formatBackupCount(result.flashcardSrsSkipped)} giữ bản mới hơn · Sổ từ sai:{' '}
+          {formatBackupCount(result.learnedKanjis)}) · Từ ghép:{' '}
+          {formatBackupCount(result.compounds)} · Bộ thủ: {formatBackupCount(result.radicals)} · Chủ
+          đề: {formatBackupCount(result.topics)} · Bộ đề Gemini:{' '}
+          {formatBackupCount(result.quizSetsCreated)} tạo mới /{' '}
+          {formatBackupCount(result.quizSetsSkipped)} bỏ qua (
+          {formatBackupCount(result.quizQuestions)} câu) · Thẻ SRS:{' '}
+          {formatBackupCount(result.flashcardSrsUpserted)} cập nhật /{' '}
+          {formatBackupCount(result.flashcardSrsSkipped)} giữ bản mới hơn · Sổ từ sai:{' '}
           {formatBackupCount(result.mistakeBankUpserted)}.
         </p>
       </AlertDescription>
@@ -143,8 +161,8 @@ export function BackupReplaceConfirmDialog({
             <strong>{formatBackupCount(counts.learnedKanjis)}</strong> đã học),{' '}
             <strong>{formatBackupCount(counts.flashcardSrs)}</strong> thẻ SRS,{' '}
             <strong>{formatBackupCount(counts.mistakeBank)}</strong> mục Sổ từ sai và{' '}
-            <strong>{formatBackupCount(counts.quizSets)}</strong> bộ đề Gemini, sau đó thay thế
-            hoàn toàn bằng file sao lưu. Hãy tải xuống bản sao lưu trước nếu chưa lưu.
+            <strong>{formatBackupCount(counts.quizSets)}</strong> bộ đề Gemini, sau đó thay thế hoàn
+            toàn bằng file sao lưu. Hãy tải xuống bản sao lưu trước nếu chưa lưu.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

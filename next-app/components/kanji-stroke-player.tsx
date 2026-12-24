@@ -10,7 +10,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { useKanjiStrokeAnimation, type PlaybackSpeed } from '@/lib/kanjivg/use-kanji-stroke-animation'
+import {
+  useKanjiStrokeAnimation,
+  type PlaybackSpeed,
+} from '@/lib/kanjivg/use-kanji-stroke-animation'
 import { cn } from '@/lib/utils'
 
 const SPEED_OPTIONS: { value: PlaybackSpeed; label: string }[] = [
@@ -86,12 +89,25 @@ function KanjiStrokePlayerInner({
               role="img"
               aria-label={`Thứ tự nét viết chữ ${character}`}
             >
-              <g className="text-border" stroke="currentColor" strokeWidth="0.6" strokeDasharray="2 2" fill="none">
+              <g
+                className="text-border"
+                stroke="currentColor"
+                strokeWidth="0.6"
+                strokeDasharray="2 2"
+                fill="none"
+              >
                 <line x1="54.5" y1="0" x2="54.5" y2="109" />
                 <line x1="0" y1="54.5" x2="109" y2="54.5" />
               </g>
 
-              <g className="text-muted-foreground/20" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+              <g
+                className="text-muted-foreground/20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 {svgData.paths.map((stroke) => (
                   <path key={`guide-${stroke.id}`} d={stroke.d} />
                 ))}
@@ -136,7 +152,15 @@ function KanjiStrokePlayerInner({
         <div className="flex items-center gap-1.5">
           <Tooltip>
             <TooltipTrigger
-              render={<Button type="button" size="sm" variant="secondary" onClick={handleTogglePlayPause} disabled={status !== 'ready'} />}
+              render={
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  onClick={handleTogglePlayPause}
+                  disabled={status !== 'ready'}
+                />
+              }
             >
               {isPlaying ? (
                 <>
@@ -161,7 +185,16 @@ function KanjiStrokePlayerInner({
 
           <Tooltip>
             <TooltipTrigger
-              render={<Button type="button" size="icon-sm" variant="outline" onClick={handleReplay} disabled={status !== 'ready'} aria-label="Phát lại từ đầu" />}
+              render={
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant="outline"
+                  onClick={handleReplay}
+                  disabled={status !== 'ready'}
+                  aria-label="Phát lại từ đầu"
+                />
+              }
             >
               <RotateCcwIcon />
             </TooltipTrigger>

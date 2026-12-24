@@ -19,17 +19,10 @@ import {
   type BackupPayloadV1,
   type BackupPayloadV2,
 } from '@/lib/backup/schema'
-import {
-  exportFullBackupFromDb,
-  restoreBackupInDb,
-  runRestoreBackupTx,
-} from '@/lib/backup/service'
+import { exportFullBackupFromDb, restoreBackupInDb, runRestoreBackupTx } from '@/lib/backup/service'
 import { gradeFlashcardInDb, undoFlashcardGradeInDb } from '@/lib/flashcard/service'
 import { validateLessonImport } from '@/lib/import/lesson-schema'
-import {
-  createLessonFolderSchema,
-  moveLessonFolderSchema,
-} from '@/lib/lesson-folders/schema'
+import { createLessonFolderSchema, moveLessonFolderSchema } from '@/lib/lesson-folders/schema'
 import {
   canMoveFolder,
   getFolderDepth,
@@ -55,7 +48,11 @@ if (TEST_DB_URL && DEV_DB_URL && TEST_DB_URL === DEV_DB_URL) {
 async function loadContractLesson() {
   const raw = await readFile(CONTRACT_PATH, 'utf8')
   const validated = validateLessonImport(raw)
-  assert.equal(validated.ok, true, `03-import-contract.json phải hợp lệ: ${JSON.stringify(validated.errors)}`)
+  assert.equal(
+    validated.ok,
+    true,
+    `03-import-contract.json phải hợp lệ: ${JSON.stringify(validated.errors)}`
+  )
   assert.ok(validated.data, 'validated.data không được null')
   return validated.data
 }
@@ -63,9 +60,7 @@ async function loadContractLesson() {
 describe(
   'DB integration tests (actions & import pipeline)',
   {
-    skip: TEST_DB_URL
-      ? false
-      : 'Chưa cấu hình TEST_DATABASE_URL — bỏ qua DB integration test.',
+    skip: TEST_DB_URL ? false : 'Chưa cấu hình TEST_DATABASE_URL — bỏ qua DB integration test.',
   },
   () => {
     let prisma: PrismaClient
@@ -181,11 +176,7 @@ describe(
       assert.equal(mistakeAfter1.status, 'ACTIVE')
 
       const t2 = new Date('2026-12-24T02:00:00.000Z')
-      await gradeFlashcardInDb(
-        { itemType: 'KANJI', itemId: den.id, grade: 'AGAIN' },
-        prisma,
-        t2
-      )
+      await gradeFlashcardInDb({ itemType: 'KANJI', itemId: den.id, grade: 'AGAIN' }, prisma, t2)
 
       const mistakeAfter2 = await prisma.mistakeBank.findUnique({ where: { kanjiId: den.id } })
       assert.ok(mistakeAfter2)
@@ -284,11 +275,7 @@ describe(
       })
 
       const t1 = new Date('2026-12-24T01:00:00.000Z')
-      await gradeFlashcardInDb(
-        { itemType: 'KANJI', itemId: den.id, grade: 'AGAIN' },
-        prisma,
-        t1
-      )
+      await gradeFlashcardInDb({ itemType: 'KANJI', itemId: den.id, grade: 'AGAIN' }, prisma, t1)
 
       const createdQuizSet = await prisma.quizSet.create({
         data: {
@@ -320,7 +307,11 @@ describe(
       const exportedAt = new Date('2026-12-24T04:00:00.000Z')
       const exported = await exportFullBackupFromDb(prisma, exportedAt)
       const parsed = parseBackupJson(JSON.stringify(exported))
-      assert.equal(parsed.ok, true, `Backup JSON phải hợp lệ: ${parsed.ok ? '' : JSON.stringify(parsed.errors)}`)
+      assert.equal(
+        parsed.ok,
+        true,
+        `Backup JSON phải hợp lệ: ${parsed.ok ? '' : JSON.stringify(parsed.errors)}`
+      )
       assert.ok(parsed.ok)
       assert.equal(parsed.data.format, BACKUP_FORMAT)
       assert.equal(parsed.data.schemaVersion, BACKUP_SCHEMA_VERSION)
@@ -442,7 +433,10 @@ describe(
       })
 
       // Chụp snapshot lúc SRS còn tOlder và có sẵn QuizSet trùng
-      const olderSnapshot = await exportFullBackupFromDb(prisma, new Date('2026-12-24T01:30:00.000Z'))
+      const olderSnapshot = await exportFullBackupFromDb(
+        prisma,
+        new Date('2026-12-24T01:30:00.000Z')
+      )
 
       // Tạo bản backup v2 đến với 電 chưa học, SRS tOlder, cùng QuizSet và thêm chữ mới 水 (THỦY)
       const incomingPayload: BackupPayloadV2 = {
@@ -470,11 +464,7 @@ describe(
 
       // Cập nhật trạng thái DB hiện tại lên SRS mới hơn tNewer
       const tNewer = new Date('2026-12-24T03:00:00.000Z')
-      await gradeFlashcardInDb(
-        { itemType: 'KANJI', itemId: den.id, grade: 'GOOD' },
-        prisma,
-        tNewer
-      )
+      await gradeFlashcardInDb({ itemType: 'KANJI', itemId: den.id, grade: 'GOOD' }, prisma, tNewer)
 
       const parsedIncoming = parseBackupJson(JSON.stringify(incomingPayload))
       assert.equal(parsedIncoming.ok, true)

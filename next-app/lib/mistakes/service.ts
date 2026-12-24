@@ -1,8 +1,7 @@
 import type { Prisma } from '@/generated/prisma/client'
 
 export type UpsertMistakeInput =
-  | { itemType: 'KANJI'; kanjiId: string }
-  | { itemType: 'COMPOUND'; compoundId: string }
+  { itemType: 'KANJI'; kanjiId: string } | { itemType: 'COMPOUND'; compoundId: string }
 
 export type MistakeBankDb = Pick<Prisma.TransactionClient, 'mistakeBank'>
 

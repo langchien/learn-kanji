@@ -14,11 +14,26 @@ import { toast } from 'sonner'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { TabsContent } from '@/components/ui/tabs'
 
-function CommandCopyBlock({ label, command, note }: { label: string; command: string; note?: string }) {
+function CommandCopyBlock({
+  label,
+  command,
+  note,
+}: {
+  label: string
+  command: string
+  note?: string
+}) {
   const [copied, setCopied] = React.useState(false)
 
   const handleCopy = async () => {
@@ -36,7 +51,13 @@ function CommandCopyBlock({ label, command, note }: { label: string; command: st
     <div className="flex flex-col gap-1.5 rounded-2xl border bg-muted/30 p-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-medium text-foreground">{label}</span>
-        <Button type="button" variant="ghost" size="xs" onClick={handleCopy} aria-label={`Sao chép lệnh ${command}`}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="xs"
+          onClick={handleCopy}
+          aria-label={`Sao chép lệnh ${command}`}
+        >
           {copied ? (
             <>
               <CheckIcon data-icon="inline-start" />
@@ -76,15 +97,19 @@ export function GuideTipsTab() {
         <CardContent className="flex flex-col gap-2 text-xs text-muted-foreground">
           <p>
             Tại{' '}
-            <Link href="/learn" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            <Link
+              href="/learn"
+              className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+            >
               Học chữ mới
             </Link>
-            , bấm nút <strong className="text-foreground">Sửa nhanh</strong> trên thẻ chữ Hán hoặc trên từng dòng từ
-            ghép để sửa Âm Hán Việt, Nghĩa tiếng Việt, Câu chuyện chiết tự và Chữ dễ nhìn nhầm.
+            , bấm nút <strong className="text-foreground">Sửa nhanh</strong> trên thẻ chữ Hán hoặc
+            trên từng dòng từ ghép để sửa Âm Hán Việt, Nghĩa tiếng Việt, Câu chuyện chiết tự và Chữ
+            dễ nhìn nhầm.
           </p>
           <p>
-            Lưu ý: nếu về sau bạn import lại chính chữ Hán đó từ file JSON, các trường văn bản đã sửa tay sẽ bị ghi đè
-            theo file mới.
+            Lưu ý: nếu về sau bạn import lại chính chữ Hán đó từ file JSON, các trường văn bản đã
+            sửa tay sẽ bị ghi đè theo file mới.
           </p>
         </CardContent>
       </Card>
@@ -108,12 +133,12 @@ export function GuideTipsTab() {
               <strong className="text-foreground">Phát lại</strong> bất kỳ lúc nào.
             </li>
             <li>
-              Đổi tốc độ vẽ linh hoạt giữa <Badge variant="outline">0.5x</Badge> <Badge variant="outline">1x</Badge>{' '}
-              <Badge variant="outline">2x</Badge>.
+              Đổi tốc độ vẽ linh hoạt giữa <Badge variant="outline">0.5x</Badge>{' '}
+              <Badge variant="outline">1x</Badge> <Badge variant="outline">2x</Badge>.
             </li>
             <li>
-              Bật/tắt <strong className="text-foreground">Số thứ tự nét</strong> tùy mức độ quen mặt chữ. Nếu chưa tải
-              SVG cục bộ, khung tự hiện chữ Hán tĩnh cỡ lớn.
+              Bật/tắt <strong className="text-foreground">Số thứ tự nét</strong> tùy mức độ quen mặt
+              chữ. Nếu chưa tải SVG cục bộ, khung tự hiện chữ Hán tĩnh cỡ lớn.
             </li>
           </ul>
         </CardContent>
@@ -138,12 +163,14 @@ export function GuideTipsTab() {
               <strong className="text-foreground">Quên</strong> khi Lật thẻ.
             </li>
             <li>
-              Chỉ tính ở <strong className="text-foreground">lần sai đầu tiên</strong> trong phiên; bấm{' '}
-              <strong className="text-foreground">Làm lại các câu vừa sai</strong> sẽ không cộng dồn số lần sai.
+              Chỉ tính ở <strong className="text-foreground">lần sai đầu tiên</strong> trong phiên;
+              bấm <strong className="text-foreground">Làm lại các câu vừa sai</strong> sẽ không cộng
+              dồn số lần sai.
             </li>
             <li>
               Câu trong Bộ đề Gemini chỉ ghi vào Sổ từ sai khi chữ/từ mục tiêu đã có trong kho. Bấm{' '}
-              <strong className="text-foreground">Đánh dấu đã nắm chắc</strong> để ẩn khỏi danh sách cần luyện.
+              <strong className="text-foreground">Đánh dấu đã nắm chắc</strong> để ẩn khỏi danh sách
+              cần luyện.
             </li>
           </ul>
         </CardContent>
@@ -159,7 +186,8 @@ export function GuideLocalTab() {
         <CardHeader>
           <CardTitle>Chạy phát triển cục bộ (Khuyên dùng trên Windows)</CardTitle>
           <CardDescription>
-            PostgreSQL 16 chạy trong Docker (cổng 15432), Next.js chạy trực tiếp bằng pnpm để phản hồi tức thì.
+            PostgreSQL 16 chạy trong Docker (cổng 15432), Next.js chạy trực tiếp bằng pnpm để phản
+            hồi tức thì.
           </CardDescription>
           <CardAction>
             <Badge variant="secondary">Dev Mode</Badge>
@@ -196,7 +224,8 @@ export function GuideLocalTab() {
         <CardHeader>
           <CardTitle>Chạy học thật trọn bộ bằng Docker Compose</CardTitle>
           <CardDescription>
-            Đóng gói Next.js production (standalone) và PostgreSQL 16 cùng một lệnh, tự động chạy migration khi khởi động.
+            Đóng gói Next.js production (standalone) và PostgreSQL 16 cùng một lệnh, tự động chạy
+            migration khi khởi động.
           </CardDescription>
           <CardAction>
             <Badge variant="outline">Production Local</Badge>
@@ -212,11 +241,12 @@ export function GuideLocalTab() {
             <p className="font-medium text-foreground">Lưu ý dữ liệu &amp; bản quyền</p>
             <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-4">
               <li>
-                Nếu muốn dùng nét viết động khi chạy Docker, hãy chạy <code>pnpm kanjivg:sync</code> trước khi build
-                image để đóng gói thư mục <code>public/kanjivg/</code>.
+                Nếu muốn dùng nét viết động khi chạy Docker, hãy chạy <code>pnpm kanjivg:sync</code>{' '}
+                trước khi build image để đóng gói thư mục <code>public/kanjivg/</code>.
               </li>
               <li>
-                Toàn bộ bài học, trạng thái đã học và Sổ từ sai được lưu trong volume <code>learn_kanji_pgdata</code>.
+                Toàn bộ bài học, trạng thái đã học và Sổ từ sai được lưu trong volume{' '}
+                <code>learn_kanji_pgdata</code>.
               </li>
             </ul>
           </div>

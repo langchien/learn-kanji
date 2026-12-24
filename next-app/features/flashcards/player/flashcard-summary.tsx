@@ -167,9 +167,7 @@ export function FlashcardSummary() {
                 {meta.restartLabel}
                 <Kbd
                   className={
-                    !hasForgotten
-                      ? 'bg-primary-foreground/20 text-primary-foreground'
-                      : undefined
+                    !hasForgotten ? 'bg-primary-foreground/20 text-primary-foreground' : undefined
                   }
                 >
                   Enter
@@ -235,8 +233,8 @@ export function FlashcardSummary() {
           <CheckCircle2Icon />
           <AlertTitle>Tuyệt vời! Bạn không quên thẻ nào trong phiên này</AlertTitle>
           <AlertDescription>
-            Lịch ôn tập SRS đã được cập nhật cho từng thẻ. Bạn có thể bấm <Kbd>Enter</Kbd> để bắt đầu
-            vòng mới hoặc đổi cấu hình ôn tập.
+            Lịch ôn tập SRS đã được cập nhật cho từng thẻ. Bạn có thể bấm <Kbd>Enter</Kbd> để bắt
+            đầu vòng mới hoặc đổi cấu hình ôn tập.
           </AlertDescription>
         </Alert>
       )}

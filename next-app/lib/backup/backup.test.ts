@@ -325,9 +325,7 @@ describe('backup schema', () => {
     const twoCorrectResult = parseBackupJson(JSON.stringify(twoCorrect))
     assert.equal(twoCorrectResult.ok, false)
     if (!twoCorrectResult.ok) {
-      assert.ok(
-        twoCorrectResult.errors.some((e) => e.path === 'quizSets[0].questions[0].options')
-      )
+      assert.ok(twoCorrectResult.errors.some((e) => e.path === 'quizSets[0].questions[0].options'))
     }
 
     const zeroCorrect = makeValidBackupPayload()
@@ -335,18 +333,22 @@ describe('backup schema', () => {
     const zeroCorrectResult = parseBackupJson(JSON.stringify(zeroCorrect))
     assert.equal(zeroCorrectResult.ok, false)
     if (!zeroCorrectResult.ok) {
-      assert.ok(
-        zeroCorrectResult.errors.some((e) => e.path === 'quizSets[0].questions[0].options')
-      )
+      assert.ok(zeroCorrectResult.errors.some((e) => e.path === 'quizSets[0].questions[0].options'))
     }
   })
 
   it('validate restoreRequestSchema cho mode replace/merge (cả v1 và v2) và từ chối mode lạ', () => {
     const backupV2 = makeValidBackupPayload()
     const backupV1 = makeValidBackupPayloadV1()
-    assert.equal(restoreRequestSchema.safeParse({ mode: 'replace', backup: backupV2 }).success, true)
+    assert.equal(
+      restoreRequestSchema.safeParse({ mode: 'replace', backup: backupV2 }).success,
+      true
+    )
     assert.equal(restoreRequestSchema.safeParse({ mode: 'merge', backup: backupV2 }).success, true)
     assert.equal(restoreRequestSchema.safeParse({ mode: 'merge', backup: backupV1 }).success, true)
-    assert.equal(restoreRequestSchema.safeParse({ mode: 'append', backup: backupV2 }).success, false)
+    assert.equal(
+      restoreRequestSchema.safeParse({ mode: 'append', backup: backupV2 }).success,
+      false
+    )
   })
 })

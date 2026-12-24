@@ -129,8 +129,7 @@ export function MistakesTable({
     })
   }
 
-  const sortMode: MistakeSortMode =
-    sorting[0]?.id === 'lastWrongAtMs' ? 'RECENT' : 'MOST_WRONG'
+  const sortMode: MistakeSortMode = sorting[0]?.id === 'lastWrongAtMs' ? 'RECENT' : 'MOST_WRONG'
 
   const handleSortModeChange = (mode: MistakeSortMode) => {
     if (mode === 'RECENT') {

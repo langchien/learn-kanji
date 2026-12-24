@@ -1,12 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import {
-  BookmarkXIcon,
-  CheckCircle2Icon,
-  RotateCcwIcon,
-  SparklesIcon,
-} from 'lucide-react'
+import { BookmarkXIcon, CheckCircle2Icon, RotateCcwIcon, SparklesIcon } from 'lucide-react'
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
@@ -140,9 +135,7 @@ export function QuizSummary() {
                     </Badge>
                     {isLinked ? (
                       <Badge variant="secondary">
-                        {isRetryRound
-                          ? 'Mục trong kho (không cộng dồn)'
-                          : 'Đã ghi nhận Sổ từ sai'}
+                        {isRetryRound ? 'Mục trong kho (không cộng dồn)' : 'Đã ghi nhận Sổ từ sai'}
                       </Badge>
                     ) : (
                       <Badge variant="outline">

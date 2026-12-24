@@ -1,10 +1,5 @@
 import Link from 'next/link'
-import {
-  ArrowRightIcon,
-  CheckCircle2Icon,
-  ClipboardCheckIcon,
-  SparklesIcon,
-} from 'lucide-react'
+import { ArrowRightIcon, CheckCircle2Icon, ClipboardCheckIcon, SparklesIcon } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'

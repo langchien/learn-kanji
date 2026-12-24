@@ -114,7 +114,11 @@ export function QuizClient({
 
   const toggleQuestionType = (type: DbQuizQuestionType, checked: boolean) => {
     setSelectedTypes((prev) =>
-      checked ? (prev.includes(type) ? prev : [...prev, type]) : prev.filter((item) => item !== type)
+      checked
+        ? prev.includes(type)
+          ? prev
+          : [...prev, type]
+        : prev.filter((item) => item !== type)
     )
   }
 

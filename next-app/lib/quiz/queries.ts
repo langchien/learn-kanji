@@ -136,111 +136,113 @@ async function fetchQuizWorkspaceData(options?: {
   const onlyLearned = Boolean(options?.onlyLearned)
   const includeQuizSets = options?.includeQuizSets ?? true
 
-  const [lessons, lessonFolders, radicals, topics, kanjis, compounds, quizSets] = await Promise.all([
-    prisma.lesson.findMany({
-      orderBy: { orderIndex: 'asc' },
-      select: {
-        id: true,
-        code: true,
-        title: true,
-        jlptLevel: true,
-        folderId: true,
-      },
-    }),
-    prisma.lessonFolder.findMany({
-      orderBy: [{ orderIndex: 'asc' }, { name: 'asc' }],
-      select: {
-        id: true,
-        name: true,
-        parentId: true,
-        orderIndex: true,
-      },
-    }),
-    prisma.radical.findMany({
-      orderBy: { nameVi: 'asc' },
-      select: {
-        id: true,
-        symbol: true,
-        nameVi: true,
-        meaningVi: true,
-        variantOfId: true,
-      },
-    }),
-    prisma.topic.findMany({
-      orderBy: { name: 'asc' },
-      select: {
-        id: true,
-        name: true,
-      },
-    }),
-    prisma.kanji.findMany({
-      where: onlyLearned ? { isLearned: true } : undefined,
-      orderBy: { createdAt: 'asc' },
-      select: {
-        ...kanjiQuizSelect,
-        isLearned: true,
-        topics: {
-          select: { topicId: true },
+  const [lessons, lessonFolders, radicals, topics, kanjis, compounds, quizSets] = await Promise.all(
+    [
+      prisma.lesson.findMany({
+        orderBy: { orderIndex: 'asc' },
+        select: {
+          id: true,
+          code: true,
+          title: true,
+          jlptLevel: true,
+          folderId: true,
         },
-      },
-    }),
-    prisma.compound.findMany({
-      where: onlyLearned
-        ? {
-            kanjis: {
-              some: {
-                kanji: {
-                  isLearned: true,
+      }),
+      prisma.lessonFolder.findMany({
+        orderBy: [{ orderIndex: 'asc' }, { name: 'asc' }],
+        select: {
+          id: true,
+          name: true,
+          parentId: true,
+          orderIndex: true,
+        },
+      }),
+      prisma.radical.findMany({
+        orderBy: { nameVi: 'asc' },
+        select: {
+          id: true,
+          symbol: true,
+          nameVi: true,
+          meaningVi: true,
+          variantOfId: true,
+        },
+      }),
+      prisma.topic.findMany({
+        orderBy: { name: 'asc' },
+        select: {
+          id: true,
+          name: true,
+        },
+      }),
+      prisma.kanji.findMany({
+        where: onlyLearned ? { isLearned: true } : undefined,
+        orderBy: { createdAt: 'asc' },
+        select: {
+          ...kanjiQuizSelect,
+          isLearned: true,
+          topics: {
+            select: { topicId: true },
+          },
+        },
+      }),
+      prisma.compound.findMany({
+        where: onlyLearned
+          ? {
+              kanjis: {
+                some: {
+                  kanji: {
+                    isLearned: true,
+                  },
+                },
+              },
+            }
+          : undefined,
+        orderBy: { createdAt: 'asc' },
+        select: {
+          id: true,
+          word: true,
+          hanViet: true,
+          meaningVi: true,
+          note: true,
+          kanjis: {
+            orderBy: { position: 'asc' },
+            select: {
+              position: true,
+              kanjiId: true,
+            },
+          },
+        },
+      }),
+      includeQuizSets
+        ? prisma.quizSet.findMany({
+            orderBy: { createdAt: 'desc' },
+            select: {
+              id: true,
+              title: true,
+              description: true,
+              tags: true,
+              lesson: {
+                select: { code: true },
+              },
+              questions: {
+                orderBy: { orderIndex: 'asc' },
+                select: {
+                  id: true,
+                  orderIndex: true,
+                  prompt: true,
+                  hint: true,
+                  options: true,
+                  targetKanjiChar: true,
+                  targetCompoundWord: true,
+                  targetKanjiId: true,
+                  targetCompoundId: true,
                 },
               },
             },
-          }
-        : undefined,
-      orderBy: { createdAt: 'asc' },
-      select: {
-        id: true,
-        word: true,
-        hanViet: true,
-        meaningVi: true,
-        note: true,
-        kanjis: {
-          orderBy: { position: 'asc' },
-          select: {
-            position: true,
-            kanjiId: true,
-          },
-        },
-      },
-    }),
-    includeQuizSets
-      ? prisma.quizSet.findMany({
-          orderBy: { createdAt: 'desc' },
-          select: {
-            id: true,
-            title: true,
-            description: true,
-            tags: true,
-            lesson: {
-              select: { code: true },
-            },
-            questions: {
-              orderBy: { orderIndex: 'asc' },
-              select: {
-                id: true,
-                orderIndex: true,
-                prompt: true,
-                hint: true,
-                options: true,
-                targetKanjiChar: true,
-                targetCompoundWord: true,
-                targetKanjiId: true,
-                targetCompoundId: true,
-              },
-            },
-          },
-        })
-      : Promise.resolve([]),
-  ])
+          })
+        : Promise.resolve([]),
+    ]
+  )
 
   const variantToBaseRadicalMap: Record<string, string> = {}
   for (const rad of radicals) {

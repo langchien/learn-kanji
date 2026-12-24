@@ -15,10 +15,21 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
-  Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
 } from '@/components/ui/card'
 import {
-  Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
 } from '@/components/ui/empty'
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
 import { Kbd } from '@/components/ui/kbd'
@@ -26,10 +37,13 @@ import { Separator } from '@/components/ui/separator'
 import { Spinner } from '@/components/ui/spinner'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import {
-  LearnedScopePicker, ScopePickerProvider, ScopeSummaryBadges,
+  LearnedScopePicker,
+  ScopePickerProvider,
+  ScopeSummaryBadges,
 } from '@/features/scope/scope-picker'
 import type {
-  ScopeSelectionActions, ScopeSelectionState,
+  ScopeSelectionActions,
+  ScopeSelectionState,
 } from '@/features/scope/use-scope-selection'
 import type { FlashcardDeckMode, FlashcardStats } from '@/lib/flashcard/types'
 import type { QuizWorkspaceData } from '@/lib/quiz/scope'
@@ -244,7 +258,12 @@ export function FlashcardsSetup({
             </EmptyHeader>
             <EmptyContent className="flex-row flex-wrap justify-center">
               {mode === 'due' && (
-                <Button type="button" variant="outline" onClick={onSwitchToAllMode} aria-keyshortcuts="A">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={onSwitchToAllMode}
+                  aria-keyshortcuts="A"
+                >
                   <LayersIcon data-icon="inline-start" />
                   Ôn “Tất cả”
                   <Kbd>A</Kbd>
@@ -272,7 +291,13 @@ export function FlashcardsSetup({
             ? `Tối đa ${limitNumber ?? 'không giới hạn'} thẻ đến hạn/mới.`
             : `Tối đa ${limitNumber ? Math.min(limitNumber, scopedTotal) : scopedTotal} / ${scopedTotal} thẻ, xáo trộn ngẫu nhiên.`}
         </span>
-        <Button ref={startButtonRef} type="button" disabled={!canStart} onClick={onStart} aria-keyshortcuts="Enter">
+        <Button
+          ref={startButtonRef}
+          type="button"
+          disabled={!canStart}
+          onClick={onStart}
+          aria-keyshortcuts="Enter"
+        >
           {isLoading ? <Spinner data-icon="inline-start" /> : <PlayIcon data-icon="inline-start" />}
           {isLoading ? 'Đang tải thẻ…' : 'Bắt đầu'}
           <Kbd className="bg-primary-foreground/20 text-primary-foreground">Enter</Kbd>

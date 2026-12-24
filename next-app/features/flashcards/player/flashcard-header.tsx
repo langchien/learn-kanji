@@ -208,8 +208,8 @@ export function FlashcardHeader() {
                 Xem lại {state.historyViewIndex + 1} / {state.history.length}
               </Badge>
               <span className="font-medium text-foreground">
-                Đã chấm: {GRADE_META[historyEntry.grade].label} ({historyEntry.intervalLabel}) —
-                Chế độ chỉ xem, không chấm lại
+                Đã chấm: {GRADE_META[historyEntry.grade].label} ({historyEntry.intervalLabel}) — Chế
+                độ chỉ xem, không chấm lại
               </span>
             </div>
             <Tooltip>

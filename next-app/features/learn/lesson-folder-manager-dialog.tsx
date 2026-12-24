@@ -6,35 +6,60 @@ import { FolderPlusIcon, LayersIcon, SparklesIcon } from 'lucide-react'
 import { toast } from 'sonner'
 
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
-  Dialog, DialogClose, DialogContent, DialogDescription,
-  DialogFooter, DialogHeader, DialogTitle,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Spinner } from '@/components/ui/spinner'
 import type { ActionResult } from '@/lib/action-result'
 import type { LearnLessonGroup } from '@/lib/learn/types'
 import {
-  autoGroupLessonsByJlptAction, createLessonFolderAction, deleteLessonFolderAction,
-  moveLessonFolderAction, moveLessonToFolderAction, renameLessonFolderAction, reorderLessonFolderAction,
+  autoGroupLessonsByJlptAction,
+  createLessonFolderAction,
+  deleteLessonFolderAction,
+  moveLessonFolderAction,
+  moveLessonToFolderAction,
+  renameLessonFolderAction,
+  reorderLessonFolderAction,
 } from '@/lib/lesson-folders/actions'
 import { MAX_LESSON_FOLDER_NAME_LENGTH } from '@/lib/lesson-folders/schema'
 import {
-  buildLessonFolderTree, flattenFolderOptions, MAX_LESSON_FOLDER_DEPTH,
-  type LessonFolderNode, type LessonFolderRecord,
+  buildLessonFolderTree,
+  flattenFolderOptions,
+  MAX_LESSON_FOLDER_DEPTH,
+  type LessonFolderNode,
+  type LessonFolderRecord,
 } from '@/lib/lesson-folders/tree'
 import {
-  FolderManagerFolderNode, FolderManagerLessonRow,
-  ROOT_FOLDER_SENTINEL, type SelectOptionItem,
+  FolderManagerFolderNode,
+  FolderManagerLessonRow,
+  ROOT_FOLDER_SENTINEL,
+  type SelectOptionItem,
 } from './lesson-folder-manager-row'
 
 const JLPT_LEVELS = new Set(['N5', 'N4', 'N3', 'N2', 'N1'])
@@ -56,8 +81,9 @@ export function LessonFolderManagerDialog({
   const [newFolderName, setNewFolderName] = React.useState('')
   const [newParentValue, setNewParentValue] = React.useState(ROOT_FOLDER_SENTINEL)
   const [isBusy, setIsBusy] = React.useState(false)
-  const [deleteTarget, setDeleteTarget] =
-    React.useState<LessonFolderNode<LearnLessonGroup> | null>(null)
+  const [deleteTarget, setDeleteTarget] = React.useState<LessonFolderNode<LearnLessonGroup> | null>(
+    null
+  )
 
   const tree = React.useMemo(
     () =>
@@ -328,7 +354,9 @@ export function LessonFolderManagerDialog({
             {tree.rootLessons.length > 0 && (
               <div className="flex flex-col gap-1.5 pt-1">
                 <div className="flex items-center gap-2 px-1">
-                  <span className="text-xs font-semibold text-muted-foreground">Chưa phân loại</span>
+                  <span className="text-xs font-semibold text-muted-foreground">
+                    Chưa phân loại
+                  </span>
                   <Badge variant="outline" className="tabular-nums">
                     {tree.rootLessons.length} bài
                   </Badge>
@@ -368,8 +396,8 @@ export function LessonFolderManagerDialog({
                 <>
                   {deleteTarget.children.length} thư mục con trực tiếp và{' '}
                   {deleteTarget.directLessons.length} bài học trực tiếp sẽ được chuyển lên{' '}
-                  {deleteTarget.parentId ? 'thư mục cha' : 'cấp gốc (Chưa phân loại)'}. Không có
-                  bài học hay chữ Hán nào bị xóa.
+                  {deleteTarget.parentId ? 'thư mục cha' : 'cấp gốc (Chưa phân loại)'}. Không có bài
+                  học hay chữ Hán nào bị xóa.
                 </>
               )}
             </AlertDialogDescription>

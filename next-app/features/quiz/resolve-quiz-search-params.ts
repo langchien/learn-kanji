@@ -1,7 +1,8 @@
 import type { MistakeScopePreselection } from '@/features/scope/use-scope-selection'
 import type { QuizWorkspaceData } from '@/lib/quiz/scope'
 
-export type QuizSourceMode = 'all' | 'lesson' | 'folder' | 'radical' | 'topic' | 'gemini' | 'mistakes'
+export type QuizSourceMode =
+  'all' | 'lesson' | 'folder' | 'radical' | 'topic' | 'gemini' | 'mistakes'
 
 export interface QuizMistakeParamRow {
   id: string
@@ -27,7 +28,10 @@ export function parseQuizSearchParams(params: Record<string, string | string[] |
   const rawIds = getSingleParam(params.ids)
   const parsedMistakeIds =
     rawSource === 'mistakes' && rawIds
-      ? rawIds.split(',').map((item) => item.trim()).filter(Boolean)
+      ? rawIds
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean)
       : []
   return { rawSource, rawId, parsedMistakeIds }
 }
@@ -45,17 +49,25 @@ export function resolveQuizSearchParams({
 }): ResolvedQuizSearchParams {
   if (rawSource === 'lesson' && rawId) {
     const matched = workspace.lessons.find((l) => l.id === rawId || l.code === rawId)
-    if (matched) return { initialSource: 'lesson', initialTargetId: matched.id, initialMistakeSelection: null }
+    if (matched)
+      return { initialSource: 'lesson', initialTargetId: matched.id, initialMistakeSelection: null }
   } else if (rawSource === 'folder' && rawId) {
     const matched = workspace.lessonFolders.find((f) => f.id === rawId)
-    if (matched) return { initialSource: 'folder', initialTargetId: matched.id, initialMistakeSelection: null }
+    if (matched)
+      return { initialSource: 'folder', initialTargetId: matched.id, initialMistakeSelection: null }
   } else if (rawSource === 'radical' && rawId) {
     const baseId = workspace.variantToBaseRadicalMap[rawId] ?? rawId
     const matched = workspace.radicals.find((r) => r.id === baseId)
-    if (matched) return { initialSource: 'radical', initialTargetId: matched.id, initialMistakeSelection: null }
+    if (matched)
+      return {
+        initialSource: 'radical',
+        initialTargetId: matched.id,
+        initialMistakeSelection: null,
+      }
   } else if (rawSource === 'topic' && rawId) {
     const matched = workspace.topics.find((t) => t.id === rawId || t.name === rawId)
-    if (matched) return { initialSource: 'topic', initialTargetId: matched.id, initialMistakeSelection: null }
+    if (matched)
+      return { initialSource: 'topic', initialTargetId: matched.id, initialMistakeSelection: null }
   } else if (rawSource === 'gemini') {
     const matched = rawId ? workspace.quizSets.find((qs) => qs.id === rawId) : undefined
     return { initialSource: 'gemini', initialTargetId: matched?.id, initialMistakeSelection: null }

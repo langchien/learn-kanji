@@ -32,18 +32,38 @@ type ActiveSession = {
 }
 
 const ENTER_INTERACTIVE_SELECTOR = [
-  'input', 'textarea', 'select', 'button', 'a[href]',
-  "[contenteditable='']", "[contenteditable='true']",
-  "[role='button']", "[role='combobox']", "[role='listbox']", "[role='option']",
-  "[role='checkbox']", "[role='radio']", "[role='switch']", "[role='menuitem']",
-  "[role='dialog']", "[role='alertdialog']",
+  'input',
+  'textarea',
+  'select',
+  'button',
+  'a[href]',
+  "[contenteditable='']",
+  "[contenteditable='true']",
+  "[role='button']",
+  "[role='combobox']",
+  "[role='listbox']",
+  "[role='option']",
+  "[role='checkbox']",
+  "[role='radio']",
+  "[role='switch']",
+  "[role='menuitem']",
+  "[role='dialog']",
+  "[role='alertdialog']",
 ].join(',')
 
 const TYPING_SELECTOR = [
-  'input', 'textarea', 'select',
-  "[contenteditable='']", "[contenteditable='true']",
-  "[role='combobox']", "[role='listbox']", "[role='option']",
-  "[role='menu']", "[role='menuitem']", "[role='dialog']", "[role='alertdialog']",
+  'input',
+  'textarea',
+  'select',
+  "[contenteditable='']",
+  "[contenteditable='true']",
+  "[role='combobox']",
+  "[role='listbox']",
+  "[role='option']",
+  "[role='menu']",
+  "[role='menuitem']",
+  "[role='dialog']",
+  "[role='alertdialog']",
 ].join(',')
 
 function shouldLetTargetHandleEnter(target: EventTarget | null) {

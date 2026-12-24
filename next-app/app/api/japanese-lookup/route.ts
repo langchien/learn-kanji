@@ -57,10 +57,7 @@ export async function GET(request: Request) {
 
   try {
     const data = await lookupJapanese(query)
-    return NextResponse.json(
-      { data },
-      { headers: { 'Cache-Control': 'private, max-age=300' } }
-    )
+    return NextResponse.json({ data }, { headers: { 'Cache-Control': 'private, max-age=300' } })
   } catch (error) {
     console.error('japanese-lookup error:', error)
     return NextResponse.json(

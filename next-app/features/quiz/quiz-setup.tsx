@@ -6,19 +6,36 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
-  Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
 } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
-  Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet, FieldTitle,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  FieldTitle,
 } from '@/components/ui/field'
 import { Separator } from '@/components/ui/separator'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import {
-  QuizSourceScopePicker, ScopePickerProvider, ScopeSummaryBadges,
+  QuizSourceScopePicker,
+  ScopePickerProvider,
+  ScopeSummaryBadges,
 } from '@/features/scope/scope-picker'
 import type {
-  MistakeScopePreselection, ScopeSelectionActions, ScopeSelectionState,
+  MistakeScopePreselection,
+  ScopeSelectionActions,
+  ScopeSelectionState,
 } from '@/features/scope/use-scope-selection'
 import { DB_QUESTION_TYPE_OPTIONS } from '@/lib/quiz/constants'
 import type { QuizWorkspaceData } from '@/lib/quiz/scope'
@@ -53,16 +70,29 @@ export interface QuizSetupProps {
 }
 
 export function QuizSetup({
-  workspace, scopeState, scopeActions, initialMistakeSelection,
-  selectedQuizSetId, onSelectedQuizSetIdChange, geminiOrderMode, onGeminiOrderModeChange,
-  questionCount, onQuestionCountChange, selectedTypes, onToggleQuestionType,
-  eligibility, canStart, onStartQuiz,
+  workspace,
+  scopeState,
+  scopeActions,
+  initialMistakeSelection,
+  selectedQuizSetId,
+  onSelectedQuizSetIdChange,
+  geminiOrderMode,
+  onGeminiOrderModeChange,
+  questionCount,
+  onQuestionCountChange,
+  selectedTypes,
+  onToggleQuestionType,
+  eligibility,
+  canStart,
+  onStartQuiz,
 }: QuizSetupProps) {
   const { source: sourceMode, scopedData } = scopeState
   const isMistakes = sourceMode === 'mistakes'
   const hasHiddenTypes =
-    !eligibility.canGenerateKanjiTypes || !eligibility.canGenerateCompoundType ||
-    !eligibility.canGenerateFillBlankType || !eligibility.canGenerateIdentifyRadicalType ||
+    !eligibility.canGenerateKanjiTypes ||
+    !eligibility.canGenerateCompoundType ||
+    !eligibility.canGenerateFillBlankType ||
+    !eligibility.canGenerateIdentifyRadicalType ||
     !eligibility.canGenerateMatchingType
 
   return (
@@ -103,7 +133,8 @@ export function QuizSetup({
               <Alert>
                 <AlertCircleIcon />
                 <AlertTitle>
-                  Luyện tập từ {initialMistakeSelection.mistakeIds.length} mục đã chọn trong Sổ từ sai
+                  Luyện tập từ {initialMistakeSelection.mistakeIds.length} mục đã chọn trong Sổ từ
+                  sai
                 </AlertTitle>
                 <AlertDescription>
                   Các mục đang chọn: {initialMistakeSelection.labels.join(', ')}. Khi số mục chọn ít
@@ -126,18 +157,26 @@ export function QuizSetup({
           {sourceMode !== 'gemini' && (
             <>
               <Separator />
-              <ScopeSummaryBadges label="Phạm vi hiện tại có:" kanjiLabel="chữ Hán" compoundLabel="từ ghép" />
+              <ScopeSummaryBadges
+                label="Phạm vi hiện tại có:"
+                kanjiLabel="chữ Hán"
+                compoundLabel="từ ghép"
+              />
 
               <Field>
                 <FieldLabel>Số lượng câu hỏi tối đa</FieldLabel>
                 <ToggleGroup
                   value={[questionCount]}
-                  onValueChange={(values) => { if (values[0]) onQuestionCountChange(values[0]) }}
+                  onValueChange={(values) => {
+                    if (values[0]) onQuestionCountChange(values[0])
+                  }}
                   variant="outline"
                   className="flex-wrap"
                 >
                   {QUESTION_COUNT_OPTIONS.map((opt) => (
-                    <ToggleGroupItem key={opt.value} value={opt.value}>{opt.label}</ToggleGroupItem>
+                    <ToggleGroupItem key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </ToggleGroupItem>
                   ))}
                 </ToggleGroup>
               </Field>
@@ -149,27 +188,34 @@ export function QuizSetup({
                   <AlertDescription>
                     {!eligibility.canGenerateKanjiTypes && (
                       <p>
-                        Dạng câu hỏi chữ Hán (Chữ → Hán Việt, Nghĩa → Chữ) yêu cầu tối thiểu 4 chữ Hán hợp lệ (hiện có {scopedData.kanjis.length} chữ trong phạm vi{isMistakes ? ` / ${workspace.kanjis.length} chữ toàn kho` : ''}).
+                        Dạng câu hỏi chữ Hán (Chữ → Hán Việt, Nghĩa → Chữ) yêu cầu tối thiểu 4 chữ
+                        Hán hợp lệ (hiện có {scopedData.kanjis.length} chữ trong phạm vi
+                        {isMistakes ? ` / ${workspace.kanjis.length} chữ toàn kho` : ''}).
                       </p>
                     )}
                     {!eligibility.canGenerateCompoundType && (
                       <p>
-                        Dạng Từ ghép → Nghĩa yêu cầu tối thiểu 4 từ ghép hợp lệ (hiện có {scopedData.compounds.length} từ trong phạm vi{isMistakes ? ` / ${workspace.compounds.length} từ toàn kho` : ''}).
+                        Dạng Từ ghép → Nghĩa yêu cầu tối thiểu 4 từ ghép hợp lệ (hiện có{' '}
+                        {scopedData.compounds.length} từ trong phạm vi
+                        {isMistakes ? ` / ${workspace.compounds.length} từ toàn kho` : ''}).
                       </p>
                     )}
                     {!eligibility.canGenerateFillBlankType && (
                       <p>
-                        Dạng Điền chữ khuyết cần tối thiểu {isMistakes ? '1' : '4'} từ ghép có chữ Hán đã liên kết trong kho và ít nhất 4 chữ Hán toàn kho.
+                        Dạng Điền chữ khuyết cần tối thiểu {isMistakes ? '1' : '4'} từ ghép có chữ
+                        Hán đã liên kết trong kho và ít nhất 4 chữ Hán toàn kho.
                       </p>
                     )}
                     {!eligibility.canGenerateIdentifyRadicalType && (
                       <p>
-                        Dạng Soi bộ thủ cần tối thiểu {isMistakes ? '1' : '4'} chữ Hán có bộ thủ chính và ít nhất 4 bộ thủ gốc khác nhau trong kho.
+                        Dạng Soi bộ thủ cần tối thiểu {isMistakes ? '1' : '4'} chữ Hán có bộ thủ
+                        chính và ít nhất 4 bộ thủ gốc khác nhau trong kho.
                       </p>
                     )}
                     {!eligibility.canGenerateMatchingType && (
                       <p>
-                        Dạng Nối cặp nhanh 4×4 cần tối thiểu 4 chữ Hán hoặc 4 từ ghép trong phạm vi đã chọn.
+                        Dạng Nối cặp nhanh 4×4 cần tối thiểu 4 chữ Hán hoặc 4 từ ghép trong phạm vi
+                        đã chọn.
                       </p>
                     )}
                   </AlertDescription>
@@ -180,12 +226,16 @@ export function QuizSetup({
                 <FieldSet>
                   <FieldLegend variant="label">Chọn dạng câu hỏi muốn luyện</FieldLegend>
                   <FieldGroup className="gap-3">
-                    {DB_QUESTION_TYPE_OPTIONS.filter((opt) => eligibility.availableTypes.includes(opt.id)).map((opt) => (
+                    {DB_QUESTION_TYPE_OPTIONS.filter((opt) =>
+                      eligibility.availableTypes.includes(opt.id)
+                    ).map((opt) => (
                       <FieldLabel key={opt.id}>
                         <Field orientation="horizontal">
                           <Checkbox
                             checked={selectedTypes.includes(opt.id)}
-                            onCheckedChange={(checked) => onToggleQuestionType(opt.id, Boolean(checked))}
+                            onCheckedChange={(checked) =>
+                              onToggleQuestionType(opt.id, Boolean(checked))
+                            }
                           />
                           <FieldContent>
                             <FieldTitle>{opt.title}</FieldTitle>

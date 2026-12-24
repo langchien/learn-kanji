@@ -75,7 +75,10 @@ describe('flashcardQueueReducer', () => {
     ]
 
     // Mặc định: AGAIN requeue, HARD không requeue
-    let state = createInitialFlashcardState(cards, { onAgain: 'requeue', initialHardBehavior: 'none' })
+    let state = createInitialFlashcardState(cards, {
+      onAgain: 'requeue',
+      initialHardBehavior: 'none',
+    })
     state = flashcardQueueReducer(state, { type: 'FLIP' })
     state = flashcardQueueReducer(state, { type: 'GRADE', grade: 'AGAIN', now: NOW })
     assert.equal(state.queue.length, 5)
@@ -220,7 +223,10 @@ describe('flashcardQueueReducer', () => {
       makeKanjiCard('k2', '口', 'KHẨU', 'Miệng'),
     ]
 
-    let state = createInitialFlashcardState(cards, { onAgain: 'requeue', initialHardBehavior: 'none' })
+    let state = createInitialFlashcardState(cards, {
+      onAgain: 'requeue',
+      initialHardBehavior: 'none',
+    })
     state = flashcardQueueReducer(state, { type: 'FLIP' })
     state = flashcardQueueReducer(state, { type: 'GRADE', grade: 'AGAIN', now: NOW })
     state = flashcardQueueReducer(state, { type: 'FLIP' })
@@ -265,7 +271,10 @@ describe('flashcardQueueReducer', () => {
     assert.equal(initial.nextHistoryId, 1)
 
     assert.equal(flashcardQueueReducer(initial, { type: 'FLIP' }), initial)
-    assert.equal(flashcardQueueReducer(initial, { type: 'GRADE', grade: 'GOOD', now: NOW }), initial)
+    assert.equal(
+      flashcardQueueReducer(initial, { type: 'GRADE', grade: 'GOOD', now: NOW }),
+      initial
+    )
     assert.equal(flashcardQueueReducer(initial, { type: 'UNDO' }), initial)
     assert.equal(flashcardQueueReducer(initial, { type: 'PREV_HISTORY' }), initial)
     assert.equal(flashcardQueueReducer(initial, { type: 'RETRY_FORGOTTEN' }), initial)

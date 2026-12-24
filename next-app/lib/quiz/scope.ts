@@ -88,15 +88,11 @@ export function filterQuizScope(
     filteredKanjis = [...pool]
   } else if (params.source === 'lesson') {
     const targetLessonId = params.lessonId
-    filteredKanjis = targetLessonId
-      ? pool.filter((k) => k.lessonIds.includes(targetLessonId))
-      : []
+    filteredKanjis = targetLessonId ? pool.filter((k) => k.lessonIds.includes(targetLessonId)) : []
   } else if (params.source === 'lessons') {
     const selectedSet = new Set(params.lessonIds ?? [])
     filteredKanjis =
-      selectedSet.size > 0
-        ? pool.filter((k) => k.lessonIds.some((id) => selectedSet.has(id)))
-        : []
+      selectedSet.size > 0 ? pool.filter((k) => k.lessonIds.some((id) => selectedSet.has(id))) : []
   } else if (params.source === 'folder') {
     let targetIds: readonly string[] = []
     if (params.descendantLessonIds !== undefined) {
@@ -111,9 +107,7 @@ export function filterQuizScope(
     }
     const selectedSet = new Set(targetIds)
     filteredKanjis =
-      selectedSet.size > 0
-        ? pool.filter((k) => k.lessonIds.some((id) => selectedSet.has(id)))
-        : []
+      selectedSet.size > 0 ? pool.filter((k) => k.lessonIds.some((id) => selectedSet.has(id))) : []
   } else if (params.source === 'radical') {
     const rawRadicalId = params.radicalId
     const targetRadicalId = rawRadicalId

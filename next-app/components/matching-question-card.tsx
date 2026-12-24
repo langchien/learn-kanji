@@ -184,9 +184,7 @@ export function MatchingQuestionCard({
                   </span>
                   <span className="text-xl font-semibold">{pair.leftLabel}</span>
                 </span>
-                {isMatched && (
-                  <CheckCircle2Icon className="text-success" />
-                )}
+                {isMatched && <CheckCircle2Icon className="text-success" />}
                 {isFlashingWrong && <XCircleIcon className="text-destructive" />}
               </Button>
             )
@@ -237,9 +235,7 @@ export function MatchingQuestionCard({
                   </span>
                   <span className="text-sm leading-snug font-medium">{choice.label}</span>
                 </span>
-                {isMatched && (
-                  <CheckCircle2Icon className="text-success" />
-                )}
+                {isMatched && <CheckCircle2Icon className="text-success" />}
                 {isFlashingWrong && <XCircleIcon className="text-destructive" />}
               </Button>
             )

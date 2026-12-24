@@ -8,10 +8,7 @@ export const lessonFolderNameSchema = z
   .string()
   .trim()
   .min(1, 'Tên thư mục không được để trống.')
-  .max(
-    MAX_LESSON_FOLDER_NAME_LENGTH,
-    `Tên thư mục tối đa ${MAX_LESSON_FOLDER_NAME_LENGTH} ký tự.`
-  )
+  .max(MAX_LESSON_FOLDER_NAME_LENGTH, `Tên thư mục tối đa ${MAX_LESSON_FOLDER_NAME_LENGTH} ký tự.`)
   .refine((value) => !value.includes('/'), 'Tên thư mục không được chứa ký tự "/".')
 
 export const createLessonFolderSchema = z.object({

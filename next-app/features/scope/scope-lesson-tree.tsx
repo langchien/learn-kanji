@@ -7,9 +7,23 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import {
-  Field, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet, FieldTitle,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  FieldTitle,
 } from '@/components/ui/field'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import {
   getAncestorFolderIds,
   getFolderCheckboxState,
@@ -22,7 +36,8 @@ import { useScopePickerContext } from './use-scope-selection'
 
 type SelectItemOption = { value: string; label: string }
 
-const fmtLessonLabel = (l: QuizLessonOption, u: string) => `${l.code} — ${l.title} (${l.kanjiCount} ${u})`
+const fmtLessonLabel = (l: QuizLessonOption, u: string) =>
+  `${l.code} — ${l.title} (${l.kanjiCount} ${u})`
 const fmtFolderLabel = (node: LessonFolderNode<QuizLessonOption>, u: string) =>
   `Thư mục: ${node.pathNames.join(' / ')} (${node.descendantLessonIds.length} bài · ${node.totalKanjiCount} ${u})`
 
@@ -47,7 +62,11 @@ function buildInitialExpandedIds(
 }
 
 function LessonCheckboxRow({
-  lesson, checked, unitNoun, paddingLeftPx = 0, onCheckedChange,
+  lesson,
+  checked,
+  unitNoun,
+  paddingLeftPx = 0,
+  onCheckedChange,
 }: {
   lesson: QuizLessonOption
   checked: boolean
@@ -61,8 +80,12 @@ function LessonCheckboxRow({
         <Field orientation="horizontal">
           <Checkbox checked={checked} onCheckedChange={(val) => onCheckedChange(Boolean(val))} />
           <FieldContent>
-            <FieldTitle>{lesson.code} — {lesson.title}</FieldTitle>
-            <FieldDescription>{lesson.kanjiCount} {unitNoun}</FieldDescription>
+            <FieldTitle>
+              {lesson.code} — {lesson.title}
+            </FieldTitle>
+            <FieldDescription>
+              {lesson.kanjiCount} {unitNoun}
+            </FieldDescription>
           </FieldContent>
         </Field>
       </FieldLabel>
@@ -71,7 +94,13 @@ function LessonCheckboxRow({
 }
 
 function FolderTreeBranch({
-  node, expandedIds, selectedSet, unitNoun, onToggleExpand, onToggleFolderLessons, onToggleLessonId,
+  node,
+  expandedIds,
+  selectedSet,
+  unitNoun,
+  onToggleExpand,
+  onToggleFolderLessons,
+  onToggleLessonId,
 }: {
   node: LessonFolderNode<QuizLessonOption>
   expandedIds: ReadonlySet<string>
@@ -102,7 +131,9 @@ function FolderTreeBranch({
                 type="button"
                 variant="ghost"
                 size="icon-xs"
-                aria-label={isOpen ? `Thu gọn thư mục ${node.name}` : `Mở rộng thư mục ${node.name}`}
+                aria-label={
+                  isOpen ? `Thu gọn thư mục ${node.name}` : `Mở rộng thư mục ${node.name}`
+                }
               />
             }
           >
@@ -117,7 +148,9 @@ function FolderTreeBranch({
           indeterminate={checkboxState === 'indeterminate'}
           disabled={node.descendantLessonIds.length === 0}
           aria-label={`Chọn tất cả bài học trong thư mục ${node.name}`}
-          onCheckedChange={() => onToggleFolderLessons(node.descendantLessonIds, checkboxState !== 'checked')}
+          onCheckedChange={() =>
+            onToggleFolderLessons(node.descendantLessonIds, checkboxState !== 'checked')
+          }
         />
 
         <span className="shrink-0 text-muted-foreground" aria-hidden="true">
@@ -311,13 +344,18 @@ export function ScopeSingleLessonOrFolderSelect() {
             }
           }}
         >
-          <SelectTrigger className={hasFolders ? 'w-full max-w-xl' : 'w-full max-w-md'} aria-label={label}>
+          <SelectTrigger
+            className={hasFolders ? 'w-full max-w-xl' : 'w-full max-w-md'}
+            aria-label={label}
+          >
             <SelectValue>{() => selectedLabel ?? placeholder}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
               {items.map((item) => (
-                <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
               ))}
             </SelectGroup>
           </SelectContent>

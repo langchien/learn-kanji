@@ -27,9 +27,7 @@ function normalizeSegmentKey(segment: string): string {
 
 function validateSegments(segments: readonly string[]): string[] {
   if (segments.length > MAX_LESSON_FOLDER_DEPTH) {
-    throw new Error(
-      `Đường dẫn thư mục vượt quá độ sâu tối đa (${MAX_LESSON_FOLDER_DEPTH} cấp).`
-    )
+    throw new Error(`Đường dẫn thư mục vượt quá độ sâu tối đa (${MAX_LESSON_FOLDER_DEPTH} cấp).`)
   }
 
   const normalized: string[] = []
@@ -68,9 +66,7 @@ export async function upsertFolderPath(
       })
 
     const targetKey = normalizeSegmentKey(segment)
-    const matched = siblings.find(
-      (folder) => normalizeSegmentKey(folder.name) === targetKey
-    )
+    const matched = siblings.find((folder) => normalizeSegmentKey(folder.name) === targetKey)
 
     if (matched) {
       parentId = matched.id
@@ -78,10 +74,7 @@ export async function upsertFolderPath(
       continue
     }
 
-    const maxOrderIndex = siblings.reduce(
-      (max, folder) => Math.max(max, folder.orderIndex),
-      -1
-    )
+    const maxOrderIndex = siblings.reduce((max, folder) => Math.max(max, folder.orderIndex), -1)
     const created: { id: string; name: string } = await tx.lessonFolder.create({
       data: {
         name: segment,
@@ -135,16 +128,13 @@ export async function resolveFolderPathPreview(
       continue
     }
 
-    const siblings: Array<{ id: string; name: string }> =
-      await db.lessonFolder.findMany({
-        where: { parentId },
-        select: { id: true, name: true },
-      })
+    const siblings: Array<{ id: string; name: string }> = await db.lessonFolder.findMany({
+      where: { parentId },
+      select: { id: true, name: true },
+    })
 
     const targetKey = normalizeSegmentKey(segment)
-    const matched = siblings.find(
-      (folder) => normalizeSegmentKey(folder.name) === targetKey
-    )
+    const matched = siblings.find((folder) => normalizeSegmentKey(folder.name) === targetKey)
 
     if (matched) {
       existingPrefixCount += 1

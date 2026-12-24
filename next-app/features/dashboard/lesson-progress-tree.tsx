@@ -146,12 +146,7 @@ function FolderNodeItem({ node, openIds, onToggle }: FolderNodeItemProps) {
           ) : (
             <>
               {node.children.map((child) => (
-                <FolderNodeItem
-                  key={child.id}
-                  node={child}
-                  openIds={openIds}
-                  onToggle={onToggle}
-                />
+                <FolderNodeItem key={child.id} node={child} openIds={openIds} onToggle={onToggle} />
               ))}
               {node.directLessons.map((lesson) => (
                 <LessonProgressRow key={lesson.id} lesson={lesson} />
@@ -214,21 +209,11 @@ export function LessonProgressTree({ lessons, lessonFolders }: LessonProgressTre
     <div className="flex flex-col gap-3">
       {tree.roots.length > 0 ? (
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <Button
-            size="xs"
-            variant="ghost"
-            onClick={handleExpandAll}
-            disabled={allExpanded}
-          >
+          <Button size="xs" variant="ghost" onClick={handleExpandAll} disabled={allExpanded}>
             <ChevronsUpDownIcon data-icon="inline-start" />
             Mở tất cả
           </Button>
-          <Button
-            size="xs"
-            variant="ghost"
-            onClick={handleCollapseAll}
-            disabled={allCollapsed}
-          >
+          <Button size="xs" variant="ghost" onClick={handleCollapseAll} disabled={allCollapsed}>
             <ChevronsDownUpIcon data-icon="inline-start" />
             Thu gọn tất cả
           </Button>
@@ -236,12 +221,7 @@ export function LessonProgressTree({ lessons, lessonFolders }: LessonProgressTre
       ) : null}
 
       {tree.roots.map((node) => (
-        <FolderNodeItem
-          key={node.id}
-          node={node}
-          openIds={openIds}
-          onToggle={handleToggle}
-        />
+        <FolderNodeItem key={node.id} node={node} openIds={openIds} onToggle={handleToggle} />
       ))}
 
       {tree.rootLessons.length > 0 ? (

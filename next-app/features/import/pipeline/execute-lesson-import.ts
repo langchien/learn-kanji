@@ -169,8 +169,7 @@ export async function executeLessonImport(
   db: LessonImportTransactionRunner = prisma,
   targetFolderSelection: TargetFolderSelection = TARGET_FOLDER_AUTO
 ): Promise<LessonImportResult> {
-  return db.$transaction(
-    (tx) => runLessonImportPipeline(tx, data, targetFolderSelection),
-    { timeout: 30000 }
-  )
+  return db.$transaction((tx) => runLessonImportPipeline(tx, data, targetFolderSelection), {
+    timeout: 30000,
+  })
 }

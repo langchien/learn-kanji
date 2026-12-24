@@ -42,7 +42,10 @@ describe('srsStateSchema', () => {
     assert.equal(badLastReviewed.error.issues[0]?.message, 'Ngày ôn gần nhất không hợp lệ.')
 
     assert.equal(srsStateSchema.safeParse({ ...VALID_SRS, ease: Number.NaN }).success, false)
-    assert.equal(srsStateSchema.safeParse({ ...VALID_SRS, ease: Number.POSITIVE_INFINITY }).success, false)
+    assert.equal(
+      srsStateSchema.safeParse({ ...VALID_SRS, ease: Number.POSITIVE_INFINITY }).success,
+      false
+    )
     assert.equal(srsStateSchema.safeParse({ ...VALID_SRS, intervalDays: -1 }).success, false)
     assert.equal(srsStateSchema.safeParse({ ...VALID_SRS, repetitions: 1.5 }).success, false)
     assert.equal(srsStateSchema.safeParse({ ...VALID_SRS, lapses: -1 }).success, false)
@@ -170,10 +173,7 @@ describe('scopeFilterSchema', () => {
       scopeFilterSchema.safeParse({ source: 'lessons', lessonIds: ['l-1', '   '] }).success,
       false
     )
-    assert.equal(
-      scopeFilterSchema.safeParse({ source: 'lesson', lessonId: '' }).success,
-      false
-    )
+    assert.equal(scopeFilterSchema.safeParse({ source: 'lesson', lessonId: '' }).success, false)
     assert.equal(
       scopeFilterSchema.safeParse({
         source: 'radical',
@@ -231,9 +231,13 @@ describe('loadDeckSchema', () => {
   it('rejects invalid scope, mode, filter, and out-of-range/non-integer limits', () => {
     assert.equal(loadDeckSchema.safeParse({ scope: null, mode: 'due' }).success, false)
     assert.equal(loadDeckSchema.safeParse({ scope: 'all', mode: 'due' }).success, false)
-    assert.equal(loadDeckSchema.safeParse({ scope: { source: 'all' }, mode: 'random' }).success, false)
     assert.equal(
-      loadDeckSchema.safeParse({ scope: { source: 'all' }, mode: 'due', filter: 'radical' }).success,
+      loadDeckSchema.safeParse({ scope: { source: 'all' }, mode: 'random' }).success,
+      false
+    )
+    assert.equal(
+      loadDeckSchema.safeParse({ scope: { source: 'all' }, mode: 'due', filter: 'radical' })
+        .success,
       false
     )
     assert.equal(

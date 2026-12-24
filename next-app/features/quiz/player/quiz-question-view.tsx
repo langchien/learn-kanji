@@ -117,9 +117,7 @@ export function QuizQuestionView() {
                     <LightbulbIcon data-icon="inline-start" />
                     {hintOpen ? 'Ẩn gợi ý' : 'Xem gợi ý'}
                   </CollapsibleTrigger>
-                  <span className="text-xs text-muted-foreground">
-                    Không trừ điểm khi mở gợi ý
-                  </span>
+                  <span className="text-xs text-muted-foreground">Không trừ điểm khi mở gợi ý</span>
                 </div>
                 <CollapsibleContent>
                   <Alert>

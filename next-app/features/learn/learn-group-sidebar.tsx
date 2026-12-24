@@ -42,7 +42,8 @@ export function resolveInitialSelection(
     tab = data.lessons.length > 0 ? 'lesson' : data.radicals.length > 0 ? 'radical' : 'topic'
   }
   const groups = getGroupsByTab(data, tab)
-  let group = (initialGroupId ? groups.find((g) => g.id === initialGroupId) : undefined) ?? groups[0]
+  let group =
+    (initialGroupId ? groups.find((g) => g.id === initialGroupId) : undefined) ?? groups[0]
   if (initialKanjiId && data.kanjisById[initialKanjiId]) {
     group = groups.find((g) => g.kanjiIds.includes(initialKanjiId)) ?? group
     return { tab, groupId: group?.id ?? '', kanjiId: initialKanjiId }
@@ -155,12 +156,7 @@ export function LearnGroupSidebar({
             </Button>
 
             {lessonFolders.length > 0 && (
-              <Button
-                type="button"
-                variant="ghost"
-                size="xs"
-                onClick={handleToggleExpandAll}
-              >
+              <Button type="button" variant="ghost" size="xs" onClick={handleToggleExpandAll}>
                 {nextExpandMode === 'expand' ? (
                   <>
                     <ChevronsUpDownIcon data-icon="inline-start" />
@@ -189,85 +185,85 @@ export function LearnGroupSidebar({
           </ScrollArea>
         </TabsContent>
 
-      <TabsContent value="radical" className="pt-2">
-        <ScrollArea className="h-[230px] pr-2">
-          <div className="flex flex-col gap-1.5">
-            {radicals.map((radical) => {
-              const isSelected = activeGroupId === radical.id
-              const learned = getGroupLearnedCount(radical.kanjiIds)
-              const pct = getProgressPercent(learned, radical.totalCount)
-              return (
-                <Button
-                  key={radical.id}
-                  type="button"
-                  variant={isSelected ? 'secondary' : 'ghost'}
-                  className="cv-auto h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left"
-                  onClick={() => onSelectGroup('radical', radical.id)}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-2">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border bg-background text-base font-semibold">
-                        {radical.symbol}
-                      </span>
-                      <div className="flex min-w-0 flex-col">
-                        <span className="truncate text-xs font-medium">
-                          {radical.nameVi} · {radical.meaningVi}
+        <TabsContent value="radical" className="pt-2">
+          <ScrollArea className="h-[230px] pr-2">
+            <div className="flex flex-col gap-1.5">
+              {radicals.map((radical) => {
+                const isSelected = activeGroupId === radical.id
+                const learned = getGroupLearnedCount(radical.kanjiIds)
+                const pct = getProgressPercent(learned, radical.totalCount)
+                return (
+                  <Button
+                    key={radical.id}
+                    type="button"
+                    variant={isSelected ? 'secondary' : 'ghost'}
+                    className="h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left cv-auto"
+                    onClick={() => onSelectGroup('radical', radical.id)}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg border bg-background text-base font-semibold">
+                          {radical.symbol}
                         </span>
-                        {radical.variants.length > 0 && (
-                          <span className="truncate text-[11px] text-muted-foreground">
-                            Biến thể: {radical.variants.map((v) => v.symbol).join(', ')}
+                        <div className="flex min-w-0 flex-col">
+                          <span className="truncate text-xs font-medium">
+                            {radical.nameVi} · {radical.meaningVi}
                           </span>
-                        )}
+                          {radical.variants.length > 0 && (
+                            <span className="truncate text-[11px] text-muted-foreground">
+                              Biến thể: {radical.variants.map((v) => v.symbol).join(', ')}
+                            </span>
+                          )}
+                        </div>
                       </div>
+                      <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                        Đã học {learned}/{radical.totalCount}
+                      </span>
                     </div>
-                    <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                      Đã học {learned}/{radical.totalCount}
-                    </span>
-                  </div>
-                  <Progress value={pct} className="gap-0" />
-                </Button>
-              )
-            })}
-          </div>
-        </ScrollArea>
-      </TabsContent>
+                    <Progress value={pct} className="gap-0" />
+                  </Button>
+                )
+              })}
+            </div>
+          </ScrollArea>
+        </TabsContent>
 
-      <TabsContent value="topic" className="pt-2">
-        <ScrollArea className="h-[230px] pr-2">
-          <div className="flex flex-col gap-1.5">
-            {topics.map((topic) => {
-              const isSelected = activeGroupId === topic.id
-              const learned = getGroupLearnedCount(topic.kanjiIds)
-              const pct = getProgressPercent(learned, topic.totalCount)
-              return (
-                <Button
-                  key={topic.id}
-                  type="button"
-                  variant={isSelected ? 'secondary' : 'ghost'}
-                  className="cv-auto h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left"
-                  onClick={() => onSelectGroup('topic', topic.id)}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-xs font-medium">{topic.name}</span>
-                    <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                      Đã học {learned}/{topic.totalCount}
-                    </span>
-                  </div>
-                  <Progress value={pct} className="gap-0" />
-                </Button>
-              )
-            })}
-          </div>
-        </ScrollArea>
-      </TabsContent>
-    </Tabs>
+        <TabsContent value="topic" className="pt-2">
+          <ScrollArea className="h-[230px] pr-2">
+            <div className="flex flex-col gap-1.5">
+              {topics.map((topic) => {
+                const isSelected = activeGroupId === topic.id
+                const learned = getGroupLearnedCount(topic.kanjiIds)
+                const pct = getProgressPercent(learned, topic.totalCount)
+                return (
+                  <Button
+                    key={topic.id}
+                    type="button"
+                    variant={isSelected ? 'secondary' : 'ghost'}
+                    className="h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left cv-auto"
+                    onClick={() => onSelectGroup('topic', topic.id)}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate text-xs font-medium">{topic.name}</span>
+                      <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                        Đã học {learned}/{topic.totalCount}
+                      </span>
+                    </div>
+                    <Progress value={pct} className="gap-0" />
+                  </Button>
+                )
+              })}
+            </div>
+          </ScrollArea>
+        </TabsContent>
+      </Tabs>
 
-    <LessonFolderManagerDialog
-      open={isFolderManagerOpen}
-      onOpenChange={setIsFolderManagerOpen}
-      lessons={lessons}
-      lessonFolders={lessonFolders}
-    />
-  </>
+      <LessonFolderManagerDialog
+        open={isFolderManagerOpen}
+        onOpenChange={setIsFolderManagerOpen}
+        lessons={lessons}
+        lessonFolders={lessonFolders}
+      />
+    </>
   )
 }

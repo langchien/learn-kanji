@@ -12,25 +12,106 @@ import {
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 import { Kbd, KbdGroup } from '@/components/ui/kbd'
 import { Separator } from '@/components/ui/separator'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
 
 const QUICK_START_STEPS = [
-  { step: 'Bước 1', title: 'Nạp bài học AI', description: 'Copy Prompt mẫu, dán JSON từ AI, kiểm tra Zod hai mức rồi bấm Xác nhận Import.', href: '/import', cta: 'Mở trang Import', icon: FileJsonIcon },
-  { step: 'Bước 2', title: 'Học chữ & nét viết', description: 'Xem nét viết KanjiVG, bộ thủ, câu chuyện chiết tự và bấm Đánh dấu đã học.', href: '/learn', cta: 'Học chữ mới', icon: BookOpenIcon },
-  { step: 'Bước 3', title: 'Ôn bài & Trắc nghiệm', description: 'Ôn tự do bằng Lật thẻ hoặc luyện 6 dạng trắc nghiệm, Luyện vô hạn và Bộ đề Gemini.', href: '/quiz', cta: 'Làm trắc nghiệm', icon: ClipboardCheckIcon },
-  { step: 'Bước 4', title: 'Xử lý Sổ từ sai', description: 'Gom tự động chữ và từ ghép hay nhầm để tạo bài luyện riêng và đánh dấu Đã nắm chắc.', href: '/mistakes', cta: 'Mở Sổ từ sai', icon: BookmarkXIcon },
+  {
+    step: 'Bước 1',
+    title: 'Nạp bài học AI',
+    description: 'Copy Prompt mẫu, dán JSON từ AI, kiểm tra Zod hai mức rồi bấm Xác nhận Import.',
+    href: '/import',
+    cta: 'Mở trang Import',
+    icon: FileJsonIcon,
+  },
+  {
+    step: 'Bước 2',
+    title: 'Học chữ & nét viết',
+    description: 'Xem nét viết KanjiVG, bộ thủ, câu chuyện chiết tự và bấm Đánh dấu đã học.',
+    href: '/learn',
+    cta: 'Học chữ mới',
+    icon: BookOpenIcon,
+  },
+  {
+    step: 'Bước 3',
+    title: 'Ôn bài & Trắc nghiệm',
+    description:
+      'Ôn tự do bằng Lật thẻ hoặc luyện 6 dạng trắc nghiệm, Luyện vô hạn và Bộ đề Gemini.',
+    href: '/quiz',
+    cta: 'Làm trắc nghiệm',
+    icon: ClipboardCheckIcon,
+  },
+  {
+    step: 'Bước 4',
+    title: 'Xử lý Sổ từ sai',
+    description:
+      'Gom tự động chữ và từ ghép hay nhầm để tạo bài luyện riêng và đánh dấu Đã nắm chắc.',
+    href: '/mistakes',
+    cta: 'Mở Sổ từ sai',
+    icon: BookmarkXIcon,
+  },
 ] as const
 
 const MODE_SUMMARY_ROWS = [
-  { href: '/', name: 'Tổng quan', icon: LayoutDashboardIcon, summary: 'Theo dõi tổng chữ đã học, tiến độ theo từng bài, top mục sai nhiều nhất và vào nhanh 3 chế độ lõi.' },
-  { href: '/learn', name: 'Học chữ mới', icon: BookOpenIcon, summary: 'Lọc theo Bài học, Bộ thủ (gộp biến thể về bộ gốc) hoặc Chủ đề; xem KanjiVG, chiết tự, chữ dễ nhầm, từ ghép và Sửa nhanh.' },
-  { href: '/review', name: 'Ôn bài', icon: RotateCcwIcon, summary: 'Ôn tự do bằng Trắc nghiệm hoặc Lật thẻ (Flashcard). Chỉ lấy chữ Đã học; từ ghép mở khóa khi gắn với ≥ 1 chữ đã học.' },
-  { href: '/quiz', name: 'Trắc nghiệm', icon: ClipboardCheckIcon, summary: '6 dạng đề tự sinh (dạng 1, 2, 5, 6 cần ≥ 4 chữ; dạng 3, 4 cần ≥ 4 từ ghép), Luyện vô hạn và Bộ đề Gemini (không bị giới hạn số lượng).' },
-  { href: '/mistakes', name: 'Sổ từ sai', icon: BookmarkXIcon, summary: 'Lọc Chữ đơn / Từ ghép, sắp xếp theo tần suất hoặc mới sai; tick chọn để tạo bài luyện riêng hoặc Đánh dấu đã nắm chắc.' },
-  { href: '/import', name: 'Import dữ liệu AI', icon: FileJsonIcon, summary: 'Nhập Bài học Kanji (1 file = 1 bài) hoặc Bộ đề Quiz (Gemini) qua JSON chuẩn có kiểm tra Zod hai mức và xem trước.' },
+  {
+    href: '/',
+    name: 'Tổng quan',
+    icon: LayoutDashboardIcon,
+    summary:
+      'Theo dõi tổng chữ đã học, tiến độ theo từng bài, top mục sai nhiều nhất và vào nhanh 3 chế độ lõi.',
+  },
+  {
+    href: '/learn',
+    name: 'Học chữ mới',
+    icon: BookOpenIcon,
+    summary:
+      'Lọc theo Bài học, Bộ thủ (gộp biến thể về bộ gốc) hoặc Chủ đề; xem KanjiVG, chiết tự, chữ dễ nhầm, từ ghép và Sửa nhanh.',
+  },
+  {
+    href: '/review',
+    name: 'Ôn bài',
+    icon: RotateCcwIcon,
+    summary:
+      'Ôn tự do bằng Trắc nghiệm hoặc Lật thẻ (Flashcard). Chỉ lấy chữ Đã học; từ ghép mở khóa khi gắn với ≥ 1 chữ đã học.',
+  },
+  {
+    href: '/quiz',
+    name: 'Trắc nghiệm',
+    icon: ClipboardCheckIcon,
+    summary:
+      '6 dạng đề tự sinh (dạng 1, 2, 5, 6 cần ≥ 4 chữ; dạng 3, 4 cần ≥ 4 từ ghép), Luyện vô hạn và Bộ đề Gemini (không bị giới hạn số lượng).',
+  },
+  {
+    href: '/mistakes',
+    name: 'Sổ từ sai',
+    icon: BookmarkXIcon,
+    summary:
+      'Lọc Chữ đơn / Từ ghép, sắp xếp theo tần suất hoặc mới sai; tick chọn để tạo bài luyện riêng hoặc Đánh dấu đã nắm chắc.',
+  },
+  {
+    href: '/import',
+    name: 'Import dữ liệu AI',
+    icon: FileJsonIcon,
+    summary:
+      'Nhập Bài học Kanji (1 file = 1 bài) hoặc Bộ đề Quiz (Gemini) qua JSON chuẩn có kiểm tra Zod hai mức và xem trước.',
+  },
 ] as const
 
 export function GuideOverview() {
@@ -133,7 +214,9 @@ export function GuideOverview() {
                           <Icon className="size-4 shrink-0 text-muted-foreground" />
                           <div className="flex flex-col">
                             <span className="font-medium">{row.name}</span>
-                            <code className="font-mono text-xs text-muted-foreground">{row.href}</code>
+                            <code className="font-mono text-xs text-muted-foreground">
+                              {row.href}
+                            </code>
                           </div>
                         </div>
                       </TableCell>
@@ -141,7 +224,12 @@ export function GuideOverview() {
                         {row.summary}
                       </TableCell>
                       <TableCell className="text-right align-top">
-                        <Button variant="outline" size="xs" render={<Link href={row.href} />} nativeButton={false}>
+                        <Button
+                          variant="outline"
+                          size="xs"
+                          render={<Link href={row.href} />}
+                          nativeButton={false}
+                        >
                           <span>Mở</span>
                           <ArrowRightIcon data-icon="inline-end" />
                         </Button>
@@ -162,7 +250,9 @@ export function GuideOverview() {
               </div>
               <CardTitle>Phím tắt &amp; Thao tác nhanh</CardTitle>
             </div>
-            <CardDescription>Các phím tắt toàn cục và mẹo thao tác ngay trên giao diện.</CardDescription>
+            <CardDescription>
+              Các phím tắt toàn cục và mẹo thao tác ngay trên giao diện.
+            </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <div className="flex flex-col gap-2.5 text-sm">
@@ -175,7 +265,9 @@ export function GuideOverview() {
                 </KbdGroup>
               </div>
               <div className="flex items-center justify-between gap-3 rounded-2xl border bg-muted/30 px-3 py-2">
-                <span className="text-xs text-muted-foreground">Đổi giao diện Sáng / Tối (khi không nhập chữ)</span>
+                <span className="text-xs text-muted-foreground">
+                  Đổi giao diện Sáng / Tối (khi không nhập chữ)
+                </span>
                 <Kbd>D</Kbd>
               </div>
             </div>
@@ -186,13 +278,18 @@ export function GuideOverview() {
               <p className="font-medium text-foreground">Thao tác hữu ích khi học</p>
               <ul className="flex list-disc flex-col gap-1.5 pl-4">
                 <li>
-                  Nút <strong className="text-foreground">Gợi ý (Hint)</strong> trong Trắc nghiệm không trừ điểm và không ghi nhận sai.
+                  Nút <strong className="text-foreground">Gợi ý (Hint)</strong> trong Trắc nghiệm
+                  không trừ điểm và không ghi nhận sai.
                 </li>
                 <li>
-                  Sau khi chọn đáp án (trạng thái Reviewed), có thể bấm mở thêm giải thích của 2 phương án còn lại trước khi bấm <strong className="text-foreground">Câu tiếp theo</strong>.
+                  Sau khi chọn đáp án (trạng thái Reviewed), có thể bấm mở thêm giải thích của 2
+                  phương án còn lại trước khi bấm{' '}
+                  <strong className="text-foreground">Câu tiếp theo</strong>.
                 </li>
                 <li>
-                  Ở trang Học chữ mới, bấm trực tiếp vào <strong className="text-foreground">Chữ dễ nhìn nhầm</strong> đã có trong kho để mở nhanh thẻ chữ đó.
+                  Ở trang Học chữ mới, bấm trực tiếp vào{' '}
+                  <strong className="text-foreground">Chữ dễ nhìn nhầm</strong> đã có trong kho để
+                  mở nhanh thẻ chữ đó.
                 </li>
               </ul>
             </div>

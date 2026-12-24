@@ -11,7 +11,11 @@ export type LoadStatus = 'loading' | 'ready' | 'error'
 export function useKanjiStrokeAnimation(character: string, speed: PlaybackSpeed) {
   const query = useQuery(kanjiVgSvgQueryOptions(character))
   const svgData = query.data ?? null
-  const status: LoadStatus = query.isPending ? 'loading' : query.isError || !svgData ? 'error' : 'ready'
+  const status: LoadStatus = query.isPending
+    ? 'loading'
+    : query.isError || !svgData
+      ? 'error'
+      : 'ready'
 
   const [isPlaying, setIsPlaying] = React.useState(true)
   const [isFinished, setIsFinished] = React.useState(false)

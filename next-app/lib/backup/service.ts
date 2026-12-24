@@ -63,11 +63,7 @@ function normalizeQuizOptions(raw: Prisma.JsonValue): QuizOptionPayload[] {
   })
 }
 
-function buildQuizSetSignature(
-  title: string,
-  lessonId: string | null,
-  prompts: string[]
-): string {
+function buildQuizSetSignature(title: string, lessonId: string | null, prompts: string[]): string {
   return JSON.stringify({ title, lessonId, prompts })
 }
 
@@ -136,67 +132,67 @@ export async function exportFullBackupFromDb(
     db.lesson.findMany({
       orderBy: [{ orderIndex: 'asc' }, { code: 'asc' }],
     }),
-      db.radical.findMany({
-        include: { variantOf: { select: { symbol: true } } },
-        orderBy: { symbol: 'asc' },
-      }),
-      db.topic.findMany({
-        orderBy: { name: 'asc' },
-      }),
-      db.kanji.findMany({
-        include: {
-          lessons: {
-            include: { lesson: { select: { code: true } } },
-            orderBy: [{ orderIndex: 'asc' }, { lessonId: 'asc' }],
-          },
-          radicals: {
-            include: { radical: { select: { symbol: true } } },
-            orderBy: [{ isPrimary: 'desc' }, { radicalId: 'asc' }],
-          },
-          topics: {
-            include: { topic: { select: { name: true } } },
-            orderBy: { topicId: 'asc' },
-          },
+    db.radical.findMany({
+      include: { variantOf: { select: { symbol: true } } },
+      orderBy: { symbol: 'asc' },
+    }),
+    db.topic.findMany({
+      orderBy: { name: 'asc' },
+    }),
+    db.kanji.findMany({
+      include: {
+        lessons: {
+          include: { lesson: { select: { code: true } } },
+          orderBy: [{ orderIndex: 'asc' }, { lessonId: 'asc' }],
         },
-        orderBy: { character: 'asc' },
-      }),
-      db.compound.findMany({
-        include: {
-          kanjis: {
-            include: { kanji: { select: { character: true } } },
-            orderBy: [{ position: 'asc' }, { kanjiId: 'asc' }],
+        radicals: {
+          include: { radical: { select: { symbol: true } } },
+          orderBy: [{ isPrimary: 'desc' }, { radicalId: 'asc' }],
+        },
+        topics: {
+          include: { topic: { select: { name: true } } },
+          orderBy: { topicId: 'asc' },
+        },
+      },
+      orderBy: { character: 'asc' },
+    }),
+    db.compound.findMany({
+      include: {
+        kanjis: {
+          include: { kanji: { select: { character: true } } },
+          orderBy: [{ position: 'asc' }, { kanjiId: 'asc' }],
+        },
+      },
+      orderBy: { word: 'asc' },
+    }),
+    db.quizSet.findMany({
+      include: {
+        lesson: { select: { code: true } },
+        questions: {
+          include: {
+            targetKanji: { select: { character: true } },
+            targetCompound: { select: { word: true } },
           },
+          orderBy: [{ orderIndex: 'asc' }, { id: 'asc' }],
         },
-        orderBy: { word: 'asc' },
-      }),
-      db.quizSet.findMany({
-        include: {
-          lesson: { select: { code: true } },
-          questions: {
-            include: {
-              targetKanji: { select: { character: true } },
-              targetCompound: { select: { word: true } },
-            },
-            orderBy: [{ orderIndex: 'asc' }, { id: 'asc' }],
-          },
-        },
-        orderBy: [{ createdAt: 'asc' }, { title: 'asc' }, { id: 'asc' }],
-      }),
-      db.mistakeBank.findMany({
-        include: {
-          kanji: { select: { character: true } },
-          compound: { select: { word: true } },
-        },
-        orderBy: [{ itemType: 'asc' }, { lastWrongAt: 'asc' }, { id: 'asc' }],
-      }),
-      db.flashcardSrs.findMany({
-        include: {
-          kanji: { select: { character: true } },
-          compound: { select: { word: true } },
-        },
-        orderBy: [{ itemType: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
-      }),
-    ])
+      },
+      orderBy: [{ createdAt: 'asc' }, { title: 'asc' }, { id: 'asc' }],
+    }),
+    db.mistakeBank.findMany({
+      include: {
+        kanji: { select: { character: true } },
+        compound: { select: { word: true } },
+      },
+      orderBy: [{ itemType: 'asc' }, { lastWrongAt: 'asc' }, { id: 'asc' }],
+    }),
+    db.flashcardSrs.findMany({
+      include: {
+        kanji: { select: { character: true } },
+        compound: { select: { word: true } },
+      },
+      orderBy: [{ itemType: 'asc' }, { createdAt: 'asc' }, { id: 'asc' }],
+    }),
+  ])
 
   const folderPathMap = buildFolderPathMap(lessonFolders)
   const exportedLessonFolders: BackupLessonFolder[] = lessonFolders
@@ -332,9 +328,7 @@ export async function exportFullBackupFromDb(
             Number(b.isPrimary) - Number(a.isPrimary) ||
             a.radicalSymbol.localeCompare(b.radicalSymbol)
         ),
-      topicNames: kanji.topics
-        .map((link) => link.topic.name)
-        .sort((a, b) => a.localeCompare(b)),
+      topicNames: kanji.topics.map((link) => link.topic.name).sort((a, b) => a.localeCompare(b)),
     })),
     compounds: compounds.map((compound) => ({
       word: compound.word,
@@ -348,7 +342,9 @@ export async function exportFullBackupFromDb(
           kanjiCharacter: link.kanji.character,
           position: link.position,
         }))
-        .sort((a, b) => a.position - b.position || a.kanjiCharacter.localeCompare(b.kanjiCharacter)),
+        .sort(
+          (a, b) => a.position - b.position || a.kanjiCharacter.localeCompare(b.kanjiCharacter)
+        ),
     })),
     quizSets: quizSets.map((quizSet) => ({
       title: quizSet.title,
@@ -363,8 +359,7 @@ export async function exportFullBackupFromDb(
         hint: question.hint,
         options: normalizeQuizOptions(question.options),
         targetKanjiChar: question.targetKanji?.character ?? question.targetKanjiChar ?? null,
-        targetCompoundWord:
-          question.targetCompound?.word ?? question.targetCompoundWord ?? null,
+        targetCompoundWord: question.targetCompound?.word ?? question.targetCompoundWord ?? null,
         createdAt: question.createdAt.toISOString(),
       })),
     })),

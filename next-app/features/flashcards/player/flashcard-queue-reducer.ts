@@ -1,9 +1,5 @@
 import { previewIntervals, scheduleNext } from '@/lib/flashcard/srs'
-import type {
-  FlashcardGrade,
-  FlashcardGradeSnapshot,
-  FlashcardItem,
-} from '@/lib/flashcard/types'
+import type { FlashcardGrade, FlashcardGradeSnapshot, FlashcardItem } from '@/lib/flashcard/types'
 
 export const GRADE_ORDER: readonly FlashcardGrade[] = ['AGAIN', 'HARD', 'GOOD', 'EASY'] as const
 

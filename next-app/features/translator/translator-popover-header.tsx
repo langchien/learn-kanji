@@ -1,7 +1,15 @@
 'use client'
 
 import * as React from 'react'
-import { CheckIcon, ClipboardPasteIcon, CopyIcon, LanguagesIcon, SearchIcon, Volume2Icon, XIcon } from 'lucide-react'
+import {
+  CheckIcon,
+  ClipboardPasteIcon,
+  CopyIcon,
+  LanguagesIcon,
+  SearchIcon,
+  Volume2Icon,
+  XIcon,
+} from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -43,7 +51,15 @@ export function speakJapaneseText(text: string, onStart?: () => void, onEnd?: ()
   synth.speak(utterance)
 }
 
-export function CopyButton({ value, label, compact = false }: { value: string; label: string; compact?: boolean }) {
+export function CopyButton({
+  value,
+  label,
+  compact = false,
+}: {
+  value: string
+  label: string
+  compact?: boolean
+}) {
   const [copied, setCopied] = React.useState(false)
 
   const handleCopy = async () => {
@@ -72,7 +88,11 @@ export function CopyButton({ value, label, compact = false }: { value: string; l
           />
         }
       >
-        {copied ? <CheckIcon data-icon={iconAttr} className="text-primary" /> : <CopyIcon data-icon={iconAttr} />}
+        {copied ? (
+          <CheckIcon data-icon={iconAttr} className="text-primary" />
+        ) : (
+          <CopyIcon data-icon={iconAttr} />
+        )}
         {compact && <span>{copied ? 'Đã chép' : label}</span>}
       </TooltipTrigger>
       <TooltipContent>{copied ? 'Đã sao chép!' : label}</TooltipContent>
@@ -81,14 +101,35 @@ export function CopyButton({ value, label, compact = false }: { value: string; l
 }
 
 export function SpeakButton({
-  text, speakingText, onSpeak, label = 'Nghe phát âm tiếng Nhật', supported,
-}: { text: string; speakingText: string | null; onSpeak: (text: string) => void; label?: string; supported: boolean }) {
+  text,
+  speakingText,
+  onSpeak,
+  label = 'Nghe phát âm tiếng Nhật',
+  supported,
+}: {
+  text: string
+  speakingText: string | null
+  onSpeak: (text: string) => void
+  label?: string
+  supported: boolean
+}) {
   if (!supported || !text.trim()) return null
   const isSpeaking = speakingText === text
 
   return (
     <Tooltip>
-      <TooltipTrigger render={<Button type="button" variant={isSpeaking ? 'secondary' : 'ghost'} size="icon-xs" onClick={() => onSpeak(text)} aria-label={label} className={cn('text-muted-foreground hover:text-primary', isSpeaking && 'text-primary')} />}>
+      <TooltipTrigger
+        render={
+          <Button
+            type="button"
+            variant={isSpeaking ? 'secondary' : 'ghost'}
+            size="icon-xs"
+            onClick={() => onSpeak(text)}
+            aria-label={label}
+            className={cn('text-muted-foreground hover:text-primary', isSpeaking && 'text-primary')}
+          />
+        }
+      >
         <Volume2Icon className={cn(isSpeaking && 'animate-pulse')} />
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
@@ -112,7 +153,13 @@ export function TranslatorPopoverHeader({ onClose }: { onClose: () => void }) {
       </div>
       <div className="flex items-center gap-1.5">
         <Kbd className="hidden sm:inline-flex">Alt+J</Kbd>
-        <Button type="button" variant="ghost" size="icon-xs" onClick={onClose} aria-label="Đóng khung dịch">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-xs"
+          onClick={onClose}
+          aria-label="Đóng khung dịch"
+        >
           <XIcon />
         </Button>
       </div>
@@ -121,8 +168,18 @@ export function TranslatorPopoverHeader({ onClose }: { onClose: () => void }) {
 }
 
 export function TranslatorSearchForm({
-  inputRef, query, loading, hasResult, showJapaneseReadings, readingsSwitchId,
-  onQueryChange, onClear, onPaste, onSubmit, onSelectSample, onShowJapaneseReadingsChange,
+  inputRef,
+  query,
+  loading,
+  hasResult,
+  showJapaneseReadings,
+  readingsSwitchId,
+  onQueryChange,
+  onClear,
+  onPaste,
+  onSubmit,
+  onSelectSample,
+  onShowJapaneseReadingsChange,
 }: {
   inputRef: React.RefObject<HTMLInputElement | null>
   query: string
@@ -152,14 +209,28 @@ export function TranslatorSearchForm({
           />
           <div className="absolute inset-y-0 right-1.5 flex items-center gap-0.5">
             {query && (
-              <Button type="button" variant="ghost" size="icon-xs" onClick={onClear} aria-label="Xóa nội dung" className="text-muted-foreground">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-xs"
+                onClick={onClear}
+                aria-label="Xóa nội dung"
+                className="text-muted-foreground"
+              >
                 <XIcon />
               </Button>
             )}
             <Tooltip>
               <TooltipTrigger
                 render={
-                  <Button type="button" variant="ghost" size="icon-xs" onClick={onPaste} aria-label="Dán từ clipboard" className="text-muted-foreground" />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-xs"
+                    onClick={onPaste}
+                    aria-label="Dán từ clipboard"
+                    className="text-muted-foreground"
+                  />
                 }
               >
                 <ClipboardPasteIcon />
@@ -168,7 +239,12 @@ export function TranslatorSearchForm({
             </Tooltip>
           </div>
         </div>
-        <Button type="submit" size="sm" disabled={loading || !query.trim()} className="h-9 rounded-xl px-3">
+        <Button
+          type="submit"
+          size="sm"
+          disabled={loading || !query.trim()}
+          className="h-9 rounded-xl px-3"
+        >
           {loading ? <Spinner data-icon="inline-start" /> : <SearchIcon data-icon="inline-start" />}
           <span>Tra</span>
         </Button>
@@ -178,7 +254,15 @@ export function TranslatorSearchForm({
         <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
           <span>Thử nhanh:</span>
           {SAMPLE_QUERIES.map((sample) => (
-            <Button variant="outline" size="xs" key={sample} type="button" onClick={() => onSelectSample(sample)} className="font-medium" lang="ja">
+            <Button
+              variant="outline"
+              size="xs"
+              key={sample}
+              type="button"
+              onClick={() => onSelectSample(sample)}
+              className="font-medium"
+              lang="ja"
+            >
               {sample}
             </Button>
           ))}
@@ -186,10 +270,18 @@ export function TranslatorSearchForm({
       )}
 
       <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg bg-muted/35 px-2.5 py-1.5">
-        <Label htmlFor={readingsSwitchId} className="cursor-pointer text-[11px] font-normal text-muted-foreground">
+        <Label
+          htmlFor={readingsSwitchId}
+          className="cursor-pointer text-[11px] font-normal text-muted-foreground"
+        >
           Hiện âm đọc Nhật (On-yomi / Kun-yomi / Kana)
         </Label>
-        <Switch id={readingsSwitchId} size="sm" checked={showJapaneseReadings} onCheckedChange={onShowJapaneseReadingsChange} />
+        <Switch
+          id={readingsSwitchId}
+          size="sm"
+          checked={showJapaneseReadings}
+          onCheckedChange={onShowJapaneseReadingsChange}
+        />
       </div>
     </form>
   )

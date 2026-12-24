@@ -5,11 +5,19 @@ import { SparklesIcon } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
-import type { ExampleSentenceItem, JapaneseLookupResult, WordLookupEntry } from '@/lib/japanese-lookup-helpers'
+import type {
+  ExampleSentenceItem,
+  JapaneseLookupResult,
+  WordLookupEntry,
+} from '@/lib/japanese-lookup-helpers'
 import { cn } from '@/lib/utils'
 import { CopyButton, SpeakButton } from './translator-popover-header'
 
-export function LocalCompoundBanner({ compound }: { compound: NonNullable<JapaneseLookupResult['localCompound']> }) {
+export function LocalCompoundBanner({
+  compound,
+}: {
+  compound: NonNullable<JapaneseLookupResult['localCompound']>
+}) {
   return (
     <div className="rounded-xl border border-primary/25 bg-accent/10 p-2.5">
       <div className="flex items-center justify-between gap-2">
@@ -28,8 +36,20 @@ export function LocalCompoundBanner({ compound }: { compound: NonNullable<Japane
 }
 
 export function WordResultCard({
-  entry, primary = false, speakingText, onSpeak, ttsSupported, showJapaneseReadings,
-}: { entry: WordLookupEntry; primary?: boolean; speakingText: string | null; onSpeak: (text: string) => void; ttsSupported: boolean; showJapaneseReadings: boolean }) {
+  entry,
+  primary = false,
+  speakingText,
+  onSpeak,
+  ttsSupported,
+  showJapaneseReadings,
+}: {
+  entry: WordLookupEntry
+  primary?: boolean
+  speakingText: string | null
+  onSpeak: (text: string) => void
+  ttsSupported: boolean
+  showJapaneseReadings: boolean
+}) {
   const speakTarget = entry.reading || entry.word
 
   return (
@@ -122,8 +142,20 @@ export function WordResultCard({
 }
 
 export function DirectTranslationSection({
-  query, directTranslation, speakingText, onSpeak, ttsSupported, showJapaneseReadings,
-}: { query: string; directTranslation: NonNullable<JapaneseLookupResult['directTranslation']>; speakingText: string | null; onSpeak: (text: string) => void; ttsSupported: boolean; showJapaneseReadings: boolean }) {
+  query,
+  directTranslation,
+  speakingText,
+  onSpeak,
+  ttsSupported,
+  showJapaneseReadings,
+}: {
+  query: string
+  directTranslation: NonNullable<JapaneseLookupResult['directTranslation']>
+  speakingText: string | null
+  onSpeak: (text: string) => void
+  ttsSupported: boolean
+  showJapaneseReadings: boolean
+}) {
   return (
     <section className="flex flex-col gap-2">
       <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
@@ -158,8 +190,18 @@ export function DirectTranslationSection({
 }
 
 export function ExamplesSection({
-  examples, speakingText, onSpeak, ttsSupported, showJapaneseReadings,
-}: { examples: ExampleSentenceItem[]; speakingText: string | null; onSpeak: (text: string) => void; ttsSupported: boolean; showJapaneseReadings: boolean }) {
+  examples,
+  speakingText,
+  onSpeak,
+  ttsSupported,
+  showJapaneseReadings,
+}: {
+  examples: ExampleSentenceItem[]
+  speakingText: string | null
+  onSpeak: (text: string) => void
+  ttsSupported: boolean
+  showJapaneseReadings: boolean
+}) {
   return (
     <>
       <Separator />
@@ -169,7 +211,10 @@ export function ExamplesSection({
         </h3>
         <div className="flex flex-col gap-2">
           {examples.map((ex, idx) => (
-            <div key={`${ex.japanese}-${idx}`} className="rounded-xl border border-border bg-card/60 p-2.5">
+            <div
+              key={`${ex.japanese}-${idx}`}
+              className="rounded-xl border border-border bg-card/60 p-2.5"
+            >
               <div className="flex items-start justify-between gap-2">
                 <p className="text-sm leading-relaxed font-medium text-foreground" lang="ja">
                   {ex.segments.map((seg, segIdx) =>
@@ -184,12 +229,22 @@ export function ExamplesSection({
                   )}
                 </p>
                 <div className="flex shrink-0 items-center gap-0.5">
-                  <SpeakButton text={ex.japanese} speakingText={speakingText} onSpeak={onSpeak} label="Nghe câu ví dụ" supported={ttsSupported} />
+                  <SpeakButton
+                    text={ex.japanese}
+                    speakingText={speakingText}
+                    onSpeak={onSpeak}
+                    label="Nghe câu ví dụ"
+                    supported={ttsSupported}
+                  />
                   <CopyButton value={ex.japanese} label="Sao chép câu" />
                 </div>
               </div>
-              {ex.vietnamese && <p className="mt-1 text-xs font-medium text-foreground/90">{ex.vietnamese}</p>}
-              {ex.english && <p className="mt-0.5 text-[11px] text-muted-foreground">{ex.english}</p>}
+              {ex.vietnamese && (
+                <p className="mt-1 text-xs font-medium text-foreground/90">{ex.vietnamese}</p>
+              )}
+              {ex.english && (
+                <p className="mt-0.5 text-[11px] text-muted-foreground">{ex.english}</p>
+              )}
             </div>
           ))}
         </div>

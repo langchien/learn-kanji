@@ -258,7 +258,12 @@ export function QuizPlayerProvider({
   const handleNext = React.useCallback(() => {
     const upcomingIndex = currentIndex + 1
     let replenished = false
-    if (isEndlessActive && !isExhausted && onGenerateMore && activeQuestions.length - upcomingIndex <= 3) {
+    if (
+      isEndlessActive &&
+      !isExhausted &&
+      onGenerateMore &&
+      activeQuestions.length - upcomingIndex <= 3
+    ) {
       const more = onGenerateMore(nextBatchIndex)
       if (more.length > 0) {
         setActiveQuestions((prev) => [...prev, ...more])
@@ -271,7 +276,15 @@ export function QuizPlayerProvider({
     if (upcomingIndex >= totalCount && !replenished) return setIsFinished(true)
     setCurrentIndex(upcomingIndex)
     resetQuestionState()
-  }, [currentIndex, totalCount, isEndlessActive, isExhausted, onGenerateMore, activeQuestions.length, nextBatchIndex])
+  }, [
+    currentIndex,
+    totalCount,
+    isEndlessActive,
+    isExhausted,
+    onGenerateMore,
+    activeQuestions.length,
+    nextBatchIndex,
+  ])
 
   const handleRetryMissed = React.useCallback(() => {
     const missedQuestions = answers.filter((item) => !item.isCorrect).map((item) => item.question)
@@ -286,13 +299,30 @@ export function QuizPlayerProvider({
 
   const value: QuizContextValue = {
     state: {
-      activeQuestions, currentQuestion, currentIndex, totalCount, isMatchingQuestion, isReviewed,
-      selectedOptionId, matchingCompleted, hintOpen, inspectedOptionIds, answers, isFinished,
-      isRetryRound, isEndlessActive, isExhausted,
+      activeQuestions,
+      currentQuestion,
+      currentIndex,
+      totalCount,
+      isMatchingQuestion,
+      isReviewed,
+      selectedOptionId,
+      matchingCompleted,
+      hintOpen,
+      inspectedOptionIds,
+      answers,
+      isFinished,
+      isRetryRound,
+      isEndlessActive,
+      isExhausted,
     },
     actions: {
-      handleOptionClick, handleMatchingComplete, syncMatchingItemMistake, handleNext,
-      handleStopEndless, handleRetryMissed, setHintOpen,
+      handleOptionClick,
+      handleMatchingComplete,
+      syncMatchingItemMistake,
+      handleNext,
+      handleStopEndless,
+      handleRetryMissed,
+      setHintOpen,
     },
     meta: { title, subtitle, mode, onRestartNewQuiz, restartNewQuizLabel, onExit, exitLabel },
   }
