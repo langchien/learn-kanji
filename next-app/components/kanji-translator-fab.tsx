@@ -18,8 +18,10 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Kbd } from '@/components/ui/kbd'
+import { Label } from '@/components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Separator } from '@/components/ui/separator'
+import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type {
   JapaneseLookupResult,
@@ -154,12 +156,14 @@ function WordResultCard({
   speakingText,
   onSpeak,
   ttsSupported,
+  showJapaneseReadings,
 }: {
   entry: WordLookupEntry
   primary?: boolean
   speakingText: string | null
   onSpeak: (text: string) => void
   ttsSupported: boolean
+  showJapaneseReadings: boolean
 }) {
   const speakTarget = entry.reading || entry.word
 
@@ -182,12 +186,12 @@ function WordResultCard({
             >
               {entry.word}
             </span>
-            {entry.reading && entry.reading !== entry.word && (
+            {showJapaneseReadings && entry.reading && entry.reading !== entry.word && (
               <span className="text-sm font-medium text-primary" lang="ja">
                 {entry.reading}
               </span>
             )}
-            {entry.romaji && (
+            {showJapaneseReadings && entry.romaji && (
               <span className="font-mono text-xs text-muted-foreground">/{entry.romaji}/</span>
             )}
           </div>
@@ -219,7 +223,7 @@ function WordResultCard({
             supported={ttsSupported}
           />
           <CopyButton value={entry.word} label="Sao chép Kanji" />
-          {entry.reading && entry.reading !== entry.word && (
+          {showJapaneseReadings && entry.reading && entry.reading !== entry.word && (
             <CopyButton value={entry.reading} label="Kana" compact />
           )}
         </div>
@@ -232,7 +236,7 @@ function WordResultCard({
         <p className="mt-0.5 text-xs text-muted-foreground">EN: {entry.meaningsEn.join('; ')}</p>
       )}
 
-      {entry.otherReadings.length > 0 && (
+      {showJapaneseReadings && entry.otherReadings.length > 0 && (
         <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
           <span>Cách viết/đọc khác:</span>
           {entry.otherReadings.map((alt) => (
@@ -257,11 +261,13 @@ function KanjiBreakdownCard({
   speakingText,
   onSpeak,
   ttsSupported,
+  showJapaneseReadings,
 }: {
   item: KanjiDetailItem
   speakingText: string | null
   onSpeak: (text: string) => void
   ttsSupported: boolean
+  showJapaneseReadings: boolean
 }) {
   return (
     <div className="rounded-xl border border-border bg-card/60 p-2.5">
@@ -299,53 +305,55 @@ function KanjiBreakdownCard({
             <p className="text-[11px] text-muted-foreground">{item.meaningEn.join(', ')}</p>
           )}
 
-          <div className="mt-1.5 space-y-1 text-[11px]">
-            {item.onyomi.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1">
-                <span className="font-medium text-muted-foreground">Âm On:</span>
-                {item.onyomi.map((reading) => (
-                  <button
-                    key={reading}
-                    type="button"
-                    disabled={!ttsSupported}
-                    onClick={() => onSpeak(reading)}
-                    title={ttsSupported ? `Nghe phát âm ${reading}` : undefined}
-                    className={cn(
-                      'rounded-md border border-border bg-muted/50 px-1.5 py-0.5 font-medium text-foreground transition-colors',
-                      ttsSupported && 'hover:border-primary/50 hover:text-primary',
-                      speakingText === reading && 'border-primary text-primary'
-                    )}
-                    lang="ja"
-                  >
-                    {reading}
-                  </button>
-                ))}
-              </div>
-            )}
+          {showJapaneseReadings && (item.onyomi.length > 0 || item.kunyomi.length > 0) && (
+            <div className="mt-1.5 space-y-1 text-[11px]">
+              {item.onyomi.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1">
+                  <span className="font-medium text-muted-foreground">Âm On:</span>
+                  {item.onyomi.map((reading) => (
+                    <button
+                      key={reading}
+                      type="button"
+                      disabled={!ttsSupported}
+                      onClick={() => onSpeak(reading)}
+                      title={ttsSupported ? `Nghe phát âm ${reading}` : undefined}
+                      className={cn(
+                        'rounded-md border border-border bg-muted/50 px-1.5 py-0.5 font-medium text-foreground transition-colors',
+                        ttsSupported && 'hover:border-primary/50 hover:text-primary',
+                        speakingText === reading && 'border-primary text-primary'
+                      )}
+                      lang="ja"
+                    >
+                      {reading}
+                    </button>
+                  ))}
+                </div>
+              )}
 
-            {item.kunyomi.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1">
-                <span className="font-medium text-muted-foreground">Âm Kun:</span>
-                {item.kunyomi.map((reading) => (
-                  <button
-                    key={reading}
-                    type="button"
-                    disabled={!ttsSupported}
-                    onClick={() => onSpeak(reading)}
-                    title={ttsSupported ? `Nghe phát âm ${reading}` : undefined}
-                    className={cn(
-                      'rounded-md border border-border bg-muted/50 px-1.5 py-0.5 font-medium text-foreground transition-colors',
-                      ttsSupported && 'hover:border-primary/50 hover:text-primary',
-                      speakingText === reading && 'border-primary text-primary'
-                    )}
-                    lang="ja"
-                  >
-                    {reading}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+              {item.kunyomi.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1">
+                  <span className="font-medium text-muted-foreground">Âm Kun:</span>
+                  {item.kunyomi.map((reading) => (
+                    <button
+                      key={reading}
+                      type="button"
+                      disabled={!ttsSupported}
+                      onClick={() => onSpeak(reading)}
+                      title={ttsSupported ? `Nghe phát âm ${reading}` : undefined}
+                      className={cn(
+                        'rounded-md border border-border bg-muted/50 px-1.5 py-0.5 font-medium text-foreground transition-colors',
+                        ttsSupported && 'hover:border-primary/50 hover:text-primary',
+                        speakingText === reading && 'border-primary text-primary'
+                      )}
+                      lang="ja"
+                    >
+                      {reading}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -357,12 +365,14 @@ const getTtsServerSnapshot = () => false
 const getTtsClientSnapshot = () => getSpeechSynthesis() !== null
 
 export function KanjiTranslatorFab() {
+  const readingsSwitchId = React.useId()
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState('')
   const [loading, setLoading] = React.useState(false)
   const [error, setError] = React.useState<string | null>(null)
   const [result, setResult] = React.useState<JapaneseLookupResult | null>(null)
   const [speakingText, setSpeakingText] = React.useState<string | null>(null)
+  const [showJapaneseReadings, setShowJapaneseReadings] = React.useState(false)
   const ttsSupported = React.useSyncExternalStore(
     subscribeNoop,
     getTtsClientSnapshot,
@@ -560,7 +570,7 @@ export function KanjiTranslatorFab() {
               <div>
                 <h2 className="text-sm leading-none font-semibold">Dịch Kanji → Tiếng Nhật</h2>
                 <p className="mt-1 text-[11px] text-muted-foreground">
-                  Tra cách đọc, Onyomi/Kunyomi, nghĩa Việt & ví dụ
+                  Tra nghĩa tiếng Việt &amp; cấu tạo chữ Hán (tùy chọn mở rộng âm Nhật)
                 </p>
               </div>
             </div>
@@ -656,6 +666,21 @@ export function KanjiTranslatorFab() {
                 ))}
               </div>
             )}
+
+            <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg bg-muted/35 px-2.5 py-1.5">
+              <Label
+                htmlFor={readingsSwitchId}
+                className="cursor-pointer text-[11px] font-normal text-muted-foreground"
+              >
+                Hiện âm đọc Nhật (On-yomi / Kun-yomi / Kana)
+              </Label>
+              <Switch
+                id={readingsSwitchId}
+                size="sm"
+                checked={showJapaneseReadings}
+                onCheckedChange={setShowJapaneseReadings}
+              />
+            </div>
           </form>
 
           <div className="max-h-[min(54vh,410px)] space-y-3.5 overflow-y-auto p-3.5">
@@ -743,6 +768,7 @@ export function KanjiTranslatorFab() {
                           speakingText={speakingText}
                           onSpeak={handleSpeak}
                           ttsSupported={ttsSupported}
+                          showJapaneseReadings={showJapaneseReadings}
                         />
                       ))}
                     </div>
@@ -760,7 +786,7 @@ export function KanjiTranslatorFab() {
                           <p className="text-base font-bold" lang="ja">
                             {result.query}
                           </p>
-                          {result.directTranslation.romaji && (
+                          {showJapaneseReadings && result.directTranslation.romaji && (
                             <p className="font-mono text-xs text-muted-foreground">
                               /{result.directTranslation.romaji}/
                             </p>
@@ -788,7 +814,7 @@ export function KanjiTranslatorFab() {
                     <Separator />
                     <section className="space-y-2">
                       <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
-                        Chiết tự & âm đọc từng chữ Kanji
+                        Cấu tạo &amp; chiết tự từng chữ Kanji
                       </h3>
                       <div className="space-y-2">
                         {result.kanjis.map((item) => (
@@ -798,6 +824,7 @@ export function KanjiTranslatorFab() {
                             speakingText={speakingText}
                             onSpeak={handleSpeak}
                             ttsSupported={ttsSupported}
+                            showJapaneseReadings={showJapaneseReadings}
                           />
                         ))}
                       </div>
@@ -824,7 +851,7 @@ export function KanjiTranslatorFab() {
                                 lang="ja"
                               >
                                 {ex.segments.map((seg, segIdx) =>
-                                  seg.reading ? (
+                                  showJapaneseReadings && seg.reading ? (
                                     <ruby key={segIdx} className="mr-0.5">
                                       {seg.text}
                                       <rt className="text-[10px] font-normal text-primary">

@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-const kanjivgModuleUrl = new URL('./kanjivg.ts', import.meta.url).href
-const { getKanjiCodePointHex, getKanjiSvgPath } = (await import(
-  kanjivgModuleUrl
-)) as typeof import('./kanjivg')
+import { getKanjiCodePointHex, getKanjiSvgPath } from '@/lib/kanjivg/path'
 
 describe('KanjiVG code point and SVG path helpers', () => {
   it('maps standard Kanji characters to 5-digit lowercase hex SVG paths', () => {

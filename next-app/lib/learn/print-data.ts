@@ -1,7 +1,13 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
-import type { KanjiVgStrokeNumber, KanjiVgStrokePath, ParsedKanjiVgSvg } from './kanjivg-svg'
+import { getKanjiCodePointHex } from '@/lib/kanjivg/path'
+import {
+  extractSvgRootMarkup,
+  type KanjiVgStrokeNumber,
+  type KanjiVgStrokePath,
+  type ParsedKanjiVgSvg,
+} from '@/lib/kanjivg/svg-parser'
 import type {
   LearnKanjiDetail,
   LearnLessonGroup,
@@ -10,30 +16,6 @@ import type {
   LearnTabKey,
   LearnTopicGroup,
 } from './types'
-
-async function loadKanjiVgSvgModule(): Promise<typeof import('./kanjivg-svg')> {
-  try {
-    return await import('./kanjivg-svg')
-  } catch {
-    const ext = '.ts'
-    return (await import(
-      new URL(`./kanjivg-svg${ext}`, import.meta.url).href
-    )) as typeof import('./kanjivg-svg')
-  }
-}
-
-async function loadKanjiVgModule(): Promise<typeof import('../kanjivg')> {
-  try {
-    return await import('../kanjivg')
-  } catch {
-    const ext = '.ts'
-    return (await import(
-      new URL(`../kanjivg${ext}`, import.meta.url).href
-    )) as typeof import('../kanjivg')
-  }
-}
-
-const { extractSvgRootMarkup } = await loadKanjiVgSvgModule()
 
 export interface ResolvedPrintGroup {
   tab: LearnTabKey
@@ -361,7 +343,6 @@ export async function loadKanjiStrokeMap(
   }
 
   const resolvedDir = svgDir ?? path.join(process.cwd(), 'public', 'kanjivg')
-  const { getKanjiCodePointHex } = await loadKanjiVgModule()
 
   const entries = await Promise.all(
     uniqueChars.map(async (char): Promise<readonly [string, ParsedKanjiVgSvg | null]> => {

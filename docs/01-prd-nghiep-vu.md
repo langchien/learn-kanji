@@ -5,6 +5,7 @@
 - **Mục tiêu cốt lõi:** Giúp người học nhận diện mặt chữ Hán, ghi nhớ âm Hán Việt, hiểu chiết tự (cấu tạo bộ thủ) và suy luận được nghĩa tiếng Việt của các từ ghép (Jukugo).
 - **Phạm vi loại trừ (Non-goals ở bản MVP):**
   - Không hiển thị, không bắt buộc học hay kiểm tra âm đọc tiếng Nhật (Hiragana, Katakana, On-yomi, Kun-yomi) để tránh quá tải thông tin ở giai đoạn làm quen mặt chữ.
+  - **Ghi chú về tiện ích tra cứu phụ trợ (`KanjiTranslatorFab`):** Đây là tiện ích tra cứu mở rộng nằm ngoài luồng học và kiểm tra MVP; tự động ẩn trên các route ôn tập/làm bài (`/quiz`, `/review`, `/flashcards`) và mặc định ẩn âm đọc tiếng Nhật (chỉ hiển thị khi người dùng chủ động bật công tắc trong khung tra cứu).
   - Không có đăng nhập / nhiều người dùng.
   - Không lưu lịch sử từng phiên luyện tập hay điểm số (chỉ hiển thị kết quả cuối phiên).
   - Không ép lịch lặp lại ngắt quãng (SRS) lên chế độ Trắc nghiệm (`/quiz` và Trắc nghiệm ở `/review`); riêng **Lật thẻ (Flashcard)** đã được bổ sung lịch ôn SRS kiểu SM-2 ở Đợt 2 (xem `docs/05-flashcard.md`).

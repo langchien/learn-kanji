@@ -4,8 +4,8 @@ import path from 'node:path'
 import test from 'node:test'
 
 const { extractSvgRootMarkup } = (await import(
-  new URL('./kanjivg-svg.ts', import.meta.url).href
-)) as typeof import('./kanjivg-svg')
+  new URL('../kanjivg/svg-parser.ts', import.meta.url).href
+)) as typeof import('../kanjivg/svg-parser')
 const { buildRadicalGroup } = (await import(
   new URL('./radical-group.ts', import.meta.url).href
 )) as typeof import('./radical-group')

@@ -1,6 +1,6 @@
 import { BookOpenIcon } from 'lucide-react'
 
-import type { ParsedKanjiVgSvg } from '@/lib/learn/kanjivg-svg'
+import type { ParsedKanjiVgSvg } from '@/lib/kanjivg/svg-parser'
 import type { ResolvedPrintGroup } from '@/lib/learn/print-data'
 import type { LearnKanjiDetail } from '@/lib/learn/types'
 import { cn } from '@/lib/utils'

@@ -1,15 +1,22 @@
 'use client'
 
 import * as React from 'react'
+import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 
 import { AppFooter } from '@/components/app-footer'
 import { AppSidebar, getNavItemByPathname } from '@/components/app-sidebar'
-import { KanjiTranslatorFab } from '@/components/kanji-translator-fab'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+
+const KanjiTranslatorFab = dynamic(
+  () => import('@/components/kanji-translator-fab').then((mod) => mod.KanjiTranslatorFab),
+  { ssr: false }
+)
+
+const HIDE_TRANSLATOR_PREFIXES = ['/quiz', '/review', '/flashcards'] as const
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -19,6 +26,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   const activeNav = getNavItemByPathname(pathname)
+  const shouldShowTranslator = !HIDE_TRANSLATOR_PREFIXES.some((prefix) =>
+    pathname?.startsWith(prefix)
+  )
 
   return (
     <SidebarProvider>
@@ -44,7 +54,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-6">{children}</div>
         <AppFooter />
       </SidebarInset>
-      <KanjiTranslatorFab />
+      {shouldShowTranslator && <KanjiTranslatorFab />}
     </SidebarProvider>
   )
 }

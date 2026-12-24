@@ -10,6 +10,7 @@ import {
   CheckCircle2Icon,
   CircleIcon,
   ClipboardCheckIcon,
+  Grid2x2Icon,
   LayersIcon,
   PencilIcon,
   PrinterIcon,
@@ -30,6 +31,15 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Progress } from '@/components/ui/progress'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
@@ -127,6 +137,7 @@ export function LearnWorkspace({
     Record<string, LearnCompoundItem>
   >({})
   const [isKanjiEditOpen, setIsKanjiEditOpen] = React.useState(false)
+  const [isHanVietRecallOpen, setIsHanVietRecallOpen] = React.useState(false)
   const [kanjiEditSession, setKanjiEditSession] = React.useState(0)
   const [compoundEditState, setCompoundEditState] = React.useState<{
     compound: LearnCompoundItem | null
@@ -601,29 +612,44 @@ export function LearnWorkspace({
             </div>
 
             {activeKanjiIds.length > 0 && (
-              <Button
-                type="button"
-                size="sm"
-                variant={bulkLearnedState.isAllLearned ? 'secondary' : 'outline'}
-                className="w-full"
-                disabled={isPending}
-                onClick={handleToggleGroupLearned}
-              >
-                {isPending && pendingAction === 'bulk' ? (
-                  <Spinner data-icon="inline-start" />
-                ) : bulkLearnedState.isAllLearned ? (
-                  <RotateCcwIcon data-icon="inline-start" />
-                ) : (
-                  <CheckCheckIcon data-icon="inline-start" />
-                )}
-                {bulkLearnedState.isAllLearned
-                  ? activeTab === 'lesson'
-                    ? 'Bỏ đánh dấu cả bài'
-                    : 'Bỏ đánh dấu cả nhóm'
-                  : activeTab === 'lesson'
-                    ? 'Đánh dấu đã học cả bài'
-                    : 'Đánh dấu đã học cả nhóm'}
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={bulkLearnedState.isAllLearned ? 'secondary' : 'outline'}
+                  className="min-w-0 flex-1"
+                  disabled={isPending}
+                  onClick={handleToggleGroupLearned}
+                >
+                  {isPending && pendingAction === 'bulk' ? (
+                    <Spinner data-icon="inline-start" />
+                  ) : bulkLearnedState.isAllLearned ? (
+                    <RotateCcwIcon data-icon="inline-start" />
+                  ) : (
+                    <CheckCheckIcon data-icon="inline-start" />
+                  )}
+                  <span className="truncate">
+                    {bulkLearnedState.isAllLearned
+                      ? activeTab === 'lesson'
+                        ? 'Bỏ đánh dấu cả bài'
+                        : 'Bỏ đánh dấu cả nhóm'
+                      : activeTab === 'lesson'
+                        ? 'Đánh dấu đã học cả bài'
+                        : 'Đánh dấu đã học cả nhóm'}
+                  </span>
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  title="Mở lưới Hán Việt 4x4 để tưởng tượng cách viết"
+                  aria-label="Mở lưới Hán Việt 4x4 để tưởng tượng cách viết"
+                  onClick={() => setIsHanVietRecallOpen(true)}
+                >
+                  <Grid2x2Icon data-icon="inline-start" />
+                  Hán Việt
+                </Button>
+              </div>
             )}
 
             {activeGroup && activeKanjiIds.length > 0 && (
@@ -976,6 +1002,37 @@ export function LearnWorkspace({
           </CardContent>
         </Card>
       )}
+
+      <Dialog open={isHanVietRecallOpen} onOpenChange={setIsHanVietRecallOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Lưới Hán Việt — {activeGroupLabel}</DialogTitle>
+            <DialogDescription>
+              Chỉ hiển thị âm Hán Việt ({activeKanjiIds.length} chữ) để bạn tự hình dung nét viết
+              chữ Hán trong đầu.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid max-h-[65vh] grid-cols-4 gap-2.5 overflow-y-auto pr-1">
+            {activeKanjiIds.map((kanjiId) => {
+              const k = getEffectiveKanji(kanjiId)
+              if (!k) return null
+              return (
+                <div
+                  key={k.id}
+                  className="flex min-h-18 items-center justify-center rounded-xl border border-border bg-card px-2 py-3 text-center"
+                >
+                  <span className="text-sm leading-snug font-semibold tracking-wide break-words uppercase">
+                    {k.hanViet}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+          <DialogFooter>
+            <DialogClose render={<Button type="button" variant="outline" />}>Đóng</DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {selectedKanji && (
         <KanjiInlineEditDialog
