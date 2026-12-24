@@ -129,3 +129,23 @@ ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx
 - `SelectContent` render qua Portal ngoài `.print-sheet-scope` nên dropdown chọn nhóm in sẽ theo theme của app (tối nếu dark mode); trang giấy và thanh công cụ vẫn trắng.
 - Giữ `size-*` trên icon đứng riêng (không nằm trực tiếp trong `Button`/`Badge`): `EyeIcon` pill trong flashcard-player, `BookOpenIcon` trong learn-workspace / kanji-print-sheet, `LanguagesIcon`/`SparklesIcon` trang trí trong FAB. Icon SRS nằm trong `span` của nút cột nên bỏ class size (Button tự đặt `size-4`) nhưng không dùng `data-icon` để tránh lệch padding.
 - Prop `items` đã thêm nhưng vẫn giữ `SelectValue` dạng hàm hiện có (không đổi hành vi).
+
+---
+
+## Pha 4 — Tái cấu trúc kiến trúc Feature-based & Compound Components
+
+### 4.3A (Commit 4A): Tách `lib/quiz/generator.ts` sang `features/quiz/generators/`
+- [x] Tách các tiện ích dùng chung (`shuffleArray`, `escapeRegex`, `maskHanVietInMnemonic`, `getPrimaryRadical`, `collectRadicalPool`, `getValidCompoundLinks`, `selectKanjiDistractorChars`, `toFourOptions`) sang `features/quiz/generators/shared.ts`
+- [x] Tách kiểm tra điều kiện mở khóa dạng câu hỏi (`buildQuizEligibilityInput`, `getQuizEligibility`) sang `features/quiz/generators/eligibility.ts`
+- [x] Tách 6 chiến lược sinh đề DB thành các module độc lập: `kanji-to-han-viet.ts`, `meaning-to-kanji.ts`, `compound-to-meaning.ts`, `fill-blank-compound.ts`, `identify-radical.ts`, `matching-pairs.ts`
+- [x] Tách bộ chuẩn hóa đề nhập từ Gemini (`parseGeminiOptions`, `adaptGeminiQuizSet`) sang `features/quiz/generators/gemini-adapter.ts`
+- [x] Tách bộ điều phối sinh đề cân bằng theo bảng chiến lược `Record<DbQuizQuestionType, QuizBucketStrategy>` sang `features/quiz/generators/generate-db-quiz.ts` (bảo toàn 100% thứ tự gọi `rng()`)
+- [x] Cập nhật direct import tại `lib/quiz/generator.test.ts`, `app/quiz/quiz-client.tsx`, `app/review/review-client.tsx`, `app/mistakes/mistakes-client.tsx` (không tạo barrel `index.ts`)
+- [x] Xóa file cũ `next-app/lib/quiz/generator.ts`
+
+### Nghiệm thu 4.3A (Commit 4A)
+- [x] `pnpm check` pass 100% (typecheck + eslint + 78/78 tests, trong đó 13/13 tests của `generator.test.ts`)
+- [x] `pnpm build` thành công
+- [x] Kiểm tra tĩnh: 0 tham chiếu còn sót tới `lib/quiz/generator`, không tồn tại barrel `features/quiz/generators/index.ts`, toàn bộ 10 module mới từ 55–205 dòng/file
+- [ ] Kiểm tra thủ công trên trình duyệt (`/quiz`, `/review`, `/mistakes`)
+- [x] Tạo commit riêng cho 4A (không gồm `docs/refactor_phase_4.md`)

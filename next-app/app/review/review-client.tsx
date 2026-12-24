@@ -62,9 +62,9 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { ALL_DB_QUESTION_TYPES, DB_QUESTION_TYPE_OPTIONS } from '@/lib/quiz/constants'
 import {
   buildQuizEligibilityInput,
-  generateDbQuizQuestions,
   getQuizEligibility,
-} from '@/lib/quiz/generator'
+} from '@/features/quiz/generators/eligibility'
+import { generateDbQuizQuestions } from '@/features/quiz/generators/generate-db-quiz'
 import { filterQuizScope, type QuizWorkspaceData } from '@/lib/quiz/scope'
 import type { DbQuizQuestionType, NormalizedQuizQuestion } from '@/lib/quiz/types'
 

@@ -54,11 +54,11 @@ import {
 import { Separator } from '@/components/ui/separator'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import {
-  adaptGeminiQuizSet,
   buildQuizEligibilityInput,
-  generateDbQuizQuestions,
   getQuizEligibility,
-} from '@/lib/quiz/generator'
+} from '@/features/quiz/generators/eligibility'
+import { adaptGeminiQuizSet } from '@/features/quiz/generators/gemini-adapter'
+import { generateDbQuizQuestions } from '@/features/quiz/generators/generate-db-quiz'
 import { ALL_DB_QUESTION_TYPES, DB_QUESTION_TYPE_OPTIONS } from '@/lib/quiz/constants'
 import { filterQuizScope, type QuizWorkspaceData } from '@/lib/quiz/scope'
 import type { DbQuizQuestionType, NormalizedQuizQuestion } from '@/lib/quiz/types'

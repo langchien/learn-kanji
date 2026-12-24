@@ -55,9 +55,9 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { markMistakesMastered } from '@/lib/mistakes/actions'
 import {
   buildQuizEligibilityInput,
-  generateDbQuizQuestions,
   getQuizEligibility,
-} from '@/lib/quiz/generator'
+} from '@/features/quiz/generators/eligibility'
+import { generateDbQuizQuestions } from '@/features/quiz/generators/generate-db-quiz'
 import type { ScopedCompoundItem, ScopedKanjiItem } from '@/lib/quiz/scope'
 import type { NormalizedQuizQuestion, QuizRadicalCatalogItem } from '@/lib/quiz/types'
 

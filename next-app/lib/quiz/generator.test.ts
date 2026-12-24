@@ -8,19 +8,18 @@ import type {
   QuizRadicalCatalogItem,
 } from './types'
 
-const generatorModuleUrl = new URL('./generator.ts', import.meta.url).href
-const {
-  adaptGeminiQuizSet,
-  buildCompoundToMeaningQuestion,
-  buildFillBlankCompoundQuestion,
-  buildIdentifyRadicalQuestion,
-  buildKanjiToHanVietQuestion,
-  buildMatchingPairsQuestion,
-  buildMeaningToKanjiQuestion,
+import { buildCompoundToMeaningQuestion } from '@/features/quiz/generators/compound-to-meaning'
+import {
   buildQuizEligibilityInput,
-  generateDbQuizQuestions,
   getQuizEligibility,
-} = (await import(generatorModuleUrl)) as typeof import('./generator')
+} from '@/features/quiz/generators/eligibility'
+import { buildFillBlankCompoundQuestion } from '@/features/quiz/generators/fill-blank-compound'
+import { adaptGeminiQuizSet } from '@/features/quiz/generators/gemini-adapter'
+import { generateDbQuizQuestions } from '@/features/quiz/generators/generate-db-quiz'
+import { buildIdentifyRadicalQuestion } from '@/features/quiz/generators/identify-radical'
+import { buildKanjiToHanVietQuestion } from '@/features/quiz/generators/kanji-to-han-viet'
+import { buildMatchingPairsQuestion } from '@/features/quiz/generators/matching-pairs'
+import { buildMeaningToKanjiQuestion } from '@/features/quiz/generators/meaning-to-kanji'
 
 function makeSeededRng(seed = 42): () => number {
   let state = seed >>> 0
