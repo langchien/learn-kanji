@@ -60,6 +60,12 @@
 - [x] Tạo `components/route-loading-skeleton.tsx` (`Skeleton`)
 - [x] Thêm `loading.tsx` / `error.tsx` cho `app`, `learn`, `quiz`, `review`, `flashcards`, `mistakes`
 
+### Xử lý cảnh báo build (bổ sung Pha 2)
+- [x] Chuyển hợp đồng import về 
+ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx, cập nhật test, seed-sample.ts và các tham chiếu docs
+- [x] Thêm `/*turbopackIgnore: true*/` cho đọc file KanjiVG động trong print-data.ts (public/ đã được Dockerfile copy vào standalone)
+- [x] Ghi chú: markMistakesMastered([]) giữ hành vi trả count: 0 (idempotent), chỉ chặn phần tử không hợp lệ
+
 ### Nghiệm thu Pha 2
 - [x] `pnpm check` pass 100% (typecheck + eslint + 78/78 tests)
 - [x] `pnpm build` (`output: 'standalone'`) thành công

@@ -25,12 +25,12 @@ Xây dựng web app chạy ổn định trên máy tính cá nhân, hoàn thiệ
 ### Giai đoạn 1.2: Luồng Import Dữ liệu AI (`/import`)
 
 - [x] **Tab 1 — Import Bài học Kanji:**
-  - Xây dựng Zod schema khớp 100% với `docs/03-import-contract.json` và bảng đặc tả trường ở `docs/02-database-schema.md` mục 6.
+  - Xây dựng Zod schema khớp 100% với `next-app/lib/import/03-import-contract.json` và bảng đặc tả trường ở `docs/02-database-schema.md` mục 6.
   - Viết bước **chuẩn hoá & kiểm tra nghiệp vụ** trả về 2 mức: cảnh báo vàng (tự sửa) và lỗi đỏ (chặn import), chỉ rõ đường dẫn trường lỗi.
   - Viết **prompt mẫu** cho AI (nhúng cấu trúc JSON, quy tắc bắt buộc, hướng dẫn viết chiết tự tiếng Việt, cách khai báo `variant_of`).
   - Giao diện gồm nút **"Copy Prompt chuẩn cho AI"**, ô nhập JSON, bảng **Preview** (`MỚI` / `CẬP NHẬT`).
   - Server Action thực hiện **1 transaction** Upsert theo đúng thứ tự và quy tắc gộp ở `docs/02-database-schema.md` mục 5, kết thúc bằng bước **Backfill `compound_kanjis`** (và khớp lại `quiz_questions`).
-  - Nạp dữ liệu mẫu từ `docs/03-import-contract.json` để kiểm thử toàn bộ luồng; import lại lần 2 để kiểm tra không tạo bản ghi trùng và không mất `is_learned`.
+  - Nạp dữ liệu mẫu từ `next-app/lib/import/03-import-contract.json` để kiểm thử toàn bộ luồng; import lại lần 2 để kiểm tra không tạo bản ghi trùng và không mất `is_learned`.
 - [x] **Tab 2 — Import Bộ đề Quiz (Gemini):**
   - Xây dựng Zod schema khớp `docs/02-database-schema.md` mục 7, kèm cảnh báo vàng nếu phát hiện Hiragana/Katakana, thiếu `hint`, hoặc `target_kanji` / `target_compound` chưa có trong kho.
   - Nút **"Copy Prompt xuất JSON từ Gemini"** để dán vào cuối phiên chat Gemini Web.

@@ -156,9 +156,9 @@ describe('computeLessonOrderIndex', () => {
 })
 
 describe('validateLessonImport', () => {
-  it('validates docs/03-import-contract.json cleanly with zero errors or warnings', async () => {
+  it('validates lib/import/03-import-contract.json cleanly with zero errors or warnings', async () => {
     const thisDir = path.dirname(fileURLToPath(import.meta.url))
-    const contractPath = path.resolve(thisDir, '..', '..', '..', 'docs', '03-import-contract.json')
+    const contractPath = path.resolve(thisDir, '03-import-contract.json')
     const raw = await readFile(contractPath, 'utf8')
     const result = validateLessonImport(raw)
 

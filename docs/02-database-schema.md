@@ -387,7 +387,7 @@ Toàn bộ import chạy trong **1 transaction** (`prisma.$transaction(async (tx
 
 ---
 
-## 6. Đặc tả Trường JSON Import (`docs/03-import-contract.json`)
+## 6. Đặc tả Trường JSON Import (`next-app/lib/import/03-import-contract.json`)
 
 Mỗi file JSON tương ứng **đúng 1 bài học**.
 

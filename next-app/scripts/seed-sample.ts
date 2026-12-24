@@ -33,7 +33,7 @@ async function main() {
   const { executeLessonImport } = await import('../lib/import/upsert-lesson')
   const { prisma } = await import('../lib/prisma')
 
-  const samplePath = path.resolve(nextAppDir, '..', 'docs', '03-import-contract.json')
+  const samplePath = path.resolve(nextAppDir, 'lib', 'import', '03-import-contract.json')
 
   const rawJson = await readFile(samplePath, 'utf8')
   const validation = validateLessonImport(rawJson)

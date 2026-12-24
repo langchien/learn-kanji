@@ -342,14 +342,15 @@ export async function loadKanjiStrokeMap(
     return {}
   }
 
-  const resolvedDir = svgDir ?? path.join(process.cwd(), 'public', 'kanjivg')
+  const resolvedDir =
+    svgDir ?? path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', 'kanjivg')
 
   const entries = await Promise.all(
     uniqueChars.map(async (char): Promise<readonly [string, ParsedKanjiVgSvg | null]> => {
       try {
         const hex = getKanjiCodePointHex(char)
         const filePath = path.join(resolvedDir, `${hex}.svg`)
-        const raw = await readFile(filePath, 'utf8')
+        const raw = await readFile(/*turbopackIgnore: true*/ filePath, 'utf8')
         return [char, parseKanjiVgSvgMarkup(raw)]
       } catch {
         return [char, null]

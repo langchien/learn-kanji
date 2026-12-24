@@ -111,7 +111,7 @@ Trang `/import` gồm 2 tab: **Import Bài học Kanji** (mục 5.1) và **Impor
 
 ### 5.1. Import Bài học Kanji
 
-1. **Lấy Prompt chuẩn:** Trang `/import` cung cấp nút **"Copy Prompt mẫu"** (đã nhúng sẵn cấu trúc JSON chuẩn theo `docs/03-import-contract.json`, quy tắc bắt buộc và hướng dẫn AI viết chiết tự tiếng Việt gần gũi). **Mỗi file JSON tương ứng với đúng 1 bài học.**
+1. **Lấy Prompt chuẩn:** Trang `/import` cung cấp nút **"Copy Prompt mẫu"** (đã nhúng sẵn cấu trúc JSON chuẩn theo `next-app/lib/import/03-import-contract.json`, quy tắc bắt buộc và hướng dẫn AI viết chiết tự tiếng Việt gần gũi). **Mỗi file JSON tương ứng với đúng 1 bài học.**
 2. **Dán & Kiểm tra (Validate):** Người dùng dán đoạn JSON từ AI vào khung nhập liệu. Hệ thống dùng **Zod** kiểm tra cú pháp, kiểu dữ liệu và các trường bắt buộc, sau đó kiểm tra nghiệp vụ theo 2 mức:
    - **Cảnh báo vàng — tự sửa, vẫn cho import:**
      - Viết hoa toàn bộ `han_viet` của chữ Hán.
