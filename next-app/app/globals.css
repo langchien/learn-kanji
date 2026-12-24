@@ -155,6 +155,11 @@
   background-position: 10px 10px;
 }
 
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

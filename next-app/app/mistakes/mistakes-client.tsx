@@ -3,6 +3,7 @@
 import * as React from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import type { RowSelectionState } from '@tanstack/react-table'
 import { BookmarkXIcon, ClipboardCheckIcon } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -14,12 +15,8 @@ import {
 import {
   Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle,
 } from '@/components/ui/empty'
-import {
-  MistakesTableSection,
-  type MistakeBankRowItem,
-  type MistakeSortMode,
-  type MistakeTypeFilter,
-} from '@/features/mistakes/mistakes-table-section'
+import type { MistakeBankRowItem } from '@/features/mistakes/mistakes-columns'
+import { MistakesTable } from '@/features/mistakes/mistakes-table'
 import {
   buildQuizEligibilityInput, getQuizEligibility,
 } from '@/features/quiz/generators/eligibility'
@@ -46,9 +43,7 @@ export function MistakesClient({
 }: MistakesClientProps) {
   const router = useRouter()
   const [removedIds, setRemovedIds] = React.useState<Set<string>>(() => new Set())
-  const [typeFilter, setTypeFilter] = React.useState<MistakeTypeFilter>('ALL')
-  const [sortMode, setSortMode] = React.useState<MistakeSortMode>('MOST_WRONG')
-  const [selectedIds, setSelectedIds] = React.useState<string[]>([])
+  const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({})
   const [pendingIds, setPendingIds] = React.useState<Set<string>>(() => new Set())
   const [isBulkPending, setIsBulkPending] = React.useState(false)
   const [drillSession, setDrillSession] = React.useState<{
@@ -59,42 +54,33 @@ export function MistakesClient({
     () => initialItems.filter((item) => !removedIds.has(item.id)),
     [initialItems, removedIds]
   )
+
+  const { kanjiMistakeCount, compoundMistakeCount } = React.useMemo(() => {
+    let kanjiCount = 0
+    let compoundCount = 0
+    for (const item of items) {
+      if (item.itemType === 'KANJI') kanjiCount += 1
+      else compoundCount += 1
+    }
+    return { kanjiMistakeCount: kanjiCount, compoundMistakeCount: compoundCount }
+  }, [items])
+
   const activeSelectedIds = React.useMemo(() => {
     const validIdSet = new Set(items.map((item) => item.id))
-    return selectedIds.filter((id) => validIdSet.has(id))
-  }, [items, selectedIds])
+    return Object.keys(rowSelection).filter((id) => rowSelection[id] && validIdSet.has(id))
+  }, [items, rowSelection])
 
-  const filteredAndSorted = React.useMemo(() => {
-    const filtered = items.filter((item) => typeFilter === 'ALL' || item.itemType === typeFilter)
-    return [...filtered].sort((a, b) =>
-      sortMode === 'MOST_WRONG'
-        ? b.wrongCount - a.wrongCount || b.lastWrongAtMs - a.lastWrongAtMs
-        : b.lastWrongAtMs - a.lastWrongAtMs || b.wrongCount - a.wrongCount
-    )
-  }, [items, typeFilter, sortMode])
-
-  const visibleIds = React.useMemo(() => filteredAndSorted.map((item) => item.id), [filteredAndSorted])
-  const allVisibleSelected =
-    visibleIds.length > 0 && visibleIds.every((id) => activeSelectedIds.includes(id))
-
-  const toggleSelectAllVisible = (checked: boolean) => {
-    if (checked) return setSelectedIds((prev) => Array.from(new Set([...prev, ...visibleIds])))
-    const visibleSet = new Set(visibleIds)
-    setSelectedIds((prev) => prev.filter((id) => !visibleSet.has(id)))
-  }
-
-  const toggleRow = (id: string, checked: boolean) => {
-    setSelectedIds((prev) =>
-      checked ? (prev.includes(id) ? prev : [...prev, id]) : prev.filter((item) => item !== id)
-    )
-  }
-
-  const handleMarkMasteredSingle = async (id: string) => {
+  const handleMarkMasteredSingle = React.useCallback(async (id: string) => {
     setPendingIds((prev) => new Set(prev).add(id))
     try {
       await markMistakesMastered([id])
       setRemovedIds((prev) => new Set(prev).add(id))
-      setSelectedIds((prev) => prev.filter((item) => item !== id))
+      setRowSelection((prev) => {
+        if (!prev[id]) return prev
+        const next = { ...prev }
+        delete next[id]
+        return next
+      })
       toast.success('Đã đánh dấu nắm chắc và ẩn khỏi Sổ từ sai.')
       router.refresh()
     } catch {
@@ -106,7 +92,7 @@ export function MistakesClient({
         return next
       })
     }
-  }
+  }, [router])
 
   const handleMarkMasteredBulk = async () => {
     if (activeSelectedIds.length === 0) return
@@ -119,7 +105,7 @@ export function MistakesClient({
         for (const id of targetIds) next.add(id)
         return next
       })
-      setSelectedIds([])
+      setRowSelection({})
       toast.success(`Đã đánh dấu nắm chắc ${targetIds.length} mục.`)
       router.refresh()
     } catch {
@@ -182,9 +168,6 @@ export function MistakesClient({
     )
   }
 
-  const kanjiMistakeCount = items.filter((i) => i.itemType === 'KANJI').length
-  const compoundMistakeCount = items.filter((i) => i.itemType === 'COMPOUND').length
-
   return (
     <div className="flex flex-col gap-6">
       <Card>
@@ -223,20 +206,13 @@ export function MistakesClient({
               </EmptyContent>
             </Empty>
           ) : (
-            <MistakesTableSection
-              totalCount={items.length}
+            <MistakesTable
+              items={items}
               kanjiMistakeCount={kanjiMistakeCount}
               compoundMistakeCount={compoundMistakeCount}
-              filteredItems={filteredAndSorted}
-              typeFilter={typeFilter}
-              onTypeFilterChange={setTypeFilter}
-              sortMode={sortMode}
-              onSortModeChange={setSortMode}
-              selectedIds={selectedIds}
-              activeSelectedIds={activeSelectedIds}
-              allVisibleSelected={allVisibleSelected}
-              onToggleSelectAllVisible={toggleSelectAllVisible}
-              onToggleRow={toggleRow}
+              rowSelection={rowSelection}
+              onRowSelectionChange={setRowSelection}
+              activeSelectedCount={activeSelectedIds.length}
               pendingIds={pendingIds}
               isBulkPending={isBulkPending}
               allKanjisCount={allKanjis.length}

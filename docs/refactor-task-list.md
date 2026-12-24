@@ -251,3 +251,47 @@
 - [x] Toàn bộ chỉ tiêu tĩnh Pha 4 đạt 100%
 - [ ] Kiểm tra thủ công trên trình duyệt (chưa thực hiện do chưa kết nối Chrome DevTools): `/`, `/learn`, `/learn/print`, `/quiz`, `/review`, `/flashcards`, `/mistakes`, `/import`, `/guide`, và FAB tra cứu
 - [x] Tạo commit riêng cho 4E (không gồm `docs/refactor_phase_4.md`)
+
+---
+
+## Pha 5 — Hiệu năng Client, Caching & Quy mô Dữ liệu Lớn
+
+### 5.1 Tích hợp TanStack Query v5 (`@tanstack/react-query@5.108.9`)
+
+- [x] Cài `@tanstack/react-query@5.108.9` trong `next-app/package.json` & `pnpm-lock.yaml`
+- [x] Tạo `next-app/components/query-provider.tsx` (`'use client'`, khởi tạo `QueryClient` bằng lazy `useState`, `refetchOnWindowFocus: false`) và bọc trong `next-app/app/layout.tsx` (bên trong `ThemeProvider`, giữ nguyên Server Components + Server Actions cho dữ liệu PostgreSQL)
+- [x] Tạo `next-app/lib/kanjivg/queries.ts` với `kanjiVgSvgQueryOptions(character)` (`queryKey: ['kanjivg', 'svg', character]`, `staleTime: Infinity`, `gcTime: 1h`, `retry: false`, truyền `signal`)
+- [x] Cập nhật `next-app/lib/kanjivg/use-kanji-stroke-animation.ts`: thay fetch/`AbortController`/state thủ công bằng `useQuery(kanjiVgSvgQueryOptions(character))`, khởi tạo `isPlaying = true`, giữ nguyên cơ chế `requestAnimationFrame` + `pathRefs` (không re-render React mỗi frame)
+- [x] Tạo `next-app/lib/japanese-lookup-queries.ts` với `normalizeJapaneseLookupQuery` & `japaneseLookupQueryOptions(rawQuery)` (`queryKey: ['japanese-lookup', cleaned]`, `enabled: cleaned.length > 0`, `staleTime: 10m`, `gcTime: 30m`, `retry: false`, truyền `signal`)
+- [x] Cập nhật `next-app/features/translator/kanji-translator-fab.tsx`: xóa sạch `abortRef` và state fetch thủ công, dùng `useQuery(japaneseLookupQueryOptions(submittedQuery))` (giữ `getSpeechSynthesis()?.cancel()` khi unmount)
+
+### 5.2 Nâng cấp bảng Sổ từ sai (`/mistakes`) sang TanStack Table v9 (`@tanstack/react-table@9.3.7`)
+
+- [x] Cài `@tanstack/react-table@9.3.7` trong `next-app/package.json` & `pnpm-lock.yaml` (dùng API gốc v9 tree-shakeable `tableFeatures` + `useTable`, không dùng v8 legacy)
+- [x] Tạo `next-app/features/mistakes/mistakes-columns.tsx` với `createColumnHelper` và đủ 7 cột (`select`, `displaySurface`, `itemType` lọc `equalsString`, `hanViet`, `wrongCount` sortable, `lastWrongAtMs` sortable, `actions`)
+- [x] Tạo `next-app/features/mistakes/mistakes-table.tsx` với `getRowId: (row) => row.id`, controlled `sorting`/`columnFilters`/`rowSelection`/`pagination` (`pageSize: 20`, `autoResetPageIndex: true`), shadcn `Table` + `Pagination` tiếng Việt
+- [x] Cập nhật `next-app/app/mistakes/mistakes-client.tsx`: gộp đếm `kanjiMistakeCount` & `compoundMistakeCount` thành 1 vòng lặp `for`, chuyển chọn dòng sang `RowSelectionState` bền vững, giữ nguyên **Ôn các mục đã chọn** và **Đánh dấu đã thuộc**
+- [x] Xóa file cũ `next-app/features/mistakes/mistakes-table-section.tsx`
+
+### 5.3 Tối ưu Re-render, Event Listeners & Render danh sách dài
+
+- [x] Thêm `@utility cv-auto` (`content-visibility: auto; contain-intrinsic-size: auto 72px;`) trong `next-app/app/globals.css`, gắn lên từng nút Kanji trong `next-app/features/learn/kanji-grid.tsx` và từng nút nhóm (Bài học, Bộ thủ, Chủ đề) trong `next-app/features/learn/learn-group-sidebar.tsx`
+- [x] Bổ sung tìm kiếm nhanh dùng `useDeferredValue` + chuẩn hóa bỏ dấu tiếng Việt (`isSearchStale` giảm opacity) trong `next-app/features/learn/learn-workspace.tsx` và shadcn `InputGroup` + trạng thái rỗng trong `next-app/features/learn/kanji-grid.tsx`
+- [x] Ổn định global `keydown` listener bằng `React.useEffectEvent` trong `next-app/features/translator/kanji-translator-fab.tsx` (`[]`), `next-app/app/flashcards/flashcards-client.tsx` (`[session]`), và `next-app/components/theme-provider.tsx` (`[]`)
+
+### 5.4 View Transitions (Tùy chọn)
+
+- [ ] Chưa bật `experimental.viewTransition` / `<ViewTransition>` (hạng mục tùy chọn)
+
+### Nghiệm thu Pha 5
+
+- [x] `pnpm check` pass 100% (`tsc --noEmit` + `eslint` + `tsx --test`: 87/87 tests)
+- [x] `pnpm build` (Next.js 16.4.6 Turbopack) pass 100% (11 routes compile sạch)
+- [x] Kiểm tra tĩnh 14 file: 0 vi phạm rule shadcn (`space-y-*`, màu raw, HTML `<table>`/`<input>`, `abortRef`)
+- [x] Kiểm tra runtime `tsx` cho `queryOptions` và `useTable` TanStack Table v9 (lọc `ALL`/`KANJI`, phân trang 25 → 20+5, giữ `rowSelection` theo `id`) cùng SSR smoke test HTTP `200` (`/`, `/learn`, `/mistakes`, `/kanjivg/096fb.svg`, `/api/japanese-lookup?q=電車`)
+- [ ] Kiểm tra thủ công trên trình duyệt (`/learn` cache KanjiVG `電`, tìm kiếm nhanh, `KanjiTranslatorFab` `Alt+J` / `電車`, `/mistakes` lọc/sort/checkbox/phân trang — chưa thực hiện do chưa kết nối Chrome DevTools; người dùng tự kiểm tra sau)
+- [x] Tạo commit riêng cho Pha 5 (không gồm `docs/refactor_phase_5.md`)
+
+### Ghi chú nhỏ (Pha 5)
+
+- Ở `next-app/features/translator/kanji-translator-fab.tsx`, nút xóa `X` (`onClear`) hiện chỉ xóa `query` + `validationError`, chưa reset `submittedQuery` nên kết quả cũ vẫn hiển thị cho đến khi tra từ mới.

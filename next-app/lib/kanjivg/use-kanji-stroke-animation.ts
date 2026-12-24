@@ -1,17 +1,19 @@
 'use client'
 
 import * as React from 'react'
+import { useQuery } from '@tanstack/react-query'
 
-import { getKanjiSvgPath } from '@/lib/kanjivg/path'
-import { parseKanjiVgSvg, type ParsedKanjiVgSvg } from '@/lib/kanjivg/svg-parser'
+import { kanjiVgSvgQueryOptions } from '@/lib/kanjivg/queries'
 
 export type PlaybackSpeed = '0.5' | '1' | '2'
 export type LoadStatus = 'loading' | 'ready' | 'error'
 
 export function useKanjiStrokeAnimation(character: string, speed: PlaybackSpeed) {
-  const [status, setStatus] = React.useState<LoadStatus>('loading')
-  const [svgData, setSvgData] = React.useState<ParsedKanjiVgSvg | null>(null)
-  const [isPlaying, setIsPlaying] = React.useState(false)
+  const query = useQuery(kanjiVgSvgQueryOptions(character))
+  const svgData = query.data ?? null
+  const status: LoadStatus = query.isPending ? 'loading' : query.isError || !svgData ? 'error' : 'ready'
+
+  const [isPlaying, setIsPlaying] = React.useState(true)
   const [isFinished, setIsFinished] = React.useState(false)
   const [activeStrokeIndex, setActiveStrokeIndex] = React.useState(0)
 
@@ -46,55 +48,6 @@ export function useKanjiStrokeAnimation(character: string, speed: PlaybackSpeed)
     },
     [svgData]
   )
-
-  React.useEffect(() => {
-    let cancelled = false
-    const controller = new AbortController()
-
-    let svgPath: string
-    try {
-      svgPath = getKanjiSvgPath(character)
-    } catch {
-      queueMicrotask(() => {
-        if (!cancelled) setStatus('error')
-      })
-      return () => {
-        cancelled = true
-        controller.abort()
-      }
-    }
-
-    fetch(svgPath, { signal: controller.signal })
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return res.text()
-      })
-      .then((raw) => {
-        if (cancelled) return
-        const parsed = parseKanjiVgSvg(raw)
-        if (!parsed) {
-          setStatus('error')
-          return
-        }
-        activeIndexRef.current = 0
-        strokeProgressRef.current = 0
-        lengthsRef.current = []
-        lastFrameTimeRef.current = null
-        setSvgData(parsed)
-        setActiveStrokeIndex(0)
-        setIsFinished(false)
-        setStatus('ready')
-        setIsPlaying(true)
-      })
-      .catch(() => {
-        if (!cancelled) setStatus('error')
-      })
-
-    return () => {
-      cancelled = true
-      controller.abort()
-    }
-  }, [character])
 
   React.useEffect(() => {
     if (!isPlaying || status !== 'ready' || !svgData) {

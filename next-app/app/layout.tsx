@@ -3,6 +3,7 @@ import { Geist_Mono, Noto_Sans } from 'next/font/google'
 
 import './globals.css'
 import { AppShell } from '@/components/app-shell'
+import { QueryProvider } from '@/components/query-provider'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -40,9 +41,11 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <TooltipProvider>
-            <AppShell>{children}</AppShell>
-          </TooltipProvider>
+          <QueryProvider>
+            <TooltipProvider>
+              <AppShell>{children}</AppShell>
+            </TooltipProvider>
+          </QueryProvider>
           <Toaster position="top-right" />
         </ThemeProvider>
       </body>

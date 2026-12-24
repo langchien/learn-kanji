@@ -36,6 +36,15 @@ export interface LearnWorkspaceProps {
   initialKanjiId?: string
 }
 
+function normalizeSearchText(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .trim()
+}
+
 export function LearnWorkspace({ data, initialTab, initialGroupId, initialKanjiId }: LearnWorkspaceProps) {
   const router = useRouter()
   const [isPending, startTransition] = React.useTransition()
@@ -55,6 +64,9 @@ export function LearnWorkspace({ data, initialTab, initialGroupId, initialKanjiI
   const [isHanVietRecallOpen, setIsHanVietRecallOpen] = React.useState(false)
   const [kanjiEditSession, setKanjiEditSession] = React.useState(0)
   const [compoundEditState, setCompoundEditState] = React.useState<{ compound: LearnCompoundItem | null; open: boolean; session: number }>({ compound: null, open: false, session: 0 })
+  const [searchQuery, setSearchQuery] = React.useState('')
+  const deferredQuery = React.useDeferredValue(searchQuery)
+  const isSearchStale = searchQuery !== deferredQuery
 
   const getEffectiveKanji = React.useCallback(
     (id: string) => resolveEffectiveKanji(id, data.kanjisById, kanjiOverrides, compoundOverrides),
@@ -75,13 +87,45 @@ export function LearnWorkspace({ data, initialTab, initialGroupId, initialKanjiI
 
   const activeGroups = getGroupsByTab(data, activeTab)
   const activeGroup = activeGroups.find((g) => g.id === selectedGroupByTab[activeTab]) ?? activeGroups[0] ?? null
-  const activeKanjiIds = activeGroup?.kanjiIds ?? []
+  const activeKanjiIds = React.useMemo(() => activeGroup?.kanjiIds ?? [], [activeGroup])
+  const searchableKanjis = React.useMemo(
+    () =>
+      Object.values(data.kanjisById).map((k) => {
+        const ko = kanjiOverrides[k.id]
+        const hanViet = ko ? ko.hanViet : k.hanViet
+        const meaningVi = ko ? ko.meaningVi : k.meaningVi
+        return {
+          id: k.id,
+          character: k.character.toLowerCase(),
+          hanVietNorm: normalizeSearchText(hanViet),
+          meaningNorm: normalizeSearchText(meaningVi),
+        }
+      }),
+    [data.kanjisById, kanjiOverrides]
+  )
+  const normalizedDeferredQuery = normalizeSearchText(deferredQuery)
+  const isSearchActive = normalizedDeferredQuery.length > 0
+  const displayedKanjiIds = React.useMemo(() => {
+    const rawTrimmed = deferredQuery.trim().toLowerCase()
+    if (!rawTrimmed && !normalizedDeferredQuery) {
+      return activeKanjiIds
+    }
+    return searchableKanjis
+      .filter(
+        (entry) =>
+          (rawTrimmed.length > 0 && entry.character.includes(rawTrimmed)) ||
+          (normalizedDeferredQuery.length > 0 &&
+            (entry.hanVietNorm.includes(normalizedDeferredQuery) ||
+              entry.meaningNorm.includes(normalizedDeferredQuery)))
+      )
+      .map((entry) => entry.id)
+  }, [activeKanjiIds, deferredQuery, normalizedDeferredQuery, searchableKanjis])
   const resolvedKanjiId = activeKanjiIds.includes(selectedKanjiId) ? selectedKanjiId : (activeKanjiIds[0] ?? '')
   const selectedKanji = resolvedKanjiId ? getEffectiveKanji(resolvedKanjiId) : undefined
   const isSelectedKanjiLearned = selectedKanji ? isKanjiLearned(selectedKanji.id) : false
   const bulkLearnedState = getBulkLearnedActionState(activeKanjiIds, isKanjiLearned)
   const activeGroupLabel = getGroupLabel(activeGroup, activeTab)
-  const activeLearnedCount = getGroupLearnedCount(activeKanjiIds)
+  const activeLearnedCount = getGroupLearnedCount(displayedKanjiIds)
   const quizHref = activeGroup ? `/quiz?source=${activeTab}&id=${encodeURIComponent(activeGroup.id)}` : '/quiz'
   const printHref = activeGroup ? `/learn/print?tab=${activeTab}&group=${encodeURIComponent(activeGroup.id)}` : '/learn/print'
 
@@ -191,18 +235,22 @@ export function LearnWorkspace({ data, initialTab, initialGroupId, initialKanjiI
           <KanjiGrid
             activeTab={activeTab}
             hasActiveGroup={Boolean(activeGroup)}
-            activeKanjiIds={activeKanjiIds}
+            activeKanjiIds={displayedKanjiIds}
             activeLearnedCount={activeLearnedCount}
             resolvedKanjiId={resolvedKanjiId}
             printHref={printHref}
             isAllLearned={bulkLearnedState.isAllLearned}
             isPending={isPending}
             pendingAction={pendingAction}
+            searchQuery={searchQuery}
+            isSearchActive={isSearchActive}
+            isSearchStale={isSearchStale}
             getEffectiveKanji={getEffectiveKanji}
             isKanjiLearned={isKanjiLearned}
+            onSearchQueryChange={setSearchQuery}
             onToggleGroupLearned={handleToggleGroupLearned}
             onOpenHanVietRecall={() => setIsHanVietRecallOpen(true)}
-            onSelectKanji={setSelectedKanjiId}
+            onSelectKanji={(id) => (isSearchActive ? handleJumpToKanji(id) : setSelectedKanjiId(id))}
           />
         </CardContent>
       </Card>

@@ -132,7 +132,7 @@ export function LearnGroupSidebar({
                   key={lesson.id}
                   type="button"
                   variant={isSelected ? 'secondary' : 'ghost'}
-                  className="h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left"
+                  className="cv-auto h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left"
                   onClick={() => onSelectGroup('lesson', lesson.id)}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -169,7 +169,7 @@ export function LearnGroupSidebar({
                   key={radical.id}
                   type="button"
                   variant={isSelected ? 'secondary' : 'ghost'}
-                  className="h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left"
+                  className="cv-auto h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left"
                   onClick={() => onSelectGroup('radical', radical.id)}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -212,7 +212,7 @@ export function LearnGroupSidebar({
                   key={topic.id}
                   type="button"
                   variant={isSelected ? 'secondary' : 'ghost'}
-                  className="h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left"
+                  className="cv-auto h-auto w-full flex-col items-stretch gap-1.5 px-3 py-2 text-left"
                   onClick={() => onSelectGroup('topic', topic.id)}
                 >
                   <div className="flex items-center justify-between gap-2">

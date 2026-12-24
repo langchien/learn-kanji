@@ -172,33 +172,37 @@ export function FlashcardsClient({
     startButtonRef.current?.focus()
   }, [session, emptyResult, mode])
 
+  const handleGlobalKeyDown = React.useEffectEvent((event: KeyboardEvent) => {
+    if (event.defaultPrevented || event.repeat || event.isComposing) return
+    if (event.ctrlKey || event.metaKey || event.altKey) return
+
+    if (event.key === 'Enter') {
+      if (event.shiftKey || shouldLetTargetHandleEnter(event.target)) return
+      event.preventDefault()
+      startSession()
+      return
+    }
+
+    if (event.shiftKey || matchesClosest(event.target, TYPING_SELECTOR)) return
+    const key = event.key.toLowerCase()
+    if (key === 'd') {
+      event.preventDefault()
+      setMode('due')
+    } else if (key === 'a') {
+      event.preventDefault()
+      setMode('all')
+    }
+  })
+
   React.useEffect(() => {
     if (session) return
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.repeat || event.isComposing) return
-      if (event.ctrlKey || event.metaKey || event.altKey) return
-
-      if (event.key === 'Enter') {
-        if (event.shiftKey || shouldLetTargetHandleEnter(event.target)) return
-        event.preventDefault()
-        startSession()
-        return
-      }
-
-      if (event.shiftKey || matchesClosest(event.target, TYPING_SELECTOR)) return
-      const key = event.key.toLowerCase()
-      if (key === 'd') {
-        event.preventDefault()
-        setMode('due')
-      } else if (key === 'a') {
-        event.preventDefault()
-        setMode('all')
-      }
+      handleGlobalKeyDown(event)
     }
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [session, startSession])
+  }, [session])
 
   if (workspace.kanjis.length === 0) {
     return <FlashcardsEmptyWorkspaceCard />

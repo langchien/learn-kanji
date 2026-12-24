@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { BookOpenIcon, LanguagesIcon, XIcon } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -8,7 +9,10 @@ import { Kbd } from '@/components/ui/kbd'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Spinner } from '@/components/ui/spinner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import type { JapaneseLookupResult } from '@/lib/japanese-lookup-helpers'
+import {
+  japaneseLookupQueryOptions,
+  normalizeJapaneseLookupQuery,
+} from '@/lib/japanese-lookup-queries'
 import { KanjiBreakdownSection } from './translator-kanji-breakdown'
 import { getSelectedPageText, getSpeechSynthesis, speakJapaneseText, TranslatorPopoverHeader, TranslatorSearchForm } from './translator-popover-header'
 import { DirectTranslationSection, ExamplesSection, LocalCompoundBanner, WordResultCard } from './translator-word-card'
@@ -21,45 +25,48 @@ export function KanjiTranslatorFab() {
   const readingsSwitchId = React.useId()
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState('')
-  const [loading, setLoading] = React.useState(false)
-  const [error, setError] = React.useState<string | null>(null)
-  const [result, setResult] = React.useState<JapaneseLookupResult | null>(null)
+  const [submittedQuery, setSubmittedQuery] = React.useState('')
+  const [validationError, setValidationError] = React.useState<string | null>(null)
   const [speakingText, setSpeakingText] = React.useState<string | null>(null)
   const [showJapaneseReadings, setShowJapaneseReadings] = React.useState(false)
   const ttsSupported = React.useSyncExternalStore(subscribeNoop, getTtsClientSnapshot, getTtsServerSnapshot)
 
   const inputRef = React.useRef<HTMLInputElement | null>(null)
   const pendingSelectionRef = React.useRef<string>('')
-  const abortRef = React.useRef<AbortController | null>(null)
+
+  const lookupQuery = useQuery(japaneseLookupQueryOptions(submittedQuery))
+  const loading = lookupQuery.isFetching
+  const result = lookupQuery.data ?? null
+  const error =
+    validationError ??
+    (lookupQuery.isError
+      ? lookupQuery.error instanceof Error
+        ? lookupQuery.error.message
+        : 'Lỗi kết nối khi tra từ điển. Vui lòng thử lại.'
+      : null)
 
   React.useEffect(() => {
     return () => {
-      abortRef.current?.abort()
       getSpeechSynthesis()?.cancel()
     }
   }, [])
 
-  const runLookup = React.useCallback(async (rawInput: string) => {
-    const cleaned = rawInput.trim().replace(/\s+/g, ' ')
-    if (!cleaned) { setError('Hãy nhập chữ Kanji hoặc từ ghép để tra cứu.'); return }
-
-    abortRef.current?.abort()
-    const controller = new AbortController()
-    abortRef.current = controller
-    setLoading(true)
-    setError(null)
-    try {
-      const res = await fetch(`/api/japanese-lookup?q=${encodeURIComponent(cleaned)}`, { signal: controller.signal })
-      const payload = (await res.json()) as { data?: JapaneseLookupResult; error?: string }
-      if (!res.ok || !payload.data) { setError(payload.error ?? 'Không thể tra cứu từ lúc này.'); return }
-      setResult(payload.data)
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') return
-      setError('Lỗi kết nối khi tra từ điển. Vui lòng thử lại.')
-    } finally {
-      if (abortRef.current === controller) setLoading(false)
-    }
-  }, [])
+  const runLookup = React.useCallback(
+    (rawInput: string) => {
+      const cleaned = normalizeJapaneseLookupQuery(rawInput)
+      if (!cleaned) {
+        setValidationError('Hãy nhập chữ Kanji hoặc từ ghép để tra cứu.')
+        return
+      }
+      setValidationError(null)
+      if (cleaned === submittedQuery && lookupQuery.isError) {
+        void lookupQuery.refetch()
+        return
+      }
+      setSubmittedQuery(cleaned)
+    },
+    [submittedQuery, lookupQuery]
+  )
 
   const openWithSelection = React.useCallback(
     (selectedText?: string) => {
@@ -67,7 +74,7 @@ export function KanjiTranslatorFab() {
       setOpen(true)
       if (text) {
         setQuery(text)
-        void runLookup(text)
+        runLookup(text)
       }
       window.requestAnimationFrame(() => {
         inputRef.current?.focus()
@@ -77,17 +84,18 @@ export function KanjiTranslatorFab() {
     [runLookup]
   )
 
-  React.useEffect(() => {
-    const handleGlobalKeyDown = (event: KeyboardEvent) => {
-      if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 'j') {
-        event.preventDefault()
-        if (open) setOpen(false)
-        else openWithSelection(getSelectedPageText())
-      }
+  const handleGlobalKeyDown = React.useEffectEvent((event: KeyboardEvent) => {
+    if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 'j') {
+      event.preventDefault()
+      if (open) setOpen(false)
+      else openWithSelection(getSelectedPageText())
     }
+  })
+
+  React.useEffect(() => {
     window.addEventListener('keydown', handleGlobalKeyDown)
     return () => window.removeEventListener('keydown', handleGlobalKeyDown)
-  }, [open, openWithSelection])
+  }, [])
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen) {
@@ -109,16 +117,16 @@ export function KanjiTranslatorFab() {
       if (!clipText) return
       const truncated = clipText.slice(0, 40)
       setQuery(truncated)
-      void runLookup(truncated)
+      runLookup(truncated)
       inputRef.current?.focus()
     } catch {
-      setError('Trình duyệt chưa cấp quyền đọc clipboard.')
+      setValidationError('Trình duyệt chưa cấp quyền đọc clipboard.')
     }
   }
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    void runLookup(query)
+    runLookup(query)
   }
 
   const hasAnyResults =
@@ -174,10 +182,10 @@ export function KanjiTranslatorFab() {
             showJapaneseReadings={showJapaneseReadings}
             readingsSwitchId={readingsSwitchId}
             onQueryChange={setQuery}
-            onClear={() => { setQuery(''); setError(null); inputRef.current?.focus() }}
+            onClear={() => { setQuery(''); setValidationError(null); inputRef.current?.focus() }}
             onPaste={handlePaste}
             onSubmit={handleSubmit}
-            onSelectSample={(sample) => { setQuery(sample); void runLookup(sample) }}
+            onSelectSample={(sample) => { setQuery(sample); runLookup(sample) }}
             onShowJapaneseReadingsChange={setShowJapaneseReadings}
           />
           <div className="flex max-h-[min(54vh,410px)] flex-col gap-3.5 overflow-y-auto p-3.5">
@@ -191,7 +199,7 @@ export function KanjiTranslatorFab() {
               <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
                 <p>{error}</p>
                 {query.trim() && (
-                  <Button type="button" variant="outline" size="xs" onClick={() => void runLookup(query)} className="mt-2">
+                  <Button type="button" variant="outline" size="xs" onClick={() => runLookup(query)} className="mt-2">
                     Thử lại
                   </Button>
                 )}
