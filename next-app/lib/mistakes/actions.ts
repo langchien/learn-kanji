@@ -1,8 +1,17 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { z } from 'zod'
 
 import { prisma } from '@/lib/prisma'
+import { revalidateAfterMistakeMutation } from '@/lib/revalidate'
+
+const recordMistakeSchema = z.object({
+  itemType: z.enum(['KANJI', 'COMPOUND']),
+  kanjiId: z.string().trim().min(1).optional(),
+  compoundId: z.string().trim().min(1).optional(),
+})
+
+const mistakeIdsSchema = z.array(z.string().trim().min(1))
 
 export interface RecordMistakeInput {
   itemType: 'KANJI' | 'COMPOUND'
@@ -10,7 +19,12 @@ export interface RecordMistakeInput {
   compoundId?: string
 }
 
-export async function recordMistake(input: RecordMistakeInput) {
+export async function recordMistake(rawInput: RecordMistakeInput) {
+  const parsedInput = recordMistakeSchema.safeParse(rawInput)
+  if (!parsedInput.success) {
+    throw new Error(parsedInput.error.issues[0]?.message ?? 'Dữ liệu lỗi sai không hợp lệ.')
+  }
+  const input = parsedInput.data
   const now = new Date()
 
   if (input.itemType === 'KANJI') {
@@ -39,8 +53,7 @@ export async function recordMistake(input: RecordMistakeInput) {
       },
     })
 
-    revalidatePath('/mistakes')
-    revalidatePath('/quiz')
+    revalidateAfterMistakeMutation()
     return { ok: true as const, id: row.id, wrongCount: row.wrongCount }
   }
 
@@ -69,13 +82,16 @@ export async function recordMistake(input: RecordMistakeInput) {
     },
   })
 
-  revalidatePath('/mistakes')
-  revalidatePath('/quiz')
+  revalidateAfterMistakeMutation()
   return { ok: true as const, id: row.id, wrongCount: row.wrongCount }
 }
 
 export async function markMistakesMastered(ids: string[]) {
-  const uniqueIds = Array.from(new Set(ids.map((id) => id.trim()).filter(Boolean)))
+  const parsedIds = mistakeIdsSchema.safeParse(ids)
+  if (!parsedIds.success) {
+    throw new Error('Danh sách mã lỗi sai không hợp lệ.')
+  }
+  const uniqueIds = Array.from(new Set(parsedIds.data))
   if (uniqueIds.length === 0) {
     return { ok: true as const, count: 0 }
   }
@@ -89,7 +105,6 @@ export async function markMistakesMastered(ids: string[]) {
     },
   })
 
-  revalidatePath('/mistakes')
-  revalidatePath('/quiz')
+  revalidateAfterMistakeMutation()
   return { ok: true as const, count: result.count }
 }

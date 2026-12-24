@@ -1,3 +1,5 @@
+import { cache } from 'react'
+
 import { prisma } from '@/lib/prisma'
 
 import type {
@@ -77,7 +79,7 @@ function mapKanjiToInput(k: RawKanjiSelection): QuizKanjiInput {
   }
 }
 
-export async function loadQuizWorkspaceData(options?: {
+async function fetchQuizWorkspaceData(options?: {
   onlyLearned?: boolean
   includeQuizSets?: boolean
 }): Promise<QuizWorkspaceData> {
@@ -279,4 +281,19 @@ export async function loadQuizWorkspaceData(options?: {
     quizSets: quizSetOptions,
     variantToBaseRadicalMap,
   }
+}
+
+// React.cache so sánh tham số bằng Object.is, nên dùng tham số nguyên thủy để cache hit thật sự.
+const loadQuizWorkspaceDataCached = cache((onlyLearned: boolean, includeQuizSets: boolean) =>
+  fetchQuizWorkspaceData({ onlyLearned, includeQuizSets })
+)
+
+export function loadQuizWorkspaceData(options?: {
+  onlyLearned?: boolean
+  includeQuizSets?: boolean
+}): Promise<QuizWorkspaceData> {
+  return loadQuizWorkspaceDataCached(
+    Boolean(options?.onlyLearned),
+    options?.includeQuizSets ?? true
+  )
 }

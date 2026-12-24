@@ -1,3 +1,5 @@
+import { cache } from 'react'
+
 import { prisma } from '@/lib/prisma'
 import { loadQuizWorkspaceData } from '@/lib/quiz/queries'
 import { filterQuizScope, type ScopeFilterParams } from '@/lib/quiz/scope'
@@ -144,7 +146,7 @@ export async function getFlashcardDeck(params: GetFlashcardDeckParams): Promise<
  * - `learnedTotal`: tổng số thẻ hợp lệ từ nguồn đã học
  * (Tổng thẻ cần ôn trong chế độ "due" = `dueCount + newCount`)
  */
-export async function getFlashcardStats(): Promise<FlashcardStats> {
+export const getFlashcardStats = cache(async function getFlashcardStats(): Promise<FlashcardStats> {
   const now = new Date()
 
   const eligibleSrsWhere = {
@@ -194,4 +196,4 @@ export async function getFlashcardStats(): Promise<FlashcardStats> {
     newCount,
     learnedTotal,
   }
-}
+})

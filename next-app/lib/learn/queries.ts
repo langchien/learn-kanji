@@ -1,3 +1,6 @@
+import { cache } from 'react'
+
+import type { Prisma } from '@/generated/prisma/client'
 import { prisma } from '@/lib/prisma'
 
 import { buildRadicalGroup } from './radical-group'
@@ -10,42 +13,104 @@ import type {
   LearnTopicGroup,
 } from './types'
 
+const learnKanjiSelect = {
+  id: true,
+  character: true,
+  hanViet: true,
+  meaningVi: true,
+  mnemonic: true,
+  jlptLevel: true,
+  similarKanjis: true,
+  isLearned: true,
+  radicals: {
+    select: {
+      isPrimary: true,
+      radical: {
+        select: {
+          id: true,
+          symbol: true,
+          nameVi: true,
+          meaningVi: true,
+          variantOfId: true,
+          variantOf: {
+            select: { id: true, symbol: true, nameVi: true, meaningVi: true },
+          },
+        },
+      },
+    },
+  },
+  topics: {
+    select: { topic: { select: { id: true, name: true } } },
+  },
+  lessons: {
+    select: {
+      orderIndex: true,
+      lesson: { select: { id: true, code: true, title: true, jlptLevel: true, orderIndex: true } },
+    },
+  },
+  compounds: {
+    orderBy: [{ compound: { word: 'asc' } }, { position: 'asc' }],
+    select: {
+      position: true,
+      compound: { select: { id: true, word: true, hanViet: true, meaningVi: true, note: true } },
+    },
+  },
+} satisfies Prisma.KanjiSelect
 /**
  * Fetch all data needed for `/learn`:
  * - 2D navigation groups (`lessons`, base `radicals` with merged variants, `topics`)
  * - Complete Kanji detail records including `similarKanjis` DB existence lookup
  */
-export async function getLearnPageData(): Promise<LearnPageData> {
-  const rawKanjis = await prisma.kanji.findMany({
-    orderBy: [{ createdAt: 'asc' }, { character: 'asc' }],
-    include: {
-      radicals: {
-        include: {
-          radical: {
-            include: {
-              variantOf: true,
-            },
+export const getLearnPageData = cache(async function getLearnPageData(): Promise<LearnPageData> {
+  const [rawKanjis, rawLessons, rawBaseRadicals, rawTopics] = await Promise.all([
+    prisma.kanji.findMany({
+      orderBy: [{ createdAt: 'asc' }, { character: 'asc' }],
+      select: learnKanjiSelect,
+    }),
+    prisma.lesson.findMany({
+      orderBy: [{ orderIndex: 'asc' }, { code: 'asc' }],
+      select: {
+        id: true,
+        code: true,
+        title: true,
+        jlptLevel: true,
+        orderIndex: true,
+        kanjis: {
+          orderBy: [{ orderIndex: 'asc' }],
+          select: { kanjiId: true },
+        },
+      },
+    }),
+    prisma.radical.findMany({
+      where: { variantOfId: null },
+      orderBy: [{ nameVi: 'asc' }, { symbol: 'asc' }],
+      select: {
+        id: true,
+        symbol: true,
+        nameVi: true,
+        meaningVi: true,
+        kanjis: { select: { kanjiId: true } },
+        variants: {
+          orderBy: [{ symbol: 'asc' }],
+          select: {
+            id: true,
+            symbol: true,
+            nameVi: true,
+            meaningVi: true,
+            kanjis: { select: { kanjiId: true } },
           },
         },
       },
-      topics: {
-        include: {
-          topic: true,
-        },
+    }),
+    prisma.topic.findMany({
+      orderBy: [{ name: 'asc' }],
+      select: {
+        id: true,
+        name: true,
+        kanjis: { select: { kanjiId: true } },
       },
-      lessons: {
-        include: {
-          lesson: true,
-        },
-      },
-      compounds: {
-        orderBy: [{ compound: { word: 'asc' } }, { position: 'asc' }],
-        include: {
-          compound: true,
-        },
-      },
-    },
-  })
+    }),
+  ])
 
   if (rawKanjis.length === 0) {
     return {
@@ -58,32 +123,12 @@ export async function getLearnPageData(): Promise<LearnPageData> {
     }
   }
 
-  const allSimilarChars = new Set<string>()
-  for (const k of rawKanjis) {
-    for (const ch of k.similarKanjis) {
-      if (ch && ch !== k.character) {
-        allSimilarChars.add(ch)
-      }
-    }
-  }
-
-  const existingSimilarKanjis =
-    allSimilarChars.size > 0
-      ? await prisma.kanji.findMany({
-          where: {
-            character: { in: Array.from(allSimilarChars) },
-          },
-          select: {
-            id: true,
-            character: true,
-            hanViet: true,
-            meaningVi: true,
-          },
-        })
-      : []
-
-  const similarByChar = new Map(existingSimilarKanjis.map((item) => [item.character, item]))
-
+  const similarByChar = new Map(
+    rawKanjis.map((k) => [
+      k.character,
+      { id: k.id, character: k.character, hanViet: k.hanViet, meaningVi: k.meaningVi },
+    ])
+  )
   const kanjisById: Record<string, LearnKanjiDetail> = {}
   let totalLearned = 0
 
@@ -181,43 +226,6 @@ export async function getLearnPageData(): Promise<LearnPageData> {
     }
   }
 
-  const [rawLessons, rawBaseRadicals, rawTopics] = await Promise.all([
-    prisma.lesson.findMany({
-      orderBy: [{ orderIndex: 'asc' }, { code: 'asc' }],
-      include: {
-        kanjis: {
-          orderBy: [{ orderIndex: 'asc' }],
-          select: { kanjiId: true },
-        },
-      },
-    }),
-    prisma.radical.findMany({
-      where: { variantOfId: null },
-      orderBy: [{ nameVi: 'asc' }, { symbol: 'asc' }],
-      include: {
-        kanjis: {
-          select: { kanjiId: true },
-        },
-        variants: {
-          orderBy: [{ symbol: 'asc' }],
-          include: {
-            kanjis: {
-              select: { kanjiId: true },
-            },
-          },
-        },
-      },
-    }),
-    prisma.topic.findMany({
-      orderBy: [{ name: 'asc' }],
-      include: {
-        kanjis: {
-          select: { kanjiId: true },
-        },
-      },
-    }),
-  ])
-
   const lessons: LearnLessonGroup[] = rawLessons
     .map((lesson) => {
       const kanjiIds = lesson.kanjis.map((lk) => lk.kanjiId).filter((id) => Boolean(kanjisById[id]))
@@ -269,4 +277,4 @@ export async function getLearnPageData(): Promise<LearnPageData> {
     topics,
     kanjisById,
   }
-}
+})

@@ -13,7 +13,8 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { loadFlashcardDeck, type FlashcardDeckMode } from '@/app/flashcards/actions'
+import { loadFlashcardDeck } from '@/lib/flashcard/actions'
+import type { FlashcardDeckMode } from '@/lib/flashcard/types'
 import { FlashcardPlayer } from '@/components/flashcard/flashcard-player'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'

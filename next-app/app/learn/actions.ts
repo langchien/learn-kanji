@@ -1,6 +1,5 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 
 import {
@@ -14,6 +13,7 @@ import {
 import type { LearnCompoundItem, LearnSimilarKanjiItem } from '@/lib/learn/types'
 import { dedupeNonEmptyKanjiIds } from '@/lib/learn/bulk-learned'
 import { prisma } from '@/lib/prisma'
+import { revalidateAfterLearnMutation } from '@/lib/revalidate'
 
 const toggleKanjiLearnedSchema = z.object({
   kanjiId: z.string().trim().min(1, 'Thiếu mã chữ Hán'),
@@ -66,11 +66,7 @@ export interface UpdateCompoundInlineResult {
 }
 
 function revalidateLearnRelatedPaths() {
-  revalidatePath('/learn')
-  revalidatePath('/review')
-  revalidatePath('/quiz')
-  revalidatePath('/mistakes')
-  revalidatePath('/')
+  revalidateAfterLearnMutation()
 }
 
 export async function toggleKanjiLearned(

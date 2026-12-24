@@ -1,3 +1,5 @@
+import { cache } from 'react'
+
 import { getFlashcardStats } from '@/lib/flashcard/queries'
 import { prisma } from '@/lib/prisma'
 
@@ -20,7 +22,7 @@ export type {
 /**
  * Load live PostgreSQL statistics and progress summaries for the `/` dashboard.
  */
-export async function getDashboardData(): Promise<DashboardData> {
+export const getDashboardData = cache(async function getDashboardData(): Promise<DashboardData> {
   const [
     totalKanjis,
     learnedKanjis,
@@ -128,4 +130,4 @@ export async function getDashboardData(): Promise<DashboardData> {
     quizSetsCount,
     flashcardStats,
   }
-}
+})

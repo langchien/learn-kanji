@@ -1,6 +1,6 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { z } from 'zod'
 
 import {
   executeQuizSetImport,
@@ -16,6 +16,14 @@ import {
   type LessonImportPreview,
   type LessonImportResult,
 } from '@/lib/import/upsert-lesson'
+import { revalidateAfterImport } from '@/lib/revalidate'
+
+const rawJsonSchema = z.string().trim().min(1, 'Nội dung JSON không được để trống.')
+
+function inputIssue(rawJson: unknown) {
+  const parsed = rawJsonSchema.safeParse(rawJson)
+  return parsed.success ? null : [{ path: 'input', message: parsed.error.issues[0].message }]
+}
 
 export type LessonPreviewActionState = {
   ok: boolean
@@ -45,17 +53,14 @@ export type QuizImportActionState = {
   result: QuizSetImportResult | null
 }
 
-function revalidateAppRoutes() {
-  revalidatePath('/learn')
-  revalidatePath('/review')
-  revalidatePath('/quiz')
-  revalidatePath('/import')
-  revalidatePath('/')
-}
-
 export async function previewLessonImportAction(
   rawJson: string
 ): Promise<LessonPreviewActionState> {
+  const inputErrors = inputIssue(rawJson)
+  if (inputErrors) {
+    return { ok: false, errors: inputErrors, warnings: [], preview: null }
+  }
+
   const validation = validateLessonImport(rawJson)
   if (!validation.ok || !validation.data) {
     return {
@@ -87,6 +92,11 @@ export async function previewLessonImportAction(
 }
 
 export async function confirmLessonImportAction(rawJson: string): Promise<LessonImportActionState> {
+  const inputErrors = inputIssue(rawJson)
+  if (inputErrors) {
+    return { ok: false, errors: inputErrors, warnings: [], result: null }
+  }
+
   const validation = validateLessonImport(rawJson)
   if (!validation.ok || !validation.data) {
     return {
@@ -99,7 +109,7 @@ export async function confirmLessonImportAction(rawJson: string): Promise<Lesson
 
   try {
     const result = await executeLessonImport(validation.data)
-    revalidateAppRoutes()
+    revalidateAfterImport()
     return {
       ok: true,
       errors: [],
@@ -119,6 +129,11 @@ export async function confirmLessonImportAction(rawJson: string): Promise<Lesson
 }
 
 export async function previewQuizSetImportAction(rawJson: string): Promise<QuizPreviewActionState> {
+  const inputErrors = inputIssue(rawJson)
+  if (inputErrors) {
+    return { ok: false, errors: inputErrors, warnings: [], preview: null }
+  }
+
   const validation = validateQuizSetImport(rawJson)
   if (!validation.ok || !validation.data) {
     return {
@@ -155,6 +170,11 @@ export async function previewQuizSetImportAction(rawJson: string): Promise<QuizP
 }
 
 export async function confirmQuizSetImportAction(rawJson: string): Promise<QuizImportActionState> {
+  const inputErrors = inputIssue(rawJson)
+  if (inputErrors) {
+    return { ok: false, errors: inputErrors, warnings: [], result: null }
+  }
+
   const validation = validateQuizSetImport(rawJson)
   if (!validation.ok || !validation.data) {
     return {
@@ -177,7 +197,7 @@ export async function confirmQuizSetImportAction(rawJson: string): Promise<QuizI
     }
 
     const result = await executeQuizSetImport(validation.data)
-    revalidateAppRoutes()
+    revalidateAfterImport()
     return {
       ok: true,
       errors: [],

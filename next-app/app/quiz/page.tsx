@@ -22,14 +22,34 @@ export default async function QuizPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const params = await searchParams
-  const workspace = await loadQuizWorkspaceData({
-    onlyLearned: false,
-    includeQuizSets: true,
-  })
-
   const rawSource = getSingleParam(params.source)
   const rawId = getSingleParam(params.id)
   const rawIds = getSingleParam(params.ids)
+
+  const parsedMistakeIds =
+    rawSource === 'mistakes' && rawIds
+      ? rawIds
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean)
+      : []
+
+  const [workspace, mistakeRows] = await Promise.all([
+    loadQuizWorkspaceData({ onlyLearned: false, includeQuizSets: true }),
+    parsedMistakeIds.length > 0
+      ? prisma.mistakeBank.findMany({
+          where: { id: { in: parsedMistakeIds }, status: 'ACTIVE' },
+          select: {
+            id: true,
+            itemType: true,
+            kanjiId: true,
+            compoundId: true,
+            kanji: { select: { character: true, hanViet: true } },
+            compound: { select: { word: true, hanViet: true } },
+          },
+        })
+      : Promise.resolve([]),
+  ])
 
   let initialSource: QuizSourceMode = 'all'
   let initialTargetId: string | undefined
@@ -60,32 +80,10 @@ export default async function QuizPage({
       const matched = workspace.quizSets.find((qs) => qs.id === rawId)
       if (matched) initialTargetId = matched.id
     }
-  } else if (rawSource === 'mistakes' && rawIds) {
-    const parsedIds = rawIds
-      .split(',')
-      .map((item) => item.trim())
-      .filter(Boolean)
+  } else if (rawSource === 'mistakes' && parsedMistakeIds.length > 0) {
+    const rows = mistakeRows
 
-    if (parsedIds.length > 0) {
-      const rows = await prisma.mistakeBank.findMany({
-        where: {
-          id: { in: parsedIds },
-          status: 'ACTIVE',
-        },
-        select: {
-          id: true,
-          itemType: true,
-          kanjiId: true,
-          compoundId: true,
-          kanji: {
-            select: { character: true, hanViet: true },
-          },
-          compound: {
-            select: { word: true, hanViet: true },
-          },
-        },
-      })
-
+    {
       if (rows.length > 0) {
         initialSource = 'mistakes'
         initialMistakeSelection = {

@@ -1,30 +1,94 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
+import { z } from 'zod'
 
 import { recordMistake } from '@/lib/mistakes/actions'
 import { prisma } from '@/lib/prisma'
+import { revalidateAfterFlashcardMutation } from '@/lib/revalidate'
+import type { ScopeFilterParams } from '@/lib/quiz/scope'
+import { getFlashcardDeck } from './queries'
 
 import { scheduleNext } from './srs'
 import {
   FLASHCARD_GRADES,
+  type FlashcardDeckMode,
   type FlashcardGrade,
   type FlashcardGradeSnapshot,
-  type FlashcardItemType,
+  type FlashcardItem,
+  type FlashcardItemFilter,
   type FlashcardSrsState,
   type GradeFlashcardInput,
   type GradeFlashcardResult,
   type UndoFlashcardGradeResult,
 } from './types'
 
-function isValidItemType(value: unknown): value is FlashcardItemType {
-  return value === 'KANJI' || value === 'COMPOUND'
-}
+const itemTypeSchema = z.enum(['KANJI', 'COMPOUND'])
+const itemIdSchema = z.string().trim().min(1, 'Thiếu mã định danh thẻ.')
 
-function isValidGrade(value: unknown): value is FlashcardGrade {
-  return typeof value === 'string' && (FLASHCARD_GRADES as readonly string[]).includes(value)
-}
+const srsStateSchema = z.object({
+  ease: z.number().finite(),
+  intervalDays: z.number().finite().min(0),
+  repetitions: z.number().int().min(0),
+  lapses: z.number().int().min(0),
+  dueAt: z.string().refine((v) => !Number.isNaN(Date.parse(v)), 'Ngày đến hạn không hợp lệ.'),
+  lastReviewedAt: z
+    .string()
+    .refine((v) => !Number.isNaN(Date.parse(v)), 'Ngày ôn gần nhất không hợp lệ.')
+    .nullable(),
+})
 
+const gradeInputSchema = z.object({
+  itemType: itemTypeSchema,
+  itemId: itemIdSchema,
+  grade: z.enum(FLASHCARD_GRADES as [FlashcardGrade, ...FlashcardGrade[]]),
+})
+
+const snapshotSchema = z.object({
+  itemType: itemTypeSchema,
+  itemId: itemIdSchema,
+  previous: srsStateSchema.nullable(),
+})
+
+const loadDeckSchema = z.object({
+  scope: z.custom<ScopeFilterParams>((v) => typeof v === 'object' && v !== null),
+  mode: z.enum(['due', 'all']),
+  filter: z.enum(['all', 'kanji', 'compound']).optional(),
+  limit: z.number().int().min(1).max(500).nullish(),
+})
+
+export type LoadFlashcardDeckResult =
+  { ok: true; cards: FlashcardItem[] } | { ok: false; error: string }
+
+/**
+ * Server action cho màn cấu hình /flashcards: lấy bộ thẻ theo phạm vi + chế độ.
+ */
+export async function loadFlashcardDeck(input: {
+  scope: ScopeFilterParams
+  mode: FlashcardDeckMode
+  limit?: number | null
+  filter?: FlashcardItemFilter
+}): Promise<LoadFlashcardDeckResult> {
+  const parsed = loadDeckSchema.safeParse({
+    ...input,
+    limit: typeof input?.limit === 'number' ? Math.floor(input.limit) : input?.limit,
+  })
+  if (!parsed.success) {
+    return { ok: false, error: 'Tham số tải bộ thẻ không hợp lệ.' }
+  }
+
+  try {
+    const cards = await getFlashcardDeck({
+      scope: input.scope,
+      mode: parsed.data.mode,
+      limit: parsed.data.limit ?? undefined,
+      filter: parsed.data.filter ?? 'all',
+    })
+    return { ok: true, cards }
+  } catch (error) {
+    console.error('loadFlashcardDeck failed', error)
+    return { ok: false, error: 'Không tải được bộ thẻ. Vui lòng thử lại.' }
+  }
+}
 function rowToSrsState(row: {
   ease: number
   intervalDays: number
@@ -54,17 +118,16 @@ function stateToDbFields(state: FlashcardSrsState) {
   }
 }
 
-export async function gradeFlashcard(input: GradeFlashcardInput): Promise<GradeFlashcardResult> {
-  if (!isValidItemType(input?.itemType)) {
-    return { ok: false, error: 'Loại thẻ không hợp lệ.' }
+export async function gradeFlashcard(rawInput: GradeFlashcardInput): Promise<GradeFlashcardResult> {
+  const parsedInput = gradeInputSchema.safeParse(rawInput)
+  if (!parsedInput.success) {
+    return {
+      ok: false,
+      error: parsedInput.error.issues[0]?.message ?? 'Dữ liệu chấm thẻ không hợp lệ.',
+    }
   }
-  const itemId = typeof input.itemId === 'string' ? input.itemId.trim() : ''
-  if (!itemId) {
-    return { ok: false, error: 'Thiếu mã định danh thẻ.' }
-  }
-  if (!isValidGrade(input.grade)) {
-    return { ok: false, error: 'Mức tự chấm không hợp lệ.' }
-  }
+  const input = parsedInput.data
+  const itemId = input.itemId
 
   const now = new Date()
 
@@ -155,8 +218,7 @@ export async function gradeFlashcard(input: GradeFlashcardInput): Promise<GradeF
       )
     }
 
-    revalidatePath('/flashcards')
-    revalidatePath('/')
+    revalidateAfterFlashcardMutation()
 
     return { ok: true, state, snapshot }
   } catch (err) {
@@ -171,15 +233,14 @@ export async function gradeFlashcard(input: GradeFlashcardInput): Promise<GradeF
 }
 
 export async function undoFlashcardGrade(
-  snapshot: FlashcardGradeSnapshot
+  rawSnapshot: FlashcardGradeSnapshot
 ): Promise<UndoFlashcardGradeResult> {
-  if (!isValidItemType(snapshot?.itemType)) {
-    return { ok: false, error: 'Loại thẻ hoàn tác không hợp lệ.' }
+  const parsedSnapshot = snapshotSchema.safeParse(rawSnapshot)
+  if (!parsedSnapshot.success) {
+    return { ok: false, error: 'Dữ liệu hoàn tác không hợp lệ.' }
   }
-  const itemId = typeof snapshot.itemId === 'string' ? snapshot.itemId.trim() : ''
-  if (!itemId) {
-    return { ok: false, error: 'Thiếu mã định danh thẻ cần hoàn tác.' }
-  }
+  const snapshot = parsedSnapshot.data
+  const itemId = snapshot.itemId
 
   try {
     if (snapshot.previous === null) {
@@ -219,8 +280,7 @@ export async function undoFlashcardGrade(
       }
     }
 
-    revalidatePath('/flashcards')
-    revalidatePath('/')
+    revalidateAfterFlashcardMutation()
 
     return { ok: true }
   } catch {

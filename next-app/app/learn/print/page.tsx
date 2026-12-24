@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { cache } from 'react'
 import { ArrowLeftIcon, BookOpenIcon, FileJsonIcon } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -16,8 +15,6 @@ export const dynamic = 'force-dynamic'
 interface LearnPrintPageProps {
   searchParams?: Promise<Record<string, string | string[] | undefined>>
 }
-
-const getCachedLearnData = cache(getLearnPageData)
 
 function getSingleParam(value: string | string[] | undefined): string | undefined {
   return typeof value === 'string' && value.trim().length > 0 ? value.trim() : undefined
@@ -58,7 +55,7 @@ function buildGroupOptions(data: LearnPageData, tab: LearnTabKey): PrintGroupOpt
 
 export async function generateMetadata({ searchParams }: LearnPrintPageProps): Promise<Metadata> {
   const [data, params] = await Promise.all([
-    getCachedLearnData(),
+    getLearnPageData(),
     searchParams ?? Promise.resolve<Record<string, string | string[] | undefined>>({}),
   ])
 
@@ -84,7 +81,7 @@ export async function generateMetadata({ searchParams }: LearnPrintPageProps): P
 
 export default async function LearnPrintPage({ searchParams }: LearnPrintPageProps) {
   const [data, params] = await Promise.all([
-    getCachedLearnData(),
+    getLearnPageData(),
     searchParams ?? Promise.resolve<Record<string, string | string[] | undefined>>({}),
   ])
 
