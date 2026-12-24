@@ -4,21 +4,20 @@ import path from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-const lessonOrderUrl = new URL('./lesson-order.ts', import.meta.url).href
-const lessonSchemaUrl = new URL('./lesson-schema.ts', import.meta.url).href
-const quizSchemaUrl = new URL('./quiz-set-schema.ts', import.meta.url).href
-const promptsUrl = new URL('./prompts.ts', import.meta.url).href
-
-const { computeLessonOrderIndex } = (await import(
-  lessonOrderUrl
-)) as typeof import('./lesson-order')
-const { validateLessonImport } = (await import(lessonSchemaUrl)) as typeof import('./lesson-schema')
-const { validateQuizSetImport } = (await import(
-  quizSchemaUrl
-)) as typeof import('./quiz-set-schema')
-const { LESSON_IMPORT_PROMPT, GEMINI_QUIZ_EXPORT_PROMPT } = (await import(
-  promptsUrl
-)) as typeof import('./prompts')
+import {
+  executeLessonImport,
+  runLessonImportPipeline,
+} from '@/features/import/pipeline/execute-lesson-import'
+import {
+  collectUniqueCompounds,
+  previewLessonImport,
+  type LessonPreviewDbClient,
+} from '@/features/import/pipeline/preview-lesson'
+import type { Prisma } from '@/generated/prisma/client'
+import { computeLessonOrderIndex } from '@/lib/import/lesson-order'
+import { validateLessonImport } from '@/lib/import/lesson-schema'
+import { GEMINI_QUIZ_EXPORT_PROMPT, LESSON_IMPORT_PROMPT } from '@/lib/import/prompts'
+import { validateQuizSetImport } from '@/lib/import/quiz-set-schema'
 
 function makeBaseLesson(): {
   lesson: { code: string; title: string; jlpt_level: string | null }
@@ -134,6 +133,417 @@ function makeBaseQuizSet(): {
         ],
       },
     ],
+  }
+}
+
+type MockKanjiRow = {
+  id: string
+  character: string
+  hanViet: string
+  meaningVi: string
+  mnemonic: string
+  jlptLevel: string | null
+  similarKanjis: string[]
+  isLearned: boolean
+}
+
+type MockRadicalRow = {
+  id: string
+  symbol: string
+  nameVi: string
+  meaningVi: string
+  variantOfId: string | null
+}
+
+type MockCompoundRow = {
+  id: string
+  word: string
+  hanViet: string
+  meaningVi: string
+  note: string | null
+}
+
+type MockQuizQuestionRow = {
+  id: string
+  targetKanjiChar: string | null
+  targetKanjiId: string | null
+  targetCompoundWord: string | null
+  targetCompoundId: string | null
+}
+
+function createInMemoryImportTx() {
+  let seq = 1
+  const nextId = (prefix: string) => `${prefix}-${seq++}`
+
+  const lessons = new Map<
+    string,
+    { id: string; code: string; title: string; jlptLevel: string | null; orderIndex: number }
+  >()
+  const radicals = new Map<string, MockRadicalRow>()
+  const topics = new Map<string, { id: string; name: string }>()
+  const kanjis = new Map<string, MockKanjiRow>()
+  const lessonKanjis = new Map<string, { lessonId: string; kanjiId: string; orderIndex: number }>()
+  const kanjiTopics = new Set<string>()
+  const kanjiRadicals = new Map<
+    string,
+    { kanjiId: string; radicalId: string; isPrimary: boolean }
+  >()
+  const compounds = new Map<string, MockCompoundRow>()
+  const compoundKanjis = new Map<
+    string,
+    { compoundId: string; kanjiId: string; position: number }
+  >()
+  const quizQuestions: MockQuizQuestionRow[] = []
+
+  const kanjiUpsertPayloads: Array<{
+    create: Record<string, unknown>
+    update: Record<string, unknown>
+  }> = []
+  const stepTrace: string[] = []
+
+  const tx = {
+    lesson: {
+      findUnique: async ({ where }: { where: { code: string } }) => {
+        stepTrace.push('lesson.findUnique')
+        const found = lessons.get(where.code)
+        return found ? { id: found.id } : null
+      },
+      upsert: async ({
+        where,
+        create,
+        update,
+      }: {
+        where: { code: string }
+        create: { code: string; title: string; jlptLevel: string | null; orderIndex: number }
+        update: { title: string; jlptLevel: string | null; orderIndex: number }
+      }) => {
+        stepTrace.push('lesson.upsert')
+        const existing = lessons.get(where.code)
+        if (existing) {
+          const updated = { ...existing, ...update }
+          lessons.set(where.code, updated)
+          return updated
+        }
+        const created = { id: nextId('lesson'), ...create }
+        lessons.set(where.code, created)
+        return created
+      },
+    },
+    radical: {
+      findUnique: async ({ where }: { where: { symbol: string } }) => {
+        stepTrace.push(`radical.findUnique:${where.symbol}`)
+        const found = radicals.get(where.symbol)
+        return found ? { id: found.id } : null
+      },
+      create: async ({
+        data,
+      }: {
+        data: { symbol: string; nameVi: string; meaningVi: string; variantOfId?: string | null }
+      }) => {
+        stepTrace.push(`radical.create:${data.symbol}`)
+        const created: MockRadicalRow = {
+          id: nextId('rad'),
+          symbol: data.symbol,
+          nameVi: data.nameVi,
+          meaningVi: data.meaningVi,
+          variantOfId: data.variantOfId ?? null,
+        }
+        radicals.set(created.symbol, created)
+        return { id: created.id }
+      },
+      upsert: async ({
+        where,
+        create,
+        update,
+      }: {
+        where: { symbol: string }
+        create: { symbol: string; nameVi: string; meaningVi: string; variantOfId?: string | null }
+        update: { nameVi: string; meaningVi: string; variantOfId?: string | null }
+      }) => {
+        stepTrace.push(`radical.upsert:${where.symbol}`)
+        const existing = radicals.get(where.symbol)
+        if (existing) {
+          const updated: MockRadicalRow = {
+            ...existing,
+            nameVi: update.nameVi,
+            meaningVi: update.meaningVi,
+            variantOfId:
+              update.variantOfId !== undefined ? update.variantOfId : existing.variantOfId,
+          }
+          radicals.set(where.symbol, updated)
+          return { id: updated.id, symbol: updated.symbol }
+        }
+        const created: MockRadicalRow = {
+          id: nextId('rad'),
+          symbol: create.symbol,
+          nameVi: create.nameVi,
+          meaningVi: create.meaningVi,
+          variantOfId: create.variantOfId ?? null,
+        }
+        radicals.set(where.symbol, created)
+        return { id: created.id, symbol: created.symbol }
+      },
+    },
+    topic: {
+      upsert: async ({ where, create }: { where: { name: string }; create: { name: string } }) => {
+        stepTrace.push(`topic.upsert:${where.name}`)
+        const existing = topics.get(where.name)
+        if (existing) return existing
+        const created = { id: nextId('topic'), name: create.name }
+        topics.set(where.name, created)
+        return created
+      },
+    },
+    kanji: {
+      findMany: async ({ where }: { where: { character: { in: string[] } } }) => {
+        stepTrace.push('kanji.findMany')
+        const wanted = new Set(where.character.in)
+        return Array.from(kanjis.values())
+          .filter((k) => wanted.has(k.character))
+          .map((k) => ({
+            id: k.id,
+            character: k.character,
+            similarKanjis: [...k.similarKanjis],
+          }))
+      },
+      upsert: async ({
+        where,
+        create,
+        update,
+      }: {
+        where: { character: string }
+        create: Record<string, unknown>
+        update: Record<string, unknown>
+      }) => {
+        stepTrace.push(`kanji.upsert:${where.character}`)
+        kanjiUpsertPayloads.push({ create: { ...create }, update: { ...update } })
+
+        const existing = kanjis.get(where.character)
+        if (existing) {
+          const updated: MockKanjiRow = {
+            ...existing,
+            hanViet: update.hanViet as string,
+            meaningVi: update.meaningVi as string,
+            mnemonic: update.mnemonic as string,
+            jlptLevel: (update.jlptLevel as string | null) ?? null,
+            similarKanjis: [...(update.similarKanjis as string[])],
+            ...(Object.prototype.hasOwnProperty.call(update, 'isLearned')
+              ? { isLearned: Boolean(update.isLearned) }
+              : {}),
+          }
+          kanjis.set(where.character, updated)
+          return { id: updated.id }
+        }
+
+        const created: MockKanjiRow = {
+          id: nextId('kanji'),
+          character: create.character as string,
+          hanViet: create.hanViet as string,
+          meaningVi: create.meaningVi as string,
+          mnemonic: create.mnemonic as string,
+          jlptLevel: (create.jlptLevel as string | null) ?? null,
+          similarKanjis: [...(create.similarKanjis as string[])],
+          isLearned: Object.prototype.hasOwnProperty.call(create, 'isLearned')
+            ? Boolean(create.isLearned)
+            : false,
+        }
+        kanjis.set(where.character, created)
+        return { id: created.id }
+      },
+    },
+    lessonKanji: {
+      upsert: async ({
+        where,
+        create,
+        update,
+      }: {
+        where: { lessonId_kanjiId: { lessonId: string; kanjiId: string } }
+        create: { lessonId: string; kanjiId: string; orderIndex: number }
+        update: { orderIndex: number }
+      }) => {
+        const key = `${where.lessonId_kanjiId.lessonId}:${where.lessonId_kanjiId.kanjiId}`
+        const existing = lessonKanjis.get(key)
+        if (existing) {
+          lessonKanjis.set(key, { ...existing, orderIndex: update.orderIndex })
+        } else {
+          lessonKanjis.set(key, { ...create })
+        }
+      },
+    },
+    kanjiTopic: {
+      createMany: async ({ data }: { data: Array<{ kanjiId: string; topicId: string }> }) => {
+        let count = 0
+        for (const item of data) {
+          const key = `${item.kanjiId}:${item.topicId}`
+          if (!kanjiTopics.has(key)) {
+            kanjiTopics.add(key)
+            count++
+          }
+        }
+        return { count }
+      },
+    },
+    kanjiRadical: {
+      updateMany: async ({
+        where,
+        data,
+      }: {
+        where: { kanjiId: string }
+        data: { isPrimary: boolean }
+      }) => {
+        let count = 0
+        for (const [key, row] of kanjiRadicals.entries()) {
+          if (row.kanjiId === where.kanjiId) {
+            kanjiRadicals.set(key, { ...row, isPrimary: data.isPrimary })
+            count++
+          }
+        }
+        return { count }
+      },
+      upsert: async ({
+        where,
+        create,
+        update,
+      }: {
+        where: { kanjiId_radicalId: { kanjiId: string; radicalId: string } }
+        create: { kanjiId: string; radicalId: string; isPrimary: boolean }
+        update: { isPrimary: boolean }
+      }) => {
+        const key = `${where.kanjiId_radicalId.kanjiId}:${where.kanjiId_radicalId.radicalId}`
+        const existing = kanjiRadicals.get(key)
+        if (existing) {
+          kanjiRadicals.set(key, { ...existing, isPrimary: update.isPrimary })
+        } else {
+          kanjiRadicals.set(key, { ...create })
+        }
+      },
+    },
+    compound: {
+      findMany: async ({
+        where,
+      }: {
+        where: {
+          word?: { in: string[] }
+          OR?: Array<{ word: { contains: string } }>
+        }
+      }) => {
+        stepTrace.push(where.OR ? 'compound.findMany:backfill' : 'compound.findMany:words')
+        const all = Array.from(compounds.values())
+        if (where.word?.in) {
+          const wanted = new Set(where.word.in)
+          return all.filter((c) => wanted.has(c.word)).map((c) => ({ id: c.id, word: c.word }))
+        }
+        if (where.OR) {
+          const needles = where.OR.map((clause) => clause.word.contains)
+          return all
+            .filter((c) => needles.some((ch) => c.word.includes(ch)))
+            .map((c) => ({ id: c.id, word: c.word }))
+        }
+        return []
+      },
+      upsert: async ({
+        where,
+        create,
+        update,
+      }: {
+        where: { word: string }
+        create: { word: string; hanViet: string; meaningVi: string; note: string | null }
+        update: { hanViet: string; meaningVi: string; note: string | null }
+      }) => {
+        stepTrace.push(`compound.upsert:${where.word}`)
+        const existing = compounds.get(where.word)
+        if (existing) {
+          const updated: MockCompoundRow = {
+            ...existing,
+            hanViet: update.hanViet,
+            meaningVi: update.meaningVi,
+            note: update.note,
+          }
+          compounds.set(where.word, updated)
+          return { id: updated.id }
+        }
+        const created: MockCompoundRow = {
+          id: nextId('comp'),
+          ...create,
+        }
+        compounds.set(where.word, created)
+        return { id: created.id }
+      },
+    },
+    compoundKanji: {
+      createMany: async ({
+        data,
+      }: {
+        data: Array<{ compoundId: string; kanjiId: string; position: number }>
+      }) => {
+        stepTrace.push('compoundKanji.createMany')
+        let count = 0
+        for (const link of data) {
+          const key = `${link.compoundId}:${link.position}`
+          if (!compoundKanjis.has(key)) {
+            compoundKanjis.set(key, { ...link })
+            count++
+          }
+        }
+        return { count }
+      },
+    },
+    quizQuestion: {
+      updateMany: async ({
+        where,
+        data,
+      }: {
+        where: {
+          targetKanjiId?: null
+          targetKanjiChar?: string
+          targetCompoundId?: null
+          targetCompoundWord?: string
+        }
+        data: { targetKanjiId?: string; targetCompoundId?: string }
+      }) => {
+        stepTrace.push('quizQuestion.updateMany')
+        let count = 0
+        for (const q of quizQuestions) {
+          if (
+            where.targetKanjiChar !== undefined &&
+            q.targetKanjiId === null &&
+            q.targetKanjiChar === where.targetKanjiChar &&
+            data.targetKanjiId
+          ) {
+            q.targetKanjiId = data.targetKanjiId
+            count++
+          }
+          if (
+            where.targetCompoundWord !== undefined &&
+            q.targetCompoundId === null &&
+            q.targetCompoundWord === where.targetCompoundWord &&
+            data.targetCompoundId
+          ) {
+            q.targetCompoundId = data.targetCompoundId
+            count++
+          }
+        }
+        return { count }
+      },
+    },
+  }
+
+  return {
+    tx: tx as unknown as Prisma.TransactionClient,
+    state: {
+      lessons,
+      radicals,
+      topics,
+      kanjis,
+      lessonKanjis,
+      kanjiTopics,
+      kanjiRadicals,
+      compounds,
+      compoundKanjis,
+      quizQuestions,
+      kanjiUpsertPayloads,
+      stepTrace,
+    },
   }
 }
 
@@ -327,5 +737,212 @@ describe('AI prompt templates', () => {
     const kanaRe = /[\u3040-\u309f\u30a0-\u30ff]/
     assert.equal(kanaRe.test(LESSON_IMPORT_PROMPT), false)
     assert.equal(kanaRe.test(GEMINI_QUIZ_EXPORT_PROMPT), false)
+  })
+})
+
+describe('collectUniqueCompounds', () => {
+  it('deduplicates shared compounds across parent kanjis and overwrites text fields with latest entry', async () => {
+    const thisDir = path.dirname(fileURLToPath(import.meta.url))
+    const contractPath = path.resolve(thisDir, '03-import-contract.json')
+    const raw = await readFile(contractPath, 'utf8')
+    const validation = validateLessonImport(raw)
+    assert.ok(validation.data)
+
+    const payload = structuredClone(validation.data)
+    payload.kanjis[1].compounds.push({
+      word: '電車',
+      han_viet: 'Điện xa (cập nhật)',
+      meaning_vi: 'Tàu điện đô thị',
+      note: 'Ghi chú mới từ chữ 車',
+    })
+
+    const unique = collectUniqueCompounds(payload)
+    assert.equal(unique.length, 5)
+
+    const densha = unique.find((c) => c.word === '電車')
+    assert.ok(densha)
+    assert.deepEqual(densha.parentKanjis, ['電', '車'])
+    assert.equal(densha.han_viet, 'Điện xa (cập nhật)')
+    assert.equal(densha.meaning_vi, 'Tàu điện đô thị')
+    assert.equal(densha.note, 'Ghi chú mới từ chữ 車')
+  })
+})
+
+describe('executeLessonImport & runLessonImportPipeline', () => {
+  it('runs inside a single prisma.$transaction, never touches isLearned, merges relations, and always backfills CompoundKanji + QuizQuestion at the end', async () => {
+    const thisDir = path.dirname(fileURLToPath(import.meta.url))
+    const contractPath = path.resolve(thisDir, '03-import-contract.json')
+    const raw = await readFile(contractPath, 'utf8')
+    const validation = validateLessonImport(raw)
+    assert.ok(validation.data)
+
+    const { tx, state } = createInMemoryImportTx()
+
+    // Pre-populate an existing unlinked compound and pending Gemini quiz questions before import
+    state.compounds.set('海電', {
+      id: 'comp-preexisting',
+      word: '海電',
+      hanViet: 'Hải điện',
+      meaningVi: 'Cáp điện biển',
+      note: null,
+    })
+    state.quizQuestions.push(
+      {
+        id: 'qq-pending-kanji',
+        targetKanjiChar: '海',
+        targetKanjiId: null,
+        targetCompoundWord: null,
+        targetCompoundId: null,
+      },
+      {
+        id: 'qq-pending-compound',
+        targetKanjiChar: null,
+        targetKanjiId: null,
+        targetCompoundWord: '海外',
+        targetCompoundId: null,
+      },
+      {
+        id: 'qq-already-linked',
+        targetKanjiChar: '電',
+        targetKanjiId: 'locked-kanji-id',
+        targetCompoundWord: null,
+        targetCompoundId: null,
+      }
+    )
+
+    let transactionCalls = 0
+    let capturedTimeout: number | undefined
+
+    const mockRunner = {
+      $transaction: async <R>(
+        fn: (client: Prisma.TransactionClient) => Promise<R>,
+        options?: { timeout?: number }
+      ) => {
+        transactionCalls++
+        capturedTimeout = options?.timeout
+        return fn(tx)
+      },
+    }
+
+    // 1st import via executeLessonImport
+    const firstResult = await executeLessonImport(validation.data, mockRunner)
+
+    assert.equal(transactionCalls, 1, 'Entire import must run in a single $transaction call')
+    assert.equal(capturedTimeout, 30000)
+    assert.equal(firstResult.lessonStatus, 'MỚI')
+    assert.equal(firstResult.kanjisCreated, 4)
+    assert.equal(firstResult.kanjisUpdated, 0)
+    assert.equal(firstResult.compoundsCreated, 5)
+    assert.equal(firstResult.compoundsUpdated, 0)
+
+    // Auto-created base radical 水 linked from variant 氵
+    const waterBase = state.radicals.get('水')
+    const waterVariant = state.radicals.get('氵')
+    assert.ok(waterBase)
+    assert.ok(waterVariant)
+    assert.equal(waterVariant.variantOfId, waterBase.id)
+
+    // Backfill linked both positions of preexisting compound 海電 and 2 pending QuizQuestions
+    const haiKanji = state.kanjis.get('海')!
+    const denKanji = state.kanjis.get('電')!
+    const haiNgoaiCompound = state.compounds.get('海外')!
+
+    assert.equal(firstResult.backfilledCompoundLinks, 2)
+    assert.deepEqual(state.compoundKanjis.get('comp-preexisting:0'), {
+      compoundId: 'comp-preexisting',
+      kanjiId: haiKanji.id,
+      position: 0,
+    })
+    assert.deepEqual(state.compoundKanjis.get('comp-preexisting:1'), {
+      compoundId: 'comp-preexisting',
+      kanjiId: denKanji.id,
+      position: 1,
+    })
+
+    assert.equal(firstResult.backfilledQuizQuestions, 2)
+    assert.equal(state.quizQuestions[0].targetKanjiId, haiKanji.id)
+    assert.equal(state.quizQuestions[1].targetCompoundId, haiNgoaiCompound.id)
+    assert.equal(state.quizQuestions[2].targetKanjiId, 'locked-kanji-id')
+
+    // Verify backfill ran strictly at the end of the pipeline
+    const lastCompoundUpsertIdx = state.stepTrace.findLastIndex((s) =>
+      s.startsWith('compound.upsert:')
+    )
+    const backfillCompoundFindIdx = state.stepTrace.indexOf('compound.findMany:backfill')
+    const firstQuizBackfillIdx = state.stepTrace.indexOf('quizQuestion.updateMany')
+    assert.ok(backfillCompoundFindIdx > lastCompoundUpsertIdx)
+    assert.ok(firstQuizBackfillIdx > backfillCompoundFindIdx)
+
+    // Mark 電 as learned, then re-import with updated text + extra similar_kanjis & topic
+    denKanji.isLearned = true
+    const reimportPayload = structuredClone(validation.data)
+    reimportPayload.kanjis[0].meaning_vi = 'Điện năng, tia chớp'
+    reimportPayload.kanjis[0].similar_kanjis = ['電', '竜']
+    reimportPayload.kanjis[0].topics = ['Thiên nhiên']
+
+    const secondResult = await runLessonImportPipeline(tx, reimportPayload)
+
+    assert.equal(secondResult.lessonStatus, 'CẬP NHẬT')
+    assert.equal(secondResult.kanjisCreated, 0)
+    assert.equal(secondResult.kanjisUpdated, 4)
+    assert.equal(secondResult.compoundsCreated, 0)
+    assert.equal(secondResult.compoundsUpdated, 5)
+
+    // CRITICAL INVARIANT: isLearned is never passed in create/update and remains true
+    for (const payload of state.kanjiUpsertPayloads) {
+      assert.equal(
+        Object.prototype.hasOwnProperty.call(payload.create, 'isLearned'),
+        false,
+        'tx.kanji.upsert create must NEVER set isLearned'
+      )
+      assert.equal(
+        Object.prototype.hasOwnProperty.call(payload.update, 'isLearned'),
+        false,
+        'tx.kanji.upsert update must NEVER set isLearned'
+      )
+    }
+
+    const updatedDen = state.kanjis.get('電')!
+    assert.equal(updatedDen.isLearned, true, 'Re-importing must preserve isLearned = true')
+    assert.equal(updatedDen.meaningVi, 'Điện năng, tia chớp')
+    assert.deepEqual(updatedDen.similarKanjis, ['雷', '雪', '雲', '竜'])
+  })
+})
+
+describe('previewLessonImport', () => {
+  it('computes MỚI / CẬP NHẬT badges and summary stats for lesson, kanjis, and deduplicated compounds', async () => {
+    const thisDir = path.dirname(fileURLToPath(import.meta.url))
+    const contractPath = path.resolve(thisDir, '03-import-contract.json')
+    const raw = await readFile(contractPath, 'utf8')
+    const validation = validateLessonImport(raw)
+    assert.ok(validation.data)
+
+    const mockPreviewDb = {
+      lesson: {
+        findUnique: async () => ({ id: 'lesson-existing' }),
+      },
+      kanji: {
+        findMany: async () => [{ character: '電' }, { character: '海' }],
+      },
+      compound: {
+        findMany: async () => [{ word: '電車' }],
+      },
+    } as unknown as LessonPreviewDbClient
+
+    const preview = await previewLessonImport(validation.data, mockPreviewDb)
+
+    assert.equal(preview.lesson.code, 'N5-01')
+    assert.equal(preview.lesson.orderIndex, 1)
+    assert.equal(preview.lesson.status, 'CẬP NHẬT')
+    assert.deepEqual(preview.stats, {
+      newKanjis: 2,
+      updatedKanjis: 2,
+      newCompounds: 4,
+      updatedCompounds: 1,
+    })
+    assert.equal(preview.kanjis.find((k) => k.character === '電')?.status, 'CẬP NHẬT')
+    assert.equal(preview.kanjis.find((k) => k.character === '車')?.status, 'MỚI')
+    assert.equal(preview.compounds.find((c) => c.word === '電車')?.status, 'CẬP NHẬT')
+    assert.equal(preview.compounds.find((c) => c.word === '海外')?.status, 'MỚI')
   })
 })

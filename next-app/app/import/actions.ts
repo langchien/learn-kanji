@@ -3,6 +3,14 @@
 import { z } from 'zod'
 
 import {
+  executeLessonImport,
+  type LessonImportResult,
+} from '@/features/import/pipeline/execute-lesson-import'
+import {
+  previewLessonImport,
+  type LessonImportPreview,
+} from '@/features/import/pipeline/preview-lesson'
+import {
   executeQuizSetImport,
   previewQuizSetImport,
   type QuizSetImportPreview,
@@ -10,12 +18,6 @@ import {
 } from '@/lib/import/import-quiz-set'
 import { validateLessonImport, type ValidationIssue } from '@/lib/import/lesson-schema'
 import { validateQuizSetImport, type QuizValidationIssue } from '@/lib/import/quiz-set-schema'
-import {
-  executeLessonImport,
-  previewLessonImport,
-  type LessonImportPreview,
-  type LessonImportResult,
-} from '@/lib/import/upsert-lesson'
 import { revalidateAfterImport } from '@/lib/revalidate'
 
 const rawJsonSchema = z.string().trim().min(1, 'Nội dung JSON không được để trống.')

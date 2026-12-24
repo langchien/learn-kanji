@@ -89,7 +89,7 @@ async function main() {
   console.log(`Tim thay ${jsonFiles.length} file JSON trong: ${targetDir}`)
 
   const { validateLessonImport } = await import('../lib/import/lesson-schema')
-  const { executeLessonImport } = await import('../lib/import/upsert-lesson')
+  const { executeLessonImport } = await import('../features/import/pipeline/execute-lesson-import')
   const { prisma } = await import('../lib/prisma')
 
   try {

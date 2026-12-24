@@ -30,7 +30,7 @@ nodeModule._resolveFilename = function resolveWithAtAlias(
 
 async function main() {
   const { validateLessonImport } = await import('../lib/import/lesson-schema')
-  const { executeLessonImport } = await import('../lib/import/upsert-lesson')
+  const { executeLessonImport } = await import('../features/import/pipeline/execute-lesson-import')
   const { prisma } = await import('../lib/prisma')
 
   const samplePath = path.resolve(nextAppDir, 'lib', 'import', '03-import-contract.json')

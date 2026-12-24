@@ -3,11 +3,13 @@
 ## Pha 1: Dọn nền, cấu hình & chốt ranh giới Domain
 
 ### 1.1 Khóa ranh giới nghiệp vụ `KanjiTranslatorFab`
+
 - [x] Ẩn `KanjiTranslatorFab` trên các route `/quiz`, `/review`, `/flashcards` (`app-shell.tsx`)
 - [x] Thêm công tắc `Switch` mặc định ẩn âm đọc Nhật (On/Kun/Kana/Furigana) & cập nhật mô tả (`kanji-translator-fab.tsx`)
 - [x] Bổ sung ghi chú ranh giới nghiệp vụ cho `KanjiTranslatorFab` (`docs/01-prd-nghiep-vu.md`)
 
 ### 1.2 Xóa dead code & chuẩn hóa module KanjiVG
+
 - [x] Xóa dead shim `next-app/app/review/flashcard-player.tsx`
 - [x] Gom module về `next-app/lib/kanjivg/` (`path.ts`, `svg-parser.ts`, `path.test.ts`) không tạo barrel
 - [x] Cập nhật direct import tại các file liên quan
@@ -15,14 +17,17 @@
 - [x] Chuyển test runner sang `tsx --test` (`tsx` trong `devDependencies`) để hỗ trợ alias `@/`
 
 ### 1.3 Tối ưu Bundle
+
 - [x] Bật `experimental.optimizePackageImports: ['lucide-react']` (`next.config.ts`)
 - [x] Lazy-load `KanjiTranslatorFab` bằng `next/dynamic` với `ssr: false` (`app-shell.tsx`)
 
 ### 1.4 Chuẩn hóa `package.json` & Script kiểm tra
+
 - [x] Chuyển `shadcn` sang `devDependencies` và đồng bộ `pnpm-lock.yaml`
 - [x] Thêm script `"check": "pnpm typecheck && pnpm lint && pnpm test"`
 
 ### Nghiệm thu Pha 1
+
 - [x] `pnpm check` pass 100% (typecheck + eslint + 78/78 tests)
 - [x] `pnpm build` (`output: 'standalone'`) thành công, hết cảnh báo dynamic import ở `print-data.ts`
 - [x] Không còn tham chiếu tới đường dẫn cũ
@@ -32,18 +37,21 @@
 ## Pha 2: Chuẩn hóa Data Layer, Prisma 7 & Server Actions
 
 ### 2.1 Tối ưu `lib/learn/queries.ts`
+
 - [x] Thay `.include()` lồng 3 cấp bằng `select` + `satisfies Prisma.KanjiSelect` (`learnKanjiSelect`)
 - [x] Chuyển `rawLessons`, `rawBaseRadicals`, `rawTopics` sang `select` tường minh
 - [x] Gộp 4 truy vấn vào một `Promise.all` duy nhất
 - [x] Xóa truy vấn thừa `existingSimilarKanjis`, thay bằng `Map` dựng từ `rawKanjis`
 
 ### 2.2 Xóa waterfall & `React.cache()`
+
 - [x] `app/quiz/page.tsx`: chạy song song `loadQuizWorkspaceData` và truy vấn `mistakeBank` bằng `Promise.all`
 - [x] Bọc `cache()` cho `getLearnPageData`, `getDashboardData`, `getFlashcardStats`
 - [x] `loadQuizWorkspaceData` dùng wrapper `cache()` nhận tham số nguyên thủy
 - [x] Bỏ lớp `cache()` cục bộ ở `app/learn/print/page.tsx`
 
 ### 2.3 Chuẩn hóa Server Actions
+
 - [x] Tạo `lib/action-result.ts` (`ActionResult<T>` + `zodFailure`)
 - [x] Gộp `app/flashcards/actions.ts` vào `lib/flashcard/actions.ts` và cập nhật import
 - [x] Thêm Zod cho `lib/flashcard/actions.ts` (`loadFlashcardDeck`, `gradeFlashcard`, `undoFlashcardGrade`)
@@ -51,22 +59,26 @@
 - [x] Thêm Zod `rawJson` cho 4 action trong `app/import/actions.ts`
 
 ### 2.4 Gom `revalidatePath`
+
 - [x] Tạo `lib/revalidate.ts` với 4 helper theo domain
 - [x] Thay toàn bộ `revalidatePath` rời rạc ở 4 file action bằng helper
 - [x] Vá route thiếu: import (`/flashcards`, `/mistakes`), learn (`/flashcards`, `/learn/print`), mistakes (`/`)
 
 ### 2.5 `loading.tsx` & `error.tsx`
+
 - [x] Tạo `components/route-error-view.tsx` (`Alert` + nút Thử lại)
 - [x] Tạo `components/route-loading-skeleton.tsx` (`Skeleton`)
 - [x] Thêm `loading.tsx` / `error.tsx` cho `app`, `learn`, `quiz`, `review`, `flashcards`, `mistakes`
 
 ### Xử lý cảnh báo build (bổ sung Pha 2)
-- [x] Chuyển hợp đồng import về 
-ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx, cập nhật test, seed-sample.ts và các tham chiếu docs
+
+- [x] Chuyển hợp đồng import về
+      ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx, cập nhật test, seed-sample.ts và các tham chiếu docs
 - [x] Thêm `/*turbopackIgnore: true*/` cho đọc file KanjiVG động trong print-data.ts (public/ đã được Dockerfile copy vào standalone)
 - [x] Ghi chú: markMistakesMastered([]) giữ hành vi trả count: 0 (idempotent), chỉ chặn phần tử không hợp lệ
 
 ### Nghiệm thu Pha 2
+
 - [x] `pnpm check` pass 100% (typecheck + eslint + 78/78 tests)
 - [x] `pnpm build` (`output: 'standalone'`) thành công
 - [x] Kiểm tra tĩnh: hết `include` lồng 3 cấp, hết `existingSimilarKanjis`, `revalidatePath` chỉ còn trong `lib/revalidate.ts`
@@ -78,6 +90,7 @@ ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx
 ## Pha 3 — Design system & giao diện
 
 ### 3.1 Semantic status tokens
+
 - [x] Thêm token `success` / `warning` / `info` (`-foreground`, `-subtle`) vào `@theme inline`, `:root` và `.dark` trong `app/globals.css`
 - [x] `components/flashcard/flashcard-player.tsx`: nút SRS Hard/Good/Easy + summary + banner → `warning` / `success` / `info`; Forget giữ `destructive`, bỏ `dark:bg-destructive/*`
 - [x] `components/quiz-player.tsx`: đúng/sai dùng `success` / `destructive`, bỏ `dark:` override
@@ -87,6 +100,7 @@ ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx
 - [x] Giữ nguyên `components/theme-toggle.tsx` (4 class `dark:` rotate/scale là hợp lệ)
 
 ### Nghiệm thu 3.1
+
 - [x] `pnpm check` pass (typecheck + eslint + 78/78 tests)
 - [x] `pnpm build` thành công
 - [x] Kiểm tra tĩnh: 5 file không còn `emerald|amber|sky-\d` và không còn `dark:`
@@ -94,18 +108,21 @@ ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx
 - [x] Tạo commit riêng cho 3.1 (không gồm `docs/refactor_phase_3.md`)
 
 ### Sai sót / lưu ý phát hiện ở 3.1
+
 - Nút/ô đúng đặc (`bg-success text-white`) ở quiz & matching: trong dark mode `--success` sáng (L=0.72) nên chữ trắng có độ tương phản thấp — cần xem lại bằng mắt, có thể xử lý ở 3.2+ (ví dụ `text-success-foreground` hoặc token `success-solid`).
 - Chữ trạng thái (Hard/Good/Easy) giờ dùng `*-foreground` thay vì `-700`; cần xác nhận thủ công độ tương phản.
 - Các file ngoài 5 file trên có thể còn màu thô — thuộc phạm vi 3.2+, chưa xử lý.
 - Lỗi quy trình đã tự sửa: lần ghi đầu làm hỏng mã hóa UTF-8 của checklist (đọc/ghi sai encoding); đã khôi phục từ commit trước và ghi lại đúng.
 
 ### 3.2 Token in ấn A4 (`/learn/print/*`)
+
 - [x] `app/globals.css`: thêm scope `.print-sheet-scope` ép lại biến semantic (background, foreground, card, muted, border, primary, ...) về giấy trắng mực đen kể cả khi `.dark` bật
 - [x] `app/learn/print/page.tsx`: 2 root (`<main>`) dùng `print-sheet-scope`; bỏ màu raw + `dark:`
 - [x] `kanji-print-sheet.tsx`, `print-controls.tsx`: thay toàn bộ `zinc-*` / `emerald-*` / `dark:*` bằng token semantic
 - [x] `print-controls.tsx`: 2 `<span>` tự chế → `<Badge variant="secondary">` / `<Badge variant="outline">`; nút In dùng `Button` mặc định (primary)
 
 ### 3.3 HTML thuần, `space-y-*`, Spinner
+
 - [x] `kanji-translator-fab.tsx`: 3 `<button>` → `<Button variant="outline" size="xs">`
 - [x] `kanji-translator-fab.tsx`: 9 `space-y-*` → `flex flex-col gap-*`
 - [x] `kanji-translator-fab.tsx`: `Loader2Icon animate-spin` → `<Spinner />`, bỏ import `Loader2Icon`
@@ -113,11 +130,13 @@ ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx
 - [x] Rà `z-index`: không thêm `z-*` lên overlay shadcn
 
 ### 3.4 `Select items`, `data-icon`, toast
+
 - [x] Thêm `items={...}` cho toàn bộ `<Select>`: flashcards (2), review (2), quiz (4), mistakes (1), print-controls (1)
 - [x] `data-icon="inline-start"` cho `XIcon` / `LanguagesIcon` trong nút FAB; bỏ `size-4` của 4 icon chấm SRS trong `flashcard-player.tsx`
 - [x] Toast: toàn bộ dùng `sonner`; không có `asChild`
 
 ### Nghiệm thu 3.2–3.4
+
 - [x] `pnpm check` pass (typecheck + eslint + 78/78 tests)
 - [x] `pnpm build` thành công
 - [x] Kiểm tra tĩnh (`app/`, `components/` trừ `ui/`): 0 `space-x/y-`, 0 `<button|select|input|textarea|label|table|hr>` thuần, 0 màu Tailwind raw, `dark:` chỉ còn 2 dòng rotate/scale của `theme-toggle.tsx`
@@ -125,6 +144,7 @@ ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx
 - [x] Tạo commit riêng cho 3.2–3.4 (không gồm `docs/refactor_phase_3.md`)
 
 ### Sai sót / lưu ý phát hiện ở 3.2–3.4
+
 - Không kiểm tra trực quan được (lỗi kết nối Chrome) — cần người dùng bật Chrome debugging rồi kiểm tra lại, gồm cả lưu ý tương phản `bg-success text-white` ở 3.1.
 - `SelectContent` render qua Portal ngoài `.print-sheet-scope` nên dropdown chọn nhóm in sẽ theo theme của app (tối nếu dark mode); trang giấy và thanh công cụ vẫn trắng.
 - Giữ `size-*` trên icon đứng riêng (không nằm trực tiếp trong `Button`/`Badge`): `EyeIcon` pill trong flashcard-player, `BookOpenIcon` trong learn-workspace / kanji-print-sheet, `LanguagesIcon`/`SparklesIcon` trang trí trong FAB. Icon SRS nằm trong `span` của nút cột nên bỏ class size (Button tự đặt `size-4`) nhưng không dùng `data-icon` để tránh lệch padding.
@@ -135,6 +155,7 @@ ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx
 ## Pha 4 — Tái cấu trúc kiến trúc Feature-based & Compound Components
 
 ### 4.3A (Commit 4A): Tách `lib/quiz/generator.ts` sang `features/quiz/generators/`
+
 - [x] Tách các tiện ích dùng chung (`shuffleArray`, `escapeRegex`, `maskHanVietInMnemonic`, `getPrimaryRadical`, `collectRadicalPool`, `getValidCompoundLinks`, `selectKanjiDistractorChars`, `toFourOptions`) sang `features/quiz/generators/shared.ts`
 - [x] Tách kiểm tra điều kiện mở khóa dạng câu hỏi (`buildQuizEligibilityInput`, `getQuizEligibility`) sang `features/quiz/generators/eligibility.ts`
 - [x] Tách 6 chiến lược sinh đề DB thành các module độc lập: `kanji-to-han-viet.ts`, `meaning-to-kanji.ts`, `compound-to-meaning.ts`, `fill-blank-compound.ts`, `identify-radical.ts`, `matching-pairs.ts`
@@ -144,8 +165,28 @@ ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx
 - [x] Xóa file cũ `next-app/lib/quiz/generator.ts`
 
 ### Nghiệm thu 4.3A (Commit 4A)
+
 - [x] `pnpm check` pass 100% (typecheck + eslint + 78/78 tests, trong đó 13/13 tests của `generator.test.ts`)
 - [x] `pnpm build` thành công
 - [x] Kiểm tra tĩnh: 0 tham chiếu còn sót tới `lib/quiz/generator`, không tồn tại barrel `features/quiz/generators/index.ts`, toàn bộ 10 module mới từ 55–205 dòng/file
 - [ ] Kiểm tra thủ công trên trình duyệt (`/quiz`, `/review`, `/mistakes`)
 - [x] Tạo commit riêng cho 4A (không gồm `docs/refactor_phase_4.md`)
+
+### 4.4 (Commit 4B): Tách `lib/import/upsert-lesson.ts` sang `features/import/pipeline/`
+
+- [x] Tách xem trước bài học và gom từ ghép duy nhất (`collectUniqueCompounds`, `previewLessonImport` cùng các type preview) sang `features/import/pipeline/preview-lesson.ts`
+- [x] Tách bước upsert bộ thủ nhận `tx: Prisma.TransactionClient` (`upsertLessonRadicals`: bộ thủ gốc → tự tạo bộ thủ gốc còn thiếu → bộ thủ biến thể) sang `features/import/pipeline/upsert-radicals.ts`
+- [x] Tách bước upsert chủ đề và chữ Hán nhận `tx` (`upsertLessonKanjis`: không bao giờ chạm vào `isLearned`, gộp `similarKanjis`, `LessonKanji`, `KanjiTopic`, `KanjiRadical`) sang `features/import/pipeline/upsert-kanjis.ts`
+- [x] Tách bước upsert từ ghép và liên kết vị trí chữ Hán nhận `tx` (`upsertLessonCompounds`) sang `features/import/pipeline/upsert-compounds.ts`
+- [x] Tách bước backfill cuối pipeline nhận `tx` (`backfillLessonLinks`: luôn chạy backfill `CompoundKanji` toàn kho và soft links `QuizQuestion`) sang `features/import/pipeline/backfill-links.ts`
+- [x] Tách bộ điều phối `runLessonImportPipeline` & `executeLessonImport` mở duy nhất 1 `prisma.$transaction(..., { timeout: 30000 })` sang `features/import/pipeline/execute-lesson-import.ts`
+- [x] Cập nhật direct import tại `app/import/actions.ts`, `scripts/reset-and-import.ts`, `scripts/seed-sample.ts` và bổ sung unit test in-memory `tx` tại `lib/import/import.test.ts` (không tạo barrel `index.ts`)
+- [x] Xóa file cũ `next-app/lib/import/upsert-lesson.ts`
+
+### Nghiệm thu 4.4 (Commit 4B)
+
+- [x] `pnpm check` pass 100% (typecheck + eslint + 81/81 tests, bổ sung 3 test suite cho `collectUniqueCompounds`, `previewLessonImport`, `executeLessonImport` & `runLessonImportPipeline`)
+- [x] `pnpm build` và `pnpm exec tsx scripts/reset-and-import.ts --dir lib/import --dry-run` thành công
+- [x] Kiểm tra tĩnh: 0 tham chiếu còn sót tới `lib/import/upsert-lesson`, không tồn tại barrel `features/import/pipeline/index.ts`, toàn bộ 6 module mới từ 92–154 dòng/file
+- [ ] Kiểm tra thủ công trên trình duyệt (`/import`) và/hoặc `scripts/seed-sample.ts` với DB local
+- [x] Tạo commit riêng cho 4B (không gồm `docs/refactor_phase_4.md`)
