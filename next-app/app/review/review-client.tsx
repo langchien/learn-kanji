@@ -48,24 +48,22 @@ import {
   FieldSet,
   FieldTitle,
 } from '@/components/ui/field'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import {
+  LearnedScopePicker,
+  ScopePickerProvider,
+  ScopeSummaryBadges,
+} from '@/features/scope/scope-picker'
+import { useScopeSelection } from '@/features/scope/use-scope-selection'
 import { ALL_DB_QUESTION_TYPES, DB_QUESTION_TYPE_OPTIONS } from '@/lib/quiz/constants'
 import {
   buildQuizEligibilityInput,
   getQuizEligibility,
 } from '@/features/quiz/generators/eligibility'
 import { generateDbQuizQuestions } from '@/features/quiz/generators/generate-db-quiz'
-import { filterQuizScope, type QuizWorkspaceData } from '@/lib/quiz/scope'
+import type { QuizWorkspaceData } from '@/lib/quiz/scope'
 import type { DbQuizQuestionType, NormalizedQuizQuestion } from '@/lib/quiz/types'
 
 type ReviewScope = 'all' | 'lessons' | 'radical' | 'topic'
@@ -93,16 +91,14 @@ export function ReviewClient({
   initialSrsByKey?: Record<string, FlashcardSrsState>
 }) {
   const [srsByKey, setSrsByKey] = React.useState<Record<string, FlashcardSrsState>>(initialSrsByKey)
-  const [scope, setScope] = React.useState<ReviewScope>('all')
-  const [selectedLessonIds, setSelectedLessonIds] = React.useState<string[]>(() =>
-    workspace.lessons[0] ? [workspace.lessons[0].id] : []
-  )
-  const [selectedRadicalId, setSelectedRadicalId] = React.useState<string>(
-    () => workspace.radicals[0]?.id ?? ''
-  )
-  const [selectedTopicId, setSelectedTopicId] = React.useState<string>(
-    () => workspace.topics[0]?.id ?? ''
-  )
+  const {
+    state: scopeState,
+    actions: scopeActions,
+    getScopeTitle,
+  } = useScopeSelection<ReviewScope>({
+    workspace,
+    initialSource: 'all',
+  })
   const [mode, setMode] = React.useState<ReviewMode>('quiz')
   const [questionCount, setQuestionCount] = React.useState<string>('10')
   const [selectedTypes, setSelectedTypes] = React.useState<DbQuizQuestionType[]>(() => [
@@ -124,23 +120,7 @@ export function ReviewClient({
     sessionKey: number
   } | null>(null)
 
-  const scopedData = React.useMemo(
-    () =>
-      filterQuizScope(workspace.kanjis, workspace.compounds, {
-        source: scope,
-        lessonIds: selectedLessonIds,
-        radicalId: selectedRadicalId,
-        topicId: selectedTopicId,
-      }),
-    [
-      workspace.kanjis,
-      workspace.compounds,
-      scope,
-      selectedLessonIds,
-      selectedRadicalId,
-      selectedTopicId,
-    ]
-  )
+  const { scopedData } = scopeState
 
   const eligibility = React.useMemo(
     () =>
@@ -167,18 +147,6 @@ export function ReviewClient({
     [selectedTypes, eligibility.availableTypes]
   )
 
-  const selectedRadical = workspace.radicals.find((r) => r.id === selectedRadicalId)
-  const selectedTopic = workspace.topics.find((t) => t.id === selectedTopicId)
-
-  const toggleLessonSelection = (lessonId: string, checked: boolean) => {
-    setSelectedLessonIds((prev) => {
-      if (checked) {
-        return prev.includes(lessonId) ? prev : [...prev, lessonId]
-      }
-      return prev.filter((id) => id !== lessonId)
-    })
-  }
-
   const toggleQuestionType = (type: DbQuizQuestionType, checked: boolean) => {
     setSelectedTypes((prev) => {
       if (checked) {
@@ -187,23 +155,6 @@ export function ReviewClient({
       return prev.filter((item) => item !== type)
     })
   }
-
-  const getScopeTitle = React.useCallback(() => {
-    if (scope === 'all') return 'Toàn bộ chữ đã học'
-    if (scope === 'lessons') {
-      const codes = workspace.lessons
-        .filter((l) => selectedLessonIds.includes(l.id))
-        .map((l) => l.code)
-      return codes.length > 0 ? `Bài ${codes.join(', ')}` : 'Theo bài học'
-    }
-    if (scope === 'radical' && selectedRadical) {
-      return `Bộ ${selectedRadical.symbol} (${selectedRadical.nameVi})`
-    }
-    if (scope === 'topic' && selectedTopic) {
-      return `Chủ đề: ${selectedTopic.name}`
-    }
-    return 'Phạm vi đã chọn'
-  }, [scope, workspace.lessons, selectedLessonIds, selectedRadical, selectedTopic])
 
   const startQuizReview = React.useCallback(() => {
     const enabledTypes =
@@ -381,129 +332,19 @@ export function ReviewClient({
       </CardHeader>
 
       <CardContent className="flex flex-col gap-6">
-        <FieldGroup>
-          <Field>
-            <FieldLabel>Phạm vi ôn tập</FieldLabel>
-            <ToggleGroup
-              value={[scope]}
-              onValueChange={(values) => {
-                const next = values[0] as ReviewScope | undefined
-                if (next) setScope(next)
-              }}
-              variant="outline"
-              className="flex-wrap"
-            >
-              <ToggleGroupItem value="all">Toàn bộ đã học</ToggleGroupItem>
-              <ToggleGroupItem value="lessons">Một hoặc nhiều bài học</ToggleGroupItem>
-              <ToggleGroupItem value="radical">Theo bộ thủ</ToggleGroupItem>
-              <ToggleGroupItem value="topic">Theo chủ đề</ToggleGroupItem>
-            </ToggleGroup>
-          </Field>
-
-          {scope === 'lessons' && (
-            <FieldSet>
-              <FieldLegend variant="label">Chọn 1 hoặc nhiều bài học</FieldLegend>
-              <FieldGroup className="grid gap-3 md:grid-cols-2">
-                {workspace.lessons.map((lesson) => {
-                  const checked = selectedLessonIds.includes(lesson.id)
-                  return (
-                    <FieldLabel key={lesson.id}>
-                      <Field orientation="horizontal">
-                        <Checkbox
-                          checked={checked}
-                          onCheckedChange={(val) => toggleLessonSelection(lesson.id, Boolean(val))}
-                        />
-                        <FieldContent>
-                          <FieldTitle>
-                            {lesson.code} — {lesson.title}
-                          </FieldTitle>
-                          <FieldDescription>{lesson.kanjiCount} chữ đã học</FieldDescription>
-                        </FieldContent>
-                      </Field>
-                    </FieldLabel>
-                  )
-                })}
-              </FieldGroup>
-            </FieldSet>
-          )}
-
-          {scope === 'radical' && (
-            <Field>
-              <FieldLabel>Chọn bộ thủ (đã gộp biến thể về bộ gốc)</FieldLabel>
-              <Select
-                items={workspace.radicals.map((rad) => ({
-                  value: rad.id,
-                  label: `${rad.symbol} · Bộ ${rad.nameVi} (${rad.meaningVi}) — ${rad.kanjiCount} chữ đã học`,
-                }))}
-                value={selectedRadicalId}
-                onValueChange={(val) => {
-                  if (val) setSelectedRadicalId(val)
-                }}
-              >
-                <SelectTrigger className="w-full max-w-md">
-                  <SelectValue>
-                    {() =>
-                      selectedRadical
-                        ? `${selectedRadical.symbol} · Bộ ${selectedRadical.nameVi} (${selectedRadical.meaningVi}) — ${selectedRadical.kanjiCount} chữ đã học`
-                        : 'Chọn bộ thủ...'
-                    }
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {workspace.radicals.map((rad) => (
-                      <SelectItem key={rad.id} value={rad.id}>
-                        {rad.symbol} · Bộ {rad.nameVi} ({rad.meaningVi}) — {rad.kanjiCount} chữ đã
-                        học
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </Field>
-          )}
-
-          {scope === 'topic' && (
-            <Field>
-              <FieldLabel>Chọn chủ đề</FieldLabel>
-              <Select
-                items={workspace.topics.map((topic) => ({
-                  value: topic.id,
-                  label: `${topic.name} (${topic.kanjiCount} chữ đã học)`,
-                }))}
-                value={selectedTopicId}
-                onValueChange={(val) => {
-                  if (val) setSelectedTopicId(val)
-                }}
-              >
-                <SelectTrigger className="w-full max-w-md">
-                  <SelectValue>
-                    {() =>
-                      selectedTopic
-                        ? `${selectedTopic.name} (${selectedTopic.kanjiCount} chữ đã học)`
-                        : 'Chọn chủ đề...'
-                    }
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {workspace.topics.map((topic) => (
-                      <SelectItem key={topic.id} value={topic.id}>
-                        {topic.name} ({topic.kanjiCount} chữ đã học)
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </Field>
-          )}
-        </FieldGroup>
-
-        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <span>Trong phạm vi đang chọn có:</span>
-          <Badge variant="secondary">{scopedData.kanjis.length} chữ đã học</Badge>
-          <Badge variant="secondary">{scopedData.compounds.length} từ ghép liên kết</Badge>
-        </div>
+        <ScopePickerProvider
+          state={scopeState}
+          actions={scopeActions}
+          meta={{
+            lessons: workspace.lessons,
+            radicals: workspace.radicals,
+            topics: workspace.topics,
+            unitNoun: 'chữ đã học',
+          }}
+        >
+          <LearnedScopePicker label="Phạm vi ôn tập" />
+          <ScopeSummaryBadges />
+        </ScopePickerProvider>
 
         <Separator />
 

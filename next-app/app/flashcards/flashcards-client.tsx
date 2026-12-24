@@ -16,6 +16,12 @@ import { toast } from 'sonner'
 import { loadFlashcardDeck } from '@/lib/flashcard/actions'
 import type { FlashcardDeckMode } from '@/lib/flashcard/types'
 import { FlashcardPlayer } from '@/components/flashcard/flashcard-player'
+import {
+  LearnedScopePicker,
+  ScopePickerProvider,
+  ScopeSummaryBadges,
+} from '@/features/scope/scope-picker'
+import { useScopeSelection } from '@/features/scope/use-scope-selection'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -28,7 +34,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { Checkbox } from '@/components/ui/checkbox'
 import {
   Empty,
   EmptyContent,
@@ -37,30 +42,13 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@/components/ui/empty'
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSet,
-  FieldTitle,
-} from '@/components/ui/field'
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
 import { Kbd } from '@/components/ui/kbd'
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { Spinner } from '@/components/ui/spinner'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { FlashcardItem, FlashcardStats } from '@/lib/flashcard/types'
-import { filterQuizScope, type QuizWorkspaceData, type ScopeFilterParams } from '@/lib/quiz/scope'
+import type { QuizWorkspaceData, ScopeFilterParams } from '@/lib/quiz/scope'
 
 type FlashcardScope = 'all' | 'lessons' | 'radical' | 'topic'
 
@@ -153,16 +141,15 @@ export function FlashcardsClient({
   const restoreFocusRef = React.useRef(false)
 
   const [mode, setMode] = React.useState<FlashcardDeckMode>('due')
-  const [scope, setScope] = React.useState<FlashcardScope>('all')
-  const [selectedLessonIds, setSelectedLessonIds] = React.useState<string[]>(() =>
-    workspace.lessons[0] ? [workspace.lessons[0].id] : []
-  )
-  const [selectedRadicalId, setSelectedRadicalId] = React.useState<string>(
-    () => workspace.radicals[0]?.id ?? ''
-  )
-  const [selectedTopicId, setSelectedTopicId] = React.useState<string>(
-    () => workspace.topics[0]?.id ?? ''
-  )
+  const {
+    state: scopeState,
+    actions: scopeActions,
+    scopeParams,
+    getScopeTitle,
+  } = useScopeSelection<FlashcardScope>({
+    workspace,
+    initialSource: 'all',
+  })
   const [limit, setLimit] = React.useState<LimitValue>('20')
 
   const [session, setSession] = React.useState<ActiveSession | null>(null)
@@ -172,69 +159,27 @@ export function FlashcardsClient({
   } | null>(null)
   const [isLoading, startLoading] = React.useTransition()
 
-  const scopeParams = React.useMemo<ScopeFilterParams>(
-    () => ({
-      source: scope,
-      lessonIds: selectedLessonIds,
-      radicalId: selectedRadicalId,
-      topicId: selectedTopicId,
-    }),
-    [scope, selectedLessonIds, selectedRadicalId, selectedTopicId]
-  )
-
   const currentConfigKey = React.useMemo(
     () =>
       JSON.stringify({
         mode,
-        source: scope,
-        lessons: [...selectedLessonIds].sort(),
-        radicalId: selectedRadicalId,
-        topicId: selectedTopicId,
+        source: scopeState.source,
+        lessons: [...scopeState.lessonIds].sort(),
+        radicalId: scopeState.radicalId,
+        topicId: scopeState.topicId,
         limit,
       }),
-    [mode, scope, selectedLessonIds, selectedRadicalId, selectedTopicId, limit]
+    [mode, scopeState.source, scopeState.lessonIds, scopeState.radicalId, scopeState.topicId, limit]
   )
   const activeEmptyConfig = emptyResult?.configKey === currentConfigKey ? emptyResult.config : null
 
-  const scopedData = React.useMemo(
-    () => filterQuizScope(workspace.kanjis, workspace.compounds, scopeParams),
-    [workspace.kanjis, workspace.compounds, scopeParams]
-  )
-  const scopedTotal = scopedData.kanjis.length + scopedData.compounds.length
-
-  const selectedRadical = workspace.radicals.find((r) => r.id === selectedRadicalId)
-  const selectedTopic = workspace.topics.find((t) => t.id === selectedTopicId)
-
-  const scopeTitle = React.useMemo(() => {
-    if (scope === 'all') return 'Toàn bộ chữ đã học'
-    if (scope === 'lessons') {
-      const codes = workspace.lessons
-        .filter((l) => selectedLessonIds.includes(l.id))
-        .map((l) => l.code)
-      return codes.length > 0 ? `Bài ${codes.join(', ')}` : 'Theo bài học'
-    }
-    if (scope === 'radical' && selectedRadical) {
-      return `Bộ ${selectedRadical.symbol} (${selectedRadical.nameVi})`
-    }
-    if (scope === 'topic' && selectedTopic) {
-      return `Chủ đề: ${selectedTopic.name}`
-    }
-    return 'Phạm vi đã chọn'
-  }, [scope, workspace.lessons, selectedLessonIds, selectedRadical, selectedTopic])
+  const scopedTotal = scopeState.scopedData.kanjis.length + scopeState.scopedData.compounds.length
+  const scopeTitle = getScopeTitle('Toàn bộ chữ đã học')
 
   const limitNumber = limit === '0' ? null : Number.parseInt(limit, 10)
   const dueTotal = stats.dueCount + stats.newCount
   const noDueAnywhere = mode === 'due' && dueTotal === 0
   const canStart = scopedTotal > 0 && !noDueAnywhere && !isLoading
-
-  const toggleLessonSelection = (lessonId: string, checked: boolean) => {
-    setSelectedLessonIds((prev) => {
-      if (checked) {
-        return prev.includes(lessonId) ? prev : [...prev, lessonId]
-      }
-      return prev.filter((id) => id !== lessonId)
-    })
-  }
 
   const runDeck = React.useCallback(
     (config: DeckConfig, configKey: string) => {
@@ -390,6 +335,63 @@ export function FlashcardsClient({
 
   const emptyDue = noDueAnywhere || activeEmptyConfig?.mode === 'due'
 
+  const modeField = (
+    <Field>
+      <FieldLabel id="flashcard-mode-label">
+        Chế độ
+        <span className="ml-auto hidden items-center gap-1 text-xs font-normal text-muted-foreground sm:inline-flex">
+          <Kbd>D</Kbd> Đến hạn · <Kbd>A</Kbd> Tất cả
+        </span>
+      </FieldLabel>
+      <ToggleGroup
+        aria-labelledby="flashcard-mode-label"
+        value={[mode]}
+        onValueChange={(values) => {
+          const next = values[0]
+          if (next === 'due' || next === 'all') setMode(next)
+        }}
+        variant="outline"
+        className="flex-wrap"
+      >
+        <ToggleGroupItem value="due" aria-keyshortcuts="D">
+          <CalendarClockIcon />
+          Đến hạn (SRS) · {dueTotal}
+        </ToggleGroupItem>
+        <ToggleGroupItem value="all" aria-keyshortcuts="A">
+          <LayersIcon />
+          Tất cả · {stats.learnedTotal}
+        </ToggleGroupItem>
+      </ToggleGroup>
+      <FieldDescription>
+        {mode === 'due'
+          ? `Thẻ đã tới lịch ôn (${stats.dueCount}) cùng thẻ chưa từng ôn (${stats.newCount}) trong toàn bộ kho đã học.`
+          : 'Ôn mọi thẻ trong phạm vi, kể cả thẻ chưa tới hạn; kết quả chấm vẫn cập nhật lịch SRS.'}
+      </FieldDescription>
+    </Field>
+  )
+
+  const limitField = (
+    <Field>
+      <FieldLabel id="flashcard-limit-label">Số thẻ tối đa</FieldLabel>
+      <ToggleGroup
+        aria-labelledby="flashcard-limit-label"
+        value={[limit]}
+        onValueChange={(values) => {
+          const next = values[0] as LimitValue | undefined
+          if (next) setLimit(next)
+        }}
+        variant="outline"
+        className="flex-wrap"
+      >
+        {LIMIT_OPTIONS.map((opt) => (
+          <ToggleGroupItem key={opt.value} value={opt.value}>
+            {opt.label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </Field>
+  )
+
   return (
     <Card>
       <CardHeader>
@@ -407,180 +409,25 @@ export function FlashcardsClient({
       </CardHeader>
 
       <CardContent className="flex flex-col gap-6">
-        <FieldGroup>
-          <Field>
-            <FieldLabel id="flashcard-mode-label">
-              Chế độ
-              <span className="ml-auto hidden items-center gap-1 text-xs font-normal text-muted-foreground sm:inline-flex">
-                <Kbd>D</Kbd> Đến hạn · <Kbd>A</Kbd> Tất cả
-              </span>
-            </FieldLabel>
-            <ToggleGroup
-              aria-labelledby="flashcard-mode-label"
-              value={[mode]}
-              onValueChange={(values) => {
-                const next = values[0]
-                if (next === 'due' || next === 'all') setMode(next)
-              }}
-              variant="outline"
-              className="flex-wrap"
-            >
-              <ToggleGroupItem value="due" aria-keyshortcuts="D">
-                <CalendarClockIcon />
-                Đến hạn (SRS) · {dueTotal}
-              </ToggleGroupItem>
-              <ToggleGroupItem value="all" aria-keyshortcuts="A">
-                <LayersIcon />
-                Tất cả · {stats.learnedTotal}
-              </ToggleGroupItem>
-            </ToggleGroup>
-            <FieldDescription>
-              {mode === 'due'
-                ? `Thẻ đã tới lịch ôn (${stats.dueCount}) cùng thẻ chưa từng ôn (${stats.newCount}) trong toàn bộ kho đã học.`
-                : 'Ôn mọi thẻ trong phạm vi, kể cả thẻ chưa tới hạn; kết quả chấm vẫn cập nhật lịch SRS.'}
-            </FieldDescription>
-          </Field>
-
-          <Field>
-            <FieldLabel id="flashcard-scope-label">Phạm vi</FieldLabel>
-            <ToggleGroup
-              aria-labelledby="flashcard-scope-label"
-              value={[scope]}
-              onValueChange={(values) => {
-                const next = values[0] as FlashcardScope | undefined
-                if (next) setScope(next)
-              }}
-              variant="outline"
-              className="flex-wrap"
-            >
-              <ToggleGroupItem value="all">Toàn bộ đã học</ToggleGroupItem>
-              <ToggleGroupItem value="lessons">Một hoặc nhiều bài học</ToggleGroupItem>
-              <ToggleGroupItem value="radical">Theo bộ thủ</ToggleGroupItem>
-              <ToggleGroupItem value="topic">Theo chủ đề</ToggleGroupItem>
-            </ToggleGroup>
-          </Field>
-
-          {scope === 'lessons' && (
-            <FieldSet>
-              <FieldLegend variant="label">Chọn 1 hoặc nhiều bài học</FieldLegend>
-              <FieldGroup className="grid gap-3 md:grid-cols-2">
-                {workspace.lessons.map((lesson) => (
-                  <FieldLabel key={lesson.id}>
-                    <Field orientation="horizontal">
-                      <Checkbox
-                        checked={selectedLessonIds.includes(lesson.id)}
-                        onCheckedChange={(val) => toggleLessonSelection(lesson.id, Boolean(val))}
-                      />
-                      <FieldContent>
-                        <FieldTitle>
-                          {lesson.code} — {lesson.title}
-                        </FieldTitle>
-                        <FieldDescription>{lesson.kanjiCount} chữ đã học</FieldDescription>
-                      </FieldContent>
-                    </Field>
-                  </FieldLabel>
-                ))}
-              </FieldGroup>
-            </FieldSet>
-          )}
-
-          {scope === 'radical' && (
-            <Field>
-              <FieldLabel>Chọn bộ thủ (đã gộp biến thể về bộ gốc)</FieldLabel>
-              <Select
-                items={workspace.radicals.map((rad) => ({
-                  value: rad.id,
-                  label: `${rad.symbol} · Bộ ${rad.nameVi} (${rad.meaningVi}) — ${rad.kanjiCount} chữ đã học`,
-                }))}
-                value={selectedRadicalId}
-                onValueChange={(val) => {
-                  if (val) setSelectedRadicalId(val)
-                }}
-              >
-                <SelectTrigger className="w-full max-w-md">
-                  <SelectValue>
-                    {() =>
-                      selectedRadical
-                        ? `${selectedRadical.symbol} · Bộ ${selectedRadical.nameVi} (${selectedRadical.meaningVi}) — ${selectedRadical.kanjiCount} chữ đã học`
-                        : 'Chọn bộ thủ...'
-                    }
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {workspace.radicals.map((rad) => (
-                      <SelectItem key={rad.id} value={rad.id}>
-                        {rad.symbol} · Bộ {rad.nameVi} ({rad.meaningVi}) — {rad.kanjiCount} chữ đã
-                        học
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </Field>
-          )}
-
-          {scope === 'topic' && (
-            <Field>
-              <FieldLabel>Chọn chủ đề</FieldLabel>
-              <Select
-                items={workspace.topics.map((topic) => ({
-                  value: topic.id,
-                  label: `${topic.name} (${topic.kanjiCount} chữ đã học)`,
-                }))}
-                value={selectedTopicId}
-                onValueChange={(val) => {
-                  if (val) setSelectedTopicId(val)
-                }}
-              >
-                <SelectTrigger className="w-full max-w-md">
-                  <SelectValue>
-                    {() =>
-                      selectedTopic
-                        ? `${selectedTopic.name} (${selectedTopic.kanjiCount} chữ đã học)`
-                        : 'Chọn chủ đề...'
-                    }
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {workspace.topics.map((topic) => (
-                      <SelectItem key={topic.id} value={topic.id}>
-                        {topic.name} ({topic.kanjiCount} chữ đã học)
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </Field>
-          )}
-
-          <Field>
-            <FieldLabel id="flashcard-limit-label">Số thẻ tối đa</FieldLabel>
-            <ToggleGroup
-              aria-labelledby="flashcard-limit-label"
-              value={[limit]}
-              onValueChange={(values) => {
-                const next = values[0] as LimitValue | undefined
-                if (next) setLimit(next)
-              }}
-              variant="outline"
-              className="flex-wrap"
-            >
-              {LIMIT_OPTIONS.map((opt) => (
-                <ToggleGroupItem key={opt.value} value={opt.value}>
-                  {opt.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </Field>
-        </FieldGroup>
-
-        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <span>Trong phạm vi đang chọn có:</span>
-          <Badge variant="secondary">{scopedData.kanjis.length} chữ đã học</Badge>
-          <Badge variant="secondary">{scopedData.compounds.length} từ ghép liên kết</Badge>
-        </div>
+        <ScopePickerProvider
+          state={scopeState}
+          actions={scopeActions}
+          meta={{
+            lessons: workspace.lessons,
+            radicals: workspace.radicals,
+            topics: workspace.topics,
+            unitNoun: 'chữ đã học',
+          }}
+        >
+          <LearnedScopePicker
+            label="Phạm vi"
+            labelId="flashcard-scope-label"
+            beforeFields={modeField}
+          >
+            {limitField}
+          </LearnedScopePicker>
+          <ScopeSummaryBadges />
+        </ScopePickerProvider>
 
         {scopedTotal === 0 && (
           <Alert>

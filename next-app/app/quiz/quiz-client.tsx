@@ -59,18 +59,22 @@ import {
 } from '@/features/quiz/generators/eligibility'
 import { adaptGeminiQuizSet } from '@/features/quiz/generators/gemini-adapter'
 import { generateDbQuizQuestions } from '@/features/quiz/generators/generate-db-quiz'
+import {
+  QuizSourceScopePicker,
+  ScopePickerProvider,
+  ScopeSummaryBadges,
+} from '@/features/scope/scope-picker'
+import {
+  useScopeSelection,
+  type MistakeScopePreselection,
+} from '@/features/scope/use-scope-selection'
 import { ALL_DB_QUESTION_TYPES, DB_QUESTION_TYPE_OPTIONS } from '@/lib/quiz/constants'
-import { filterQuizScope, type QuizWorkspaceData } from '@/lib/quiz/scope'
+import type { QuizWorkspaceData } from '@/lib/quiz/scope'
 import type { DbQuizQuestionType, NormalizedQuizQuestion } from '@/lib/quiz/types'
 
 export type QuizSourceMode = 'all' | 'lesson' | 'radical' | 'topic' | 'gemini' | 'mistakes'
 
-export interface MistakePreselection {
-  mistakeIds: string[]
-  kanjiIds: string[]
-  compoundIds: string[]
-  labels: string[]
-}
+export type MistakePreselection = MistakeScopePreselection
 
 interface QuizClientProps {
   workspace: QuizWorkspaceData
@@ -92,19 +96,18 @@ export function QuizClient({
   initialTargetId,
   initialMistakeSelection,
 }: QuizClientProps) {
-  const [sourceMode, setSourceMode] = React.useState<QuizSourceMode>(initialSource)
-  const [selectedLessonId, setSelectedLessonId] = React.useState<string>(() => {
-    if (initialSource === 'lesson' && initialTargetId) return initialTargetId
-    return workspace.lessons[0]?.id ?? ''
+  const {
+    state: scopeState,
+    actions: scopeActions,
+    getScopeTitle,
+  } = useScopeSelection<QuizSourceMode>({
+    workspace,
+    initialSource,
+    initialTargetId,
+    mistakeSelection: initialMistakeSelection,
   })
-  const [selectedRadicalId, setSelectedRadicalId] = React.useState<string>(() => {
-    if (initialSource === 'radical' && initialTargetId) return initialTargetId
-    return workspace.radicals[0]?.id ?? ''
-  })
-  const [selectedTopicId, setSelectedTopicId] = React.useState<string>(() => {
-    if (initialSource === 'topic' && initialTargetId) return initialTargetId
-    return workspace.topics[0]?.id ?? ''
-  })
+  const sourceMode = scopeState.source
+  const { scopedData } = scopeState
   const [selectedQuizSetId, setSelectedQuizSetId] = React.useState<string>(() => {
     if (initialSource === 'gemini' && initialTargetId) return initialTargetId
     return workspace.quizSets[0]?.id ?? ''
@@ -123,39 +126,6 @@ export function QuizClient({
     onGenerateMore?: (nextBatchIndex: number) => NormalizedQuizQuestion[]
     sessionKey: number
   } | null>(null)
-
-  const scopedData = React.useMemo(() => {
-    if (sourceMode === 'mistakes') {
-      if (!initialMistakeSelection) {
-        return { kanjis: [], compounds: [] }
-      }
-      const kanjiIdSet = new Set(initialMistakeSelection.kanjiIds)
-      const compoundIdSet = new Set(initialMistakeSelection.compoundIds)
-      return {
-        kanjis: workspace.kanjis.filter((k) => kanjiIdSet.has(k.id)),
-        compounds: workspace.compounds.filter((c) => compoundIdSet.has(c.id)),
-      }
-    }
-
-    if (sourceMode === 'gemini') {
-      return { kanjis: [], compounds: [] }
-    }
-
-    return filterQuizScope(workspace.kanjis, workspace.compounds, {
-      source: sourceMode,
-      lessonId: selectedLessonId,
-      radicalId: selectedRadicalId,
-      topicId: selectedTopicId,
-    })
-  }, [
-    sourceMode,
-    initialMistakeSelection,
-    workspace.kanjis,
-    workspace.compounds,
-    selectedLessonId,
-    selectedRadicalId,
-    selectedTopicId,
-  ])
 
   const eligibility = React.useMemo(
     () =>
@@ -188,10 +158,6 @@ export function QuizClient({
     () => workspace.quizSets.find((qs) => qs.id === selectedQuizSetId) ?? null,
     [workspace.quizSets, selectedQuizSetId]
   )
-
-  const selectedLesson = workspace.lessons.find((l) => l.id === selectedLessonId)
-  const selectedRadical = workspace.radicals.find((r) => r.id === selectedRadicalId)
-  const selectedTopic = workspace.topics.find((t) => t.id === selectedTopicId)
 
   const toggleQuestionType = (type: DbQuizQuestionType, checked: boolean) => {
     setSelectedTypes((prev) => {
@@ -242,20 +208,9 @@ export function QuizClient({
 
     const questions = makeBatch(0)
 
-    let scopeLabel = 'Toàn bộ kho chữ'
-    if (sourceMode === 'lesson' && selectedLesson) {
-      scopeLabel = `${selectedLesson.code} · ${selectedLesson.title}`
-    } else if (sourceMode === 'radical' && selectedRadical) {
-      scopeLabel = `Bộ ${selectedRadical.symbol} (${selectedRadical.nameVi})`
-    } else if (sourceMode === 'topic' && selectedTopic) {
-      scopeLabel = `Chủ đề: ${selectedTopic.name}`
-    } else if (sourceMode === 'mistakes') {
-      scopeLabel = 'Luyện tập từ Sổ từ sai'
-    }
-
     return {
       questions,
-      title: `Trắc nghiệm · ${scopeLabel}`,
+      title: `Trắc nghiệm · ${getScopeTitle('Toàn bộ kho chữ')}`,
       subtitle: isEndless
         ? 'Chế độ Luyện vô hạn · Tự động ghi nhận lần sai đầu tiên vào Sổ từ sai'
         : `${questions.length} câu hỏi · Tự động ghi nhận lần sai đầu tiên vào Sổ từ sai`,
@@ -274,9 +229,7 @@ export function QuizClient({
     workspace.kanjis,
     workspace.compounds,
     workspace.allRadicals,
-    selectedLesson,
-    selectedRadical,
-    selectedTopic,
+    getScopeTitle,
   ])
 
   const handleStartQuiz = () => {
@@ -360,277 +313,153 @@ export function QuizClient({
         </CardHeader>
 
         <CardContent className="flex flex-col gap-6">
-          <FieldGroup>
-            <Field>
-              <FieldLabel>Nguồn câu hỏi</FieldLabel>
-              <ToggleGroup
-                value={[sourceMode]}
-                onValueChange={(values) => {
-                  const next = values[0] as QuizSourceMode | undefined
-                  if (next) setSourceMode(next)
-                }}
-                variant="outline"
-                className="flex-wrap"
-              >
-                <ToggleGroupItem value="all">Tất cả kho</ToggleGroupItem>
-                <ToggleGroupItem value="lesson">Theo bài học</ToggleGroupItem>
-                <ToggleGroupItem value="radical">Theo bộ thủ</ToggleGroupItem>
-                <ToggleGroupItem value="topic">Theo chủ đề</ToggleGroupItem>
-                <ToggleGroupItem value="gemini">Bộ đề Gemini</ToggleGroupItem>
-                {initialMistakeSelection && (
-                  <ToggleGroupItem value="mistakes">
-                    Từ Sổ từ sai ({initialMistakeSelection.mistakeIds.length})
-                  </ToggleGroupItem>
-                )}
-              </ToggleGroup>
-            </Field>
+          <ScopePickerProvider
+            state={scopeState}
+            actions={scopeActions}
+            meta={{
+              lessons: workspace.lessons,
+              radicals: workspace.radicals,
+              topics: workspace.topics,
+              unitNoun: 'chữ',
+            }}
+          >
+            <QuizSourceScopePicker
+              label="Nguồn câu hỏi"
+              mistakeOption={
+                initialMistakeSelection
+                  ? { label: `Từ Sổ từ sai (${initialMistakeSelection.mistakeIds.length})` }
+                  : undefined
+              }
+            >
+              {sourceMode === 'mistakes' && initialMistakeSelection && (
+                <Alert>
+                  <AlertCircleIcon />
+                  <AlertTitle>
+                    Luyện tập từ {initialMistakeSelection.mistakeIds.length} mục đã chọn trong Sổ từ
+                    sai
+                  </AlertTitle>
+                  <AlertDescription>
+                    Các mục đang chọn: {initialMistakeSelection.labels.join(', ')}. Khi số mục chọn
+                    ít hơn 4, hệ thống tự dùng toàn kho làm phương án nhiễu.
+                  </AlertDescription>
+                </Alert>
+              )}
 
-            {sourceMode === 'lesson' && (
-              <Field>
-                <FieldLabel>Chọn bài học</FieldLabel>
-                {workspace.lessons.length > 0 ? (
-                  <Select
-                    items={workspace.lessons.map((lesson) => ({
-                      value: lesson.id,
-                      label: `${lesson.code} — ${lesson.title} (${lesson.kanjiCount} chữ)`,
-                    }))}
-                    value={selectedLessonId}
-                    onValueChange={(val) => {
-                      if (val) setSelectedLessonId(val)
-                    }}
-                  >
-                    <SelectTrigger className="w-full max-w-md">
-                      <SelectValue>
-                        {() =>
-                          selectedLesson
-                            ? `${selectedLesson.code} — ${selectedLesson.title} (${selectedLesson.kanjiCount} chữ)`
-                            : 'Chọn bài học...'
-                        }
-                      </SelectValue>
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {workspace.lessons.map((lesson) => (
-                          <SelectItem key={lesson.id} value={lesson.id}>
-                            {lesson.code} — {lesson.title} ({lesson.kanjiCount} chữ)
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                ) : (
-                  <FieldDescription>Chưa có bài học nào được import.</FieldDescription>
-                )}
-              </Field>
-            )}
+              {sourceMode === 'gemini' && (
+                <div className="flex flex-col gap-4">
+                  {workspace.quizSets.length > 0 ? (
+                    <>
+                      <Field>
+                        <FieldLabel>Chọn Bộ đề Gemini đã lưu</FieldLabel>
+                        <Select
+                          items={workspace.quizSets.map((qs) => ({
+                            value: qs.id,
+                            label: `${qs.title} (${qs.questions.length} câu)`,
+                          }))}
+                          value={selectedQuizSetId}
+                          onValueChange={(val) => {
+                            if (val) setSelectedQuizSetId(val)
+                          }}
+                        >
+                          <SelectTrigger className="w-full max-w-lg">
+                            <SelectValue>
+                              {() =>
+                                selectedQuizSet
+                                  ? `${selectedQuizSet.title} (${selectedQuizSet.questions.length} câu)`
+                                  : 'Chọn Bộ đề Gemini...'
+                              }
+                            </SelectValue>
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {workspace.quizSets.map((qs) => (
+                                <SelectItem key={qs.id} value={qs.id}>
+                                  {qs.title} ({qs.questions.length} câu)
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      </Field>
 
-            {sourceMode === 'radical' && (
-              <Field>
-                <FieldLabel>Chọn bộ thủ (đã gộp biến thể về bộ gốc)</FieldLabel>
-                {workspace.radicals.length > 0 ? (
-                  <Select
-                    items={workspace.radicals.map((rad) => ({
-                      value: rad.id,
-                      label: `${rad.symbol} · Bộ ${rad.nameVi} (${rad.meaningVi}) — ${rad.kanjiCount} chữ`,
-                    }))}
-                    value={selectedRadicalId}
-                    onValueChange={(val) => {
-                      if (val) setSelectedRadicalId(val)
-                    }}
-                  >
-                    <SelectTrigger className="w-full max-w-md">
-                      <SelectValue>
-                        {() =>
-                          selectedRadical
-                            ? `${selectedRadical.symbol} · Bộ ${selectedRadical.nameVi} (${selectedRadical.meaningVi}) — ${selectedRadical.kanjiCount} chữ`
-                            : 'Chọn bộ thủ...'
-                        }
-                      </SelectValue>
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {workspace.radicals.map((rad) => (
-                          <SelectItem key={rad.id} value={rad.id}>
-                            {rad.symbol} · Bộ {rad.nameVi} ({rad.meaningVi}) — {rad.kanjiCount} chữ
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                ) : (
-                  <FieldDescription>Chưa có dữ liệu bộ thủ.</FieldDescription>
-                )}
-              </Field>
-            )}
-
-            {sourceMode === 'topic' && (
-              <Field>
-                <FieldLabel>Chọn chủ đề</FieldLabel>
-                {workspace.topics.length > 0 ? (
-                  <Select
-                    items={workspace.topics.map((topic) => ({
-                      value: topic.id,
-                      label: `${topic.name} (${topic.kanjiCount} chữ)`,
-                    }))}
-                    value={selectedTopicId}
-                    onValueChange={(val) => {
-                      if (val) setSelectedTopicId(val)
-                    }}
-                  >
-                    <SelectTrigger className="w-full max-w-md">
-                      <SelectValue>
-                        {() =>
-                          selectedTopic
-                            ? `${selectedTopic.name} (${selectedTopic.kanjiCount} chữ)`
-                            : 'Chọn chủ đề...'
-                        }
-                      </SelectValue>
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {workspace.topics.map((topic) => (
-                          <SelectItem key={topic.id} value={topic.id}>
-                            {topic.name} ({topic.kanjiCount} chữ)
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                ) : (
-                  <FieldDescription>Chưa có dữ liệu chủ đề.</FieldDescription>
-                )}
-              </Field>
-            )}
-
-            {sourceMode === 'mistakes' && initialMistakeSelection && (
-              <Alert>
-                <AlertCircleIcon />
-                <AlertTitle>
-                  Luyện tập từ {initialMistakeSelection.mistakeIds.length} mục đã chọn trong Sổ từ
-                  sai
-                </AlertTitle>
-                <AlertDescription>
-                  Các mục đang chọn: {initialMistakeSelection.labels.join(', ')}. Khi số mục chọn ít
-                  hơn 4, hệ thống tự dùng toàn kho làm phương án nhiễu.
-                </AlertDescription>
-              </Alert>
-            )}
-
-            {sourceMode === 'gemini' && (
-              <div className="flex flex-col gap-4">
-                {workspace.quizSets.length > 0 ? (
-                  <>
-                    <Field>
-                      <FieldLabel>Chọn Bộ đề Gemini đã lưu</FieldLabel>
-                      <Select
-                        items={workspace.quizSets.map((qs) => ({
-                          value: qs.id,
-                          label: `${qs.title} (${qs.questions.length} câu)`,
-                        }))}
-                        value={selectedQuizSetId}
-                        onValueChange={(val) => {
-                          if (val) setSelectedQuizSetId(val)
-                        }}
-                      >
-                        <SelectTrigger className="w-full max-w-lg">
-                          <SelectValue>
-                            {() =>
-                              selectedQuizSet
-                                ? `${selectedQuizSet.title} (${selectedQuizSet.questions.length} câu)`
-                                : 'Chọn Bộ đề Gemini...'
-                            }
-                          </SelectValue>
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectGroup>
-                            {workspace.quizSets.map((qs) => (
-                              <SelectItem key={qs.id} value={qs.id}>
-                                {qs.title} ({qs.questions.length} câu)
-                              </SelectItem>
-                            ))}
-                          </SelectGroup>
-                        </SelectContent>
-                      </Select>
-                    </Field>
-
-                    {selectedQuizSet && (
-                      <div className="flex flex-col gap-3 rounded-2xl border bg-muted/30 p-4">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant="secondary">
-                            {selectedQuizSet.questions.length} câu hỏi
-                          </Badge>
-                          {selectedQuizSet.lessonCode && (
-                            <Badge variant="outline">Bài {selectedQuizSet.lessonCode}</Badge>
-                          )}
-                          {selectedQuizSet.tags.map((tag) => (
-                            <Badge key={tag} variant="outline">
-                              {tag}
+                      {selectedQuizSet && (
+                        <div className="flex flex-col gap-3 rounded-2xl border bg-muted/30 p-4">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Badge variant="secondary">
+                              {selectedQuizSet.questions.length} câu hỏi
                             </Badge>
-                          ))}
+                            {selectedQuizSet.lessonCode && (
+                              <Badge variant="outline">Bài {selectedQuizSet.lessonCode}</Badge>
+                            )}
+                            {selectedQuizSet.tags.map((tag) => (
+                              <Badge key={tag} variant="outline">
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                          {selectedQuizSet.description && (
+                            <p className="text-sm text-muted-foreground">
+                              {selectedQuizSet.description}
+                            </p>
+                          )}
                         </div>
-                        {selectedQuizSet.description && (
-                          <p className="text-sm text-muted-foreground">
-                            {selectedQuizSet.description}
-                          </p>
-                        )}
-                      </div>
-                    )}
+                      )}
 
-                    <Field>
-                      <FieldLabel>Thứ tự câu hỏi</FieldLabel>
-                      <ToggleGroup
-                        value={[geminiOrderMode]}
-                        onValueChange={(values) => {
-                          const next = values[0] as 'keep' | 'shuffle' | undefined
-                          if (next) setGeminiOrderMode(next)
-                        }}
-                        variant="outline"
-                      >
-                        <ToggleGroupItem value="keep">Giữ nguyên thứ tự gốc</ToggleGroupItem>
-                        <ToggleGroupItem value="shuffle">
-                          <ShuffleIcon data-icon="inline-start" />
-                          Xáo trộn ngẫu nhiên
-                        </ToggleGroupItem>
-                      </ToggleGroup>
-                    </Field>
-                  </>
-                ) : (
-                  <Empty className="border">
-                    <EmptyHeader>
-                      <EmptyMedia variant="icon">
-                        <SparklesIcon />
-                      </EmptyMedia>
-                      <EmptyTitle>Chưa có Bộ đề Gemini nào</EmptyTitle>
-                      <EmptyDescription>
-                        Bạn có thể import Bộ đề Quiz từ Gemini Web tại trang Import để làm bài trực
-                        tiếp tại đây.
-                      </EmptyDescription>
-                    </EmptyHeader>
-                    <EmptyContent>
-                      <Button
-                        variant="outline"
-                        render={<Link href="/import" />}
-                        nativeButton={false}
-                      >
-                        <FileJsonIcon data-icon="inline-start" />
-                        Đi tới Import Bộ đề Gemini
-                      </Button>
-                    </EmptyContent>
-                  </Empty>
-                )}
-              </div>
-            )}
-          </FieldGroup>
+                      <Field>
+                        <FieldLabel>Thứ tự câu hỏi</FieldLabel>
+                        <ToggleGroup
+                          value={[geminiOrderMode]}
+                          onValueChange={(values) => {
+                            const next = values[0] as 'keep' | 'shuffle' | undefined
+                            if (next) setGeminiOrderMode(next)
+                          }}
+                          variant="outline"
+                        >
+                          <ToggleGroupItem value="keep">Giữ nguyên thứ tự gốc</ToggleGroupItem>
+                          <ToggleGroupItem value="shuffle">
+                            <ShuffleIcon data-icon="inline-start" />
+                            Xáo trộn ngẫu nhiên
+                          </ToggleGroupItem>
+                        </ToggleGroup>
+                      </Field>
+                    </>
+                  ) : (
+                    <Empty className="border">
+                      <EmptyHeader>
+                        <EmptyMedia variant="icon">
+                          <SparklesIcon />
+                        </EmptyMedia>
+                        <EmptyTitle>Chưa có Bộ đề Gemini nào</EmptyTitle>
+                        <EmptyDescription>
+                          Bạn có thể import Bộ đề Quiz từ Gemini Web tại trang Import để làm bài
+                          trực tiếp tại đây.
+                        </EmptyDescription>
+                      </EmptyHeader>
+                      <EmptyContent>
+                        <Button
+                          variant="outline"
+                          render={<Link href="/import" />}
+                          nativeButton={false}
+                        >
+                          <FileJsonIcon data-icon="inline-start" />
+                          Đi tới Import Bộ đề Gemini
+                        </Button>
+                      </EmptyContent>
+                    </Empty>
+                  )}
+                </div>
+              )}
+            </QuizSourceScopePicker>
 
-          {sourceMode !== 'gemini' && (
-            <>
-              <Separator />
+            {sourceMode !== 'gemini' && (
+              <>
+                <Separator />
 
-              <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <span>Phạm vi hiện tại có:</span>
-                <Badge variant="secondary">{scopedData.kanjis.length} chữ Hán</Badge>
-                <Badge variant="secondary">{scopedData.compounds.length} từ ghép</Badge>
-              </div>
+                <ScopeSummaryBadges
+                  label="Phạm vi hiện tại có:"
+                  kanjiLabel="chữ Hán"
+                  compoundLabel="từ ghép"
+                />
 
               <Field>
                 <FieldLabel>Số lượng câu hỏi tối đa</FieldLabel>
@@ -732,6 +561,7 @@ export function QuizClient({
               )}
             </>
           )}
+          </ScopePickerProvider>
         </CardContent>
 
         <CardFooter className="flex flex-wrap items-center justify-between gap-3 border-t">

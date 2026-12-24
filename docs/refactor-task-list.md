@@ -190,3 +190,18 @@
 - [x] Kiểm tra tĩnh: 0 tham chiếu còn sót tới `lib/import/upsert-lesson`, không tồn tại barrel `features/import/pipeline/index.ts`, toàn bộ 6 module mới từ 92–154 dòng/file
 - [ ] Kiểm tra thủ công trên trình duyệt (`/import`) và/hoặc `scripts/seed-sample.ts` với DB local
 - [x] Tạo commit riêng cho 4B (không gồm `docs/refactor_phase_4.md`)
+
+### 4.1 (Commit 4C): Tách `ScopePicker` & `useScopeSelection` sang `features/scope/`
+
+- [x] Tạo hook `useScopeSelection` cùng `ScopePickerContext` / `useScopePickerContext` (dùng `React.use`, không `useContext`) trong `next-app/features/scope/use-scope-selection.ts` (174 dòng)
+- [x] Tạo compound component `ScopePicker` (`Provider`, `SourceToggle`, `SingleLessonSelect`, `MultiLessonChecklist`, `RadicalSelect`, `TopicSelect`, `SummaryBadges`) và 2 explicit variants `LearnedScopePicker`, `QuizSourceScopePicker` trong `next-app/features/scope/scope-picker.tsx` (231 dòng, không tạo barrel `index.ts`)
+- [x] Tích hợp vào `app/review/review-client.tsx` (528 dòng), `app/quiz/quiz-client.tsx` (581 dòng), `app/flashcards/flashcards-client.tsx` (508 dòng)
+- [x] Giữ nguyên các tùy chọn đặc thù: `gemini` (`selectedQuizSetId`, `geminiOrderMode`, Empty state), `mistakes` (`MistakePreselection`, `isMistakeDrill`), `flashcards` (`due`/`all`, phím tắt `D`/`A`/`Enter`, `emptyResult` theo `currentConfigKey`, khôi phục focus nút Bắt đầu)
+
+### Nghiệm thu 4.1 (Commit 4C)
+
+- [x] `pnpm check` pass 100% (typecheck + eslint + 81/81 tests)
+- [x] `pnpm build` thành công
+- [x] Kiểm tra tĩnh: 0 `space-y-*`/`space-x-*`, 0 màu Tailwind raw, 0 `dark:*`, 0 `useContext`/`forwardRef`/`asChild`, mọi `<Select>` đều có `items=`, không tồn tại `features/scope/index.ts`
+- [ ] Kiểm tra thủ công trên trình duyệt (`/review`, `/quiz`, `/flashcards`)
+- [x] Tạo commit riêng cho 4C (không gồm `docs/refactor_phase_4.md`)
