@@ -218,10 +218,10 @@ export function GuideSupplements() {
             </AlertDescription>
           </Alert>
 
-          <Alert className="border-amber-500/40 bg-amber-500/10 text-amber-950 dark:text-amber-200">
+          <Alert className="border-warning/40 bg-warning-subtle text-warning-foreground">
             <AlertTriangleIcon />
             <AlertTitle>Cảnh báo vàng — Tự chuẩn hóa hoặc nhắc nhở, vẫn cho import</AlertTitle>
-            <AlertDescription className="text-amber-950/85 dark:text-amber-200/85">
+            <AlertDescription className="text-foreground/85">
               <ul className="mt-1 flex list-disc flex-col gap-1 pl-4">
                 <li>
                   Tự động viết hoa <code>han_viet</code> của chữ Hán và cắt khoảng trắng thừa.

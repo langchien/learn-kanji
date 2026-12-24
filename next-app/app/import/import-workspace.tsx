@@ -92,7 +92,7 @@ function ValidationIssuesPanel({
       )}
 
       {warnings.length > 0 && (
-        <Alert className="border-amber-500/40 bg-amber-500/10 text-amber-950 dark:text-amber-200">
+        <Alert className="border-warning/40 bg-warning-subtle text-warning-foreground">
           <AlertTriangleIcon />
           <AlertTitle>{warnings.length} cảnh báo vàng (vẫn cho phép import)</AlertTitle>
           <AlertDescription>
@@ -308,7 +308,7 @@ function LessonImportTab({ sampleLessonJson }: { sampleLessonJson: string }) {
       <ValidationIssuesPanel errors={activeErrors} warnings={activeWarnings} />
 
       {importState?.ok && importState.result && (
-        <Alert className="border-emerald-500/40 bg-emerald-500/10 text-emerald-950 dark:text-emerald-200">
+        <Alert className="border-success/40 bg-success-subtle text-success-foreground">
           <CheckCircle2Icon />
           <AlertTitle>
             Import thành công bài {importState.result.lessonCode} — {importState.result.lessonTitle}
@@ -639,7 +639,7 @@ function QuizSetImportTab() {
       <ValidationIssuesPanel errors={activeErrors} warnings={activeWarnings} />
 
       {importState?.ok && importState.result && (
-        <Alert className="border-emerald-500/40 bg-emerald-500/10 text-emerald-950 dark:text-emerald-200">
+        <Alert className="border-success/40 bg-success-subtle text-success-foreground">
           <CheckCircle2Icon />
           <AlertTitle>Đã lưu bộ đề &ldquo;{importState.result.title}&rdquo;</AlertTitle>
           <AlertDescription>

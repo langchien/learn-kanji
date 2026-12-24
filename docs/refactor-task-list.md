@@ -72,3 +72,29 @@ ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx
 - [x] Kiểm tra tĩnh: hết `include` lồng 3 cấp, hết `existingSimilarKanjis`, `revalidatePath` chỉ còn trong `lib/revalidate.ts`
 - [ ] Kiểm tra thủ công trên trình duyệt (`/learn`, `/flashcards`, `/quiz`, `/mistakes`, giả lập DB lỗi)
 - [x] Tạo commit riêng cho Pha 2
+
+---
+
+## Pha 3 — Design system & giao diện
+
+### 3.1 Semantic status tokens
+- [x] Thêm token `success` / `warning` / `info` (`-foreground`, `-subtle`) vào `@theme inline`, `:root` và `.dark` trong `app/globals.css`
+- [x] `components/flashcard/flashcard-player.tsx`: nút SRS Hard/Good/Easy + summary + banner → `warning` / `success` / `info`; Forget giữ `destructive`, bỏ `dark:bg-destructive/*`
+- [x] `components/quiz-player.tsx`: đúng/sai dùng `success` / `destructive`, bỏ `dark:` override
+- [x] `components/matching-question-card.tsx`: ghép đúng dùng `success`, bỏ `dark:` override
+- [x] `app/import/import-workspace.tsx`: Alert cảnh báo → `warning`, Alert thành công → `success`
+- [x] `app/guide/guide-supplements.tsx`: Alert lưu ý → `warning`
+- [x] Giữ nguyên `components/theme-toggle.tsx` (4 class `dark:` rotate/scale là hợp lệ)
+
+### Nghiệm thu 3.1
+- [x] `pnpm check` pass (typecheck + eslint + 78/78 tests)
+- [x] `pnpm build` thành công
+- [x] Kiểm tra tĩnh: 5 file không còn `emerald|amber|sky-\d` và không còn `dark:`
+- [ ] Kiểm tra thủ công trên trình duyệt (light/dark: flashcard SRS, quiz, matching, import, guide)
+- [x] Tạo commit riêng cho 3.1 (không gồm `docs/refactor_phase_3.md`)
+
+### Sai sót / lưu ý phát hiện ở 3.1
+- Nút/ô đúng đặc (`bg-success text-white`) ở quiz & matching: trong dark mode `--success` sáng (L=0.72) nên chữ trắng có độ tương phản thấp — cần xem lại bằng mắt, có thể xử lý ở 3.2+ (ví dụ `text-success-foreground` hoặc token `success-solid`).
+- Chữ trạng thái (Hard/Good/Easy) giờ dùng `*-foreground` thay vì `-700`; cần xác nhận thủ công độ tương phản.
+- Các file ngoài 5 file trên có thể còn màu thô — thuộc phạm vi 3.2+, chưa xử lý.
+- Lỗi quy trình đã tự sửa: lần ghi đầu làm hỏng mã hóa UTF-8 của checklist (đọc/ghi sai encoding); đã khôi phục từ commit trước và ghi lại đúng.

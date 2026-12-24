@@ -367,9 +367,9 @@ export function QuizPlayer({
                   Trên tổng {answeredCount} câu hỏi
                 </span>
               </div>
-              <div className="flex flex-col gap-1 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+              <div className="flex flex-col gap-1 rounded-2xl border border-success/30 bg-success-subtle p-4">
                 <span className="text-xs font-medium text-muted-foreground">Số câu đúng</span>
-                <span className="text-2xl font-semibold text-emerald-600 tabular-nums dark:text-emerald-400">
+                <span className="text-2xl font-semibold text-success tabular-nums">
                   {correctCount}
                 </span>
                 <span className="text-xs text-muted-foreground">Nhận diện chính xác</span>
@@ -475,7 +475,7 @@ export function QuizPlayer({
                                 'flex flex-col gap-1 rounded-xl border p-3 text-sm',
                                 wasWrong
                                   ? 'border-destructive/30 bg-destructive/10'
-                                  : 'border-emerald-500/30 bg-emerald-500/10'
+                                  : 'border-success/30 bg-success-subtle'
                               )}
                             >
                               <span
@@ -483,7 +483,7 @@ export function QuizPlayer({
                                   'text-xs font-semibold',
                                   wasWrong
                                     ? 'text-destructive'
-                                    : 'text-emerald-700 dark:text-emerald-400'
+                                    : 'text-success-foreground'
                                 )}
                               >
                                 {pair.leftLabel} → {pair.rightLabel}
@@ -508,8 +508,8 @@ export function QuizPlayer({
                             </span>
                           )}
                         </div>
-                        <div className="flex flex-col gap-1 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm">
-                          <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                        <div className="flex flex-col gap-1 rounded-xl border border-success/30 bg-success-subtle p-3 text-sm">
+                          <span className="text-xs font-semibold text-success-foreground">
                             Đáp án đúng: {correct?.label ?? '—'}
                           </span>
                           {correct?.rationale && (
@@ -658,7 +658,7 @@ export function QuizPlayer({
                       className={cn(
                         'h-auto w-full justify-between gap-3 rounded-2xl px-4 py-3 text-left whitespace-normal transition-colors',
                         showAsCorrect &&
-                          'border-emerald-500 bg-emerald-500/10 text-foreground hover:bg-emerald-500/15',
+                          'border-success bg-success-subtle text-foreground hover:bg-success/15',
                         showAsWrong &&
                           'border-destructive bg-destructive/10 text-destructive hover:bg-destructive/15',
                         isOtherRemaining &&
@@ -669,7 +669,7 @@ export function QuizPlayer({
                         <span
                           className={cn(
                             'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold',
-                            showAsCorrect && 'border-emerald-500 bg-emerald-500 text-white',
+                            showAsCorrect && 'border-success bg-success text-white',
                             showAsWrong && 'border-destructive bg-destructive text-white'
                           )}
                         >
@@ -680,7 +680,7 @@ export function QuizPlayer({
 
                       <span className="flex shrink-0 items-center gap-1.5 text-xs">
                         {showAsCorrect && (
-                          <CheckCircle2Icon className="text-emerald-600 dark:text-emerald-400" />
+                          <CheckCircle2Icon className="text-success" />
                         )}
                         {showAsWrong && <XCircleIcon className="text-destructive" />}
                         {isOtherRemaining && (
@@ -697,7 +697,7 @@ export function QuizPlayer({
                         className={cn(
                           'ml-4 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed',
                           showAsCorrect &&
-                            'border-emerald-500/40 bg-emerald-500/10 text-foreground',
+                            'border-success/40 bg-success-subtle text-foreground',
                           showAsWrong && 'border-destructive/40 bg-destructive/10 text-foreground',
                           isOtherRemaining && 'border-border bg-muted/40 text-muted-foreground'
                         )}

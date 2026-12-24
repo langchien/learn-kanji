@@ -80,7 +80,7 @@ const GRADE_META: Record<
     shortcut: '1',
     summaryHint: 'Ôn lại trong phiên & ghi Sổ từ sai',
     buttonClassName:
-      'border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/50 focus-visible:ring-destructive/25 dark:bg-destructive/15 dark:hover:bg-destructive/25',
+      'border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/50 focus-visible:ring-destructive/25',
     summaryBoxClassName: 'border-destructive/30 bg-destructive/10',
     summaryValueClassName: 'text-destructive',
   },
@@ -89,27 +89,27 @@ const GRADE_META: Record<
     shortcut: '2',
     summaryHint: 'Nhớ chậm, rút ngắn nhịp ôn',
     buttonClassName:
-      'border-amber-500/35 bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:text-amber-300 dark:hover:bg-amber-500/25',
-    summaryBoxClassName: 'border-amber-500/30 bg-amber-500/10',
-    summaryValueClassName: 'text-amber-700 dark:text-amber-300',
+      'border-warning/35 bg-warning-subtle text-warning-foreground hover:bg-warning/20',
+    summaryBoxClassName: 'border-warning/30 bg-warning-subtle',
+    summaryValueClassName: 'text-warning-foreground',
   },
   GOOD: {
     label: 'Được',
     shortcut: '3',
     summaryHint: 'Nhớ đúng theo lịch SM-2',
     buttonClassName:
-      'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300 dark:hover:bg-emerald-500/25',
-    summaryBoxClassName: 'border-emerald-500/30 bg-emerald-500/10',
-    summaryValueClassName: 'text-emerald-700 dark:text-emerald-300',
+      'border-success/35 bg-success-subtle text-success-foreground hover:bg-success/20',
+    summaryBoxClassName: 'border-success/30 bg-success-subtle',
+    summaryValueClassName: 'text-success-foreground',
   },
   EASY: {
     label: 'Dễ',
     shortcut: '4',
     summaryHint: 'Nhớ tức thì, giãn xa lịch ôn',
     buttonClassName:
-      'border-sky-500/35 bg-sky-500/10 text-sky-700 hover:bg-sky-500/20 dark:text-sky-300 dark:hover:bg-sky-500/25',
-    summaryBoxClassName: 'border-sky-500/30 bg-sky-500/10',
-    summaryValueClassName: 'text-sky-700 dark:text-sky-300',
+      'border-info/35 bg-info-subtle text-info-foreground hover:bg-info/20',
+    summaryBoxClassName: 'border-info/30 bg-info-subtle',
+    summaryValueClassName: 'text-info-foreground',
   },
 }
 
@@ -1003,7 +1003,7 @@ export function FlashcardPlayer({
           </div>
 
           {historyEntry && historyViewIndex !== null && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2.5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-warning/35 bg-warning-subtle px-3.5 py-2.5 text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">
                   Xem lại {historyViewIndex + 1} / {history.length}

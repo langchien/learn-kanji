@@ -159,7 +159,7 @@ export function MatchingQuestionCard({
                 onClick={() => handleLeftClick(pair)}
                 className={cn(
                   'h-auto min-h-14 w-full justify-between gap-3 rounded-2xl px-4 py-3 text-left whitespace-normal transition-colors',
-                  isMatched && 'border-emerald-500 bg-emerald-500/10 text-foreground opacity-100',
+                  isMatched && 'border-success bg-success-subtle text-foreground opacity-100',
                   isFlashingWrong && 'border-destructive bg-destructive/10 text-destructive',
                   isSelected &&
                     !isMatched &&
@@ -171,7 +171,7 @@ export function MatchingQuestionCard({
                   <span
                     className={cn(
                       'flex size-6 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold',
-                      isMatched && 'border-emerald-500 bg-emerald-500 text-white',
+                      isMatched && 'border-success bg-success text-white',
                       isFlashingWrong && 'border-destructive bg-destructive text-white',
                       isSelected &&
                         !isMatched &&
@@ -184,7 +184,7 @@ export function MatchingQuestionCard({
                   <span className="text-xl font-semibold">{pair.leftLabel}</span>
                 </span>
                 {isMatched && (
-                  <CheckCircle2Icon className="text-emerald-600 dark:text-emerald-400" />
+                  <CheckCircle2Icon className="text-success" />
                 )}
                 {isFlashingWrong && <XCircleIcon className="text-destructive" />}
               </Button>
@@ -211,7 +211,7 @@ export function MatchingQuestionCard({
                 onClick={() => handleRightClick(choice.pairId)}
                 className={cn(
                   'h-auto min-h-14 w-full justify-between gap-3 rounded-2xl px-4 py-3 text-left whitespace-normal transition-colors',
-                  isMatched && 'border-emerald-500 bg-emerald-500/10 text-foreground opacity-100',
+                  isMatched && 'border-success bg-success-subtle text-foreground opacity-100',
                   isFlashingWrong && 'border-destructive bg-destructive/10 text-destructive',
                   isSelected &&
                     !isMatched &&
@@ -223,7 +223,7 @@ export function MatchingQuestionCard({
                   <span
                     className={cn(
                       'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold',
-                      isMatched && 'border-emerald-500 bg-emerald-500 text-white',
+                      isMatched && 'border-success bg-success text-white',
                       isFlashingWrong && 'border-destructive bg-destructive text-white',
                       isSelected &&
                         !isMatched &&
@@ -236,7 +236,7 @@ export function MatchingQuestionCard({
                   <span className="text-sm leading-snug font-medium">{choice.label}</span>
                 </span>
                 {isMatched && (
-                  <CheckCircle2Icon className="text-emerald-600 dark:text-emerald-400" />
+                  <CheckCircle2Icon className="text-success" />
                 )}
                 {isFlashingWrong && <XCircleIcon className="text-destructive" />}
               </Button>
@@ -261,7 +261,7 @@ export function MatchingQuestionCard({
                     'flex flex-col gap-1 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed',
                     hadMistake
                       ? 'border-destructive/40 bg-destructive/5 text-foreground'
-                      : 'border-emerald-500/40 bg-emerald-500/10 text-foreground'
+                      : 'border-success/40 bg-success-subtle text-foreground'
                   )}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
