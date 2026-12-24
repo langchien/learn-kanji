@@ -7,7 +7,6 @@ import {
   ClipboardPasteIcon,
   CopyIcon,
   LanguagesIcon,
-  Loader2Icon,
   SearchIcon,
   SparklesIcon,
   Volume2Icon,
@@ -21,6 +20,7 @@ import { Kbd } from '@/components/ui/kbd'
 import { Label } from '@/components/ui/label'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Separator } from '@/components/ui/separator'
+import { Spinner } from '@/components/ui/spinner'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type {
@@ -306,26 +306,27 @@ function KanjiBreakdownCard({
           )}
 
           {showJapaneseReadings && (item.onyomi.length > 0 || item.kunyomi.length > 0) && (
-            <div className="mt-1.5 space-y-1 text-[11px]">
+            <div className="mt-1.5 flex flex-col gap-1 text-[11px]">
               {item.onyomi.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1">
                   <span className="font-medium text-muted-foreground">Âm On:</span>
                   {item.onyomi.map((reading) => (
-                    <button
+                    <Button
+                      variant="outline"
+                      size="xs"
                       key={reading}
                       type="button"
                       disabled={!ttsSupported}
                       onClick={() => onSpeak(reading)}
                       title={ttsSupported ? `Nghe phát âm ${reading}` : undefined}
                       className={cn(
-                        'rounded-md border border-border bg-muted/50 px-1.5 py-0.5 font-medium text-foreground transition-colors',
-                        ttsSupported && 'hover:border-primary/50 hover:text-primary',
+                        'font-medium',
                         speakingText === reading && 'border-primary text-primary'
                       )}
                       lang="ja"
                     >
                       {reading}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               )}
@@ -334,21 +335,22 @@ function KanjiBreakdownCard({
                 <div className="flex flex-wrap items-center gap-1">
                   <span className="font-medium text-muted-foreground">Âm Kun:</span>
                   {item.kunyomi.map((reading) => (
-                    <button
+                    <Button
+                      variant="outline"
+                      size="xs"
                       key={reading}
                       type="button"
                       disabled={!ttsSupported}
                       onClick={() => onSpeak(reading)}
                       title={ttsSupported ? `Nghe phát âm ${reading}` : undefined}
                       className={cn(
-                        'rounded-md border border-border bg-muted/50 px-1.5 py-0.5 font-medium text-foreground transition-colors',
-                        ttsSupported && 'hover:border-primary/50 hover:text-primary',
+                        'font-medium',
                         speakingText === reading && 'border-primary text-primary'
                       )}
                       lang="ja"
                     >
                       {reading}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               )}
@@ -534,12 +536,12 @@ export function KanjiTranslatorFab() {
           >
             {open ? (
               <>
-                <XIcon className="size-4" />
+                <XIcon data-icon="inline-start" />
                 <span className="text-xs font-semibold">Đóng</span>
               </>
             ) : (
               <>
-                <LanguagesIcon className="size-4" />
+                <LanguagesIcon data-icon="inline-start" />
                 <span className="text-xs font-semibold">Dịch Nhật</span>
               </>
             )}
@@ -642,7 +644,7 @@ export function KanjiTranslatorFab() {
                 disabled={loading || !query.trim()}
                 className="h-9 rounded-xl px-3"
               >
-                {loading ? <Loader2Icon className="animate-spin" /> : <SearchIcon />}
+                {loading ? <Spinner /> : <SearchIcon />}
                 <span>Tra</span>
               </Button>
             </div>
@@ -651,18 +653,20 @@ export function KanjiTranslatorFab() {
               <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
                 <span>Thử nhanh:</span>
                 {SAMPLE_QUERIES.map((sample) => (
-                  <button
+                  <Button
+                    variant="outline"
+                    size="xs"
                     key={sample}
                     type="button"
                     onClick={() => {
                       setQuery(sample)
                       void runLookup(sample)
                     }}
-                    className="rounded-lg border border-border bg-muted/50 px-2 py-0.5 font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                    className="font-medium"
                     lang="ja"
                   >
                     {sample}
-                  </button>
+                  </Button>
                 ))}
               </div>
             )}
@@ -683,10 +687,10 @@ export function KanjiTranslatorFab() {
             </div>
           </form>
 
-          <div className="max-h-[min(54vh,410px)] space-y-3.5 overflow-y-auto p-3.5">
+          <div className="flex max-h-[min(54vh,410px)] flex-col gap-3.5 overflow-y-auto p-3.5">
             {loading && (
               <div className="flex flex-col items-center justify-center gap-2 py-8 text-center text-xs text-muted-foreground">
-                <Loader2Icon className="size-5 animate-spin text-primary" />
+                <Spinner className="text-primary" />
                 <p>Đang tra cứu từ điển Nhật & đối chiếu Hán Việt...</p>
               </div>
             )}
@@ -755,11 +759,11 @@ export function KanjiTranslatorFab() {
                 )}
 
                 {result.words.length > 0 && (
-                  <section className="space-y-2">
+                  <section className="flex flex-col gap-2">
                     <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
                       Từ vựng & cách đọc tiếng Nhật
                     </h3>
-                    <div className="space-y-2">
+                    <div className="flex flex-col gap-2">
                       {result.words.map((word, index) => (
                         <WordResultCard
                           key={`${word.word}-${word.reading}-${index}`}
@@ -776,7 +780,7 @@ export function KanjiTranslatorFab() {
                 )}
 
                 {result.words.length === 0 && result.directTranslation?.vietnamese && (
-                  <section className="space-y-2">
+                  <section className="flex flex-col gap-2">
                     <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
                       Dịch nhanh tiếng Nhật → Việt
                     </h3>
@@ -812,11 +816,11 @@ export function KanjiTranslatorFab() {
                 {result.kanjis.length > 0 && (
                   <>
                     <Separator />
-                    <section className="space-y-2">
+                    <section className="flex flex-col gap-2">
                       <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
                         Cấu tạo &amp; chiết tự từng chữ Kanji
                       </h3>
-                      <div className="space-y-2">
+                      <div className="flex flex-col gap-2">
                         {result.kanjis.map((item) => (
                           <KanjiBreakdownCard
                             key={item.character}
@@ -835,11 +839,11 @@ export function KanjiTranslatorFab() {
                 {result.examples.length > 0 && (
                   <>
                     <Separator />
-                    <section className="space-y-2">
+                    <section className="flex flex-col gap-2">
                       <h3 className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
                         Ví dụ tiếng Nhật
                       </h3>
-                      <div className="space-y-2">
+                      <div className="flex flex-col gap-2">
                         {result.examples.map((ex, idx) => (
                           <div
                             key={`${ex.japanese}-${idx}`}

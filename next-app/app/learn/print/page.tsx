@@ -91,30 +91,21 @@ export default async function LearnPrintPage({ searchParams }: LearnPrintPagePro
 
   if (!resolved) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-zinc-100 p-6 text-zinc-950">
-        <div className="w-full max-w-md rounded-2xl border border-zinc-300 bg-white p-6 text-center shadow-sm">
-          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50 text-zinc-700">
+      <main className="print-sheet-scope flex min-h-screen items-center justify-center bg-muted p-6 text-foreground">
+        <div className="w-full max-w-md rounded-2xl border border-border bg-background p-6 text-center shadow-sm">
+          <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground">
             <BookOpenIcon className="size-5" />
           </div>
-          <h1 className="text-lg font-semibold text-zinc-950">Chưa có dữ liệu để in PDF</h1>
-          <p className="mt-1.5 text-sm text-zinc-600">
+          <h1 className="text-lg font-semibold text-foreground">Chưa có dữ liệu để in PDF</h1>
+          <p className="mt-1.5 text-sm text-muted-foreground">
             Kho chữ Hán hiện chưa có nhóm bài học, bộ thủ hoặc chủ đề nào có chữ để xuất bản in.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-            <Button
-              variant="outline"
-              className="border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-300 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100 dark:hover:text-zinc-950"
-              render={<Link href="/learn" />}
-              nativeButton={false}
-            >
+            <Button variant="outline" render={<Link href="/learn" />} nativeButton={false}>
               <ArrowLeftIcon data-icon="inline-start" />
               Quay lại Học chữ mới
             </Button>
-            <Button
-              className="bg-emerald-700 text-white hover:bg-emerald-800"
-              render={<Link href="/import" />}
-              nativeButton={false}
-            >
+            <Button render={<Link href="/import" />} nativeButton={false}>
               <FileJsonIcon data-icon="inline-start" />
               Import dữ liệu AI
             </Button>
@@ -130,7 +121,7 @@ export default async function LearnPrintPage({ searchParams }: LearnPrintPagePro
   ])
 
   return (
-    <main className="min-h-screen bg-white text-zinc-950">
+    <main className="print-sheet-scope min-h-screen bg-background text-foreground">
       <PrintControls
         tab={resolved.tab}
         groupId={resolved.groupId}

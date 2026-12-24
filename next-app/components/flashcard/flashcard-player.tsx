@@ -106,8 +106,7 @@ const GRADE_META: Record<
     label: 'Dễ',
     shortcut: '4',
     summaryHint: 'Nhớ tức thì, giãn xa lịch ôn',
-    buttonClassName:
-      'border-info/35 bg-info-subtle text-info-foreground hover:bg-info/20',
+    buttonClassName: 'border-info/35 bg-info-subtle text-info-foreground hover:bg-info/20',
     summaryBoxClassName: 'border-info/30 bg-info-subtle',
     summaryValueClassName: 'text-info-foreground',
   },
@@ -156,13 +155,13 @@ function getCardAnswerSpeech(card: FlashcardItem): string {
 function renderGradeIcon(grade: FlashcardGrade) {
   switch (grade) {
     case 'AGAIN':
-      return <XCircleIcon className="size-4" />
+      return <XCircleIcon />
     case 'HARD':
-      return <AlertTriangleIcon className="size-4" />
+      return <AlertTriangleIcon />
     case 'GOOD':
-      return <CheckCircle2Icon className="size-4" />
+      return <CheckCircle2Icon />
     case 'EASY':
-      return <SparklesIcon className="size-4" />
+      return <SparklesIcon />
   }
 }
 

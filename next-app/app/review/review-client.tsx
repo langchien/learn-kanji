@@ -431,6 +431,10 @@ export function ReviewClient({
             <Field>
               <FieldLabel>Chọn bộ thủ (đã gộp biến thể về bộ gốc)</FieldLabel>
               <Select
+                items={workspace.radicals.map((rad) => ({
+                  value: rad.id,
+                  label: `${rad.symbol} · Bộ ${rad.nameVi} (${rad.meaningVi}) — ${rad.kanjiCount} chữ đã học`,
+                }))}
                 value={selectedRadicalId}
                 onValueChange={(val) => {
                   if (val) setSelectedRadicalId(val)
@@ -463,6 +467,10 @@ export function ReviewClient({
             <Field>
               <FieldLabel>Chọn chủ đề</FieldLabel>
               <Select
+                items={workspace.topics.map((topic) => ({
+                  value: topic.id,
+                  label: `${topic.name} (${topic.kanjiCount} chữ đã học)`,
+                }))}
                 value={selectedTopicId}
                 onValueChange={(val) => {
                   if (val) setSelectedTopicId(val)

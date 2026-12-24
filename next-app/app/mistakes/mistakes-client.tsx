@@ -350,6 +350,10 @@ export function MistakesClient({
                 </ToggleGroup>
 
                 <Select
+                  items={[
+                    { value: 'MOST_WRONG', label: 'Sai nhiều nhất' },
+                    { value: 'RECENT', label: 'Mới sai gần nhất' },
+                  ]}
                   value={sortMode}
                   onValueChange={(val) => {
                     if (val === 'MOST_WRONG' || val === 'RECENT') {

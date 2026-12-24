@@ -390,6 +390,10 @@ export function QuizClient({
                 <FieldLabel>Chọn bài học</FieldLabel>
                 {workspace.lessons.length > 0 ? (
                   <Select
+                    items={workspace.lessons.map((lesson) => ({
+                      value: lesson.id,
+                      label: `${lesson.code} — ${lesson.title} (${lesson.kanjiCount} chữ)`,
+                    }))}
                     value={selectedLessonId}
                     onValueChange={(val) => {
                       if (val) setSelectedLessonId(val)
@@ -425,6 +429,10 @@ export function QuizClient({
                 <FieldLabel>Chọn bộ thủ (đã gộp biến thể về bộ gốc)</FieldLabel>
                 {workspace.radicals.length > 0 ? (
                   <Select
+                    items={workspace.radicals.map((rad) => ({
+                      value: rad.id,
+                      label: `${rad.symbol} · Bộ ${rad.nameVi} (${rad.meaningVi}) — ${rad.kanjiCount} chữ`,
+                    }))}
                     value={selectedRadicalId}
                     onValueChange={(val) => {
                       if (val) setSelectedRadicalId(val)
@@ -460,6 +468,10 @@ export function QuizClient({
                 <FieldLabel>Chọn chủ đề</FieldLabel>
                 {workspace.topics.length > 0 ? (
                   <Select
+                    items={workspace.topics.map((topic) => ({
+                      value: topic.id,
+                      label: `${topic.name} (${topic.kanjiCount} chữ)`,
+                    }))}
                     value={selectedTopicId}
                     onValueChange={(val) => {
                       if (val) setSelectedTopicId(val)
@@ -511,6 +523,10 @@ export function QuizClient({
                     <Field>
                       <FieldLabel>Chọn Bộ đề Gemini đã lưu</FieldLabel>
                       <Select
+                        items={workspace.quizSets.map((qs) => ({
+                          value: qs.id,
+                          label: `${qs.title} (${qs.questions.length} câu)`,
+                        }))}
                         value={selectedQuizSetId}
                         onValueChange={(val) => {
                           if (val) setSelectedQuizSetId(val)

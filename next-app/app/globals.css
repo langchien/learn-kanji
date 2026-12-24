@@ -185,3 +185,27 @@
     print-color-adjust: exact;
   }
 }
+
+/* Trang in A4 luôn là giấy trắng mực đen, bất kể app đang ở Dark Mode */
+.print-sheet-scope {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.967 0.001 286);
+  --muted-foreground: oklch(0.45 0.01 286);
+  --secondary: oklch(0.967 0.001 286);
+  --secondary-foreground: oklch(0.21 0.006 286);
+  --accent: oklch(0.967 0.001 286);
+  --accent-foreground: oklch(0.21 0.006 286);
+  --border: oklch(0.87 0.004 286);
+  --input: oklch(0.87 0.004 286);
+  --ring: oklch(0.45 0.11 165);
+  --primary: oklch(0.45 0.11 165);
+  --primary-foreground: oklch(0.99 0 0);
+  --success-subtle: oklch(0.55 0.14 162 / 12%);
+  --success-foreground: oklch(0.26 0.06 162);
+}

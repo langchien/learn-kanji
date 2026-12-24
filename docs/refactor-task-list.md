@@ -98,3 +98,34 @@ ext-app/lib/import/03-import-contract.json, import tĩnh ở pp/import/page.tsx
 - Chữ trạng thái (Hard/Good/Easy) giờ dùng `*-foreground` thay vì `-700`; cần xác nhận thủ công độ tương phản.
 - Các file ngoài 5 file trên có thể còn màu thô — thuộc phạm vi 3.2+, chưa xử lý.
 - Lỗi quy trình đã tự sửa: lần ghi đầu làm hỏng mã hóa UTF-8 của checklist (đọc/ghi sai encoding); đã khôi phục từ commit trước và ghi lại đúng.
+
+### 3.2 Token in ấn A4 (`/learn/print/*`)
+- [x] `app/globals.css`: thêm scope `.print-sheet-scope` ép lại biến semantic (background, foreground, card, muted, border, primary, ...) về giấy trắng mực đen kể cả khi `.dark` bật
+- [x] `app/learn/print/page.tsx`: 2 root (`<main>`) dùng `print-sheet-scope`; bỏ màu raw + `dark:`
+- [x] `kanji-print-sheet.tsx`, `print-controls.tsx`: thay toàn bộ `zinc-*` / `emerald-*` / `dark:*` bằng token semantic
+- [x] `print-controls.tsx`: 2 `<span>` tự chế → `<Badge variant="secondary">` / `<Badge variant="outline">`; nút In dùng `Button` mặc định (primary)
+
+### 3.3 HTML thuần, `space-y-*`, Spinner
+- [x] `kanji-translator-fab.tsx`: 3 `<button>` → `<Button variant="outline" size="xs">`
+- [x] `kanji-translator-fab.tsx`: 9 `space-y-*` → `flex flex-col gap-*`
+- [x] `kanji-translator-fab.tsx`: `Loader2Icon animate-spin` → `<Spinner />`, bỏ import `Loader2Icon`
+- [x] `print-controls.tsx`: `<select>` thuần → shadcn `<Select items>` + `SelectGroup`
+- [x] Rà `z-index`: không thêm `z-*` lên overlay shadcn
+
+### 3.4 `Select items`, `data-icon`, toast
+- [x] Thêm `items={...}` cho toàn bộ `<Select>`: flashcards (2), review (2), quiz (4), mistakes (1), print-controls (1)
+- [x] `data-icon="inline-start"` cho `XIcon` / `LanguagesIcon` trong nút FAB; bỏ `size-4` của 4 icon chấm SRS trong `flashcard-player.tsx`
+- [x] Toast: toàn bộ dùng `sonner`; không có `asChild`
+
+### Nghiệm thu 3.2–3.4
+- [x] `pnpm check` pass (typecheck + eslint + 78/78 tests)
+- [x] `pnpm build` thành công
+- [x] Kiểm tra tĩnh (`app/`, `components/` trừ `ui/`): 0 `space-x/y-`, 0 `<button|select|input|textarea|label|table|hr>` thuần, 0 màu Tailwind raw, `dark:` chỉ còn 2 dòng rotate/scale của `theme-toggle.tsx`
+- [ ] Kiểm tra thủ công trên trình duyệt (light/dark, `/learn/print` + Ctrl+P, FAB, các Select): **chưa làm được** — subagent trình duyệt không kết nối Chrome (thiếu `DevToolsActivePort`, cần bật remote debugging tại `chrome://inspect/#remote-debugging`)
+- [x] Tạo commit riêng cho 3.2–3.4 (không gồm `docs/refactor_phase_3.md`)
+
+### Sai sót / lưu ý phát hiện ở 3.2–3.4
+- Không kiểm tra trực quan được (lỗi kết nối Chrome) — cần người dùng bật Chrome debugging rồi kiểm tra lại, gồm cả lưu ý tương phản `bg-success text-white` ở 3.1.
+- `SelectContent` render qua Portal ngoài `.print-sheet-scope` nên dropdown chọn nhóm in sẽ theo theme của app (tối nếu dark mode); trang giấy và thanh công cụ vẫn trắng.
+- Giữ `size-*` trên icon đứng riêng (không nằm trực tiếp trong `Button`/`Badge`): `EyeIcon` pill trong flashcard-player, `BookOpenIcon` trong learn-workspace / kanji-print-sheet, `LanguagesIcon`/`SparklesIcon` trang trí trong FAB. Icon SRS nằm trong `span` của nút cột nên bỏ class size (Button tự đặt `size-4`) nhưng không dùng `data-icon` để tránh lệch padding.
+- Prop `items` đã thêm nhưng vẫn giữ `SelectValue` dạng hàm hiện có (không đổi hành vi).
