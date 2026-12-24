@@ -246,7 +246,7 @@ export function MistakesTable({
             if (val === 'MOST_WRONG' || val === 'RECENT') handleSortModeChange(val)
           }}
         >
-          <SelectTrigger className="w-60">
+          <SelectTrigger className="w-60" aria-label="Sắp xếp danh sách từ sai">
             <SelectValue>{() => getSortLabel(sorting)}</SelectValue>
           </SelectTrigger>
           <SelectContent>

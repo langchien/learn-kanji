@@ -83,7 +83,7 @@ export function GeminiQuizPanel({
             if (val) onSelectedQuizSetIdChange(val)
           }}
         >
-          <SelectTrigger className="w-full max-w-lg">
+          <SelectTrigger className="w-full max-w-lg" aria-label="Chọn Bộ đề Gemini đã lưu">
             <SelectValue>
               {() =>
                 selectedQuizSet

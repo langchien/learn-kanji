@@ -907,6 +907,140 @@ describe('executeLessonImport & runLessonImportPipeline', () => {
     assert.equal(updatedDen.meaningVi, 'Điện năng, tia chớp')
     assert.deepEqual(updatedDen.similarKanjis, ['雷', '雪', '雲', '竜'])
   })
+
+  it('regression: preserves isLearned = true across multi-lesson re-imports, merges relations, and backfills CompoundKanji with exact positions without duplicates', async () => {
+    const thisDir = path.dirname(fileURLToPath(import.meta.url))
+    const contractPath = path.resolve(thisDir, '03-import-contract.json')
+    const raw = await readFile(contractPath, 'utf8')
+    const validation = validateLessonImport(raw)
+    assert.ok(validation.data)
+
+    const { tx, state } = createInMemoryImportTx()
+    const mockRunner = {
+      $transaction: async <R>(fn: (client: Prisma.TransactionClient) => Promise<R>) => fn(tx),
+    }
+
+    // Import lesson N5-01 lần đầu
+    await executeLessonImport(validation.data, mockRunner)
+
+    const denKanji = state.kanjis.get('電')!
+    const xaKanji = state.kanjis.get('車')!
+    denKanji.isLearned = true
+    xaKanji.isLearned = true
+
+    // Từ ghép tồn tại sẵn nhưng chưa được gắn liên kết, chứa chữ lặp lại 電 ở vị trí 1 & 2
+    state.compounds.set('発電電', {
+      id: 'comp-repeated',
+      word: '発電電',
+      hanViet: 'Phát điện điện',
+      meaningVi: 'Từ test vị trí lặp',
+      note: null,
+    })
+
+    // Bài học N5-02 dùng chung chữ 電, cập nhật text & bổ sung topic/similar/radical/compound mới
+    const lesson2Validation = validateLessonImport({
+      lesson: {
+        code: 'N5-02',
+        title: 'Bài 2: Giao tiếp',
+        jlpt_level: 'N5',
+      },
+      kanjis: [
+        {
+          character: '電',
+          han_viet: 'ĐIỆN',
+          meaning_vi: 'Điện lực, viễn thông',
+          mnemonic: 'Chiết tự mới cho chữ Điện ở bài 2.',
+          radicals: [
+            {
+              symbol: '雨',
+              name_vi: 'Vũ',
+              meaning_vi: 'Mưa',
+              is_primary: true,
+            },
+            {
+              symbol: '田',
+              name_vi: 'Điền',
+              meaning_vi: 'Ruộng',
+              is_primary: false,
+            },
+          ],
+          topics: ['Công nghệ', 'Giao tiếp'],
+          similar_kanjis: ['雷', '竜'],
+          compounds: [
+            {
+              word: '電話',
+              han_viet: 'Điện thoại',
+              meaning_vi: 'Điện thoại',
+              note: 'Liên lạc từ xa',
+            },
+          ],
+        },
+      ],
+    })
+    assert.equal(lesson2Validation.ok, true)
+    assert.ok(lesson2Validation.data)
+
+    const secondImport = await executeLessonImport(lesson2Validation.data, mockRunner)
+    assert.equal(secondImport.lessonStatus, 'MỚI')
+
+    // isLearned vẫn = true & không hề bị ghi trong bất kỳ upsert payload nào
+    assert.equal(state.kanjis.get('電')!.isLearned, true)
+    assert.equal(state.kanjis.get('車')!.isLearned, true)
+    for (const payload of state.kanjiUpsertPayloads) {
+      assert.equal(Object.prototype.hasOwnProperty.call(payload.create, 'isLearned'), false)
+      assert.equal(Object.prototype.hasOwnProperty.call(payload.update, 'isLearned'), false)
+    }
+
+    // Chữ 電 thuộc cả 2 bài học N5-01 & N5-02
+    const lesson1 = state.lessons.get('N5-01')!
+    const lesson2 = state.lessons.get('N5-02')!
+    assert.ok(state.lessonKanjis.has(`${lesson1.id}:${denKanji.id}`))
+    assert.ok(state.lessonKanjis.has(`${lesson2.id}:${denKanji.id}`))
+
+    // Text ghi đè, quan hệ gộp thêm
+    const updatedDen = state.kanjis.get('電')!
+    assert.equal(updatedDen.meaningVi, 'Điện lực, viễn thông')
+    assert.equal(updatedDen.mnemonic, 'Chiết tự mới cho chữ Điện ở bài 2.')
+    assert.deepEqual(updatedDen.similarKanjis, ['雷', '雪', '雲', '竜'])
+    assert.ok(state.kanjiTopics.has(`${denKanji.id}:${state.topics.get('Giao tiếp')!.id}`))
+
+    // Kiểm tra vị trí chính xác trong CompoundKanji (bao gồm chữ 電 lặp lại ở vị trí 1 và 2)
+    const densha = state.compounds.get('電車')!
+    const denwa = state.compounds.get('電話')!
+    assert.deepEqual(state.compoundKanjis.get(`${densha.id}:0`), {
+      compoundId: densha.id,
+      kanjiId: denKanji.id,
+      position: 0,
+    })
+    assert.deepEqual(state.compoundKanjis.get(`${densha.id}:1`), {
+      compoundId: densha.id,
+      kanjiId: xaKanji.id,
+      position: 1,
+    })
+    assert.deepEqual(state.compoundKanjis.get(`${denwa.id}:0`), {
+      compoundId: denwa.id,
+      kanjiId: denKanji.id,
+      position: 0,
+    })
+    assert.deepEqual(state.compoundKanjis.get('comp-repeated:1'), {
+      compoundId: 'comp-repeated',
+      kanjiId: denKanji.id,
+      position: 1,
+    })
+    assert.deepEqual(state.compoundKanjis.get('comp-repeated:2'), {
+      compoundId: 'comp-repeated',
+      kanjiId: denKanji.id,
+      position: 2,
+    })
+
+    // Re-import N5-02 lần nữa: không tạo trùng CompoundKanji và isLearned vẫn = true
+    const linkCountBeforeReimport = state.compoundKanjis.size
+    const thirdImport = await executeLessonImport(lesson2Validation.data, mockRunner)
+    assert.equal(thirdImport.lessonStatus, 'CẬP NHẬT')
+    assert.equal(thirdImport.backfilledCompoundLinks, 0)
+    assert.equal(state.compoundKanjis.size, linkCountBeforeReimport)
+    assert.equal(state.kanjis.get('電')!.isLearned, true)
+  })
 })
 
 describe('previewLessonImport', () => {

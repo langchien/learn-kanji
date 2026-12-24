@@ -41,7 +41,7 @@ function ScopeSelectField(p: SelectFieldProps) {
       <FieldLabel>{p.label}</FieldLabel>
       {p.items.length > 0 ? (
         <Select items={p.items} value={p.value} onValueChange={(v) => v && p.onValueChange(v)}>
-          <SelectTrigger className="w-full max-w-md">
+          <SelectTrigger className="w-full max-w-md" aria-label={p.label}>
             <SelectValue>{() => p.selectedLabel ?? p.placeholder}</SelectValue>
           </SelectTrigger>
           <SelectContent>

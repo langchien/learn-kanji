@@ -60,6 +60,8 @@ export interface ScopeFilterParams {
   lessonIds?: string[]
   radicalId?: string
   topicId?: string
+  onlyLearned?: boolean
+  variantToBaseRadicalMap?: Record<string, string>
 }
 
 export function filterQuizScope(
@@ -67,32 +69,36 @@ export function filterQuizScope(
   compounds: readonly ScopedCompoundItem[],
   params: ScopeFilterParams
 ): { kanjis: ScopedKanjiItem[]; compounds: ScopedCompoundItem[] } {
+  const pool = params.onlyLearned ? kanjis.filter((k) => k.isLearned) : kanjis
   let filteredKanjis: ScopedKanjiItem[] = []
 
   if (params.source === 'all') {
-    filteredKanjis = [...kanjis]
+    filteredKanjis = [...pool]
   } else if (params.source === 'lesson') {
     const targetLessonId = params.lessonId
     filteredKanjis = targetLessonId
-      ? kanjis.filter((k) => k.lessonIds.includes(targetLessonId))
+      ? pool.filter((k) => k.lessonIds.includes(targetLessonId))
       : []
   } else if (params.source === 'lessons') {
     const selectedSet = new Set(params.lessonIds ?? [])
     filteredKanjis =
       selectedSet.size > 0
-        ? kanjis.filter((k) => k.lessonIds.some((id) => selectedSet.has(id)))
+        ? pool.filter((k) => k.lessonIds.some((id) => selectedSet.has(id)))
         : []
   } else if (params.source === 'radical') {
-    const targetRadicalId = params.radicalId
+    const rawRadicalId = params.radicalId
+    const targetRadicalId = rawRadicalId
+      ? (params.variantToBaseRadicalMap?.[rawRadicalId] ?? rawRadicalId)
+      : undefined
     filteredKanjis = targetRadicalId
-      ? kanjis.filter((k) => k.baseRadicalIds.includes(targetRadicalId))
+      ? pool.filter((k) => k.baseRadicalIds.includes(targetRadicalId))
       : []
   } else if (params.source === 'topic') {
     const targetTopicId = params.topicId
-    filteredKanjis = targetTopicId ? kanjis.filter((k) => k.topicIds.includes(targetTopicId)) : []
+    filteredKanjis = targetTopicId ? pool.filter((k) => k.topicIds.includes(targetTopicId)) : []
   }
 
-  if (params.source === 'all') {
+  if (params.source === 'all' && !params.onlyLearned) {
     return {
       kanjis: filteredKanjis,
       compounds: [...compounds],

@@ -295,3 +295,52 @@
 ### Ghi chú nhỏ (Pha 5)
 
 - Ở `next-app/features/translator/kanji-translator-fab.tsx`, nút xóa `X` (`onClear`) hiện chỉ xóa `query` + `validationError`, chưa reset `submittedQuery` nên kết quả cũ vẫn hiển thị cho đến khi tra từ mới.
+
+---
+
+## Pha 6 — Hạ tầng Bảo trì Dài hạn, Testing, Guardrails & Tài liệu Kiến trúc
+
+### 6.1 Mở rộng bộ Unit Test
+
+- [x] Rà soát và bổ sung 2 test mới trong `next-app/features/flashcards/player/flashcard-queue-reducer.test.ts`: khởi tạo mảng rỗng `[]` (khớp hành vi hiện tại `isFinished: false`, các action đều no-op an toàn) và thẻ `COMPOUND` lật/chấm/hoàn thành phiên (`isFinished: true`) + `UNDO` khôi phục `currentIndex`, `isFlipped`, `historyViewIndex`, SRS và `deriveGradeCounts`
+- [x] Mở rộng `next-app/lib/quiz/scope.ts` (`onlyLearned?: boolean` và `variantToBaseRadicalMap?: Record<string, string>` tương thích ngược) và tạo mới `next-app/features/scope/scope-filter.test.ts` (7 test: `all`, `lesson`, `lessons`, `radical` gồm gộp biến thể về bộ gốc + `buildRadicalGroup`, `topic`, tổ hợp `onlyLearned`)
+- [x] Tách toàn bộ Zod schema từ `next-app/lib/flashcard/actions.ts` và `next-app/lib/mistakes/actions.ts` sang `next-app/lib/action-schemas.ts` (không dùng `'use server'`, bổ sung `.superRefine()` cho `recordMistakeSchema` kiểm tra `itemType` khớp `kanjiId`/`compoundId`) và tạo mới `next-app/lib/action-schemas.test.ts` (12 test)
+- [x] Bổ sung test hồi quy trong `next-app/lib/import/import.test.ts` khẳng định pipeline ở `features/import/pipeline/` giữ nguyên `isLearned = true` khi re-import qua nhiều bài học và luôn backfill `CompoundKanji` đúng `position`, không tạo liên kết trùng
+
+### 6.2 Script Guardrails tự động (`scripts/check-rules.mjs`)
+
+- [x] Tạo `next-app/scripts/check-rules.mjs` (Node ESM, chạy ~31ms) quét đệ quy `app/`, `components/`, `features/`, `lib/` (bỏ qua `components/ui/`, `generated/`, `.next/`, `node_modules/`, `*.test.ts`, `*.test.tsx`, `*.d.ts`) với đủ 7 quy tắc:
+  - `R1`: Cấm Radix `asChild` (ERROR)
+  - `R2`: Cấm `space-x-*` / `space-y-*` (ERROR)
+  - `R3`: Cấm phần tử HTML thuần (`<button>`, `<select>`, `<input>`, `<textarea>`, `<label>`, `<table>`, `<hr>`) trong `.tsx` ngoài `components/ui/` (ERROR)
+  - `R4`: Cấm màu Tailwind raw & `dark:` color override, ngoại lệ `dark:-?(?:rotate|scale)-` cho `components/theme-toggle.tsx` (ERROR)
+  - `R5`: Cấm API React cũ `forwardRef` và `useContext(` (ERROR)
+  - `R6`: Khóa ranh giới Domain MVP — cấm `onyomi`/`kunyomi`/`on-yomi`/`kun-yomi`/`hiragana`/`katakana` trong `features/{learn,quiz,review,flashcards}/` (ERROR, bỏ qua comment)
+  - `R7`: Cảnh báo file component `.tsx` vượt ngưỡng 400 dòng (WARN)
+- [x] Cập nhật `next-app/package.json`: thêm `"check:rules": "node scripts/check-rules.mjs"`, `"check:prisma": "prisma validate"`, và `"check": "pnpm check:prisma && pnpm typecheck && pnpm lint && pnpm check:rules && pnpm test"`
+
+### 6.3 Chuẩn hóa quy trình Prisma 7 CLI, KanjiVG & Docker
+
+- [x] Kiểm tra `.gitignore` gốc và `next-app/.gitignore`: đã ignore đúng `/generated/` (`generated/prisma/`) và `/public/kanjivg/`
+- [x] Kiểm tra `next-app/next.config.ts` (`output: 'standalone'`), `next-app/Dockerfile`, `docker-compose.yml` và `next-app/prisma.config.ts`: tương thích Prisma 7 sau refactor (`pnpm exec prisma generate && pnpm build`, copy `standalone`, `.next/static`, `public`, `prisma`, `prisma.config.ts`)
+- [x] Kiểm tra `next-app/scripts/reset-and-import.ts` và `next-app/scripts/seed-sample.ts`: đều đã import từ `../features/import/pipeline/execute-lesson-import`, không còn tham chiếu tới `lib/import/upsert-lesson.ts`
+
+### 6.4 Tài liệu kiến trúc & Rà soát Accessibility
+
+- [x] Tạo mới `docs/06-architecture-and-conventions.md` (5 mục tiếng Việt ngắn gọn: phân tầng thư mục, Data & Server Actions, Design System, How-to 3 bước thêm Quiz & luồng Import dùng đúng đường dẫn `next-app/lib/import/03-import-contract.json`, cổng kiểm tra trước commit)
+- [x] Rà soát Accessibility 6 màn chính (`/`, `/learn`, `/review`, `/quiz`, `/flashcards`, `/mistakes`): 9/9 `<Button size="icon*">` đều có `aria-label`, 4/4 `<Dialog>` đều có `<DialogTitle>`; bổ sung `aria-label` cho 3 `<SelectTrigger>` còn thiếu tại `next-app/features/mistakes/mistakes-table.tsx:249`, `next-app/features/quiz/gemini-quiz-panel.tsx:86`, `next-app/features/scope/scope-picker.tsx:44`
+
+### Nghiệm thu Pha 6
+
+- [x] `pnpm check` pass 100% (`check:prisma` schema hợp lệ, `typecheck` 0 lỗi, `lint` 0 lỗi, `check:rules` 0 lỗi / 1 WARN R7, `test` 109/109 pass trên 12 file test / 28 suites)
+- [x] `pnpm build` (`output: 'standalone'`) pass 100% (Next.js 16.4.6 Turbopack, 5/5 static pages)
+- [x] Kiểm thử ngược guardrail: tạm chèn `space-y-2` vào `next-app/components/app-footer.tsx:5` → `pnpm check:rules` trả **exit 1** (`ERROR components/app-footer.tsx:5 [R2-no-space-xy]`) → revert sạch (`git diff` trống) và chạy lại `pnpm check` + `pnpm build` đều pass 100%
+- [x] `docs/06-architecture-and-conventions.md` phản ánh đúng cây thư mục và quy ước sau refactor
+- [ ] Kiểm thử `docker compose build` (chưa thực hiện trong phiên)
+- [x] Tạo commit riêng cho Pha 6 (không gồm `docs/refactor_phase_6.md`)
+
+### Ghi chú nhỏ (Pha 6)
+
+- `next-app/features/mistakes/mistakes-table.tsx` hiện có **409 dòng** (vượt nhẹ ngưỡng cảnh báo 400 dòng của `R7`).
+- `ThemeHotkey` trong `next-app/components/theme-provider.tsx` bắt phím `d` toàn cục có thể đè phím `d` chọn chế độ `due` trên màn setup `/flashcards`, và `isTypingTarget` chưa loại trừ `[role="textbox"]`/`[role="combobox"]`.
+- `next-app/features/import/prompt-step-card.tsx:70` (`/import`) có `<Textarea readOnly>` chưa có `aria-label`.

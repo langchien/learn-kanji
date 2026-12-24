@@ -1,7 +1,6 @@
 'use server'
 
-import { z } from 'zod'
-
+import { gradeInputSchema, loadDeckSchema, snapshotSchema } from '@/lib/action-schemas'
 import { recordMistake } from '@/lib/mistakes/actions'
 import { prisma } from '@/lib/prisma'
 import { revalidateAfterFlashcardMutation } from '@/lib/revalidate'
@@ -9,52 +8,16 @@ import type { ScopeFilterParams } from '@/lib/quiz/scope'
 import { getFlashcardDeck } from './queries'
 
 import { scheduleNext } from './srs'
-import {
-  FLASHCARD_GRADES,
-  type FlashcardDeckMode,
-  type FlashcardGrade,
-  type FlashcardGradeSnapshot,
-  type FlashcardItem,
-  type FlashcardItemFilter,
-  type FlashcardSrsState,
-  type GradeFlashcardInput,
-  type GradeFlashcardResult,
-  type UndoFlashcardGradeResult,
+import type {
+  FlashcardDeckMode,
+  FlashcardGradeSnapshot,
+  FlashcardItem,
+  FlashcardItemFilter,
+  FlashcardSrsState,
+  GradeFlashcardInput,
+  GradeFlashcardResult,
+  UndoFlashcardGradeResult,
 } from './types'
-
-const itemTypeSchema = z.enum(['KANJI', 'COMPOUND'])
-const itemIdSchema = z.string().trim().min(1, 'Thiếu mã định danh thẻ.')
-
-const srsStateSchema = z.object({
-  ease: z.number().finite(),
-  intervalDays: z.number().finite().min(0),
-  repetitions: z.number().int().min(0),
-  lapses: z.number().int().min(0),
-  dueAt: z.string().refine((v) => !Number.isNaN(Date.parse(v)), 'Ngày đến hạn không hợp lệ.'),
-  lastReviewedAt: z
-    .string()
-    .refine((v) => !Number.isNaN(Date.parse(v)), 'Ngày ôn gần nhất không hợp lệ.')
-    .nullable(),
-})
-
-const gradeInputSchema = z.object({
-  itemType: itemTypeSchema,
-  itemId: itemIdSchema,
-  grade: z.enum(FLASHCARD_GRADES as [FlashcardGrade, ...FlashcardGrade[]]),
-})
-
-const snapshotSchema = z.object({
-  itemType: itemTypeSchema,
-  itemId: itemIdSchema,
-  previous: srsStateSchema.nullable(),
-})
-
-const loadDeckSchema = z.object({
-  scope: z.custom<ScopeFilterParams>((v) => typeof v === 'object' && v !== null),
-  mode: z.enum(['due', 'all']),
-  filter: z.enum(['all', 'kanji', 'compound']).optional(),
-  limit: z.number().int().min(1).max(500).nullish(),
-})
 
 export type LoadFlashcardDeckResult =
   { ok: true; cards: FlashcardItem[] } | { ok: false; error: string }

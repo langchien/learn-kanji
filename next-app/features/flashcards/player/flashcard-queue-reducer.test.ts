@@ -254,4 +254,102 @@ describe('flashcardQueueReducer', () => {
     assert.equal(resetWithPolicy.requeueAgain, false)
     assert.equal(resetWithPolicy.requeueHardEnabled, false)
   })
+
+  it('handles empty deck initialization cleanly and ignores actions safely', () => {
+    const initial = createInitialFlashcardState([])
+    assert.deepEqual(initial.queue, [])
+    assert.equal(initial.currentIndex, 0)
+    assert.equal(initial.isFinished, false)
+    assert.equal(initial.isFlipped, false)
+    assert.equal(initial.nextSlotId, 1)
+    assert.equal(initial.nextHistoryId, 1)
+
+    assert.equal(flashcardQueueReducer(initial, { type: 'FLIP' }), initial)
+    assert.equal(flashcardQueueReducer(initial, { type: 'GRADE', grade: 'GOOD', now: NOW }), initial)
+    assert.equal(flashcardQueueReducer(initial, { type: 'UNDO' }), initial)
+    assert.equal(flashcardQueueReducer(initial, { type: 'PREV_HISTORY' }), initial)
+    assert.equal(flashcardQueueReducer(initial, { type: 'RETRY_FORGOTTEN' }), initial)
+  })
+
+  it('flips, grades, finishes, and undoes COMPOUND cards restoring SRS and deriveGradeCounts', () => {
+    const compoundCard: FlashcardItem = {
+      key: 'compound:c1',
+      itemType: 'COMPOUND',
+      compound: {
+        id: 'c1',
+        word: '電車',
+        hanViet: 'ĐIỆN XA',
+        meaningVi: 'Tàu điện',
+        note: 'Điện + Xe',
+        kanjiIds: ['k1', 'k2'],
+      },
+      srs: EXISTING_SRS,
+    }
+    const kanjiCard = makeKanjiCard('k1', '電', 'ĐIỆN', 'Điện')
+
+    let state = createInitialFlashcardState([compoundCard, kanjiCard])
+    assert.equal(state.isFinished, false)
+
+    // Lật & chấm COMPOUND
+    state = flashcardQueueReducer(state, { type: 'FLIP' })
+    assert.equal(state.isFlipped, true)
+    assert.match(state.announcement, /電車/)
+    assert.match(state.announcement, /ĐIỆN XA/)
+    assert.match(state.announcement, /Tàu điện/)
+
+    state = flashcardQueueReducer(state, { type: 'GRADE', grade: 'HARD', now: NOW })
+    assert.equal(state.currentIndex, 1)
+    assert.equal(state.isFlipped, false)
+    assert.equal(state.isFinished, false)
+    assert.deepEqual(state.history[0].optimisticSnapshot, {
+      itemType: 'COMPOUND',
+      itemId: 'c1',
+      previous: EXISTING_SRS,
+    })
+    assert.notDeepEqual(state.queue[0].card.srs, EXISTING_SRS)
+    assert.deepEqual(deriveGradeCounts(state.history), {
+      AGAIN: 0,
+      HARD: 1,
+      GOOD: 0,
+      EASY: 0,
+    })
+
+    // Chấm thẻ cuối -> hoàn thành phiên (isFinished = true)
+    state = flashcardQueueReducer(state, { type: 'FLIP' })
+    state = flashcardQueueReducer(state, { type: 'GRADE', grade: 'EASY', now: NOW })
+    assert.equal(state.isFinished, true)
+    assert.equal(state.currentIndex, 2)
+    assert.deepEqual(deriveGradeCounts(state.history), {
+      AGAIN: 0,
+      HARD: 1,
+      GOOD: 0,
+      EASY: 1,
+    })
+
+    // Hoàn tác thẻ cuối -> khôi phục vị trí, trạng thái lật, bộ đếm
+    state = flashcardQueueReducer(state, { type: 'UNDO' })
+    assert.equal(state.isFinished, false)
+    assert.equal(state.currentIndex, 1)
+    assert.equal(state.isFlipped, false)
+    assert.equal(state.historyViewIndex, null)
+    assert.equal(state.queue[1].card.srs, null)
+    assert.deepEqual(deriveGradeCounts(state.history), {
+      AGAIN: 0,
+      HARD: 1,
+      GOOD: 0,
+      EASY: 0,
+    })
+
+    // Hoàn tác thẻ COMPOUND -> khôi phục SRS ban đầu & bộ đếm về 0
+    state = flashcardQueueReducer(state, { type: 'UNDO' })
+    assert.equal(state.currentIndex, 0)
+    assert.equal(state.isFlipped, false)
+    assert.deepEqual(state.queue[0].card.srs, EXISTING_SRS)
+    assert.deepEqual(deriveGradeCounts(state.history), {
+      AGAIN: 0,
+      HARD: 0,
+      GOOD: 0,
+      EASY: 0,
+    })
+  })
 })

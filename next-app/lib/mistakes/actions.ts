@@ -1,17 +1,8 @@
 'use server'
 
-import { z } from 'zod'
-
+import { mistakeIdsSchema, recordMistakeSchema } from '@/lib/action-schemas'
 import { prisma } from '@/lib/prisma'
 import { revalidateAfterMistakeMutation } from '@/lib/revalidate'
-
-const recordMistakeSchema = z.object({
-  itemType: z.enum(['KANJI', 'COMPOUND']),
-  kanjiId: z.string().trim().min(1).optional(),
-  compoundId: z.string().trim().min(1).optional(),
-})
-
-const mistakeIdsSchema = z.array(z.string().trim().min(1))
 
 export interface RecordMistakeInput {
   itemType: 'KANJI' | 'COMPOUND'
