@@ -15,7 +15,7 @@ import {
 import { getLearnPageData } from '@/lib/learn/queries'
 import type { LearnTabKey } from '@/lib/learn/types'
 
-import { LearnWorkspace } from './learn-workspace'
+import { LearnWorkspace } from '@/features/learn/learn-workspace'
 
 export const dynamic = 'force-dynamic'
 

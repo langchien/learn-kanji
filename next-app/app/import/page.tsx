@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { ImportWorkspace } from '@/app/import/import-workspace'
+import { ImportWorkspace } from '@/features/import/import-workspace'
 import { Badge } from '@/components/ui/badge'
 import importContract from '@/lib/import/03-import-contract.json'
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'

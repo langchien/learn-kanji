@@ -221,3 +221,33 @@
 - [x] Kiểm tra tĩnh: 0 file `.tsx` > 300 dòng (`app/quiz/page.tsx`: 52 dòng), 0 tham chiếu còn sót tới `components/flashcard` hay `components/quiz-player`, 0 `useContext`/`forwardRef`/`asChild`/`space-y-*`/màu raw/`dark:*`/`endlessMode`, 0 barrel `index.ts`, mọi `<Select>` đều có `items=`
 - [ ] Kiểm tra thủ công trên trình duyệt (`/flashcards`, `/quiz`, `/review`, `/mistakes`)
 - [x] Tạo commit riêng cho 4D (không gồm `docs/refactor_phase_4.md`)
+
+### 4.5 (Commit 4E): Tách `learn`, `translator`, `import`, `dashboard`, `guide`, `kanji-stroke-player` & `learn/print`
+
+- [x] `features/learn/` (8 file workspace + 2 file print, không tạo `index.ts`): `learn-filter-bar.tsx` (108), `learn-group-sidebar.tsx` (233), `kanji-grid.tsx` (146), `kanji-detail-panel.tsx` (203), `kanji-relations-cards.tsx` (166), `inline-edit-dialogs.tsx` (264), `compound-inline-edit-dialog.tsx` (187), `learn-workspace.tsx` (250), `print-group-options.ts` (35), `print-empty-state.tsx` (30); rút gọn `app/learn/page.tsx` (82) và `app/learn/print/page.tsx` (80); xóa `app/learn/learn-workspace.tsx` & `app/learn/inline-edit-dialogs.tsx`
+- [x] `features/translator/` (4 file, không tạo `index.ts`): `translator-popover-header.tsx` (196), `translator-word-card.tsx` (199), `translator-kanji-breakdown.tsx` (151), `kanji-translator-fab.tsx` (241); cập nhật dynamic import `{ ssr: false }` trong `components/app-shell.tsx` (60, vẫn ẩn trên `/quiz`, `/review`, `/flashcards` và mặc định ẩn âm đọc Nhật); xóa `components/kanji-translator-fab.tsx`
+- [x] `features/import/` (7 file UI, không tạo `index.ts`, giữ nguyên `pipeline/*`): `validation-issues-panel.tsx` (60), `prompt-step-card.tsx` (75), `lesson-preview-card.tsx` (151), `lesson-import-panel.tsx` (235), `quiz-preview-card.tsx` (118), `quiz-import-panel.tsx` (210), `import-workspace.tsx` (38); rút gọn `app/import/page.tsx` (34); xóa `app/import/import-workspace.tsx`
+- [x] `features/dashboard/` (4 file Server Component thuần, không tạo `index.ts`): `dashboard-stats.tsx` (148), `quick-actions.tsx` (133), `lesson-progress-list.tsx` (112), `mistake-spotlight.tsx` (130); rút gọn `app/page.tsx` (79)
+- [x] `features/guide/` (4 file, không tạo `index.ts`): `guide-overview.tsx` (204), `guide-import-tab.tsx` (180), `guide-tips-local-tabs.tsx` (233), `guide-supplements.tsx` (33); rút gọn `app/guide/page.tsx` (32); xóa `app/guide/guide-supplements.tsx`
+- [x] Tách hook hoạt ảnh SVG `lib/kanjivg/use-kanji-stroke-animation.ts` (197) và rút gọn `components/kanji-stroke-player.tsx` (219)
+
+### Nghiệm thu 4.5 (Commit 4E) & Tổng kết Pha 4
+
+| Tiêu chí | Kết quả |
+| --- | --- |
+| `pnpm check` (`typecheck` + `lint` + `test`) | PASS — 87/87 tests (20 suites) |
+| `pnpm build` (`output: 'standalone'`) | PASS — Turbopack compile 999ms, TypeScript 1955ms |
+| `.tsx` > 350 dòng (`app/`, `components/` trừ `ui/`, `features/`) | **0** (lớn nhất: `app/learn/print/kanji-print-sheet.tsx`, 341 dòng) |
+| `features/**/*.tsx` > 300 dòng | **0** (lớn nhất: `features/flashcards/player/flashcard-context.tsx`, 299 dòng) |
+| `app/**/page.tsx` >= 100 dòng (`app/page.tsx` < 80) | **0** (`learn`: 82, `learn/print`: 80, `page`: 79, `mistakes`: 79, `quiz`: 52, `review`: 34, `import`: 34, `guide`: 32, `flashcards`: 25) |
+| Barrel `features/**/index.ts*` | **0** |
+| Tham chiếu đường dẫn cũ còn sót | **0** |
+| `forwardRef` / `useContext` / `asChild` / `space-y-*` / `space-x-*` / màu Tailwind raw | **0** |
+| `dark:*` ngoài `theme-toggle.tsx` | **0** (chỉ 2 dòng rotate/scale Sun/Moon trong `components/theme-toggle.tsx`) |
+| `<Select>` thiếu `items=` | **0** (4/4 `<Select>` đều có `items=`) |
+
+- [x] `pnpm check` pass 100% (typecheck + eslint + 87/87 tests)
+- [x] `pnpm build` thành công
+- [x] Toàn bộ chỉ tiêu tĩnh Pha 4 đạt 100%
+- [ ] Kiểm tra thủ công trên trình duyệt (chưa thực hiện do chưa kết nối Chrome DevTools): `/`, `/learn`, `/learn/print`, `/quiz`, `/review`, `/flashcards`, `/mistakes`, `/import`, `/guide`, và FAB tra cứu
+- [x] Tạo commit riêng cho 4E (không gồm `docs/refactor_phase_4.md`)

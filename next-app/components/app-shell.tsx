@@ -12,7 +12,7 @@ import { Separator } from '@/components/ui/separator'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 
 const KanjiTranslatorFab = dynamic(
-  () => import('@/components/kanji-translator-fab').then((mod) => mod.KanjiTranslatorFab),
+  () => import('@/features/translator/kanji-translator-fab').then((mod) => mod.KanjiTranslatorFab),
   { ssr: false }
 )
 
