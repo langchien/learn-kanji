@@ -1,20 +1,23 @@
 'use client'
 
-import { FileJsonIcon, SparklesIcon } from 'lucide-react'
+import { DatabaseBackupIcon, FileJsonIcon, SparklesIcon } from 'lucide-react'
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { BackupRestorePanel } from '@/features/import/backup-restore-panel'
 import { LessonImportPanel } from '@/features/import/lesson-import-panel'
 import { QuizImportPanel } from '@/features/import/quiz-import-panel'
+import type { BackupOverviewCounts } from '@/lib/backup/service'
 
 type ImportWorkspaceProps = {
   sampleLessonJson: string
+  backupCounts: BackupOverviewCounts
 }
 
-export function ImportWorkspace({ sampleLessonJson }: ImportWorkspaceProps) {
+export function ImportWorkspace({ sampleLessonJson, backupCounts }: ImportWorkspaceProps) {
   return (
     <Tabs defaultValue="lesson" className="gap-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <TabsList>
+        <TabsList className="h-auto flex-wrap group-data-horizontal/tabs:h-auto">
           <TabsTrigger value="lesson">
             <FileJsonIcon />
             Import Bài học Kanji
@@ -22,6 +25,10 @@ export function ImportWorkspace({ sampleLessonJson }: ImportWorkspaceProps) {
           <TabsTrigger value="quiz">
             <SparklesIcon />
             Import Bộ đề Quiz (Gemini)
+          </TabsTrigger>
+          <TabsTrigger value="backup">
+            <DatabaseBackupIcon />
+            Sao lưu &amp; Khôi phục
           </TabsTrigger>
         </TabsList>
       </div>
@@ -32,6 +39,10 @@ export function ImportWorkspace({ sampleLessonJson }: ImportWorkspaceProps) {
 
       <TabsContent value="quiz">
         <QuizImportPanel />
+      </TabsContent>
+
+      <TabsContent value="backup">
+        <BackupRestorePanel initialCounts={backupCounts} />
       </TabsContent>
     </Tabs>
   )

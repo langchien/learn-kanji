@@ -1,0 +1,208 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: next-app
+    env:
+      DATABASE_URL: postgresql://kanji:kanji@localhost:5432/learn_kanji?schema=public
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+          cache-dependency-path: next-app/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm db:generate
+
+      - name: Run checks (prisma, typecheck, lint, rules, unit tests)
+        run: pnpm check
+
+      - name: Build Next.js production bundle
+        run: pnpm build
+
+  integration-e2e:
+    name: Integration & E2E
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: next-app
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: kanji
+          POSTGRES_PASSWORD: kanji
+          POSTGRES_DB: learn_kanji
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U kanji -d learn_kanji"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://kanji:kanji@localhost:5432/learn_kanji?schema=public
+      TEST_DATABASE_URL: postgresql://kanji:kanji@localhost:5432/learn_kanji_test?schema=public
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+          cache-dependency-path: next-app/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm db:generate
+
+      - name: Create test database
+        run: |
+          node <<'EOF'
+          const { Client } = require('pg')
+
+          async function main() {
+            const adminUrl = new URL(process.env.DATABASE_URL)
+            adminUrl.pathname = '/postgres'
+            adminUrl.search = ''
+            const testDbName = new URL(process.env.TEST_DATABASE_URL).pathname.slice(1)
+            const safeDbName = '"' + testDbName.replaceAll('"', '""') + '"'
+
+            const client = new Client({ connectionString: adminUrl.toString() })
+            await client.connect()
+            try {
+              const exists = await client.query(
+                'SELECT 1 FROM pg_database WHERE datname = $1',
+                [testDbName]
+              )
+              if (exists.rowCount === 0) {
+                await client.query(`CREATE DATABASE ${safeDbName}`)
+                console.log(`Created database ${testDbName}`)
+              } else {
+                console.log(`Database ${testDbName} already exists`)
+              }
+            } finally {
+              await client.end()
+            }
+          }
+
+          main().catch((err) => {
+            console.error(err)
+            process.exit(1)
+          })
+          EOF
+
+      - name: Deploy migrations to main database
+        run: pnpm db:deploy
+
+      - name: Deploy migrations to test database
+        run: DATABASE_URL="$TEST_DATABASE_URL" pnpm db:deploy
+
+      - name: Run DB integration tests
+        run: pnpm test:integration
+
+      - name: Seed sample lesson N5-01
+        run: pnpm exec tsx scripts/seed-sample.ts
+
+      - name: Build Next.js production bundle
+        run: pnpm build
+
+      - name: Get Playwright version from pnpm-lock.yaml
+        id: playwright-version
+        run: |
+          PW_VERSION="$(node <<'EOF'
+          const fs = require('node:fs')
+          const lock = fs.readFileSync('pnpm-lock.yaml', 'utf8')
+          const match =
+            lock.match(/'@playwright\/test':\s*[\r\n]+\s*specifier:[^\r\n]+[\r\n]+\s*version:\s*([^\s(]+)/) ||
+            lock.match(/'@playwright\/test@([^'(]+)'/)
+          if (!match) {
+            console.error('Cannot determine @playwright/test version from pnpm-lock.yaml')
+            process.exit(1)
+          }
+          console.log(match[1])
+          EOF
+          )"
+          echo "version=${PW_VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
+
+      - name: Install Playwright Chromium & system dependencies
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run Playwright E2E smoke tests
+        run: pnpm test:e2e
+
+      - name: Upload Playwright report and traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            next-app/playwright-report
+            next-app/test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  docker-build:
+    name: Docker Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./next-app
+          file: ./next-app/Dockerfile
+          push: false
+          load: false
+          build-args: |
+            SKIP_KANJIVG_SYNC=1
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

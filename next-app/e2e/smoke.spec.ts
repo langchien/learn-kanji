@@ -128,3 +128,42 @@ test.describe('Print A4 smoke test (/learn/print)', () => {
     expect(consoleErrors, 'Unexpected console.error on /learn/print').toEqual([])
   })
 })
+
+test.describe('Backup & Restore smoke test', () => {
+  test('/import backup tab renders export button and restore file input', async ({ page }) => {
+    const { pageErrors, consoleErrors } = trackRuntimeErrors(page)
+
+    const response = await page.goto('/import', { waitUntil: 'networkidle' })
+    expect(response, 'Expected HTTP response for /import').not.toBeNull()
+    expect(response?.status() ?? 999, 'Expected status < 400 for /import').toBeLessThan(400)
+
+    await assertNoRouteErrorView(page)
+
+    const backupTab = page.getByRole('tab', { name: /Sao lưu & Khôi phục/i })
+    await expect(backupTab).toBeVisible()
+    await backupTab.click()
+
+    await expect(
+      page.getByRole('button', { name: /Tải xuống bản sao lưu \(\.json\)/i })
+    ).toBeVisible()
+    await expect(page.locator('#backup-file-input')).toBeVisible()
+
+    expect(pageErrors, 'Unexpected pageerror on /import (backup tab)').toEqual([])
+    expect(consoleErrors, 'Unexpected console.error on /import (backup tab)').toEqual([])
+  })
+
+  test('GET /api/backup/export returns valid backup JSON with download headers', async ({
+    request,
+  }) => {
+    const response = await request.get('/api/backup/export')
+    expect(response.status()).toBe(200)
+
+    const headers = response.headers()
+    expect(headers['content-type'] ?? '').toContain('application/json')
+    expect(headers['content-disposition'] ?? '').toContain('learn-kanji-backup-')
+
+    const body = (await response.json()) as Record<string, unknown>
+    expect(body.format).toBe('learn-kanji-backup')
+    expect(body.schemaVersion).toBe(1)
+  })
+})

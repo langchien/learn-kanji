@@ -11,8 +11,13 @@ Tài liệu này mô tả cấu trúc thực tế của `next-app/` sau chiến 
 Nguyên tắc phân tầng: **`app/` chỉ giữ routing mỏng & ranh giới Server/Client**, toàn bộ UI + logic theo nghiệp vụ nằm trong **`features/`**, hạ tầng dùng chung & query/schema nằm trong **`lib/`**, và shell + thư viện shadcn/Base UI nằm trong **`components/`**.
 
 ```text
+.github/
+└── workflows/
+    └── ci.yml                   # GitHub Actions CI (quality, integration-e2e, docker-build)
+
 next-app/
 ├── app/                         # Next.js App Router (chỉ routing mỏng: page.tsx, loading.tsx, error.tsx, layout.tsx, route.ts)
+│   ├── api/backup/              # Route handlers sao lưu & khôi phục JSON (export, restore)
 │   ├── api/japanese-lookup/     # Route handler tra cứu tiếng Nhật (browser-side fetch)
 │   ├── flashcards/              # /flashcards (SRS lật thẻ)
 │   ├── guide/                   # /guide (hướng dẫn sử dụng)
@@ -38,6 +43,7 @@ next-app/
 │   └── translator/              # FAB dịch nhanh Kanji sang tiếng Nhật
 │
 ├── lib/                         # Hạ tầng thuần, Server Actions (<domain>/actions.ts) & truy cập dữ liệu dùng chung
+│   ├── backup/                  # schema.ts, service.ts, backup.test.ts (snapshot JSON 13 bảng, merge/replace)
 │   ├── dashboard/               # queries.ts (React.cache), aggregation.ts, tests
 │   ├── flashcard/               # actions.ts, queries.ts, srs.ts (SM-2), types.ts, tests
 │   ├── import/                  # actions.ts, 03-import-contract.json, lesson-schema.ts, quiz-set-schema.ts, prompts.ts, import.test.ts
@@ -143,7 +149,19 @@ Luôn dùng biến semantic thay cho màu Tailwind raw (`bg-emerald-500`, `text-
 
 ---
 
-## 5. Cổng kiểm tra trước khi commit
+## 5. Sao lưu & Khôi phục JSON (Backup & Restore)
+
+- **Định dạng:** Full snapshot JSON (`format: "learn-kanji-backup"`, `schemaVersion: 1`) chứa toàn bộ **13 bảng** (9 bảng chính: `lessons`, `radicals`, `topics`, `kanjis`, `compounds`, `quiz_sets`, `quiz_questions`, `mistake_bank`, `flashcard_srs` và 4 bảng liên kết: `lesson_kanjis`, `kanji_radicals`, `kanji_topics`, `compound_kanjis`). Các khóa ngoại được xuất/nhập theo **khóa tự nhiên** (`code`, `symbol`, `name`, `character`, `word`) để không phụ thuộc ID nội bộ.
+- **Hai chế độ khôi phục** (chạy trong 1 PostgreSQL transaction duy nhất qua `runRestoreBackupTx` / `restoreBackupInDb`):
+  - `merge` *(mặc định, an toàn)*: giữ `isLearned` hiện có (`existing || incoming`), giữ lịch `flashcard_srs` mới hơn, gộp `mistake_bank` theo `max(wrongCount)` & `lastWrongAt` mới nhất, bỏ qua `quiz_sets` trùng chữ ký (`title` + `lessonId` + danh sách `prompt`).
+  - `replace` *(ghi đè toàn bộ)*: xóa sạch dữ liệu theo thứ tự FK và nạp lại nguyên trạng 100% từ bản sao lưu (rollback toàn bộ nếu lỗi giữa chừng).
+- **Endpoints:**
+  - `GET /api/backup/export` — trả file tải xuống `learn-kanji-backup-YYYY-MM-DD-HHmm.json` (`Cache-Control: no-store`).
+  - `POST /api/backup/restore` — nhận `{ mode, backup }`, giới hạn dung lượng `15 MB` (`413`), validate Zod (`400`), chạy restore trong transaction và gọi `revalidateAfterImport()`.
+
+---
+
+## 6. Cổng kiểm tra trước khi commit & CI
 
 Chạy trong thư mục `next-app/`:
 
@@ -151,8 +169,15 @@ Chạy trong thư mục `next-app/`:
 pnpm check             # Gồm: check:prisma + typecheck + lint + check:rules + test
 pnpm build             # Build production (output: 'standalone')
 pnpm test:integration  # Integration test DB (đặt TEST_DATABASE_URL khác DATABASE_URL; tự skip nếu chưa đặt)
-pnpm test:e2e          # Playwright smoke test (Light/Dark Mode & /learn/print A4)
+pnpm test:e2e          # Playwright smoke test (Light/Dark Mode, /learn/print A4, /import backup & API export)
 ```
+
+**GitHub Actions CI (`.github/workflows/ci.yml`):**
+- Tự động chạy trên `push` (`main`, `master`), `pull_request` và `workflow_dispatch` (kèm `concurrency` tự hủy run cũ trùng nhánh).
+- Gồm 3 job song song:
+  1. `quality`: cài dependency (`pnpm 11`, Node 24), `pnpm db:generate`, `pnpm check`, `pnpm build`.
+  2. `integration-e2e`: service `postgres:16-alpine`, tạo DB `learn_kanji_test` bằng `pg`, migrate cả 2 DB, chạy `pnpm test:integration`, seed mẫu `N5-01`, `pnpm build`, cache Playwright Chromium theo phiên bản trong `pnpm-lock.yaml`, chạy `pnpm test:e2e`, upload `playwright-report` / `test-results` khi fail.
+  3. `docker-build`: kiểm tra build multi-stage Docker với `SKIP_KANJIVG_SYNC=1` và cache Buildx GHA (`push: false`).
 
 **Build Docker:**
 - Dockerfile tự đồng bộ KanjiVG trong stage `builder` (ưu tiên tarball `.tar.gz`, fallback `unzip` nếu là `.zip`, hỗ trợ biến môi trường `GITHUB_TOKEN` nếu cần tránh rate limit).
